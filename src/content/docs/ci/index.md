@@ -21,7 +21,7 @@ velxio-cli run --expect-text "Hello, world!" --timeout 10000 .
 ```
 
 ```
-velxio-cli 0.2.1 · plan pro · 1998.3 of 2000 min left (resets 2026-10-01)
+velxio-cli 0.2.3 · plan pro · 1998.3 of 2000 min left (resets 2026-10-01)
 project blink (esp32-s3, 4 parts) · firmware build/blink.bin (ESP32 image, 912 KB)
 run r_9f3c2a1b7e4d queued · budget 10.0 s simulated
 Hello, world!

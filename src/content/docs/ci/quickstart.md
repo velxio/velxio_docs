@@ -20,6 +20,21 @@ your `PATH`. Windows: `iwr https://velxio.dev/ci/install.ps1 -useb | iex`.
 The binaries live on the [releases page](https://github.com/velxio/velxio-cli/releases)
 if you prefer to fetch one yourself.
 
+:::caution
+**Use 0.2.3 or later.** velxio-cli 0.2.2 and earlier read `.env` and
+`bunfig.toml` from the directory you start them in, so a project you did
+not write could send your token to another server or run its own code.
+0.2.3 reads neither file: install it again with the line above and check
+that `velxio-cli version` prints 0.2.3. Until you do, start the CLI from a
+directory you trust and name the project as an argument
+(`cd ~ && velxio-cli run path/to/project`). If you ran an older version
+inside a cloned or shared project, open
+[your CI tokens](https://velxio.dev/account/ci), look at each token's last
+use and address, and revoke any you do not recognize.
+[The advisory](https://github.com/velxio/velxio-cli/security/advisories/GHSA-wrmf-7797-gh5q)
+has the details.
+:::
+
 ## 2. Sign in
 
 ```bash
@@ -108,7 +123,7 @@ exits 0 as soon as the text shows up, or 42 when the ten simulated seconds
 run out without it.
 
 ```
-velxio-cli 0.2.1 · plan pro · 1998.3 of 2000 min left (resets 2026-10-01)
+velxio-cli 0.2.3 · plan pro · 1998.3 of 2000 min left (resets 2026-10-01)
 project blink (esp32-s3, 3 parts) · firmware build/blink.bin (ESP32 image, 912 KB)
 run r_9f3c2a1b7e4d queued · budget 10.0 s simulated
 Hello, world!
