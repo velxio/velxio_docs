@@ -1,0 +1,440 @@
+---
+title: Troubleshooting
+description: One entry per reason code of Velxio CI - what happened, whether it was billed, whether running it again helps, and what to change.
+sidebar:
+  order: 6.6
+---
+
+The last line of a run, and every refusal, carries a **reason code**. Each
+one has an entry here under the same name, so
+`https://velxio.dev/docs/ci/troubleshooting/#wall_limit` is the entry for
+`wall_limit`.
+
+```
+FAIL (expect_pin_mismatch) in 0.60 s simulated (2.9 s wall) · billed 1 s · exit 1
+rejected (firmware_format_mismatch): `esp32-s3` takes esp-merged, not `hex`.
+```
+
+Before anything else:
+
+- `velxio-cli lint .` finds most configuration problems with no token and no
+  network.
+- `velxio-cli run --timeout 5000 --timeout-exit-code 0 .` runs five
+  simulated seconds with no expectation and shows what the firmware prints.
+- Every run, with its reason and its numbers, is at
+  [velxio.dev/account/ci](https://velxio.dev/account/ci).
+
+When an entry says "write to us", the address is info@velxio.dev and the
+thing to send is the run id (`r_` and twelve characters, on the last line).
+
+## The run gave a verdict
+
+Billed for the simulated seconds that elapsed, rounded up.
+
+### plan_complete
+
+Passed, exit 0. Every step of the scenario passed. Nothing to do.
+
+### expect_text
+
+Passed, exit 0. The firmware printed the text `--expect-text` (or the last
+`wait-serial` step) waits for. Nothing to do.
+
+### screenshots_done
+
+Passed, exit 0. Every screenshot the run asked for was taken. Nothing to do.
+
+### fail_text
+
+Failed, exit 1. The firmware printed the text given to `--fail-text`. Read
+the serial output above the verdict: the firmware reported the failure
+itself. Running it again gives the same result.
+
+### expect_pin_mismatch
+
+Failed, exit 1. An `expect-pin` step read a pin that was not at the level
+the scenario expects. Check the wiring in the diagram and the moment the
+step reads the pin: a `delay` or a `wait-serial` before it gives the
+firmware time to set the pin. All timing is simulated time, so the result
+does not change from one run to the next.
+
+### pin_not_connected
+
+Failed, exit 1. An `expect-pin` step names a pin of a part that no wire
+connects to a board pin. Wire that pin in the diagram, or read a pin that is
+wired.
+
+### pin_unknown
+
+Failed, exit 1. An `expect-pin` step names a pin the part does not have. Use
+a pin name of that part as `diagram.json` spells it.
+
+### control_unknown
+
+Failed, exit 1. A `set-control` step names a control the part does not have.
+The message lists the controls that part answers to.
+
+### step_failed
+
+Failed, exit 1. A step of the scenario could not be carried out: the message
+names the step and why (a part that is not in the circuit, a value a control
+does not take). Fix the scenario or the diagram.
+
+### screenshot_mismatch
+
+Reserved. Screenshot comparison is not implemented yet, so no run ends with
+this reason today: a `compare-with` saves the picture and warns.
+
+### guest_crash
+
+Failed, exit 1. The firmware crashed and the simulator reported it. Read the
+crash message in the serial output; the same build crashes the same way.
+
+### budget_reached
+
+Timeout, exit 42 (or your `--timeout-exit-code`). The run used its whole
+budget of simulated time before the expectation was met. Billed: the budget.
+
+- If the expected text never appears, run without an expectation and read
+  what the firmware prints. A firmware that prints nothing at all is usually
+  printing to a port CI does not read: see
+  [when a correct firmware prints nothing](/docs/ci/firmware/#when-a-correct-firmware-prints-nothing).
+- If the firmware needs more simulated time (a slow boot, a long
+  calibration), raise `--timeout`.
+- If a `timeout_clamped` warning came first, the budget was cut to what your
+  plan or your remaining minutes allow.
+
+## The wall limit
+
+### wall_limit
+
+Status `limit`, exit 43. **Not billed.** The run was still going when it
+reached the longest wall time a run may take: 30 seconds plus 40 times its
+`--timeout`, at most 30 minutes on No AI and Maker and 60 minutes on Pro.
+
+Your test did not fail, and nothing broke on our side: the firmware
+simulates too slowly for its budget to fit. **Running it again as it is
+gives the same result** and holds a runner for as long again. Shorten what
+the scenario needs, or change the firmware loop that never sleeps:
+[How long a run takes](/docs/ci/speed/) says what makes a simulation slow and
+what to change.
+
+The run warned about this long before the end: as soon as the measured speed
+showed the budget would not fit, it printed a warning, and a Ctrl-C after
+that warning is not billed either.
+
+### wall_cap
+
+The name this ending had before `wall_limit`. A run reported as
+`error / wall_cap`, exit 5, is the same thing: read
+[wall_limit](#wall_limit). Not billed.
+
+## You stopped it
+
+### user
+
+Cancelled, exit 130. You pressed Ctrl-C. Billed for the simulated seconds up
+to that moment, and nothing at all if the run had already printed the
+warning that its budget would not fit under the wall limit.
+
+### client_disconnected
+
+Cancelled. The CLI went away before the run ended: the job was killed, the
+machine lost its network, or your CI system's own timeout fired. Billed for
+the simulated seconds up to that moment. Check the job timeout of your CI
+system against [how long the run may take](/docs/ci/speed/), then run it
+again.
+
+## A fault on our side
+
+Exit 5, and **never billed**. These runs gave no verdict about your
+firmware.
+
+### engine_stalled
+
+The simulated clock stopped: it advanced less than a tenth of a second
+during ten seconds of wall clock. That is a fault of the simulator, not a
+slow firmware (slow firmware keeps its clock moving and is never ended this
+way). Run it again. If it stops at the same point, write to us with the run
+id.
+
+### renderer_crash
+
+The browser that runs the simulation crashed. Run it again; if it happens
+twice, write to us with the run id.
+
+### page_load_failed
+
+The simulator page did not load on the runner. Nothing ran. Run it again; if
+it happens twice, write to us with the run id.
+
+### load_failed
+
+The board did not start. Nothing ran. Read the message: it starts with the
+cause when the simulator could name one.
+
+- `firmware_format_mismatch: ...` or `unknown_board_type: ...`: the image is
+  not one this board boots (a hex built for a micro:bit V1 on a V2 board,
+  for example). Fix the file:
+  [Which file do I give CI](/docs/ci/firmware/).
+- `board_not_launched: ...`: the board is not available to run yet.
+- `no_sim_clock: ...`: the board has no simulated clock CI can time.
+- "the board did not start within ...": the firmware was loaded and the chip
+  never began to run. Run it again; if it repeats with a firmware that runs
+  in the editor, write to us with the run id.
+
+### runner_lost
+
+The runner was stopped while your run was in progress (a restart on our
+side). Run it again.
+
+### server_restart
+
+Velxio CI restarted for an update while your run was in progress. Before an
+update the service waits for the runs in flight; this is the ending of one
+that was still going when the wait was over. Run it again in about three
+minutes.
+
+### no_runner
+
+No runner took the run in time: they were busy for the whole wait, or none
+was connected. Nothing ran. Run it again in a few minutes.
+
+### heartbeat
+
+Status `lost`. We lost contact with the runner in the middle of the run. Run
+it again.
+
+### api_restart
+
+Status `lost`. The service restarted while the run was in progress, and the
+CLI usually sees its connection drop instead of a last line. Run it again in
+about three minutes.
+
+### server_error
+
+Something failed on our side, as an ending or as a refusal before the run.
+Run it again; if it happens twice, write to us with the run id or the
+message.
+
+## The run was refused: the project (exit 2)
+
+Nothing ran and nothing was billed. Running it again without a change gives
+the same refusal.
+
+### unknown_board_type
+
+The board is not one Velxio knows. Check the name: `velxio-cli boards` lists
+the kinds CI runs and the `diagram.json` types each one answers to.
+
+### board_not_supported_in_ci
+
+Velxio simulates this board in the editor, or knows it as a Wokwi type, but
+CI does not run it yet. The message says what the board waits for and, when
+one exists, names a board that does run. No other board is substituted for
+you.
+
+### board_not_launched
+
+The board exists but is not available to run yet. Use a board that
+`velxio-cli boards` lists as ready.
+
+### unsupported_part
+
+The diagram has a part CI cannot simulate; the message lists the part ids.
+Remove or replace them.
+
+### firmware_format_mismatch
+
+The firmware file is not in the format this board takes: an Intel HEX for an
+ESP32, an ESP32-C3 image on an `esp32-s3` board, an application `.bin`
+without its bootloader, an empty file. The message names what the board
+takes. Which file each toolchain leaves, and which one to give:
+[Which file do I give CI](/docs/ci/firmware/).
+
+### firmware_too_large
+
+The firmware is over 16 MiB. Check that the path names the firmware image
+and not another build output.
+
+### bundle_too_large
+
+The uploaded files are over 20 MiB in all, or the project description is
+over its own limit. Remove what the run does not need.
+
+### blob_missing
+
+A file the run needs was not sent: a board without its firmware, for
+instance. Check that every board has one; if it does, update velxio-cli, and
+if it is current, write to us with the message.
+
+### blob_sha_mismatch
+
+A file arrived damaged, or changed while it was being uploaded (a build
+still writing it). Run it again once the build has finished.
+
+### scenario_invalid
+
+A step of the scenario is unknown, lacks a field or cannot be parsed. The
+message names it. `velxio-cli lint .` checks the scenario without a run. See
+[Scenarios](/docs/ci/scenarios/).
+
+### scenario_part_missing
+
+A step names a `part-id` the circuit does not have. Use the ids of
+`diagram.json`.
+
+### feature_unsupported
+
+The run asks for something CI does not do. The message names it:
+
+- a micro:bit `.hex` that is not a MicroPython program (MakeCode and CODAL
+  hex files are not supported; `--allow-unsupported` runs it anyway, and it
+  may stay silent or run only in part);
+- `language = "micropython"` in `velxio.toml` (CI takes a firmware image,
+  not a `main.py`; see
+  [MicroPython](/docs/ci/firmware/#micropython));
+- a custom chip (`[[chip]]`), or a touch step in a scenario.
+
+### no_sim_clock
+
+The board has no simulated clock CI can read, so the run could not be timed
+or billed by simulated time. Use a board that `velxio-cli boards` lists as
+ready.
+
+### too_many_parts
+
+The circuit is over 300 parts, 2,000 wires or 8 boards. Reduce the diagram
+to what the test needs.
+
+### bad_request
+
+The server did not understand the request. Update velxio-cli; if it is
+current, write to us with the message.
+
+## The run was refused: the account (exit 3 and 4)
+
+Nothing ran and nothing was billed.
+
+### bad_token
+
+Exit 3. The token is missing, malformed, unknown, revoked or expired. Run
+`velxio-cli login`, or set `VELXIO_CLI_TOKEN` to a token from
+[the account page](https://velxio.dev/account/ci). In GitHub Actions a pull
+request from a fork does not receive secrets, so the token is empty there.
+
+### local_token_expired
+
+Exit 3. A `velxio-cli login` sign-in lasts 90 days, and a password change
+ends it. Run `velxio-cli login` again. Tokens made with `login --ci` or on
+the account page last a year and are not affected.
+
+### plan_not_entitled
+
+Exit 3. The account has no active plan with CI minutes. CI comes with No AI,
+Maker and Pro: [pricing](https://velxio.dev/pricing?from=ci). velxio-cli
+0.2.3 and earlier print "Maker plan or above" here; No AI includes CI too.
+After you subscribe, run the command again; if `velxio-cli login` had
+stopped because of the plan, run `velxio-cli login` again first.
+
+### quota_exhausted
+
+Exit 4. One of two things, and the message says which:
+
+- **No CI minutes left this month.** They reset on the first of the month,
+  UTC; the message carries the date. A larger plan has more.
+- **The allowance of unbilled runner time is used up.** Runs that end at the
+  wall limit or on our side are not billed, and each plan allows 10 hours
+  (No AI, Maker) or 40 hours (Pro) of runner time a month for them. Your
+  minutes are untouched. This almost always means one test reaches the wall
+  limit again and again: fix that test
+  ([How long a run takes](/docs/ci/speed/)), and write to us with a run id
+  so we can look at it with you.
+
+### concurrency
+
+Exit 4. Your plan runs one job at a time (No AI, Maker) or two (Pro). One
+more job is not refused: it waits for a slot, up to 10 minutes. You get this
+code only when too many of your jobs are already waiting, or when your own
+earlier job was still running after the 10 minutes. Wait for a job to
+finish, or cancel one, and run again. In a GitHub Actions matrix, set
+`max-parallel` so the legs do not pile up: see
+[GitHub Actions](/docs/ci/github-action/#several-boards-at-once).
+
+## The run was refused: the service (exit 5)
+
+Nothing ran and nothing was billed. These pass on their own.
+
+### server_restarting
+
+Velxio CI is being updated and takes no new runs for about three minutes,
+while the runs in flight finish. Run it again after that: the refusal
+carries `retry_after: 180` (seconds).
+
+### rate_limited
+
+Too many requests in a short time: more than 20 runs a minute or 200 an hour
+on one token, too many connections from one address, or the service as a
+whole is too busy to queue another run. Wait the time the message names (a
+minute, when it names none), then run again.
+
+### too_many_sockets
+
+This token has more connections open than its plan's jobs at a time plus
+one. Wait for the other jobs that use the token to finish.
+
+### ci_disabled
+
+Velxio CI is switched off on this server. On velxio.dev that only happens
+during maintenance: run again later.
+
+## Warnings
+
+A warning does not end a run or change its exit code. It is printed as
+`warning: ...` with its code.
+
+### slow_run
+
+At the speed measured so far, the run will reach its
+[wall limit](#wall_limit) before its budget is used. It goes on, and it may
+still pass if the scenario finishes first. If you already know it will not,
+press Ctrl-C: a cancel after this warning is not billed.
+[How long a run takes](/docs/ci/speed/) says what makes a simulation slow.
+
+### no_network
+
+CI runs have no network. WiFi never connects and sockets never open, on
+every board. Firmware that waits for a connection before it does anything
+else will sit there until the budget runs out: give the CI build a path that
+does not need the network.
+
+### timeout_clamped
+
+`--timeout` was above what the run may have, and was cut: to the longest run
+of your plan (5 simulated minutes on No AI and Maker, 10 on Pro), or to the
+CI minutes you have left this month. The message says which, and the budget
+the run got.
+
+### feature_ignored
+
+Something in the project is accepted but not simulated in CI: a
+`compare-with` on a screenshot step, the camera of an ESP32-CAM. The run
+goes on without it.
+
+### cli_outdated
+
+The velxio-cli that started the run is older than the oldest release the
+service supports. It still runs. Install the current one with the line in
+the [quickstart](/docs/ci/quickstart/#1-install-the-cli).
+
+### serial_truncated
+
+The firmware printed more than 4 MiB of serial output in one run. The rest
+is not sent to the CLI; the run keeps matching it, so `wait-serial`,
+`--expect-text` and `--fail-text` still work.
+
+### serial_dropped
+
+The CLI could not keep up with the serial output and some of it was not
+shown (a slow connection, a terminal that blocks). Expectations are checked
+on the runner and are not affected.
