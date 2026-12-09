@@ -14,7 +14,7 @@ scripts may rely on it.
 | `1`   | **Failed.** `--fail-text` appeared, an `expect-pin` did not match, a step failed, or the guest crashed.                                                                     |
 | `2`   | **Config.** A usage or lint error, or the server refused the run before it started. Nothing was billed.                                                                     |
 | `3`   | **Auth.** The token is missing, malformed, unknown, revoked or expired; or the plan is not entitled to CI.                                                                  |
-| `4`   | **Quota.** No CI minutes left this month, or more jobs at once than your plan runs. Nothing was billed.                                                                     |
+| `4`   | **Quota.** No CI minutes left this month, more jobs at once than your plan runs, or the month's allowance of unbilled runner time is used up. Nothing was billed.          |
 | `5`   | **Server or runner.** Rate limited, CI disabled, no runner free in time, the runner was lost, the engine stalled, a wall-clock cap, a renderer crash, a dropped connection. |
 | `42`  | **The budget ran out.** The simulated-time budget was reached before the expectation was met. Change it with `--timeout-exit-code`.                                         |
 | `130` | **Ctrl-C.** The CLI cancels the run, waits up to 5 s for the final report and exits.                                                                                        |
@@ -69,7 +69,7 @@ the message:
 | code                                                                          | what to fix                                                                                                                |
 | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `unknown_board_type`                                                          | the board is not a Velxio kind or a board type CI knows. `velxio-cli boards`.                                              |
-| `board_not_supported_in_ci`                                                   | Velxio has no CI simulation for that board yet; the message names the phase. See the [board table](/docs/ci/velxio-toml/). |
+| `board_not_supported_in_ci`                                                   | Velxio has no CI simulation for that board yet; the message says what the board waits for. See the [board table](/docs/ci/velxio-toml/). |
 | `board_not_launched`                                                          | the board exists but is not available to run.                                                                              |
 | `unsupported_part`                                                            | a part in the diagram cannot be simulated; the ids are listed.                                                             |
 | `firmware_format_mismatch`                                                    | the image is not for that chip - an ESP32-C3 image on an `esp32-s3` board, say.                                            |
@@ -96,9 +96,13 @@ than the budget the run reserved.
 - **No runner was free** in time, or the connection dropped before the
   firmware started - nothing.
 - **Passed, failed or timed out** - the simulated seconds that elapsed.
-- **A server or runner error mid-run** (exit 5) - only the simulated
-  seconds that had elapsed, not the wall-clock time the attempt took.
 - **Ctrl-C** - the simulated seconds up to the cancellation.
+- **An ending on our side** (exit 5: the engine stalled, a wall-clock cap, a
+  renderer crash, the runner was lost, a server error or a restart) -
+  nothing. So that this cannot be farmed, each plan has a monthly allowance
+  of runner time spent on such endings: 10 hours on No AI and Maker, 40 hours
+  on Pro. Past it, new runs are refused with `quota_exhausted` (exit 4) until
+  the first of the next month, UTC; your CI minutes are not touched.
 
 Your balance and every run's status, simulated time, billed seconds and exit
 code are at [velxio.dev/account/ci](https://velxio.dev/account/ci).

@@ -130,11 +130,11 @@ have no other spelling.
 
 :::caution
 What is left runs in the editor but not in CI yet: the STM32 boards (they
-need the QEMU lane), the Raspberry Pi and UNIHIKER boards, the ESP32-P4
-preview devkit, and the DFRobot family, which is still behind its launch
-flag. Each is refused before the run starts, with
-`board_not_supported_in_ci` and the phase it is planned for. Nothing is
-billed, and no nearby board is silently substituted.
+need the STM32 engine in CI), the Raspberry Pi and UNIHIKER boards (they wait
+for Python projects in CI), the ESP32-P4 preview devkit, and the DFRobot
+family, whose boards are verified in CI one by one. Each is refused before
+the run starts, with `board_not_supported_in_ci` and what the board waits
+for. Nothing is billed, and no nearby board is silently substituted.
 :::
 
 Pico W runs, but CI has no network: WiFi and sockets never connect, and the
@@ -218,7 +218,7 @@ comes from the toml or from `--firmware`.
 | all uploaded files per run | 20 MiB                                                                                             |
 | circuit                    | 300 parts, 2,000 wires                                                                             |
 | scenario                   | 200 steps, 20 screenshots, 512 bytes per `wait-serial` text                                        |
-| `--timeout`                | your plan's ceiling (5 min on Maker, 10 min on Pro), and never more than the minutes you have left |
+| `--timeout`                | your plan's ceiling (5 min on No AI and Maker, 10 min on Pro), and never more than the minutes you have left |
 
 A `--timeout` above the ceiling is not an error: it is clamped, and the run
 reports a `timeout_clamped` warning with the budget it actually got.

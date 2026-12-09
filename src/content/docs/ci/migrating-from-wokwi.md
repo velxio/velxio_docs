@@ -103,8 +103,8 @@ kits. Write those as `board-velxio-<kind>`; the full list is in the
 [board table](/docs/ci/velxio-toml/).
 
 Every other Wokwi board fails before the run starts, with
-`board_not_supported_in_ci` or `unknown_board_type`, the type named, and the
-phase when it is planned. That includes `board-pi-pico-2` and `-2w`, the
+`board_not_supported_in_ci` or `unknown_board_type`, the type named, and
+what the board waits for. That includes `board-pi-pico-2` and `-2w`, the
 STM32 boards, the Nucleos, the ESP32-S2/H2/C61 boards, the ESP32-P4 preview
 devkit and the display kits. A nearby Velxio board is suggested only when it
 runs today, and it is never substituted for you. Nothing is billed for a
@@ -150,9 +150,10 @@ MicroPython is not supported: CI runs compiled firmware, and
 ## Billing
 
 Minutes are simulated time, rounded up to whole seconds, per calendar month
-(UTC): 200 a month on Maker, 2,000 on Pro. A run that is refused before it
-starts costs nothing, and a stalled engine or a wall-clock cap costs only
-the simulated seconds that had elapsed. See
+(UTC): 200 a month on No AI and Maker, 2,000 on Pro. A run that is refused
+before it starts costs nothing, and so does an ending on our side (a stalled
+engine, a wall-clock cap, a crash, a lost runner), within a monthly
+allowance of runner time. See
 [Exit codes](/docs/ci/exit-codes/) for the full table.
 
 ## Try it on a project you already have

@@ -41,13 +41,14 @@ has the details.
 velxio-cli login
 ```
 
-It prints a short code, opens your browser and waits. Approve the request and
-the CLI stores what it is given, so you never handle a token on your own
-machine.
+It prints a short code, opens your browser and waits. The page asks for the
+last four characters of the code your terminal shows, so only someone who can
+see your terminal can approve it. Approve the request and the CLI stores what
+it is given, so you never handle a token on your own machine.
 
 ```
 code     7XJ6-33M5
-approve  https://velxio.dev/account/ci/device?code=7XJ6-33M5
+approve  https://velxio.dev/account/ci/device?code=7XJ6
 waiting for approval of 7XJ6-33M5 (the code expires in 10 min)
 signed in as velxio-cli on laptop
 ```
@@ -67,7 +68,10 @@ velxio-cli login --ci --name "my-firmware"
 That one prints the token once. Store it as a repository secret (in GitHub:
 Settings, Secrets and variables, Actions) and never in the repository itself.
 Both kinds appear at [velxio.dev/account/ci](https://velxio.dev/account/ci),
-where you can revoke either.
+where you can revoke either. A `velxio-cli login` sign-in lasts 90 days, then
+the CLI asks you to run `velxio-cli login` again; a `--ci` token, or one made
+on the account page, lasts a year. Changing your password ends every 90-day
+sign-in and leaves the CI tokens as they are.
 
 ## 3. Describe the project
 
@@ -151,7 +155,8 @@ Compile in an earlier step; this one only runs what you built.
   one Velxio runs, the firmware does not match the board, or the scenario has
   a step naming a part your diagram does not have. Nothing was billed.
   `velxio-cli lint .` finds most of these with no token and no network.
-- **`exit 3`.** The token is missing, revoked or belongs to a plan without CI.
+- **`exit 3`.** The token is missing, revoked, expired or belongs to a plan
+  without CI. CI comes with No AI, Maker and Pro.
 - **`exit 4`.** No minutes left this month, or more jobs at once than your
   plan runs.
 - **The text never arrives.** Raise `--timeout`, then run without any

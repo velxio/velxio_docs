@@ -48,6 +48,7 @@ on every board, whether the emulator ran it faster or slower than real time.
 | Plan  | CI minutes per month | Jobs at once | Longest run |
 | ----- | -------------------- | ------------ | ----------- |
 | Free  | none                 | none         | none        |
+| No AI | 200                  | 1            | 5 min       |
 | Maker | 200                  | 1            | 5 min       |
 | Pro   | 2,000                | 2            | 10 min      |
 
