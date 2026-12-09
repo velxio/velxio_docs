@@ -28,13 +28,13 @@ scenario = "test.yaml"           # default scenario; --scenario overrides it
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `version`      | must be `1`.                                                                                                                                 |
 | `board`        | the Velxio board kind (table below). Optional when the diagram or the `.vlx` already names the board; when both are present they must agree. |
-| `firmware`     | the compiled image: `.hex`, `.bin`, `.uf2`, or a merged ESP32 flash image.                                                                   |
+| `firmware`     | the compiled image: `.hex`, `.bin`, `.uf2`, or a merged ESP32 flash image. [Which file each toolchain leaves](/docs/ci/firmware/).           |
 | `flasher_args` | an ESP-IDF `build/flasher_args.json` instead of `firmware`. The two are mutually exclusive.                                                  |
 | `elf`          | an ELF used when `firmware` is absent. Converted for AVR and RP2040 boards.                                                                  |
 | `diagram`      | the circuit, in Wokwi's `diagram.json` format.                                                                                               |
 | `project`      | a Velxio `.vlx` project export. Wins over `diagram`.                                                                                         |
 | `scenario`     | the scenario YAML to run by default. See [Scenarios](/docs/ci/scenarios/).                                                                   |
-| `language`     | `arduino`. `micropython` is refused with exit 2 - CI runs compiled firmware only.                                                            |
+| `language`     | `arduino`, or leave it out. `micropython` is refused with exit 2 on every board: CI takes a firmware image, not a `main.py`. A micro:bit MicroPython `.hex` is such an image and needs no `language` key. See [MicroPython](/docs/ci/firmware/#micropython). |
 
 Nothing is ignored in silence. A key the CLI does not know is a warning; a
 feature that is not built yet fails the run with `feature_unsupported`
@@ -93,7 +93,9 @@ an in-browser engine, each one proven by booting real firmware.
 
 The firmware is a MicroPython `.hex`, the kind python.microbit.org saves: its own
 `main.py` is what runs. That file is a Universal Hex (V1 and V2 in one), which
-`velxio-cli` takes since 0.2.2; a plain Intel HEX for the V2 works too.
+`velxio-cli` takes since 0.2.2; a plain Intel HEX for the V2 works too. A
+MakeCode or CODAL `.hex` is not supported and is refused with
+`feature_unsupported`.
 
 ### ESP32
 
@@ -137,8 +139,9 @@ the run starts, with `board_not_supported_in_ci` and what the board waits
 for. Nothing is billed, and no nearby board is silently substituted.
 :::
 
-Pico W runs, but CI has no network: WiFi and sockets never connect, and the
-run carries a `no_network` warning.
+No board has a network in CI. On the boards with a radio (the ESP32 family,
+the Pico W and the other boards with WiFi) WiFi and sockets never connect,
+and the run carries a `no_network` warning.
 
 ## How paths resolve
 
@@ -222,6 +225,10 @@ comes from the toml or from `--firmware`.
 
 A `--timeout` above the ceiling is not an error: it is clamped, and the run
 reports a `timeout_clamped` warning with the budget it actually got.
+
+`--timeout` is simulated time. The wall time of a run has its own limit: 30
+seconds plus 40 times the budget, at most 30 minutes on No AI and Maker and
+60 minutes on Pro. See [How long a run takes](/docs/ci/speed/).
 
 ## Check it before you spend minutes
 
