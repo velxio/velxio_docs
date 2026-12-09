@@ -1,22 +1,52 @@
 ---
 title: CI quickstart
-description: From nothing to a passing run in five minutes. Install the CLI, write two files, run it.
+description: From nothing to a passing run on a simulated Arduino Uno, then your own firmware. Install the CLI, sign in, run an example, write two files.
 sidebar:
   order: 2
 ---
 
-You need a Velxio account on a paid plan and a compiled firmware file. The
-simulator never compiles anything here: bring the `.hex`, `.bin`, `.uf2` or
-`.elf` your own toolchain produced.
+You need two things:
+
+- **A Velxio account on a plan with CI minutes: No AI, Maker or Pro.** The
+  free plan has none. [Pricing](https://velxio.dev/pricing?from=ci).
+- **A compiled firmware.** The simulator never compiles anything here: it
+  boots the file your toolchain produced. The first run below uses one that
+  is already built, so you can start without a toolchain. If your project
+  lives in the Velxio editor, [the editor exports one](#from-the-velxio-editor).
+
+A CI run is offline: the simulated board has no network.
 
 ## 1. Install the CLI
+
+**macOS and Linux**
 
 ```bash
 curl -fsSL https://velxio.dev/ci/install.sh | sh
 ```
 
-It drops a single binary in `~/.velxio/bin` and tells you how to add it to
-your `PATH`. Windows: `iwr https://velxio.dev/ci/install.ps1 -useb | iex`.
+It drops a single binary in `~/.velxio/bin` and prints the line that adds it
+to your `PATH`:
+
+```bash
+export PATH="$HOME/.velxio/bin:$PATH"
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://velxio.dev/ci/install.ps1 | iex
+```
+
+It installs `velxio-cli.exe` in `%USERPROFILE%\.velxio\bin` and prints the
+line that adds that folder to your `PATH`. Run that line, then **open a new
+terminal**: a window that was already open does not see the change.
+
+Check it:
+
+```bash
+velxio-cli version
+```
+
 The binaries live on the [releases page](https://github.com/velxio/velxio-cli/releases)
 if you prefer to fetch one yourself.
 
@@ -25,7 +55,7 @@ if you prefer to fetch one yourself.
 `bunfig.toml` from the directory you start them in, so a project you did
 not write could send your token to another server or run its own code.
 0.2.3 reads neither file: install it again with the line above and check
-that `velxio-cli version` prints 0.2.3. Until you do, start the CLI from a
+that `velxio-cli version` prints 0.2.3 or later. Until you do, start the CLI from a
 directory you trust and name the project as an argument
 (`cd ~ && velxio-cli run path/to/project`). If you ran an older version
 inside a cloned or shared project, open
@@ -73,67 +103,128 @@ the CLI asks you to run `velxio-cli login` again; a `--ci` token, or one made
 on the account page, lasts a year. Changing your password ends every 90-day
 sign-in and leaves the CI tokens as they are.
 
-## 3. Describe the project
+## 3. A first run, on an Arduino Uno
 
-Two files next to your firmware. `velxio-cli init` writes a starting pair, or
-write them by hand:
+The [examples repository](https://github.com/velxio/velxio-ci-examples)
+holds small projects with their firmware already compiled. `blink-uno` is an
+Uno that prints `READY` and blinks pin 13:
+
+```bash
+git clone https://github.com/velxio/velxio-ci-examples
+cd velxio-ci-examples/blink-uno
+velxio-cli run --scenario test.yaml .
+```
+
+The board boots, the serial output appears as it happens, each step of the
+scenario is reported, and the last line is the verdict:
+
+```
+ok   wait-serial "READY" at 0.130 s
+ok   delay 600 ms at 0.730 s
+ok   expect-pin uno:13 expected 1 at 0.730 s
+...
+PASS in 1.33 s simulated (4.4 s wall) · billed 2 s · exit 0
+```
+
+**How long it takes.** A run like this one is done in 5 to 15 seconds of
+wall clock, most of it starting the simulator. You are billed for the
+simulated time only, rounded up to whole seconds. A run that goes on prints
+a progress line every 15 seconds; see
+[How long a run takes](/docs/ci/speed/).
+
+## 4. Your own project
+
+Two files next to your firmware. `velxio-cli init` writes a starting pair
+for an Arduino Uno (`velxio-cli init --board esp32-s3` for another board),
+or write them by hand:
 
 ```toml
 # velxio.toml
 [velxio]
 version = 1
-board = "esp32-s3"
-firmware = "build/blink.bin"
+board = "arduino-uno"
+firmware = "build/blink.ino.hex"
 ```
+
+`firmware` is the file your build produced, relative to `velxio.toml`. With
+arduino-cli and a sketch in `blink/`, that is:
+
+```bash
+arduino-cli compile -b arduino:avr:uno --output-dir build blink
+# writes build/blink.ino.hex
+```
+
+For an ESP32, a Pico, a XIAO or a micro:bit, the file to give and the build
+command are in [Which file do I give CI](/docs/ci/firmware/). Read it before
+your first ESP32 or Pico run: on those boards a firmware that works on your
+desk can run here and print nothing, for reasons that page lists.
+
+`diagram.json` is the circuit, in Wokwi's format, so an existing diagram
+works as it is:
 
 ```json
 {
   "version": 1,
+  "author": "Velxio",
+  "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": 0, "left": 0 },
-    {
-      "type": "wokwi-led",
-      "id": "led1",
-      "top": 0,
-      "left": 120,
-      "attrs": { "color": "red" }
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r1",
-      "top": 60,
-      "left": 60,
-      "attrs": { "value": "220" }
-    }
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 120, "left": 180, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led1", "top": 120, "left": 260, "attrs": { "color": "red" } }
   ],
   "connections": [
-    ["esp:2", "r1:1", "green", []],
-    ["r1:2", "led1:A", "green", []],
-    ["led1:C", "esp:GND.1", "black", []]
+    ["uno:13", "r1:1", "green", ["v0"]],
+    ["r1:2", "led1:A", "green", ["v0"]],
+    ["led1:C", "uno:GND.1", "black", ["v0"]]
   ]
 }
 ```
 
-That is Wokwi's `diagram.json` format, so an existing diagram works as it is.
-
-## 4. Run it
+Check the two files before you spend a run:
 
 ```bash
-velxio-cli run --expect-text "Hello, world!" --timeout 10000 .
+velxio-cli lint .
 ```
 
-The firmware boots, the serial output appears as it happens, and the command
-exits 0 as soon as the text shows up, or 42 when the ten simulated seconds
-run out without it.
+### A pass needs something to wait for
 
+A run passes when what you asked for happened. Ask for it in one of two
+ways:
+
+```bash
+# the run passes as soon as this text appears on the serial port
+velxio-cli run --expect-text "READY" --timeout 10000 .
+
+# or: a scenario, when one line of serial is not enough
+velxio-cli run --scenario test.yaml --timeout 10000 .
 ```
-velxio-cli 0.2.3 · plan pro · 1998.3 of 2000 min left (resets 2026-10-01)
-project blink (esp32-s3, 3 parts) · firmware build/blink.bin (ESP32 image, 912 KB)
-run r_9f3c2a1b7e4d queued · budget 10.0 s simulated
-Hello, world!
-ok   wait-serial "Hello, world!" at 0.412 s
-PASS in 0.41 s simulated (3.2 s wall) · billed 1 s · exit 0
+
+`--timeout` is the budget, in simulated milliseconds: the most simulated
+time the run may use. With `--expect-text` the command exits 0 the moment
+the text shows up, and 42 when the budget runs out without it.
+
+**Without `--expect-text` and without a scenario there is nothing to pass:**
+the firmware runs for the whole budget and the command exits 42. That is
+useful to read what a firmware prints
+(`velxio-cli run --timeout 5000 --timeout-exit-code 0 .`), and it is not a
+test.
+
+A [scenario](/docs/ci/scenarios/) can also press a button, set a sensor and
+check a pin.
+
+## From the Velxio editor
+
+If the project was made in the Velxio editor, you do not need a toolchain.
+Run it once in the editor, then press **Export for CI** in the header of the
+serial monitor. It downloads a `.zip` with the `velxio.toml`, the circuit,
+the firmware the editor compiled, a `test.yaml` that waits for a line your
+sketch printed, and a GitHub Actions workflow. Unpack it and:
+
+```bash
+velxio-cli run .
 ```
+
+Details and limits: [From the Velxio editor](/docs/ci/firmware/#from-the-velxio-editor).
 
 ## 5. Put it in CI
 
@@ -144,21 +235,39 @@ PASS in 0.41 s simulated (3.2 s wall) · billed 1 s · exit 0
     token: ${{ secrets.VELXIO_CLI_TOKEN }}
     path: firmware/blink
     timeout: 10000
-    expect_text: "Hello, world!"
+    expect_text: "READY"
 ```
 
-Compile in an earlier step; this one only runs what you built.
+Compile in an earlier step; this one only runs what you built. The whole
+workflow is in [GitHub Actions](/docs/ci/github-action/).
 
 ## When it does not work
 
+The last line of a run, and every refusal, names a reason code. Each one
+has an entry in [Troubleshooting](/docs/ci/troubleshooting/).
+
 - **`exit 2` before anything ran.** A configuration problem: the board is not
-  one Velxio runs, the firmware does not match the board, or the scenario has
-  a step naming a part your diagram does not have. Nothing was billed.
+  one Velxio CI runs, the firmware does not match the board, or the scenario
+  has a step naming a part your diagram does not have. Nothing was billed.
   `velxio-cli lint .` finds most of these with no token and no network.
 - **`exit 3`.** The token is missing, revoked, expired or belongs to a plan
-  without CI. CI comes with No AI, Maker and Pro.
-- **`exit 4`.** No minutes left this month, or more jobs at once than your
-  plan runs.
-- **The text never arrives.** Raise `--timeout`, then run without any
-  expectation (`velxio-cli run --timeout 5000 .`) to read what the firmware
-  actually prints.
+  without CI. CI comes with No AI, Maker and Pro. (velxio-cli 0.2.3 and
+  earlier say "Maker plan or above" here; No AI is included.)
+- **`exit 4`.** No minutes left this month; the message carries the reset
+  date. A second job on a plan that runs one at a time is not an error: it
+  waits for the first to finish, up to 10 minutes.
+- **`exit 5`.** Something went wrong on our side, or the connection dropped:
+  the run gave no verdict about your firmware, and it was not billed. Run it
+  again once. If the message says the service is restarting for an update,
+  wait about three minutes first. If it happens twice, the reason code has
+  an entry in [Troubleshooting](/docs/ci/troubleshooting/), and we want the
+  run id.
+- **`exit 42`: the text never arrives.** Run without any expectation
+  (`velxio-cli run --timeout 5000 --timeout-exit-code 0 .`) to read what the
+  firmware actually prints. If it prints nothing at all, see
+  [when a correct firmware prints nothing](/docs/ci/firmware/#when-a-correct-firmware-prints-nothing).
+  Raise `--timeout` only when the firmware needs more simulated time.
+- **`exit 43`: the run reached its wall limit.** The firmware simulates too
+  slowly for its budget to fit in the time a run may take. Nothing was
+  billed, and running it again as it is gives the same result:
+  [How long a run takes](/docs/ci/speed/) says what to change.
