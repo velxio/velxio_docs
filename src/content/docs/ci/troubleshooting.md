@@ -403,10 +403,12 @@ press Ctrl-C: a cancel after this warning is not billed.
 
 ### no_network
 
-CI runs have no network. WiFi never connects and sockets never open, on
-every board. Firmware that waits for a connection before it does anything
-else will sit there until the budget runs out: give the CI build a path that
-does not need the network.
+CI runs have no network, on every board. The warning comes once when a run
+starts on a board with a radio, and once more the first time the firmware
+sends something: that data was dropped. WiFi may report "connected", and
+every request fails. Firmware that waits for an answer from the network
+before it does anything else will sit there until the budget runs out: give
+the CI build a path that does not need the network.
 
 ### timeout_clamped
 

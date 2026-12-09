@@ -140,8 +140,9 @@ for. Nothing is billed, and no nearby board is silently substituted.
 :::
 
 No board has a network in CI. On the boards with a radio (the ESP32 family,
-the Pico W and the other boards with WiFi) WiFi and sockets never connect,
-and the run carries a `no_network` warning.
+the Pico W and the other boards with WiFi) nothing the firmware sends
+arrives, even when WiFi reports "connected", and the run carries a
+`no_network` warning.
 
 ## How paths resolve
 

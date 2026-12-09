@@ -145,9 +145,9 @@ only time the simulator can skip.
   rendering, large SPI transfers in a loop.
 - **Many blocking bus reads.** A sketch that spends most of its time inside
   I2C or SPI transactions.
-- **Waiting for something CI does not have.** A loop that retries WiFi
-  forever before it prints anything is both busy and silent: see
-  [what a CI run does not have](#what-a-ci-run-does-not-have).
+- **Waiting for something CI does not have.** A loop that retries a
+  network request for ever before it prints anything is both busy and
+  silent: see [what a CI run does not have](#what-a-ci-run-does-not-have).
 
 ## What to change
 
@@ -172,7 +172,7 @@ In the firmware:
 - **Replace polling with waiting** where the API offers it: a timer, an
   interrupt, a blocking read with a timeout.
 - **Give the CI build a way to skip what it cannot do,** for instance a
-  build flag that skips the WiFi connection or shortens a calibration loop.
+  build flag that skips the network or shortens a calibration loop.
 
 If a run is slow and none of this explains it, send the run id (it is on the
 last line and at [/account/ci](https://velxio.dev/account/ci)) to
@@ -189,10 +189,13 @@ printed, like any other run.
 
 ## What a CI run does not have
 
-- **A network.** No board in CI has one. WiFi never connects, sockets never
-  open, and a run on a board with a radio carries a `no_network` warning. A
-  firmware that waits for WiFi before its first print stays silent until the
-  budget runs out.
+- **A network.** No board in CI has one. The radio may still join the
+  simulated access point and report "connected", but nothing the firmware
+  sends arrives and every request fails. A run on a board with a radio
+  carries a `no_network` warning from the start, and a second one the first
+  time the firmware sends something. A firmware that waits for an answer
+  from the network before its first print stays silent until the budget
+  runs out.
 - **A person.** Nobody presses a button or turns a knob. A
   [scenario](/docs/ci/scenarios/) does it with `set-control` and
   `write-serial`.

@@ -125,8 +125,9 @@ refusal.
 
 `velxio-cli boards` prints the live list with each board's status.
 
-No board has a network in CI: WiFi never connects, on the ESP32 boards and
-the Pico W alike, and the run carries a `no_network` warning.
+No board has a network in CI, on the ESP32 boards and the Pico W alike:
+WiFi may report "connected", but nothing the firmware sends arrives, and
+the run carries a `no_network` warning.
 
 ## Scenarios
 

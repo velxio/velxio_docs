@@ -212,7 +212,7 @@ of these. None of them is a fault of the firmware on real hardware.
 | The console is the TinyUSB (USB-OTG) port | ESP32-S3 boards, the stock `arduino-nano-esp32` definition | Select the "Hardware CDC and JTAG" USB mode, or print on UART0. |
 | The image declares more flash than the simulated board has | ESP32-S3 (8 MB simulated), ESP32-C6 and C5 (4 MB) | Build with a flash size of 8 MB or less on the S3 and 4 MB on the C6 and C5. A 16 MB S3 image boots, logs a flash-size warning, and then NVS, Preferences and WiFi fail. |
 | The image is built for a newer chip revision | ESP32-P4 | The simulated P4 is revision 0: build with `CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y`. |
-| The firmware waits for WiFi before its first print | every board with a radio | CI has no network. Print first, or skip the connection in the CI build. |
+| The firmware waits for the network before its first print | every board with a radio | CI has no network: a connection may never complete, and a request never gets an answer. Print first, or skip the network in the CI build. |
 | The first line comes later than the budget | ESP32 | An ESP32 spends its first simulated second in the bootloader, and several with a large application. Give `--timeout` a few seconds of room. |
 | The board has no serial port | ATtiny85 | Check pins with `expect-pin`. |
 
