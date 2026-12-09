@@ -183,7 +183,7 @@ info@velxio.dev.
 `ESP.restart()`, a wake from deep sleep, a watchdog reset or a panic make the
 chip boot again. The run goes on and its simulated clock keeps counting from
 where it was: time is not reset, the budget is not refilled, and the run
-carries a warning that the board restarted. A firmware that restarts in a
+carries a `board_restarted` warning. A firmware that restarts in a
 loop therefore ends on its budget (exit 42), or passes or fails on what it
 printed, like any other run.
 

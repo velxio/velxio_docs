@@ -401,6 +401,14 @@ still pass if the scenario finishes first. If you already know it will not,
 press Ctrl-C: a cancel after this warning is not billed.
 [How long a run takes](/docs/ci/speed/) says what makes a simulation slow.
 
+### board_restarted
+
+The board booted again in the middle of the run: `ESP.restart()`, a wake
+from deep sleep, a watchdog reset or a panic. The run goes on and its
+simulated clock keeps counting from where it was, so the budget is not
+refilled. A firmware that restarts again and again is usually crashing: read
+the serial output just before each restart.
+
 ### no_network
 
 CI runs have no network, on every board. The warning comes once when a run
