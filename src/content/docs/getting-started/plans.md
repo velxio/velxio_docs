@@ -162,6 +162,25 @@ counted.
 | [GitHub Sync](/docs/getting-started/github-sync/) | No | No | Yes |
 | Direct support from the maintainer | No | No | Yes |
 
+## Velxio CI
+
+[Velxio CI](/docs/ci/) runs your compiled firmware on a simulated board from
+a terminal or a CI job, and fails the build when the firmware misbehaves. It
+comes with every paid plan: **No AI, Maker and Pro**. No AI is the paid
+workbench without the AI agent, and the least expensive plan with CI; its
+price is on the [pricing page](https://velxio.dev/pricing).
+
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| CI minutes per month (simulated time) | None | 200 | 200 | 2,000 |
+| CI jobs at once | None | 1 | 1 | 2 |
+| Longest budget of one run (simulated) | None | 5 min | 5 min | 10 min |
+| Longest wall time of one run | None | 30 min | 30 min | 60 min |
+
+One more job than the plan runs at a time waits for a slot instead of
+failing. The 7-day trial does not include CI minutes. What a run costs and
+how long it may take: [Velxio CI](/docs/ci/#what-it-costs).
+
 ## Free trial
 
 You can try Agent and Tutor mode **free for 7 days**, with no card. The

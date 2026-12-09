@@ -34,8 +34,9 @@ PASS in 0.41 s simulated (3.2 s wall) · billed 1 s · exit 0
 - **Catch a firmware regression before hardware does.** A test that boots the
   binary and waits for a line of serial is one command; a test that presses a
   button, sets a sensor and checks a pin is a short YAML file.
-- **Test what you cannot keep on a desk.** Every board Velxio simulates is
-  available to every job, in parallel, with no lab and no flashing.
+- **Test what you cannot keep on a desk.** Boards from an Arduino Uno to an
+  ESP32-P4, with no lab and no flashing. The
+  [board table](/docs/ci/velxio-toml/#boards-ci-runs-today) is the list.
 - **Keep the toolchain you have.** Compile with arduino-cli, ESP-IDF,
   PlatformIO or cargo in an earlier step; Velxio only runs what came out.
 
@@ -45,19 +46,38 @@ CI is billed in **simulated minutes**: the time the guest firmware believes
 has passed, not how long our servers took. A 10-second test costs 10 seconds
 on every board, whether the emulator ran it faster or slower than real time.
 
-| Plan  | CI minutes per month | Jobs at once | Longest run |
-| ----- | -------------------- | ------------ | ----------- |
-| Free  | none                 | none         | none        |
-| No AI | 200                  | 1            | 5 min       |
-| Maker | 200                  | 1            | 5 min       |
-| Pro   | 2,000                | 2            | 10 min      |
+| Plan  | CI minutes per month | Jobs at once | Longest budget (simulated) | Longest wall time of one run |
+| ----- | -------------------- | ------------ | -------------------------- | ---------------------------- |
+| Free  | none                 | none         | none                       | none                         |
+| No AI | 200                  | 1            | 5 min                      | 30 min                       |
+| Maker | 200                  | 1            | 5 min                      | 30 min                       |
+| Pro   | 2,000                | 2            | 10 min                     | 60 min                       |
+
+CI comes with every paid plan: No AI, Maker and Pro.
+
+- **Jobs at once.** One more job than your plan runs does not fail: it waits
+  for a slot, up to 10 minutes, and the CLI shows its place in the line.
+- **The budget** is `--timeout`, in simulated time. It is what you are
+  billed for at most.
+- **The wall time** is how long you wait. A run may take 30 seconds plus 40
+  times its budget, and never more than the plan's longest wall time. Most
+  runs take seconds; firmware that never sleeps can be slow in simulation.
+  A run that reaches the limit ends with exit 43 and is not billed. See
+  [How long a run takes](/docs/ci/speed/).
 
 A run that never starts (an unknown board, a firmware that does not match the
-board, a rejected scenario) costs nothing. Minutes reset on the first of the
-month, UTC. Your balance, your run history and your tokens live at
-[/account/ci](https://velxio.dev/account/ci):
+board, a rejected scenario) costs nothing, and neither does a run that ends
+on our side (a stall, a crash, a lost runner, a restart). Minutes reset on
+the first of the month, UTC. Your balance, your run history and your tokens
+live at [/account/ci](https://velxio.dev/account/ci):
 
 ![The CI account page: minutes used this month, the tokens that exist with when each was last used, and a table of recent runs with their status, simulated and billed seconds and exit code](../../../assets/docs/ci/account.png)
+
+## What a CI run does not have
+
+A CI run is offline and unattended: the simulated board has no network, and
+nobody presses its buttons (a scenario does). The full list is in
+[How long a run takes](/docs/ci/speed/#what-a-ci-run-does-not-have).
 
 ## How a project describes itself
 
@@ -75,7 +95,11 @@ part. See [Scenarios](/docs/ci/scenarios/).
 
 - [Quickstart](/docs/ci/quickstart/): a first passing run in five minutes.
 - [velxio.toml](/docs/ci/velxio-toml/): every key, and how paths resolve.
+- [Which file do I give CI](/docs/ci/firmware/): the firmware each toolchain
+  leaves, and how a project made in the editor gets here.
 - [Scenarios](/docs/ci/scenarios/): the steps and what they mean.
 - [GitHub Actions](/docs/ci/github-action/): the action and its inputs.
 - [Exit codes](/docs/ci/exit-codes/): what each one means for your job.
+- [How long a run takes](/docs/ci/speed/): the wall limit and measured speeds.
+- [Troubleshooting](/docs/ci/troubleshooting/): one entry per reason code.
 - [Coming from Wokwi CI](/docs/ci/migrating-from-wokwi/): what changes.

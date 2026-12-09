@@ -93,7 +93,7 @@ CLI directly in a `run:` step instead.
 | ------------- | ------------------------------------------------------------- |
 | `run_id`      | the server-side run id                                        |
 | `run_url`     | the run on your account page                                  |
-| `status`      | `passed`, `failed`, `timeout`, `error`, `cancelled` or `lost` |
+| `status`      | `passed`, `failed`, `timeout`, `limit`, `error`, `cancelled` or `lost` |
 | `sim_time_ms` | simulated milliseconds the run lasted                         |
 
 They are published even when the run failed, so a later step can link to it:
@@ -118,11 +118,26 @@ Without `continue-on-error`, a non-zero exit from the CLI fails the step and
 the job. That is usually what you want: see
 [Exit codes](/docs/ci/exit-codes/) for what each one means.
 
+## How long a job may take
+
+Most runs take seconds. A run may hold a runner for at most 30 seconds plus
+40 times its `timeout`, and never more than 30 minutes on No AI and Maker or
+60 on Pro; one that gets there ends with exit 43 and is not billed
+([How long a run takes](/docs/ci/speed/)). A job that had to wait for a slot
+adds up to 10 minutes. If you set `timeout-minutes` on the job, leave room
+for both, or GitHub cancels a run that would have finished.
+
+While the service is being updated, a new run is refused for about three
+minutes with `server_restarting` (exit 5). Run the job again after that.
+
 ## Several boards at once
 
-One project per step, or a matrix - but mind your plan's concurrency:
-Maker runs 1 job at a time and Pro runs 2. A third concurrent run is
-rejected with exit 4 and costs nothing, so cap the matrix yourself:
+One project per step, or a matrix. Your plan runs 1 job at a time on No AI
+and Maker and 2 on Pro. A leg beyond that is not rejected: it waits for a
+slot, up to 10 minutes, then runs. Up to four of your jobs can wait at once;
+one more than that is refused with `concurrency` (exit 4) and costs nothing.
+So a small matrix needs no care, and a large one should set `max-parallel`
+so its legs do not pile up behind each other:
 
 ```yaml
 jobs:
