@@ -355,7 +355,7 @@ Exit 4. One of two things, and the message says which:
 
 Exit 4. Your plan runs one job at a time (No AI, Maker) or two (Pro). One
 more job is not refused: it waits for a slot, up to 10 minutes. You get this
-code only when too many of your jobs are already waiting, or when your own
+code only when four of your jobs are already waiting, or when your own
 earlier job was still running after the 10 minutes. Wait for a job to
 finish, or cancel one, and run again. In a GitHub Actions matrix, set
 `max-parallel` so the legs do not pile up: see
@@ -380,8 +380,8 @@ minute, when it names none), then run again.
 
 ### too_many_sockets
 
-This token has more connections open than its plan's jobs at a time plus
-one. Wait for the other jobs that use the token to finish.
+This token has more connections open than the jobs its account may have
+running and waiting. Wait for the other jobs that use the token to finish.
 
 ### ci_disabled
 

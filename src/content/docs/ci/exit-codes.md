@@ -15,15 +15,23 @@ scripts may rely on it.
 | `2`   | **Config.** A usage or lint error, or the server refused the run before it started. Nothing was billed. |
 | `3`   | **Auth.** The token is missing, malformed, unknown, revoked or expired; or the plan is not entitled to CI. |
 | `4`   | **Quota.** No CI minutes left this month, the month's allowance of unbilled runner time is used up, or too many of your jobs are already waiting. Nothing was billed. |
-| `5`   | **A fault on our side, or a lost connection.** The simulator stopped, the browser that runs it crashed, the runner was lost, the service restarted or was too busy, the board never started, or the connection dropped. Nothing was billed; most of these are worth one more try. |
+| `5`   | **A fault on our side, or a lost connection.** The simulator stopped, the browser that runs it crashed, the runner was lost, the service restarted or was too busy, the board never started, or the connection dropped. An ending on our side is never billed; most of these are worth one more try. |
 | `42`  | **The budget ran out.** The simulated-time budget was reached before the expectation was met. Change it with `--timeout-exit-code`. |
 | `43`  | **The wall limit.** The run was still going when it reached the longest wall time a run may take. Not a failed test, not a fault of the service, and not billed. See [How long a run takes](/docs/ci/speed/). |
 | `130` | **Ctrl-C.** The CLI cancels the run, waits up to 5 s for the final report and exits. |
 
+`--timeout-exit-code 0` turns the budget into a normal ending, which is how
+you say "run for N simulated seconds and give me the serial":
+
+```bash
+velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
+```
+
 ### 5 is not "try again for ever"
 
 Exit 5 means the run gave no verdict about your firmware and the cause was
-not your test. One retry is reasonable for every reason under it. What it
+not your test: something on our side, or the connection between the CLI and
+the service. One retry is reasonable for every reason under it. What it
 does not mean is "retry until green": a run that ends 5 twice in the same
 place is something to send us (the run id is on the last line). Each reason
 has its own entry in [Troubleshooting](/docs/ci/troubleshooting/), with
@@ -44,13 +52,6 @@ being installed, run again in about three minutes) and `rate_limited`.
 `--timeout-exit-code` changes 42 only. A run cut at the wall limit never
 turns green through it, because it did not run the simulated seconds you
 asked for.
-
-`--timeout-exit-code 0` turns the budget into a normal ending, which is how
-you say "run for N simulated seconds and give me the serial":
-
-```bash
-velxio-cli run --timeout 5000 --timeout-exit-code 0 --serial-log-file serial.log .
-```
 
 ## Status and reason
 
@@ -112,7 +113,7 @@ the message:
 | `firmware_too_large`, `bundle_too_large`, `blob_missing`, `blob_sha_mismatch` | over a size cap, or an upload that did not arrive intact.                                                                  |
 | `scenario_invalid`                                                            | a step is unknown or a field is missing or unparseable.                                                                    |
 | `scenario_part_missing`                                                       | a step names a `part-id` the circuit does not have.                                                                        |
-| `feature_unsupported`                                                         | something not built yet: `language = "micropython"`, a `[[chip]]`, a touch step.                                           |
+| `feature_unsupported`                                                         | something CI does not do: `language = "micropython"`, a `[[chip]]`, a touch step, a MakeCode or CODAL `.hex` on a micro:bit. |
 | `no_sim_clock`                                                                | that board has no readable simulated clock, so nothing could be billed by simulated time.                                  |
 | `too_many_parts`, `bad_request`                                               | over the circuit limits, or a malformed request.                                                                           |
 
