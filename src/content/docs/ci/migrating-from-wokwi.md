@@ -167,8 +167,9 @@ for a Pico or an ESP32 is not, yet: `language = "micropython"` is refused
 rather than run as something else.
 
 On an RP2040 board CI reads the USB console and the UARTs, so an
-arduino-pico sketch that prints on `Serial` shows its output as it is, and
-`Serial1` works too: see
+arduino-pico sketch that prints on `Serial` shows its output, and `Serial1`
+works too. A line printed before the USB port opens is lost, as on the real
+board: see
 [Which file do I give CI](/docs/ci/firmware/#raspberry-pi-pico-rp2040-and-rp2350).
 
 ## Billing

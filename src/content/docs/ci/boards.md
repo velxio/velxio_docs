@@ -155,13 +155,11 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 
 ### RP2040: console and limits
 
-| kind                | CI reads     | a stock build | flash | limits                           | warnings     |
-| ------------------- | ------------ | ------------- | ----- | -------------------------------- | ------------ |
-| `raspberry-pi-pico` | UART0, UART1 | silent        | -     | `busy-slow` (0.09), `usb-rp2040` | -            |
-| `pi-pico-w`         | UART0, UART1 | silent        | -     | `busy-slow` (0.09), `usb-rp2040` | `no_network` |
-| `xiao-rp2040`       | UART0, UART1 | silent        | -     | `busy-slow` (0.09), `usb-rp2040` | -            |
-
-- `raspberry-pi-pico`, `pi-pico-w`, `xiao-rp2040`: CI reads UART0 and UART1 on this board, and a stock arduino-pico build prints on USB (`Serial`): print on `Serial1`, or enable UART stdio with the Pico SDK.
+| kind                | CI reads              | a stock build | flash | limits                           | warnings     |
+| ------------------- | --------------------- | ------------- | ----- | -------------------------------- | ------------ |
+| `raspberry-pi-pico` | UART0, UART1, USB CDC | shown         | -     | `busy-slow` (0.09), `early-lost` | -            |
+| `pi-pico-w`         | UART0, UART1, USB CDC | shown         | -     | `busy-slow` (0.09), `early-lost` | `no_network` |
+| `xiao-rp2040`       | UART0, UART1, USB CDC | shown         | -     | `busy-slow` (0.09), `early-lost` | -            |
 
 ### RP2350: console and limits
 
@@ -245,7 +243,6 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 | code         | what it means                                                                                                                                                                                        |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `no-serial`  | The chip has no serial port. Check pins with `expect-pin` steps.                                                                                                                                     |
-| `usb-rp2040` | CI reads the UARTs of this board. A stock arduino-pico build prints on USB and shows nothing: print on `Serial1`, or enable UART stdio with the Pico SDK.                                            |
 | `usb-c3`     | CI reads UART0 only on this ESP32-C3 board. A build with USB CDC On Boot enabled prints on USB-Serial-JTAG and shows nothing.                                                                        |
 | `usb-c5`     | CI reads UART0 only on this ESP32-C5 board. A build with its console on USB-Serial-JTAG shows nothing.                                                                                               |
 | `tinyusb`    | The TinyUSB (USB-OTG) console is not simulated. Select the Hardware CDC and JTAG USB mode, or print on UART0.                                                                                        |
@@ -269,7 +266,7 @@ and the message names what the board waits for.
 | `dfrobot-romeo-esp32s3`       | DFRobot Romeo ESP32-S3        | planned | 16 MB flash images in CI       |
 | `dfrobot-firebeetle2-esp32c5` | DFRobot FireBeetle 2 ESP32-C5 | planned | verification in CI             |
 | `dfrobot-firebeetle2-esp32p4` | DFRobot FireBeetle 2 ESP32-P4 | planned | verification in CI             |
-| `dfrobot-beetle-rp2040`       | DFRobot Beetle RP2040         | planned | the RP2040 USB console in CI   |
+| `dfrobot-beetle-rp2040`       | DFRobot Beetle RP2040         | planned | verification in CI             |
 | `raspberry-pi-zero`           | Raspberry Pi Zero             | planned | Python projects in CI          |
 | `raspberry-pi-1`              | Raspberry Pi 1B+              | planned | Python projects in CI          |
 | `raspberry-pi-2`              | Raspberry Pi 2B               | planned | Python projects in CI          |

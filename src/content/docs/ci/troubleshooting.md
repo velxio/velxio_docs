@@ -454,10 +454,12 @@ the CI build a path that does not need the network.
 
 ### usb_console
 
-The firmware for an RP2040 board has a USB serial port and uses no UART. On
-`raspberry-pi-pico`, `pi-pico-w` and `xiao-rp2040`, CI reads the USB console
-as well as UART0 and UART1, so what the firmware prints with plain `Serial`
-arrives, and `Serial1` works too: nothing in the firmware has to change. See
+CI used to send this warning when the firmware for an RP2040 board printed
+only on its USB port, which CI did not read then. On `raspberry-pi-pico`,
+`pi-pico-w` and `xiao-rp2040` it reads the USB console now, as well as UART0
+and UART1, and the warning is no longer sent: what the firmware prints with
+plain `Serial` arrives, except what it prints before the USB port is open.
+See
 [Raspberry Pi Pico, RP2040 and RP2350](/docs/ci/firmware/#raspberry-pi-pico-rp2040-and-rp2350).
 
 ### silent_run

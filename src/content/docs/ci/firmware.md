@@ -147,6 +147,20 @@ and CI reads it on the RP2040 boards (`raspberry-pi-pico`, `pi-pico-w`,
 with no change for CI. `Serial1`, the UART, works too, and so does UART
 stdio of the Pico SDK (`pico_enable_stdio_uart(<target> 1)`).
 
+What a sketch prints on `Serial` before the USB port is open is dropped by
+the board itself, as on a real Pico with no terminal attached. CI opens the
+port a few milliseconds after the USB starts, so a line printed at the very
+start of `setup()` can be lost. If the first line matters (a `READY` that
+`--expect-text` waits for, for instance), wait for the port first:
+
+```cpp
+void setup() {
+  Serial.begin(115200);
+  while (!Serial && millis() < 3000) {}  // the port opens; on a board with no terminal, go on after 3 s
+  Serial.println("READY");
+}
+```
+
 On the RP2350 boards the USB output of an arduino-pico build is shown too.
 There, text sent with `write-serial` reaches the UART only, so a sketch that
 reads its input from USB `Serial` does not see it.
