@@ -281,8 +281,11 @@ takes. Which file each toolchain leaves, and which one to give:
 
 ### firmware_too_large
 
-The firmware is over 16 MiB. Check that the path names the firmware image
-and not another build output.
+The firmware is over 16 MiB, or longer than the flash CI simulates on that
+board (the message names the board and its size; the
+[board list](/docs/ci/boards/) gives each one). Check that the path names the
+firmware image and not another build output, and build an ESP32 image for the
+board's flash size.
 
 ### bundle_too_large
 
@@ -479,8 +482,7 @@ the run got.
 ### feature_ignored
 
 Something in the project is accepted but not simulated in CI: a
-`compare-with` on a screenshot step, the camera of an ESP32-CAM. The run
-goes on without it.
+`compare-with` on a screenshot step. The run goes on without it.
 
 ### feature_unsupported (a warning)
 
@@ -489,6 +491,31 @@ With `--allow-unsupported`, a run that would have been refused with
 warning instead. Today that is a micro:bit `.hex` that is not a MicroPython
 program (MakeCode, CODAL): it may stay silent or run only in part, and the
 run ends and is billed like any other.
+
+### flash_size
+
+The image was built for more flash than CI simulates on this board: its
+header declares a larger flash than the board's size on the
+[board list](/docs/ci/boards/). The engine models a fixed flash, so firmware
+that checks the flash size or keeps data past it (NVS, Preferences, saved
+WiFi settings, a filesystem) can fail at boot. The run goes on. Build with
+the flash size set to what the message names, or less. A file longer than
+the board's flash is refused instead, with
+[`firmware_too_large`](#firmware_too_large).
+
+### no_camera
+
+The board has a camera, and CI does not simulate it: the camera driver may
+start, but no frame arrives, so a capture waits or fails. Do not make the
+scenario wait for a picture. The boards are the ESP32-CAM, the ESP32-S3-EYE,
+the XIAO ESP32S3 Sense, the DFRobot FireBeetle 2 ESP32-S3, the DFRobot Romeo
+ESP32-S3 and the UNIHIKER K10.
+
+### world_not_simulated
+
+The project has a World (`world.html`), and CI does not simulate it. The
+firmware runs with no world around it, and the sensors the World feeds stay
+at rest. Test what the firmware does on its own.
 
 ### cli_outdated
 

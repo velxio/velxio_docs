@@ -201,9 +201,12 @@ printed, like any other run.
   `write-serial`.
 - **Bluetooth, an SD card, sound, a camera picture.** There is no phone to
   pair with, no card in the slot, no speaker or microphone, and no picture
-  in front of the camera (the ESP32-CAM carries a `feature_ignored` warning
-  for it). Do not make a test depend on them.
-- **The 3D World** of an editor project, and custom chips (`[[chip]]`).
+  in front of the camera (a board with a camera carries a
+  [`no_camera`](/docs/ci/troubleshooting/#no_camera) warning). Do not make a
+  test depend on them.
+- **The 3D World** of an editor project (a project that has one carries a
+  [`world_not_simulated`](/docs/ci/troubleshooting/#world_not_simulated)
+  warning), and custom chips (`[[chip]]`).
 - **Screenshot comparison.** `take-screenshot` saves the picture;
   `compare-with` is not compared yet.
 

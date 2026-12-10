@@ -13,8 +13,8 @@ The server decides which boards CI runs, not the CLI. This page is generated fro
 server's own table, the one `velxio-cli boards` prints and
 [the capabilities document](https://velxio.dev/api/pro/ci/capabilities) publishes.
 
-Today 49 kinds are `ready`: a real firmware has run on each one through CI.
-27 more are `planned`: a run on one is refused before it starts, with
+Today 64 kinds are `ready`: a real firmware has run on each one through CI.
+21 more are `planned`: a run on one is refused before it starts, with
 `board_not_supported_in_ci` and what the board waits for. Nothing is billed for a refusal,
 and no nearby board is ever substituted.
 
@@ -28,12 +28,18 @@ the types listed, and every kind can also be written `board-velxio-<kind>`.
 
 ### AVR
 
-| kind           | board        | status | chip         | `diagram.json` type  | firmware  | built with |
-| -------------- | ------------ | ------ | ------------ | -------------------- | --------- | ---------- |
-| `arduino-uno`  | Arduino Uno  | ready  | `atmega328p` | `wokwi-arduino-uno`  | Intel HEX | Arduino    |
-| `arduino-nano` | Arduino Nano | ready  | `atmega328p` | `wokwi-arduino-nano` | Intel HEX | Arduino    |
-| `arduino-mega` | Arduino Mega | ready  | `atmega2560` | `wokwi-arduino-mega` | Intel HEX | Arduino    |
-| `attiny85`     | ATtiny85     | ready  | `attiny85`   | `wokwi-attiny85`     | Intel HEX | Arduino    |
+| kind                     | board                     | status | chip         | `diagram.json` type                   | firmware  | built with |
+| ------------------------ | ------------------------- | ------ | ------------ | ------------------------------------- | --------- | ---------- |
+| `arduino-uno`            | Arduino Uno               | ready  | `atmega328p` | `wokwi-arduino-uno`                   | Intel HEX | Arduino    |
+| `arduino-nano`           | Arduino Nano              | ready  | `atmega328p` | `wokwi-arduino-nano`                  | Intel HEX | Arduino    |
+| `arduino-mega`           | Arduino Mega              | ready  | `atmega2560` | `wokwi-arduino-mega`                  | Intel HEX | Arduino    |
+| `dfrobot-romeo-ble`      | DFRobot Romeo BLE         | ready  | `atmega328p` | `board-velxio-dfrobot-romeo-ble`      | Intel HEX | Arduino    |
+| `dfrobot-romeo-ble-mini` | DFRobot Romeo BLE mini    | ready  | `atmega328p` | `board-velxio-dfrobot-romeo-ble-mini` | Intel HEX | Arduino    |
+| `dfrobot-dfrduino-uno`   | DFRobot DFRduino UNO R3   | ready  | `atmega328p` | `board-velxio-dfrobot-dfrduino-uno`   | Intel HEX | Arduino    |
+| `dfrobot-beetle-ble`     | DFRobot Beetle BLE        | ready  | `atmega328p` | `board-velxio-dfrobot-beetle-ble`     | Intel HEX | Arduino    |
+| `dfrobot-dfrduino-nano`  | DFRobot DFRduino Nano     | ready  | `atmega328p` | `board-velxio-dfrobot-dfrduino-nano`  | Intel HEX | Arduino    |
+| `dfrobot-dfrduino-mega`  | DFRobot DFRduino Mega2560 | ready  | `atmega2560` | `board-velxio-dfrobot-dfrduino-mega`  | Intel HEX | Arduino    |
+| `attiny85`               | ATtiny85                  | ready  | `attiny85`   | `wokwi-attiny85`                      | Intel HEX | Arduino    |
 
 ### RP2040
 
@@ -54,13 +60,16 @@ the types listed, and every kind can also be written `board-velxio-<kind>`.
 
 ### XIAO ARM
 
-| kind                  | board               | status | chip        | `diagram.json` type                | firmware  | built with |
-| --------------------- | ------------------- | ------ | ----------- | ---------------------------------- | --------- | ---------- |
-| `xiao-nrf52840-sense` | XIAO nRF52840 Sense | ready  | `nrf52840`  | `board-velxio-xiao-nrf52840-sense` | Intel HEX | Arduino    |
-| `xiao-samd21`         | XIAO SAMD21         | ready  | `samd21`    | `board-velxio-xiao-samd21`         | Intel HEX | Arduino    |
-| `xiao-ra4m1`          | XIAO RA4M1          | ready  | `ra4m1`     | `board-velxio-xiao-ra4m1`          | Intel HEX | Arduino    |
-| `xiao-mg24-sense`     | XIAO MG24 Sense     | ready  | `efr32mg24` | `board-velxio-xiao-mg24-sense`     | Intel HEX | Arduino    |
-| `xiao-nrf54l15-sense` | XIAO nRF54L15 Sense | ready  | `nrf54l15`  | `board-velxio-xiao-nrf54l15-sense` | Intel HEX | Arduino    |
+| kind                     | board                                   | status | chip        | `diagram.json` type                   | firmware  | built with |
+| ------------------------ | --------------------------------------- | ------ | ----------- | ------------------------------------- | --------- | ---------- |
+| `xiao-nrf52840-sense`    | XIAO nRF52840 Sense                     | ready  | `nrf52840`  | `board-velxio-xiao-nrf52840-sense`    | Intel HEX | Arduino    |
+| `xiao-samd21`            | XIAO SAMD21                             | ready  | `samd21`    | `board-velxio-xiao-samd21`            | Intel HEX | Arduino    |
+| `xiao-ra4m1`             | XIAO RA4M1                              | ready  | `ra4m1`     | `board-velxio-xiao-ra4m1`             | Intel HEX | Arduino    |
+| `xiao-mg24-sense`        | XIAO MG24 Sense                         | ready  | `efr32mg24` | `board-velxio-xiao-mg24-sense`        | Intel HEX | Arduino    |
+| `xiao-nrf54l15-sense`    | XIAO nRF54L15 Sense                     | ready  | `nrf54l15`  | `board-velxio-xiao-nrf54l15-sense`    | Intel HEX | Arduino    |
+| `xiao-096-display`       | XIAO 0.96" IPS Display (nRF52840)       | ready  | `nrf52840`  | `board-velxio-xiao-096-display`       | Intel HEX | Arduino    |
+| `xiao-114-display`       | XIAO 1.14" IPS Display (nRF52840)       | ready  | `nrf52840`  | `board-velxio-xiao-114-display`       | Intel HEX | Arduino    |
+| `xiao-147-touch-display` | XIAO 1.47" IPS Touch Display (nRF52840) | ready  | `nrf52840`  | `board-velxio-xiao-147-touch-display` | Intel HEX | Arduino    |
 
 ### BBC micro:bit V2
 
@@ -81,29 +90,35 @@ the types listed, and every kind can also be written `board-velxio-<kind>`.
 
 ### ESP32
 
-| kind                             | board                 | status | chip      | `diagram.json` type                              | firmware           | built with       |
-| -------------------------------- | --------------------- | ------ | --------- | ------------------------------------------------ | ------------------ | ---------------- |
-| `esp32`                          | ESP32 DevKit v1       | ready  | `esp32`   | `wokwi-esp32-devkit-v1`, `board-esp32-devkit-v1` | merged ESP32 image | Arduino, ESP-IDF |
-| `esp32-s3`                       | ESP32-S3 DevKitC-1    | ready  | `esp32s3` | `board-esp32-s3-devkitc-1`                       | merged ESP32 image | Arduino, ESP-IDF |
-| `esp32-c3`                       | ESP32-C3 DevKitM-1    | ready  | `esp32c3` | `board-esp32-c3-devkitm-1`                       | merged ESP32 image | Arduino, ESP-IDF |
-| `esp32-c6`                       | ESP32-C6 DevKitC-1    | ready  | `esp32c6` | `board-esp32-c6-devkitc-1`                       | merged ESP32 image | Arduino, ESP-IDF |
-| `esp32-devkit-c-v4`              | ESP32 DevKitC v4      | ready  | `esp32`   | `board-esp32-devkit-c-v4`                        | merged ESP32 image | Arduino, ESP-IDF |
-| `esp32-cam`                      | ESP32-CAM             | ready  | `esp32`   | `board-esp32-cam`                                | merged ESP32 image | Arduino, ESP-IDF |
-| `wemos-lolin32-lite`             | WEMOS LOLIN32 Lite    | ready  | `esp32`   | `board-wemos-lolin32-lite`                       | merged ESP32 image | Arduino, ESP-IDF |
-| `xiao-esp32-s3`                  | XIAO ESP32-S3         | ready  | `esp32s3` | `board-xiao-esp32-s3`                            | merged ESP32 image | Arduino, ESP-IDF |
-| `arduino-nano-esp32`             | Arduino Nano ESP32    | ready  | `esp32s3` | `board-arduino-nano-esp32`                       | merged ESP32 image | Arduino, ESP-IDF |
-| `xiao-esp32-c3`                  | XIAO ESP32-C3         | ready  | `esp32c3` | `board-xiao-esp32-c3`                            | merged ESP32 image | Arduino, ESP-IDF |
-| `aitewinrobot-esp32c3-supermini` | ESP32-C3 SuperMini    | ready  | `esp32c3` | `board-aitewinrobot-esp32c3-supermini`           | merged ESP32 image | Arduino, ESP-IDF |
-| `xiao-esp32c6`                   | XIAO ESP32-C6         | ready  | `esp32c6` | `board-xiao-esp32-c6`                            | merged ESP32 image | Arduino, ESP-IDF |
-| `esp32-p4`                       | ESP32-P4 Function EV  | ready  | `esp32p4` | `board-esp32-p4-function-ev`                     | merged ESP32 image | Arduino, ESP-IDF |
-| `m5stack-core`                   | M5Stack Core          | ready  | `esp32`   | `board-velxio-m5stack-core`                      | merged ESP32 image | Arduino, ESP-IDF |
-| `esp32-c3-lcdkit`                | ESP32-C3-LCDkit       | ready  | `esp32c3` | `board-velxio-esp32-c3-lcdkit`                   | merged ESP32 image | Arduino, ESP-IDF |
-| `cardputer-adv`                  | M5Stack Cardputer ADV | ready  | `esp32s3` | `board-velxio-cardputer-adv`                     | merged ESP32 image | Arduino, ESP-IDF |
-| `xiao-esp32s3-sense`             | XIAO ESP32-S3 Sense   | ready  | `esp32s3` | `board-velxio-xiao-esp32s3-sense`                | merged ESP32 image | Arduino, ESP-IDF |
-| `esp-vocat`                      | ESP-VoCat             | ready  | `esp32s3` | `board-velxio-esp-vocat`                         | merged ESP32 image | Arduino, ESP-IDF |
-| `esp32-s3-eye`                   | ESP32-S3-EYE          | ready  | `esp32s3` | `board-velxio-esp32-s3-eye`                      | merged ESP32 image | Arduino, ESP-IDF |
-| `esp-sensairshuttle`             | ESP-SensAirShuttle    | ready  | `esp32c5` | `board-velxio-esp-sensairshuttle`                | merged ESP32 image | ESP-IDF          |
-| `lilygo-t-display-s3`            | LilyGO T-Display S3   | ready  | `esp32s3` | `board-velxio-lilygo-t-display-s3`               | merged ESP32 image | Arduino, ESP-IDF |
+| kind                             | board                         | status | chip      | `diagram.json` type                              | firmware           | built with       |
+| -------------------------------- | ----------------------------- | ------ | --------- | ------------------------------------------------ | ------------------ | ---------------- |
+| `esp32`                          | ESP32 DevKit v1               | ready  | `esp32`   | `wokwi-esp32-devkit-v1`, `board-esp32-devkit-v1` | merged ESP32 image | Arduino, ESP-IDF |
+| `esp32-s3`                       | ESP32-S3 DevKitC-1            | ready  | `esp32s3` | `board-esp32-s3-devkitc-1`                       | merged ESP32 image | Arduino, ESP-IDF |
+| `esp32-c3`                       | ESP32-C3 DevKitM-1            | ready  | `esp32c3` | `board-esp32-c3-devkitm-1`                       | merged ESP32 image | Arduino, ESP-IDF |
+| `esp32-c6`                       | ESP32-C6 DevKitC-1            | ready  | `esp32c6` | `board-esp32-c6-devkitc-1`                       | merged ESP32 image | Arduino, ESP-IDF |
+| `esp32-devkit-c-v4`              | ESP32 DevKitC v4              | ready  | `esp32`   | `board-esp32-devkit-c-v4`                        | merged ESP32 image | Arduino, ESP-IDF |
+| `esp32-cam`                      | ESP32-CAM                     | ready  | `esp32`   | `board-esp32-cam`                                | merged ESP32 image | Arduino, ESP-IDF |
+| `wemos-lolin32-lite`             | WEMOS LOLIN32 Lite            | ready  | `esp32`   | `board-wemos-lolin32-lite`                       | merged ESP32 image | Arduino, ESP-IDF |
+| `xiao-esp32-s3`                  | XIAO ESP32-S3                 | ready  | `esp32s3` | `board-xiao-esp32-s3`                            | merged ESP32 image | Arduino, ESP-IDF |
+| `arduino-nano-esp32`             | Arduino Nano ESP32            | ready  | `esp32s3` | `board-arduino-nano-esp32`                       | merged ESP32 image | Arduino, ESP-IDF |
+| `xiao-esp32-c3`                  | XIAO ESP32-C3                 | ready  | `esp32c3` | `board-xiao-esp32-c3`                            | merged ESP32 image | Arduino, ESP-IDF |
+| `aitewinrobot-esp32c3-supermini` | ESP32-C3 SuperMini            | ready  | `esp32c3` | `board-aitewinrobot-esp32c3-supermini`           | merged ESP32 image | Arduino, ESP-IDF |
+| `xiao-esp32c6`                   | XIAO ESP32-C6                 | ready  | `esp32c6` | `board-xiao-esp32-c6`                            | merged ESP32 image | Arduino, ESP-IDF |
+| `esp32-p4`                       | ESP32-P4 Function EV          | ready  | `esp32p4` | `board-esp32-p4-function-ev`                     | merged ESP32 image | Arduino, ESP-IDF |
+| `m5stack-core`                   | M5Stack Core                  | ready  | `esp32`   | `board-velxio-m5stack-core`                      | merged ESP32 image | Arduino, ESP-IDF |
+| `esp32-c3-lcdkit`                | ESP32-C3-LCDkit               | ready  | `esp32c3` | `board-velxio-esp32-c3-lcdkit`                   | merged ESP32 image | Arduino, ESP-IDF |
+| `cardputer-adv`                  | M5Stack Cardputer ADV         | ready  | `esp32s3` | `board-velxio-cardputer-adv`                     | merged ESP32 image | Arduino, ESP-IDF |
+| `xiao-esp32s3-sense`             | XIAO ESP32-S3 Sense           | ready  | `esp32s3` | `board-velxio-xiao-esp32s3-sense`                | merged ESP32 image | Arduino, ESP-IDF |
+| `esp-vocat`                      | ESP-VoCat                     | ready  | `esp32s3` | `board-velxio-esp-vocat`                         | merged ESP32 image | Arduino, ESP-IDF |
+| `esp32-s3-eye`                   | ESP32-S3-EYE                  | ready  | `esp32s3` | `board-velxio-esp32-s3-eye`                      | merged ESP32 image | Arduino, ESP-IDF |
+| `esp-sensairshuttle`             | ESP-SensAirShuttle            | ready  | `esp32c5` | `board-velxio-esp-sensairshuttle`                | merged ESP32 image | ESP-IDF          |
+| `lilygo-t-display-s3`            | LilyGO T-Display S3           | ready  | `esp32s3` | `board-velxio-lilygo-t-display-s3`               | merged ESP32 image | Arduino, ESP-IDF |
+| `dfrobot-firebeetle2-esp32e`     | DFRobot FireBeetle 2 ESP32-E  | ready  | `esp32`   | `board-velxio-dfrobot-firebeetle2-esp32e`        | merged ESP32 image | Arduino, ESP-IDF |
+| `dfrobot-beetle-esp32c3`         | DFRobot Beetle ESP32-C3       | ready  | `esp32c3` | `board-velxio-dfrobot-beetle-esp32c3`            | merged ESP32 image | Arduino, ESP-IDF |
+| `dfrobot-firebeetle2-esp32s3`    | DFRobot FireBeetle 2 ESP32-S3 | ready  | `esp32s3` | `board-velxio-dfrobot-firebeetle2-esp32s3`       | merged ESP32 image | Arduino, ESP-IDF |
+| `dfrobot-unihiker-k10`           | DFRobot UNIHIKER K10          | ready  | `esp32s3` | `board-velxio-dfrobot-unihiker-k10`              | merged ESP32 image | Arduino, ESP-IDF |
+| `dfrobot-firebeetle2-esp32c6`    | DFRobot FireBeetle 2 ESP32-C6 | ready  | `esp32c6` | `board-velxio-dfrobot-firebeetle2-esp32c6`       | merged ESP32 image | Arduino, ESP-IDF |
+| `dfrobot-beetle-esp32c6`         | DFRobot Beetle ESP32-C6       | ready  | `esp32c6` | `board-velxio-dfrobot-beetle-esp32c6`            | merged ESP32 image | Arduino, ESP-IDF |
 
 The firmware column is what the server takes. The CLI converts what your toolchain
 leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
@@ -123,12 +138,18 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 
 ### AVR: console and limits
 
-| kind           | CI reads | a stock build | flash | limits      | warnings |
-| -------------- | -------- | ------------- | ----- | ----------- | -------- |
-| `arduino-uno`  | UART0    | shown         | -     | -           | -        |
-| `arduino-nano` | UART0    | shown         | -     | -           | -        |
-| `arduino-mega` | UART0    | shown         | -     | -           | -        |
-| `attiny85`     | none     | silent        | -     | `no-serial` | -        |
+| kind                     | CI reads | a stock build | flash | limits      | warnings |
+| ------------------------ | -------- | ------------- | ----- | ----------- | -------- |
+| `arduino-uno`            | UART0    | shown         | -     | -           | -        |
+| `arduino-nano`           | UART0    | shown         | -     | -           | -        |
+| `arduino-mega`           | UART0    | shown         | -     | -           | -        |
+| `dfrobot-romeo-ble`      | UART0    | shown         | -     | -           | -        |
+| `dfrobot-romeo-ble-mini` | UART0    | shown         | -     | -           | -        |
+| `dfrobot-dfrduino-uno`   | UART0    | shown         | -     | -           | -        |
+| `dfrobot-beetle-ble`     | UART0    | shown         | -     | -           | -        |
+| `dfrobot-dfrduino-nano`  | UART0    | shown         | -     | -           | -        |
+| `dfrobot-dfrduino-mega`  | UART0    | shown         | -     | -           | -        |
+| `attiny85`               | none     | silent        | -     | `no-serial` | -        |
 
 - `attiny85`: This board has no serial port: check pins with expect-pin steps.
 
@@ -153,13 +174,16 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 
 ### XIAO ARM: console and limits
 
-| kind                  | CI reads                             | a stock build | flash | limits                           | warnings |
-| --------------------- | ------------------------------------ | ------------- | ----- | -------------------------------- | -------- |
-| `xiao-nrf52840-sense` | USB CDC, `Serial1` (the header UART) | shown         | -     | `busy-slow` (0.44), `early-lost` | -        |
-| `xiao-samd21`         | USB CDC, `Serial1` (the header UART) | shown         | -     | `early-lost`                     | -        |
-| `xiao-ra4m1`          | USB CDC, `Serial1` (the header UART) | shown         | -     | `early-lost`                     | -        |
-| `xiao-mg24-sense`     | UART0, `Serial1` (the header UART)   | shown         | -     | -                                | -        |
-| `xiao-nrf54l15-sense` | UART0, `Serial1` (the header UART)   | shown         | -     | -                                | -        |
+| kind                     | CI reads                             | a stock build | flash | limits                           | warnings |
+| ------------------------ | ------------------------------------ | ------------- | ----- | -------------------------------- | -------- |
+| `xiao-nrf52840-sense`    | USB CDC, `Serial1` (the header UART) | shown         | -     | `busy-slow` (0.44), `early-lost` | -        |
+| `xiao-samd21`            | USB CDC, `Serial1` (the header UART) | shown         | -     | `early-lost`                     | -        |
+| `xiao-ra4m1`             | USB CDC, `Serial1` (the header UART) | shown         | -     | `early-lost`                     | -        |
+| `xiao-mg24-sense`        | UART0, `Serial1` (the header UART)   | shown         | -     | -                                | -        |
+| `xiao-nrf54l15-sense`    | UART0, `Serial1` (the header UART)   | shown         | -     | -                                | -        |
+| `xiao-096-display`       | USB CDC, `Serial1` (the header UART) | shown         | -     | `busy-slow` (0.44), `early-lost` | -        |
+| `xiao-114-display`       | USB CDC, `Serial1` (the header UART) | shown         | -     | `busy-slow` (0.44), `early-lost` | -        |
+| `xiao-147-touch-display` | USB CDC, `Serial1` (the header UART) | shown         | -     | `busy-slow` (0.44), `early-lost` | -        |
 
 ### BBC micro:bit V2: console and limits
 
@@ -180,34 +204,41 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 
 ### ESP32: console and limits
 
-| kind                             | CI reads               | a stock build    | flash | limits               | warnings                        |
-| -------------------------------- | ---------------------- | ---------------- | ----- | -------------------- | ------------------------------- |
-| `esp32`                          | UART0                  | shown            | -     | -                    | `no_network`                    |
-| `esp32-s3`                       | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`                    |
-| `esp32-c3`                       | UART0                  | shown by default | -     | `usb-c3`             | `no_network`                    |
-| `esp32-c6`                       | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`                    |
-| `esp32-devkit-c-v4`              | UART0                  | shown            | -     | -                    | `no_network`                    |
-| `esp32-cam`                      | UART0                  | shown            | -     | -                    | `no_network`, `feature_ignored` |
-| `wemos-lolin32-lite`             | UART0                  | shown            | -     | -                    | `no_network`                    |
-| `xiao-esp32-s3`                  | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`                    |
-| `arduino-nano-esp32`             | UART0, USB-Serial-JTAG | silent           | 8 MB  | `tinyusb`, `flash16` | `no_network`                    |
-| `xiao-esp32-c3`                  | UART0, USB-Serial-JTAG | shown            | -     | -                    | `no_network`                    |
-| `aitewinrobot-esp32c3-supermini` | UART0                  | silent           | -     | `usb-c3`             | `no_network`                    |
-| `xiao-esp32c6`                   | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`                    |
-| `esp32-p4`                       | UART0, USB-Serial-JTAG | shown            | -     | `p4-rev`             | `no_network`                    |
-| `m5stack-core`                   | UART0                  | shown            | -     | -                    | `no_network`                    |
-| `esp32-c3-lcdkit`                | UART0, USB-Serial-JTAG | shown            | -     | -                    | `no_network`                    |
-| `cardputer-adv`                  | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`                    |
-| `xiao-esp32s3-sense`             | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`                    |
-| `esp-vocat`                      | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`                    |
-| `esp32-s3-eye`                   | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`                    |
-| `esp-sensairshuttle`             | UART0                  | shown by default | 4 MB  | `flash4`, `usb-c5`   | `no_network`                    |
-| `lilygo-t-display-s3`            | UART0, USB-Serial-JTAG | shown            | 8 MB  | `flash16`            | `no_network`                    |
+| kind                             | CI reads               | a stock build    | flash | limits               | warnings                  |
+| -------------------------------- | ---------------------- | ---------------- | ----- | -------------------- | ------------------------- |
+| `esp32`                          | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
+| `esp32-s3`                       | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`              |
+| `esp32-c3`                       | UART0                  | shown by default | 4 MB  | `usb-c3`             | `no_network`              |
+| `esp32-c6`                       | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`              |
+| `esp32-devkit-c-v4`              | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
+| `esp32-cam`                      | UART0                  | shown            | 4 MB  | -                    | `no_network`, `no_camera` |
+| `wemos-lolin32-lite`             | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
+| `xiao-esp32-s3`                  | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`              |
+| `arduino-nano-esp32`             | UART0, USB-Serial-JTAG | silent           | 8 MB  | `tinyusb`, `flash16` | `no_network`              |
+| `xiao-esp32-c3`                  | UART0, USB-Serial-JTAG | shown            | 4 MB  | -                    | `no_network`              |
+| `aitewinrobot-esp32c3-supermini` | UART0                  | silent           | 4 MB  | `usb-c3`             | `no_network`              |
+| `xiao-esp32c6`                   | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`              |
+| `esp32-p4`                       | UART0, USB-Serial-JTAG | shown            | -     | `p4-rev`             | `no_network`              |
+| `m5stack-core`                   | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
+| `esp32-c3-lcdkit`                | UART0, USB-Serial-JTAG | shown            | 4 MB  | -                    | `no_network`              |
+| `cardputer-adv`                  | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`              |
+| `xiao-esp32s3-sense`             | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`, `no_camera` |
+| `esp-vocat`                      | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`              |
+| `esp32-s3-eye`                   | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`, `no_camera` |
+| `esp-sensairshuttle`             | UART0                  | shown by default | 4 MB  | `flash4`, `usb-c5`   | `no_network`              |
+| `lilygo-t-display-s3`            | UART0, USB-Serial-JTAG | shown            | 8 MB  | `flash16`            | `no_network`              |
+| `dfrobot-firebeetle2-esp32e`     | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
+| `dfrobot-beetle-esp32c3`         | UART0                  | shown by default | 4 MB  | `usb-c3`             | `no_network`              |
+| `dfrobot-firebeetle2-esp32s3`    | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`, `no_camera` |
+| `dfrobot-unihiker-k10`           | UART0, USB-Serial-JTAG | not verified     | 8 MB  | -                    | `no_network`, `no_camera` |
+| `dfrobot-firebeetle2-esp32c6`    | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`              |
+| `dfrobot-beetle-esp32c6`         | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`              |
 
-- `esp32-c3`: CI reads UART0 on this board: a build with USB CDC On Boot enabled prints on USB and shows nothing. Build with it disabled.
+- `esp32-c3`, `dfrobot-beetle-esp32c3`: CI reads UART0 on this board: a build with USB CDC On Boot enabled prints on USB and shows nothing. Build with it disabled.
 - `arduino-nano-esp32`: Its stock board definition prints on the TinyUSB (USB-OTG) port, which CI does not simulate: select the Hardware CDC and JTAG USB mode, or print on UART0.
 - `aitewinrobot-esp32c3-supermini`: CI reads UART0 on this board, and its stock board definition prints on USB (USB CDC On Boot): build with USB CDC On Boot disabled.
 - `esp-sensairshuttle`: CI reads UART0 on this board: a build with the console on USB-Serial-JTAG shows nothing. Keep the console on UART0.
+- `dfrobot-unihiker-k10`: A build made with DFRobot's own board package has not run in CI yet; CI reads UART0 and the USB-Serial-JTAG port.
 
 ## Limit codes
 
@@ -235,13 +266,7 @@ and the message names what the board waits for.
 | ----------------------------- | ----------------------------- | ------- | ------------------------------ |
 | `esp32-p4-preview`            | ESP32-P4 (preview)            | planned | verification in CI             |
 | `abrobot-esp32c3-oled`        | ESP32-C3 0.42" OLED           | planned | verification in CI             |
-| `dfrobot-firebeetle2-esp32e`  | DFRobot FireBeetle 2 ESP32-E  | planned | verification in CI             |
-| `dfrobot-beetle-esp32c3`      | DFRobot Beetle ESP32-C3       | planned | verification in CI             |
-| `dfrobot-firebeetle2-esp32s3` | DFRobot FireBeetle 2 ESP32-S3 | planned | verification in CI             |
 | `dfrobot-romeo-esp32s3`       | DFRobot Romeo ESP32-S3        | planned | 16 MB flash images in CI       |
-| `dfrobot-unihiker-k10`        | DFRobot UNIHIKER K10          | planned | verification in CI             |
-| `dfrobot-firebeetle2-esp32c6` | DFRobot FireBeetle 2 ESP32-C6 | planned | verification in CI             |
-| `dfrobot-beetle-esp32c6`      | DFRobot Beetle ESP32-C6       | planned | verification in CI             |
 | `dfrobot-firebeetle2-esp32c5` | DFRobot FireBeetle 2 ESP32-C5 | planned | verification in CI             |
 | `dfrobot-firebeetle2-esp32p4` | DFRobot FireBeetle 2 ESP32-P4 | planned | verification in CI             |
 | `dfrobot-beetle-rp2040`       | DFRobot Beetle RP2040         | planned | the RP2040 USB console in CI   |
@@ -260,23 +285,6 @@ and the message names what the board waits for.
 | `stm32-olimex-h405`           | Olimex STM32-H405             | planned | a later release, not scheduled |
 | `stm32-netduino-plus2`        | Netduino Plus 2               | planned | a later release, not scheduled |
 | `stm32-netduino2`             | Netduino 2                    | planned | a later release, not scheduled |
-
-## Not in the table yet
-
-These kinds run in the editor and have no CI row yet. A run on one is refused as an
-unknown board, with nothing billed, until its row is added.
-
-| kind                     | status     | waits for          |
-| ------------------------ | ---------- | ------------------ |
-| `dfrobot-romeo-ble`      | not listed | verification in CI |
-| `dfrobot-romeo-ble-mini` | not listed | verification in CI |
-| `dfrobot-dfrduino-uno`   | not listed | verification in CI |
-| `dfrobot-beetle-ble`     | not listed | verification in CI |
-| `dfrobot-dfrduino-nano`  | not listed | verification in CI |
-| `dfrobot-dfrduino-mega`  | not listed | verification in CI |
-| `xiao-096-display`       | not listed | verification in CI |
-| `xiao-114-display`       | not listed | verification in CI |
-| `xiao-147-touch-display` | not listed | verification in CI |
 
 ## A board that is not here
 
