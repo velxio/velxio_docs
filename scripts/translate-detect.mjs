@@ -45,6 +45,9 @@ function walk(dir, rel = "") {
       if (join(rel, e.name) === "boards/reference") continue;
       out.push(...walk(join(dir, e.name), join(rel, e.name)));
     } else if (e.name.endsWith(".md")) {
+      // generated from the CI board table (velxio-prod
+      // scripts/gen-ci-boards-doc.py): stays English, like parts/
+      if (join(rel, e.name) === join("ci", "boards.md")) continue;
       out.push(join(rel, e.name));
     }
   }

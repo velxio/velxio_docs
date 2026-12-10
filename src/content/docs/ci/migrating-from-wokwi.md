@@ -114,7 +114,7 @@ Wokwi part types map onto Velxio kinds. These run today:
 Most of the boards Velxio runs in CI are boards Wokwi has no type for: the
 RP2350 family, the XIAO ARM boards, the BBC micro:bit, the M5Stack and Seeed
 kits. Write those as `board-velxio-<kind>`; the full list is in the
-[board table](/docs/ci/velxio-toml/#boards-ci-runs-today).
+[board table](/docs/ci/boards/).
 
 Every other Wokwi board fails before the run starts, with
 `board_not_supported_in_ci` or `unknown_board_type`, the type named, and

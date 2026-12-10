@@ -498,8 +498,8 @@ run ends and is billed like any other.
 ### cli_outdated
 
 The velxio-cli that started the run is older than the oldest release the
-service supports. It still runs. Install the current one with the line in
-the [quickstart](/docs/ci/quickstart/#1-install-the-cli).
+service supports. It still runs. Install the current one with the line for
+your system on [Install velxio-cli](/docs/ci/install/).
 
 ### serial_truncated
 

@@ -44,97 +44,27 @@ source file named.
 
 ## Boards CI runs today
 
-The server decides, not the CLI. Forty-five kinds run now: every board with
-an in-browser engine, each one proven by booting real firmware.
+The server decides, not the CLI. [Boards in CI](/docs/ci/boards/) lists
+every kind with its `diagram.json` type and the firmware it takes, what CI
+reads of its serial output and its known limits, and the boards that are
+planned with what each waits for.
 
-### AVR
-
-| kind | board | `diagram.json` type | firmware |
-| ---- | ----- | ------------------- | -------- |
-| `arduino-uno` | Arduino Uno | `wokwi-arduino-uno` | Intel HEX |
-| `arduino-nano` | Arduino Nano | `wokwi-arduino-nano` | Intel HEX |
-| `arduino-mega` | Arduino Mega | `wokwi-arduino-mega` | Intel HEX |
-| `attiny85` | ATtiny85 | `wokwi-attiny85` | Intel HEX |
-
-### RP2040 and RP2350
-
-| kind | board | `diagram.json` type | firmware |
-| ---- | ----- | ------------------- | -------- |
-| `raspberry-pi-pico` | Raspberry Pi Pico | `wokwi-pi-pico`, `board-pi-pico`, `wokwi-raspberry-pi-pico` | flash image |
-| `pi-pico-w` | Raspberry Pi Pico W | `board-pi-pico-w` | flash image |
-| `xiao-rp2040` | XIAO RP2040 | `board-velxio-xiao-rp2040` | flash image |
-| `xiao-rp2350` | XIAO RP2350 | `board-velxio-xiao-rp2350` | flash image |
-| `pimoroni-pico-plus-2w` | Pimoroni Pico Plus 2 W | `board-velxio-pimoroni-pico-plus-2w` | flash image |
-| `badger-2350` | Pimoroni Badger 2350 | `board-velxio-badger-2350` | flash image |
-| `stellar-unicorn` | Pimoroni Stellar Unicorn | `board-velxio-stellar-unicorn` | flash image |
-
-### XIAO ARM
-
-| kind | board | `diagram.json` type | firmware |
-| ---- | ----- | ------------------- | -------- |
-| `xiao-nrf52840-sense` | XIAO nRF52840 Sense | `board-velxio-xiao-nrf52840-sense` | Intel HEX |
-| `xiao-samd21` | XIAO SAMD21 | `board-velxio-xiao-samd21` | Intel HEX |
-| `xiao-ra4m1` | XIAO RA4M1 | `board-velxio-xiao-ra4m1` | Intel HEX |
-| `xiao-mg24-sense` | XIAO MG24 Sense | `board-velxio-xiao-mg24-sense` | Intel HEX |
-| `xiao-nrf54l15-sense` | XIAO nRF54L15 Sense | `board-velxio-xiao-nrf54l15-sense` | Intel HEX |
-
-### BBC micro:bit V2
-
-| kind | board | `diagram.json` type | firmware |
-| ---- | ----- | ------------------- | -------- |
-| `microbit-v2` | BBC micro:bit V2 | `board-velxio-microbit-v2` | Intel HEX |
-| `microbit-v2-maqueen-lite` | micro:bit V2 on Maqueen Lite | `board-velxio-microbit-v2-maqueen-lite` | Intel HEX |
-| `microbit-v2-maqueen-lite-v5` | micro:bit V2 on Maqueen Lite V5 | `board-velxio-microbit-v2-maqueen-lite-v5` | Intel HEX |
-| `microbit-v2-micro-driver` | micro:bit V2 on micro:Driver | `board-velxio-microbit-v2-micro-driver` | Intel HEX |
-| `microbit-v2-io-extender` | micro:bit V2 on IO Extender | `board-velxio-microbit-v2-io-extender` | Intel HEX |
-| `microbit-v2-micro-mate` | micro:bit V2 on micro:Mate | `board-velxio-microbit-v2-micro-mate` | Intel HEX |
-| `microbit-v2-robotics-io-extender` | micro:bit V2 on Robotics & Power IO Extender | `board-velxio-microbit-v2-robotics-io-extender` | Intel HEX |
-| `microbit-v2-io-box` | micro:bit V2 on micro:IO-BOX | `board-velxio-microbit-v2-io-box` | Intel HEX |
-
-The firmware is a MicroPython `.hex`, the kind python.microbit.org saves: its own
-`main.py` is what runs. That file is a Universal Hex (V1 and V2 in one), which
-`velxio-cli` takes since 0.2.2; a plain Intel HEX for the V2 works too. A
-MakeCode or CODAL `.hex` is not supported and is refused with
-`feature_unsupported`.
-
-### ESP32
-
-| kind | board | `diagram.json` type | firmware |
-| ---- | ----- | ------------------- | -------- |
-| `esp32` | ESP32 DevKit v1 | `wokwi-esp32-devkit-v1`, `board-esp32-devkit-v1` | merged ESP32 image |
-| `esp32-s3` | ESP32-S3 DevKitC-1 | `board-esp32-s3-devkitc-1` | merged ESP32 image |
-| `esp32-c3` | ESP32-C3 DevKitM-1 | `board-esp32-c3-devkitm-1` | merged ESP32 image |
-| `esp32-c6` | ESP32-C6 DevKitC-1 | `board-esp32-c6-devkitc-1` | merged ESP32 image |
-| `esp32-devkit-c-v4` | ESP32 DevKitC v4 | `board-esp32-devkit-c-v4` | merged ESP32 image |
-| `esp32-cam` | ESP32-CAM | `board-esp32-cam` | merged ESP32 image |
-| `wemos-lolin32-lite` | WEMOS LOLIN32 Lite | `board-wemos-lolin32-lite` | merged ESP32 image |
-| `xiao-esp32-s3` | XIAO ESP32-S3 | `board-xiao-esp32-s3` | merged ESP32 image |
-| `arduino-nano-esp32` | Arduino Nano ESP32 | `board-arduino-nano-esp32` | merged ESP32 image |
-| `xiao-esp32-c3` | XIAO ESP32-C3 | `board-xiao-esp32-c3` | merged ESP32 image |
-| `aitewinrobot-esp32c3-supermini` | ESP32-C3 SuperMini | `board-aitewinrobot-esp32c3-supermini` | merged ESP32 image |
-| `xiao-esp32c6` | XIAO ESP32-C6 | `board-xiao-esp32-c6` | merged ESP32 image |
-| `esp32-p4` | ESP32-P4 Function EV | `board-esp32-p4-function-ev` | merged ESP32 image |
-| `m5stack-core` | M5Stack Core | `board-velxio-m5stack-core` | merged ESP32 image |
-| `esp32-c3-lcdkit` | ESP32-C3-LCDkit | `board-velxio-esp32-c3-lcdkit` | merged ESP32 image |
-| `cardputer-adv` | M5Stack Cardputer ADV | `board-velxio-cardputer-adv` | merged ESP32 image |
-| `xiao-esp32s3-sense` | XIAO ESP32-S3 Sense | `board-velxio-xiao-esp32s3-sense` | merged ESP32 image |
-| `esp-vocat` | ESP-VoCat | `board-velxio-esp-vocat` | merged ESP32 image |
-| `esp32-s3-eye` | ESP32-S3-EYE | `board-velxio-esp32-s3-eye` | merged ESP32 image |
-| `esp-sensairshuttle` | ESP-SensAirShuttle | `board-velxio-esp-sensairshuttle` | merged ESP32 image |
-| `lilygo-t-display-s3` | LilyGO T-Display S3 | `board-velxio-lilygo-t-display-s3` | merged ESP32 image |
-
-Any of them can also be written `board-velxio-<kind>` in the diagram, for
-example `board-velxio-esp32-c6`; the boards with no Wokwi type of their own
-have no other spelling.
+`board` takes the kind, for example `board = "esp32-c6"`. In a
+`diagram.json` any kind can be written `board-velxio-<kind>`, for example
+`board-velxio-esp32-c6`; the boards with no Wokwi type of their own have no
+other spelling.
 
 `velxio-cli boards` prints the live list with each board's status, its
 `diagram.json` types and the firmware formats it accepts.
 
+On the micro:bit boards the firmware is a MicroPython `.hex`, the kind
+python.microbit.org saves: its own `main.py` is what runs. That file is a
+Universal Hex (V1 and V2 in one), which `velxio-cli` takes since 0.2.2; a
+plain Intel HEX for the V2 works too. A MakeCode or CODAL `.hex` is not
+supported and is refused with `feature_unsupported`.
+
 :::caution
-What is left runs in the editor but not in CI yet: the STM32 boards (they
-need the STM32 engine in CI), the Raspberry Pi and UNIHIKER boards (they wait
-for Python projects in CI), the ESP32-P4 preview devkit, and the DFRobot
-family, whose boards are verified in CI one by one. Each is refused before
+A board that runs in the editor and is not `ready` in CI is refused before
 the run starts, with `board_not_supported_in_ci` and what the board waits
 for. Nothing is billed, and no nearby board is silently substituted.
 :::

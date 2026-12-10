@@ -112,7 +112,7 @@ the code.
 | code                                                                          | what to fix                                                                                                                |
 | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `unknown_board_type`                                                          | the board is not a Velxio kind or a board type CI knows. `velxio-cli boards`.                                              |
-| `board_not_supported_in_ci`                                                   | Velxio has no CI simulation for that board yet; the message says what the board waits for. See the [board table](/docs/ci/velxio-toml/). |
+| `board_not_supported_in_ci`                                                   | Velxio has no CI simulation for that board yet; the message says what the board waits for. See the [board table](/docs/ci/boards/). |
 | `board_not_launched`                                                          | the board exists but is not available to run.                                                                              |
 | `unsupported_part`                                                            | a part in the diagram cannot be simulated; the ids are listed.                                                             |
 | `firmware_format_mismatch`                                                    | the image is not for that chip - an ESP32-C3 image on an `esp32-s3` board, say.                                            |

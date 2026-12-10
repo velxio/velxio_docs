@@ -36,7 +36,7 @@ PASS in 0.41 s simulated (3.2 s wall) · billed 1 s · exit 0
   button, sets a sensor and checks a pin is a short YAML file.
 - **Test what you cannot keep on a desk.** Boards from an Arduino Uno to an
   ESP32-P4, with no lab and no flashing. The
-  [board table](/docs/ci/velxio-toml/#boards-ci-runs-today) is the list.
+  [board table](/docs/ci/boards/) is the list.
 - **Keep the toolchain you have.** Compile with arduino-cli, ESP-IDF,
   PlatformIO or cargo in an earlier step; Velxio only runs what came out.
 
@@ -94,12 +94,17 @@ part. See [Scenarios](/docs/ci/scenarios/).
 ## Next
 
 - [Quickstart](/docs/ci/quickstart/): a first passing run in five minutes.
+- [Install velxio-cli](/docs/ci/install/): each system, the `PATH`, and what
+  to click when an unsigned binary is blocked.
 - [velxio.toml](/docs/ci/velxio-toml/): every key, and how paths resolve.
 - [Which file do I give CI](/docs/ci/firmware/): the firmware each toolchain
   leaves, and how a project made in the editor gets here.
+- [Boards in CI](/docs/ci/boards/): every board, what CI reads of it and
+  its limits.
 - [Scenarios](/docs/ci/scenarios/): the steps and what they mean.
 - [GitHub Actions](/docs/ci/github-action/): the action and its inputs.
 - [Exit codes](/docs/ci/exit-codes/): what each one means for your job.
 - [How long a run takes](/docs/ci/speed/): the wall limit and measured speeds.
 - [Troubleshooting](/docs/ci/troubleshooting/): one entry per reason code.
 - [Coming from Wokwi CI](/docs/ci/migrating-from-wokwi/): what changes.
+- [Releases](/docs/ci/changelog/): the latest velxio-cli and what changed.

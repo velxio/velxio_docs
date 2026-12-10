@@ -24,8 +24,9 @@ A CI run is offline: the simulated board has no network.
 curl -fsSL https://velxio.dev/ci/install.sh | sh
 ```
 
-It drops a single binary in `~/.velxio/bin` and prints the line that adds it
-to your `PATH`:
+It installs a single binary. When `~/.local/bin` is on your `PATH` it goes
+there and works at once; otherwise it goes to `~/.velxio/bin` and the
+installer prints the one line that adds it to your `PATH`:
 
 ```bash
 export PATH="$HOME/.velxio/bin:$PATH"
@@ -37,18 +38,19 @@ export PATH="$HOME/.velxio/bin:$PATH"
 irm https://velxio.dev/ci/install.ps1 | iex
 ```
 
-It installs `velxio-cli.exe` in `%USERPROFILE%\.velxio\bin` and prints the
-line that adds that folder to your `PATH`. Run that line, then **open a new
-terminal**: a window that was already open does not see the change.
+It installs `velxio-cli.exe` in `%USERPROFILE%\.velxio\bin` and adds that
+folder to your `PATH`, in the window you ran it in too.
 
-Check it:
+Check it, in the same terminal:
 
 ```bash
 velxio-cli version
 ```
 
-The binaries live on the [releases page](https://github.com/velxio/velxio-cli/releases)
-if you prefer to fetch one yourself.
+[Install velxio-cli](/docs/ci/install/) has the details for each system:
+what to click when Windows or macOS blocks a binary you downloaded yourself,
+how to keep the `PATH` change on Linux, how to upgrade or pin a version.
+[Releases](/docs/ci/changelog/) names the latest one.
 
 :::caution
 **Use 0.2.3 or later.** velxio-cli 0.2.2 and earlier read `.env` and
