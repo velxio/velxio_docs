@@ -101,14 +101,16 @@ curl -fsSL https://velxio.dev/ci/install.sh | sh
 velxio-cli version
 ```
 
-Where the binary goes depends on your `PATH`:
+The binary always goes to `~/.velxio/bin`, so a pipeline can call
+`~/.velxio/bin/velxio-cli` without touching `PATH`. What else happens depends
+on your `PATH`:
 
-- **`~/.local/bin` is on your `PATH`** (the default on most desktop
-  distributions once the folder exists): the binary goes there, and
-  `velxio-cli version` works at once. The same holds for the first folder of
-  your `PATH` that you can write to.
-- **Otherwise** it goes to `~/.velxio/bin`, and the installer prints the one
-  line that adds it to the `PATH` of this terminal:
+- **`~/.local/bin`, `~/bin` or `/usr/local/bin` is on your `PATH`** and you
+  can write to it (`~/.local/bin` is, on most desktop distributions once the
+  folder exists): the installer links `velxio-cli` from the first of them,
+  and `velxio-cli version` works at once.
+- **Otherwise** the installer prints the one line that adds `~/.velxio/bin`
+  to the `PATH` of this terminal:
 
   ```bash
   export PATH="$HOME/.velxio/bin:$PATH"
