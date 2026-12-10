@@ -141,11 +141,15 @@ warning that its budget would not fit under the wall limit.
 
 ### client_disconnected
 
-Cancelled. The CLI went away before the run ended: the job was killed, the
-machine lost its network, or your CI system's own timeout fired. Billed for
-the simulated seconds up to that moment. Check the job timeout of your CI
-system against [how long the run may take](/docs/ci/speed/), then run it
-again.
+Cancelled. The CLI went away before the run started: the job was killed, the
+machine lost its network, or your CI system's own timeout fired. Nothing ran
+and nothing is billed, and a place the run held in the line is freed.
+
+If the CLI goes away while the run is running, the run is not cancelled: it
+goes on to its own ending and is billed as that ending, and its result is on
+[velxio.dev/account/ci](https://velxio.dev/account/ci). The CLI itself exits
+5 either way. Check the job timeout of your CI system against
+[how long the run may take](/docs/ci/speed/), then run it again.
 
 ## A fault on our side
 
@@ -223,6 +227,16 @@ message.
 
 Nothing ran and nothing was billed. Running it again without a change gives
 the same refusal.
+
+A refusal can also come after the run was accepted, when the runner loads
+the firmware: `firmware_format_mismatch`, `board_not_launched`,
+`unknown_board_type` and `no_sim_clock`. The CLI gets the same refusal and
+exits 2, nothing is billed, and the run is listed on
+[velxio.dev/account/ci](https://velxio.dev/account/ci) with the status
+`rejected` and the code. A file that does not arrive intact during the
+upload (`blob_missing`, `blob_sha_mismatch`, a size over the limit) and a
+place in the line that ends in `concurrency` or `server_restarting` close
+the run as `rejected` too, with their own exit code.
 
 ### unknown_board_type
 
