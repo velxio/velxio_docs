@@ -24,9 +24,10 @@ A CI run is offline: the simulated board has no network.
 curl -fsSL https://velxio.dev/ci/install.sh | sh
 ```
 
-It installs a single binary. When `~/.local/bin` is on your `PATH` it goes
-there and works at once; otherwise it goes to `~/.velxio/bin` and the
-installer prints the one line that adds it to your `PATH`:
+It installs a single binary in `~/.velxio/bin`. When `~/.local/bin`, `~/bin`
+or `/usr/local/bin` is on your `PATH`, it links the command from there and it
+works at once; otherwise the installer prints the one line that adds
+`~/.velxio/bin` to your `PATH`:
 
 ```bash
 export PATH="$HOME/.velxio/bin:$PATH"

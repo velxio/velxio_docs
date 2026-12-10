@@ -35,6 +35,8 @@ the install does not see the change: close it and open a new one.
 
 It needs no administrator rights, and it leaves the settings of your
 PowerShell session as they were.
+To install without touching any `PATH`, set `$env:VELXIO_CLI_NO_MODIFY_PATH = '1'`
+before the line.
 
 ### If Windows blocks it
 
