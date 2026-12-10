@@ -68,7 +68,7 @@ FAIL (expect_pin_mismatch) in 0.60 s simulated (2.9 s wall) · billed 1 s · exi
 | `timeout`   | `budget_reached` |
 | `limit`     | `wall_limit` |
 | `error`     | `engine_stalled`, `renderer_crash`, `page_load_failed`, `load_failed`, `runner_lost`, `no_runner`, `server_restart`, `server_error` |
-| `cancelled` | `user`, `client_disconnected` |
+| `cancelled` | `user`, `client_disconnected`, `superseded` |
 | `lost`      | `heartbeat`, `api_restart` |
 | `rejected`  | the refusal's code: `firmware_format_mismatch`, `board_not_launched`, `unknown_board_type`, `no_sim_clock`, or a refusal of the upload or of the line |
 
@@ -152,13 +152,14 @@ nothing we end or lose is charged.
 | `limit` (the wall limit) | 43 | nothing |
 | Ctrl-C | 130 | the simulated seconds up to the cancellation; nothing if the run had already warned that its budget would not fit |
 | The CLI went away before the run started (a killed job, a dropped connection on your side) | 5 | nothing: the run is cancelled, `client_disconnected`, and its place in the line is freed |
-| The CLI went away while the run was running | 5 | the run goes on to its own ending on our side and is billed as that ending; the result is on [velxio.dev/account/ci](https://velxio.dev/account/ci) |
+| The CLI went away while the run was running | 5 | the run goes on until it ends on our side and is billed as that ending, or until you start another run on the account, which takes its place (`superseded`, billed the simulated seconds it ran); the result is on [velxio.dev/account/ci](https://velxio.dev/account/ci) |
 | An ending on our side: the simulator stopped, a crash, a lost runner, a restart, a server error | 5 | nothing |
 
 So that unbilled endings cannot be farmed, each plan has a monthly allowance
 of **runner time** spent on runs that billed nothing and gave no verdict: 10
 hours on No AI and Maker, 40 hours on Pro. A run at the wall limit, a stall,
-a crash and a cancel after the slow-run warning count toward it, each for at
+a crash, a firmware the runner refused while loading it (`rejected`) and a
+cancel after the slow-run warning count toward it, each for at
 most the plan's longest wall time (30 or 60 minutes). A restart of ours
 never counts. Past the allowance, new runs are refused with
 `quota_exhausted` (exit 4) until the first of the next month, UTC; your CI

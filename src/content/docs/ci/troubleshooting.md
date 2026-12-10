@@ -145,11 +145,22 @@ Cancelled. The CLI went away before the run started: the job was killed, the
 machine lost its network, or your CI system's own timeout fired. Nothing ran
 and nothing is billed, and a place the run held in the line is freed.
 
-If the CLI goes away while the run is running, the run is not cancelled: it
-goes on to its own ending and is billed as that ending, and its result is on
-[velxio.dev/account/ci](https://velxio.dev/account/ci). The CLI itself exits
-5 either way. Check the job timeout of your CI system against
-[how long the run may take](/docs/ci/speed/), then run it again.
+If the CLI goes away while the run is running (a killed terminal, a CI job's
+timeout, a CLI that stopped reading), the run is not cancelled: it goes on
+until it ends, and is billed as that ending, or until you start another run
+on the same account, which takes its place ([`superseded`](#superseded)).
+Its result is on [velxio.dev/account/ci](https://velxio.dev/account/ci). The
+CLI itself exits 5 either way. Check the job timeout of your CI system
+against [how long the run may take](/docs/ci/speed/), then run it again.
+
+### superseded
+
+Cancelled. The CLI of this run had gone away while it was running (a killed
+terminal, a CI job's timeout), and a newer run of the same account needed
+its place: on a plan that runs one job at a time, the newer run would
+otherwise have waited for it. The run was stopped and billed for the
+simulated seconds it ran. Nothing to do: the newer run has the result. A run
+whose CLI is still connected is never stopped this way.
 
 ## A fault on our side
 
@@ -360,8 +371,9 @@ Exit 4. One of two things, and the message says which:
 - **No CI minutes left this month.** They reset on the first of the month,
   UTC; the message carries the date. A larger plan has more.
 - **The allowance of unbilled runner time is used up.** Runs that end at the
-  wall limit or on our side are not billed, and each plan allows 10 hours
-  (No AI, Maker) or 40 hours (Pro) of runner time a month for them. Your
+  wall limit or on our side are not billed, nor is a firmware the runner
+  refused while loading it, and each plan allows 10 hours (No AI, Maker) or
+  40 hours (Pro) of runner time a month for them. Your
   minutes are untouched. This almost always means one test reaches the wall
   limit again and again: fix that test
   ([How long a run takes](/docs/ci/speed/)), and write to us with a run id
@@ -373,7 +385,10 @@ Exit 4. Your plan runs one job at a time (No AI, Maker) or two (Pro). One
 more job is not refused: it waits for a slot, up to 10 minutes. You get this
 code only when four of your jobs are already waiting, or when your own
 earlier job was still running after the 10 minutes. Wait for a job to
-finish, or cancel one, and run again. In a GitHub Actions matrix, set
+finish, or stop one with Ctrl-C in its terminal, and run again. An earlier
+job whose terminal was killed does not hold you up: it goes on until it ends
+or until you start another run, which then takes its place
+([`superseded`](#superseded)). In a GitHub Actions matrix, set
 `max-parallel` so the legs do not pile up: see
 [GitHub Actions](/docs/ci/github-action/#several-boards-at-once).
 

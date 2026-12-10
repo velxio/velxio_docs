@@ -268,8 +268,9 @@ expired sign-in says so in a sentence. Each code has an entry in
   [Troubleshooting](/docs/ci/troubleshooting/), and we want the run id. A
   connection that dropped on your side (the network, or a job timeout of
   your CI system) also exits 5. A run that had not started is cancelled and
-  not billed; a run that was running goes on to its own ending on our side,
-  is billed as that ending, and its result is on
+  not billed; a run that was running goes on until it ends on our side, and
+  is billed as that ending, or until you start another run, which takes its
+  place. Its result is on
   [velxio.dev/account/ci](https://velxio.dev/account/ci).
 - **`exit 42`: the text never arrives.** Run without any expectation
   (`velxio-cli run --timeout 5000 --timeout-exit-code 0 .`) to read what the
