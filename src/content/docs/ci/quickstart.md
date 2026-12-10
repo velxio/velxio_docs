@@ -158,7 +158,7 @@ arduino-cli compile -b arduino:avr:uno --output-dir build blink
 
 For an ESP32, a Pico, a XIAO or a micro:bit, the file to give and the build
 command are in [Which file do I give CI](/docs/ci/firmware/). Read it before
-your first ESP32 or Pico run: on those boards a firmware that works on your
+your first ESP32 run: on some of those boards a firmware that works on your
 desk can run here and print nothing, for reasons that page lists.
 
 `diagram.json` is the circuit, in Wokwi's format, so an existing diagram

@@ -199,10 +199,6 @@ printed, like any other run.
 - **A person.** Nobody presses a button or turns a knob. A
   [scenario](/docs/ci/scenarios/) does it with `set-control` and
   `write-serial`.
-- **A USB console on the RP2040.** On Pico-family boards with the RP2040, CI
-  reads the UART, not the USB serial port that an arduino-pico or Pico SDK
-  build prints to by default. See
-  [Which file do I give CI](/docs/ci/firmware/#when-a-correct-firmware-prints-nothing).
 - **Bluetooth, an SD card, sound, a camera picture.** There is no phone to
   pair with, no card in the slot, no speaker or microphone, and no picture
   in front of the camera (the ESP32-CAM carries a `feature_ignored` warning

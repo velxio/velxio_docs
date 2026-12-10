@@ -141,18 +141,15 @@ firmware = "build/sketch.ino.uf2"
 The `.uf2`, the `.bin` and the `.elf` are all accepted, from arduino-pico,
 the Pico SDK or PlatformIO.
 
-:::caution
-**On an RP2040 board, CI reads the UART, not USB.** With arduino-pico,
-`Serial` is the USB port, so a sketch that prints on `Serial` runs and shows
-nothing. Print on `Serial1` in the build you give CI, for example with
-`#define Serial Serial1` at the top of the sketch. With the Pico SDK, enable
-UART stdio (`pico_enable_stdio_uart(<target> 1)`). This applies to
-`raspberry-pi-pico`, `pi-pico-w` and `xiao-rp2040`.
-:::
+**Plain `Serial` is read.** With arduino-pico, `Serial` is the USB console,
+and CI reads it on the RP2040 boards (`raspberry-pi-pico`, `pi-pico-w`,
+`xiao-rp2040`): a sketch that prints on `Serial` shows its output as it is,
+with no change for CI. `Serial1`, the UART, works too, and so does UART
+stdio of the Pico SDK (`pico_enable_stdio_uart(<target> 1)`).
 
-On the RP2350 boards the USB output of an arduino-pico build is shown. Text
-sent with `write-serial` reaches the UART only, so a sketch that reads its
-input from USB `Serial` does not see it.
+On the RP2350 boards the USB output of an arduino-pico build is shown too.
+There, text sent with `write-serial` reaches the UART only, so a sketch that
+reads its input from USB `Serial` does not see it.
 
 A Pico sketch whose `loop()` never waits runs at about a tenth of real time
 in simulation: see [How long a run takes](/docs/ci/speed/).
@@ -208,7 +205,6 @@ of these. None of them is a fault of the firmware on real hardware.
 
 | What | Boards | What to do |
 | ---- | ------ | ---------- |
-| The console is on USB and CI reads the UART | RP2040 boards | Print on `Serial1`, or enable UART stdio (above). |
 | The console is on USB-Serial-JTAG ("USB CDC On Boot" in Arduino, `CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG` in ESP-IDF) | `esp32-c3`, `aitewinrobot-esp32c3-supermini`, `esp-sensairshuttle` | Build with the console on UART0 (USB CDC On Boot disabled). On `xiao-esp32-c3` and `esp32-c3-lcdkit`, and on the S3, C6 and P4 boards, the USB-Serial-JTAG console is shown. |
 | The console is the TinyUSB (USB-OTG) port | ESP32-S3 boards, the stock `arduino-nano-esp32` definition | Select the "Hardware CDC and JTAG" USB mode, or print on UART0. |
 | The image declares more flash than the simulated board has | ESP32-S3 (8 MB simulated), ESP32-C6 and C5 (4 MB) | Build with a flash size of 8 MB or less on the S3 and 4 MB on the C6 and C5. A 16 MB S3 image boots, logs a flash-size warning, and then NVS, Preferences and WiFi fail. |

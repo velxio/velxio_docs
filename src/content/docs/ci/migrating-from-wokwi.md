@@ -166,8 +166,9 @@ CI runs a firmware image. A micro:bit MicroPython `.hex` is one. A `main.py`
 for a Pico or an ESP32 is not, yet: `language = "micropython"` is refused
 rather than run as something else.
 
-On an RP2040 board CI reads the UART, not USB, so an arduino-pico sketch
-that prints on `Serial` shows nothing: see
+On an RP2040 board CI reads the USB console and the UARTs, so an
+arduino-pico sketch that prints on `Serial` shows its output as it is, and
+`Serial1` works too: see
 [Which file do I give CI](/docs/ci/firmware/#raspberry-pi-pico-rp2040-and-rp2350).
 
 ## Billing
