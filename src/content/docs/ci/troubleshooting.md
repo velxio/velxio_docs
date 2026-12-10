@@ -420,6 +420,31 @@ every request fails. Firmware that waits for an answer from the network
 before it does anything else will sit there until the budget runs out: give
 the CI build a path that does not need the network.
 
+### usb_console
+
+The firmware for an RP2040 board has a USB serial port and uses no UART. On
+`raspberry-pi-pico`, `pi-pico-w` and `xiao-rp2040`, CI reads UART0 and UART1,
+not USB, so what the firmware prints with `Serial` will not arrive, and the
+scenario waits for serial text. The warning comes before the run starts, and
+the run goes on. Print on `Serial1` in the build you give CI (for example
+`#define Serial Serial1` at the top of the sketch), or enable UART stdio with
+the Pico SDK: see
+[Raspberry Pi Pico, RP2040 and RP2350](/docs/ci/firmware/#raspberry-pi-pico-rp2040-and-rp2350).
+A firmware exported from the Velxio editor already prints on the UART and does
+not get this warning.
+
+### silent_run
+
+The run reached its budget or its wall limit and the board printed nothing, or
+nothing after the boot banner of the ESP32 ROM. The warning comes right before
+the result and says what CI reads on that board: on some boards the vendor's
+default build prints on a USB port that CI does not show (the RP2040 boards,
+the ESP32-C3 SuperMini, the Arduino Nano ESP32), and the ATtiny85 has no
+serial port at all. The result, its exit code and what is billed are the same
+as without the warning.
+[When a correct firmware prints nothing](/docs/ci/firmware/#when-a-correct-firmware-prints-nothing)
+lists the causes and what to change.
+
 ### timeout_clamped
 
 `--timeout` was above what the run may have, and was cut: to the longest run
