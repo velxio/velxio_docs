@@ -243,10 +243,13 @@ editor has already compiled it. **Export for CI** hands you exactly that
 build.
 
 1. Open the project, press **Run** once and check the serial monitor shows
-   what you expect.
+   what you expect. If you skip this, the dialog compiles the sketch for the
+   simulator when you download, and the test only lets the board run for a
+   second: there is no line yet to wait for.
 2. In the serial monitor's header, press **Export for CI**. The dialog names
-   the board, proposes a line of serial output to wait for (edit it if you
-   want another) and a budget, and downloads a `.zip`.
+   the board, says whether it reuses the last build or compiles, proposes the
+   first line the sketch printed as the text to wait for (edit it if you want
+   another) and a budget of 15 simulated seconds, and downloads a `.zip`.
 3. Unpack it. It holds everything a run needs:
 
    ```
@@ -259,12 +262,15 @@ build.
      README.md
    ```
 
-4. In that folder:
+4. In that folder, sign in once and run the test with the budget you chose
+   (the dialog and the README show the exact line):
 
    ```bash
-   velxio-cli lint .
-   velxio-cli run .
+   velxio-cli login
+   velxio-cli run --timeout 15000
    ```
+
+   `velxio-cli lint .` checks the folder without a token and without a run.
 
 5. For GitHub Actions, push the folder as a repository (or copy it into
    one; the README inside says what to move), and store a token as the

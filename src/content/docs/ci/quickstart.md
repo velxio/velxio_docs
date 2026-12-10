@@ -217,11 +217,14 @@ check a pin.
 If the project was made in the Velxio editor, you do not need a toolchain.
 Run it once in the editor, then press **Export for CI** in the header of the
 serial monitor. It downloads a `.zip` with the `velxio.toml`, the circuit,
-the firmware the editor compiled, a `test.yaml` that waits for a line your
-sketch printed, and a GitHub Actions workflow. Unpack it and:
+the firmware the editor's simulator ran, a `test.yaml` that waits for the
+first line your sketch printed, and a GitHub Actions workflow. Unpack it, and
+in that folder sign in once and run the test with the budget the dialog
+showed (15 simulated seconds unless you changed it):
 
 ```bash
-velxio-cli run .
+velxio-cli login
+velxio-cli run --timeout 15000
 ```
 
 Details and limits: [From the Velxio editor](/docs/ci/firmware/#from-the-velxio-editor).
