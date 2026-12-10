@@ -15,13 +15,14 @@ sidebar:
 
 ## ESP32-C3 (RISC-V、シングルコア)
 
-| ボード                 | ハイライト                              |
-| ---------------------- | --------------------------------------- |
-| **ESP32-C3 DevKit**    | リファレンスC3 — 小型、低価格、WiFi+BLE |
-| **XIAO ESP32-C3**      | Seeedの小型C3                           |
-| **ESP32-C3 SuperMini** | 人気の切手サイズのC3ボード              |
+| ボード                      | ハイライト                                            |
+| --------------------------- | ----------------------------------------------------- |
+| **ESP32-C3 DevKit**         | リファレンスC3 — 小型、低価格、WiFi+BLE               |
+| **XIAO ESP32-C3**           | Seeedの小型C3                                         |
+| **ESP32-C3 SuperMini**      | 人気の切手サイズのC3ボード                            |
+| **ESP32-C3 0.42-inch OLED** | 0.42インチ 72x40 OLEDを搭載したオールインワンC3ボード |
 
-**言語**（両ファミリー共通）: Arduino C++、MicroPython、ESP-IDF。
+**言語**（両ファミリー共通）: Arduino C++、MicroPython、ESP-IDF。ESP32-C3 0.42-inch OLEDはArduino C++とMicroPythonに対応しています。
 
 ## 同じプラットフォーム、異なるシリコン
 

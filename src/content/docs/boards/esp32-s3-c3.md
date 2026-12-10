@@ -17,13 +17,14 @@ sidebar:
 
 ## ESP32-C3 (RISC-V, single-core)
 
-| Board                  | Highlights                                |
-| ---------------------- | ----------------------------------------- |
-| **ESP32-C3 DevKit**    | The reference C3 — small, cheap, WiFi+BLE |
-| **XIAO ESP32-C3**      | Seeed's tiny C3                           |
-| **ESP32-C3 SuperMini** | The popular postage-stamp C3 board        |
+| Board                       | Highlights                                             |
+| --------------------------- | ------------------------------------------------------ |
+| **ESP32-C3 DevKit**         | The reference C3 — small, cheap, WiFi+BLE              |
+| **XIAO ESP32-C3**           | Seeed's tiny C3                                        |
+| **ESP32-C3 SuperMini**      | The popular postage-stamp C3 board                     |
+| **ESP32-C3 0.42-inch OLED** | All-in-one C3 with a 0.42-inch 72x40 OLED on the board |
 
-**Languages** for both families: Arduino C++, MicroPython, ESP-IDF.
+**Languages** for both families: Arduino C++, MicroPython, ESP-IDF. The ESP32-C3 0.42-inch OLED takes Arduino C++ and MicroPython.
 
 ## Same platform, different silicon
 
@@ -47,4 +48,5 @@ Each board's canvas art and full pin map, generated from the simulator:
 [Arduino Nano ESP32](/docs/boards/reference/arduino-nano-esp32/) ·
 [ESP32-C3 DevKit](/docs/boards/reference/esp32-c3/) ·
 [XIAO ESP32-C3](/docs/boards/reference/xiao-esp32-c3/) ·
-[ESP32-C3 SuperMini](/docs/boards/reference/aitewinrobot-esp32c3-supermini/)
+[ESP32-C3 SuperMini](/docs/boards/reference/aitewinrobot-esp32c3-supermini/) ·
+[ESP32-C3 0.42-inch OLED](/docs/boards/reference/abrobot-esp32c3-oled/)

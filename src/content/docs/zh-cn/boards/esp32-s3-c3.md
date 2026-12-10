@@ -15,13 +15,14 @@ sidebar:
 
 ## ESP32-C3（RISC-V，单核）
 
-| 开发板                 | 亮点                               |
-| ---------------------- | ---------------------------------- |
-| **ESP32-C3 DevKit**    | 参考 C3——小巧、便宜，支持 WiFi+BLE |
-| **XIAO ESP32-C3**      | Seeed 的微型 C3                    |
-| **ESP32-C3 SuperMini** | 广受欢迎的邮票大小 C3 开发板       |
+| 开发板                      | 亮点                                         |
+| --------------------------- | -------------------------------------------- |
+| **ESP32-C3 DevKit**         | 参考 C3——小巧、便宜，支持 WiFi+BLE           |
+| **XIAO ESP32-C3**           | Seeed 的微型 C3                              |
+| **ESP32-C3 SuperMini**      | 广受欢迎的邮票大小 C3 开发板                 |
+| **ESP32-C3 0.42-inch OLED** | 板载 0.42 英寸 72x40 OLED 的一体式 C3 开发板 |
 
-**支持的语言**（两个系列）：Arduino C++、MicroPython、ESP-IDF。
+**支持的语言**（两个系列）：Arduino C++、MicroPython、ESP-IDF。ESP32-C3 0.42-inch OLED 支持 Arduino C++ 和 MicroPython。
 
 ## 同一平台，不同芯片
 

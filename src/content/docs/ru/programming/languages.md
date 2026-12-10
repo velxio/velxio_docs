@@ -22,13 +22,13 @@ sidebar:
 - **Raspberry Pi Pico / Pico W** (RP2040)
 - **ESP32 classic** — DevKit V1, DevKit-C v4, ESP32-CAM, Lolin32 Lite
 - **ESP32-S3** — DevKit, XIAO ESP32-S3, Arduino Nano ESP32
-- **ESP32-C3** — DevKit, XIAO ESP32-C3, C3 SuperMini
+- **ESP32-C3** — DevKit, XIAO ESP32-C3, C3 SuperMini, C3 0.42-inch OLED
 
 ## ESP-IDF
 
 Чистые проекты ESP-IDF (точка входа `app_main()`, API IDF, без ядра Arduino), компилируемые с помощью того же инструментария ESP-IDF. Для случаев, когда вы пишете код, который будете прошивать в производстве.
 
-Доступен на тех же платах семейства ESP32, что и MicroPython выше.
+Доступен на тех же платах семейства ESP32, что и MicroPython выше, кроме C3 0.42-inch OLED.
 
 ## Python на Linux (Raspberry Pi)
 

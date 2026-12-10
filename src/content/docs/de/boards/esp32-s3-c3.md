@@ -15,13 +15,14 @@ sidebar:
 
 ## ESP32-C3 (RISC-V, Single-Core)
 
-| Board                  | Highlights                                 |
-| ---------------------- | ------------------------------------------ |
-| **ESP32-C3 DevKit**    | Das Referenz-C3 – klein, günstig, WiFi+BLE |
-| **XIAO ESP32-C3**      | Seeeds winziges C3                         |
-| **ESP32-C3 SuperMini** | Das beliebte Briefmarken-C3-Board          |
+| Board                       | Highlights                                                         |
+| --------------------------- | ------------------------------------------------------------------ |
+| **ESP32-C3 DevKit**         | Das Referenz-C3 – klein, günstig, WiFi+BLE                         |
+| **XIAO ESP32-C3**           | Seeeds winziges C3                                                 |
+| **ESP32-C3 SuperMini**      | Das beliebte Briefmarken-C3-Board                                  |
+| **ESP32-C3 0.42-inch OLED** | Das All-in-one-C3-Board mit 0,42-Zoll-OLED (72x40) auf der Platine |
 
-**Sprachen** für beide Familien: Arduino C++, MicroPython, ESP-IDF.
+**Sprachen** für beide Familien: Arduino C++, MicroPython, ESP-IDF. Das ESP32-C3 0.42-inch OLED unterstützt Arduino C++ und MicroPython.
 
 ## Gleiche Plattform, anderes Silizium
 

@@ -64,6 +64,9 @@ const BOARDS = {
   "esp32-c3":           { tag: "velxio-esp32", attrs: { "board-kind": "esp32-c3" }, title: "ESP32-C3 DevKit", family: "esp32-s3-c3", langs: ESP_LANGS },
   "xiao-esp32-c3":      { tag: "velxio-esp32", attrs: { "board-kind": "xiao-esp32-c3" }, title: "XIAO ESP32-C3", family: "esp32-s3-c3", langs: ESP_LANGS },
   "aitewinrobot-esp32c3-supermini": { tag: "velxio-esp32", attrs: { "board-kind": "aitewinrobot-esp32c3-supermini" }, title: "ESP32-C3 SuperMini", family: "esp32-s3-c3", langs: ESP_LANGS },
+  // The all-in-one C3 with the 0.42" OLED (Abrobot design): its own element,
+  // free like the SuperMini. No `"` in a title: the description quotes it.
+  "abrobot-esp32c3-oled": { tag: "velxio-abrobot-esp32c3-oled", title: "ESP32-C3 0.42-inch OLED", family: "esp32-s3-c3", langs: [AR, MPY] },
 
   "raspberry-pi-pico": { tag: "velxio-pi-pico-w", title: "Raspberry Pi Pico", family: "pico", langs: [AR, MPY] },
   "pi-pico-w":         { tag: "velxio-pi-pico-w", title: "Raspberry Pi Pico W", family: "pico", langs: [AR, MPY] },

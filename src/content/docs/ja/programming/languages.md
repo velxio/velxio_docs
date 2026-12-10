@@ -22,13 +22,13 @@ Linux Raspberry Pi ファミリーを除くすべてのボードで利用でき�
 - **Raspberry Pi Pico / Pico W** (RP2040)
 - **ESP32 classic** — DevKit V1、DevKit-C v4、ESP32-CAM、Lolin32 Lite
 - **ESP32-S3** — DevKit、XIAO ESP32-S3、Arduino Nano ESP32
-- **ESP32-C3** — DevKit、XIAO ESP32-C3、C3 SuperMini
+- **ESP32-C3** — DevKit、XIAO ESP32-C3、C3 SuperMini、C3 0.42-inch OLED
 
 ## ESP-IDF
 
 純粋なESP-IDFプロジェクト（`app_main()` エントリポイント、IDF API、Arduinoコアなし）で、同じESP-IDFツールチェーンでコンパイルされます。本番環境に書き込むようなコードを書く場合に使用します。
 
-上記のMicroPythonと同じESP32ファミリーボードで利用できます。
+上記のMicroPythonと同じESP32ファミリーボードで利用できます（C3 0.42-inch OLEDを除く）。
 
 ## Linux上のPython (Raspberry Pi)
 

@@ -30,7 +30,7 @@ Disponibile su:
 - **Raspberry Pi Pico / Pico W** (RP2040)
 - **ESP32 classico** — DevKit V1, DevKit-C v4, ESP32-CAM, Lolin32 Lite
 - **ESP32-S3** — DevKit, XIAO ESP32-S3, Arduino Nano ESP32
-- **ESP32-C3** — DevKit, XIAO ESP32-C3, C3 SuperMini
+- **ESP32-C3** — DevKit, XIAO ESP32-C3, C3 SuperMini, C3 0.42-inch OLED
 
 ## ESP-IDF
 
@@ -38,7 +38,7 @@ Progetti ESP-IDF puri (un punto di ingresso `app_main()`, API IDF, nessun
 core Arduino), compilati con la stessa toolchain ESP-IDF. Per quando scrivi
 ciò che flasheresti in produzione.
 
-Disponibile sulle stesse schede della famiglia ESP32 di MicroPython sopra.
+Disponibile sulle stesse schede della famiglia ESP32 di MicroPython sopra, tranne la C3 0.42-inch OLED.
 
 ## Python su Linux (Raspberry Pi)
 

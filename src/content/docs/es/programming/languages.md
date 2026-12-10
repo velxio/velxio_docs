@@ -31,7 +31,7 @@ Disponible en:
 - **Raspberry Pi Pico / Pico W** (RP2040)
 - **ESP32 clásico** — DevKit V1, DevKit-C v4, ESP32-CAM, Lolin32 Lite
 - **ESP32-S3** — DevKit, XIAO ESP32-S3, Arduino Nano ESP32
-- **ESP32-C3** — DevKit, XIAO ESP32-C3, C3 SuperMini
+- **ESP32-C3** — DevKit, XIAO ESP32-C3, C3 SuperMini, C3 0.42-inch OLED
 
 ## ESP-IDF
 
@@ -40,7 +40,7 @@ núcleo Arduino), compilados con el mismo toolchain de ESP-IDF. Para cuando
 escribes lo que flashearías en producción.
 
 Disponible en las mismas placas de la familia ESP32 que MicroPython
-mencionado anteriormente.
+mencionado anteriormente, salvo la C3 0.42-inch OLED.
 
 ## Python en Linux (Raspberry Pi)
 

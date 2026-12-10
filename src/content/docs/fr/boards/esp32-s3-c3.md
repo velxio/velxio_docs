@@ -15,13 +15,14 @@ sidebar:
 
 ## ESP32-C3 (RISC-V, monocœur)
 
-| Carte                  | Points forts                                     |
-| ---------------------- | ------------------------------------------------ |
-| **ESP32-C3 DevKit**    | Le C3 de référence — petit, bon marché, WiFi+BLE |
-| **XIAO ESP32-C3**      | Le petit C3 de Seeed                             |
-| **ESP32-C3 SuperMini** | La carte C3 populaire au format timbre-poste     |
+| Carte                       | Points forts                                                           |
+| --------------------------- | ---------------------------------------------------------------------- |
+| **ESP32-C3 DevKit**         | Le C3 de référence — petit, bon marché, WiFi+BLE                       |
+| **XIAO ESP32-C3**           | Le petit C3 de Seeed                                                   |
+| **ESP32-C3 SuperMini**      | La carte C3 populaire au format timbre-poste                           |
+| **ESP32-C3 0.42-inch OLED** | La C3 tout-en-un avec un écran OLED de 0,42 pouce (72x40) sur la carte |
 
-**Langages** pour les deux familles : Arduino C++, MicroPython, ESP-IDF.
+**Langages** pour les deux familles : Arduino C++, MicroPython, ESP-IDF. La ESP32-C3 0.42-inch OLED prend en charge Arduino C++ et MicroPython.
 
 ## Même plateforme, différents siliciums
 
