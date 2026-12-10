@@ -110,9 +110,9 @@ What is refused, and why:
 - **An application `.bin` alone,** copied out of its build folder: it has no
   bootloader and no partition table. The CLI says so and names
   `esptool.py merge_bin`.
-- **An ESP32 `.elf`.** The CLI converts an ELF for AVR and RP2040 boards
-  only. If you come from Wokwi and pass `elf:` to the action, pass the `.bin`
-  through `firmware:` instead.
+- **An ESP32 `.elf`.** The CLI converts an ELF for the AVR, RP2040, RP2350
+  and XIAO ARM boards only. If you come from Wokwi and pass `elf:` to the
+  action, pass the `.bin` through `firmware:` instead.
 - **An image for another chip:** an ESP32-C3 build on an `esp32-s3` board is
   `firmware_format_mismatch`.
 - **A partition table that is not at 0x8000.** The default of every
@@ -170,8 +170,9 @@ board = "xiao-nrf52840-sense"
 firmware = "build/sketch.ino.hex"
 ```
 
-These boards take the Intel HEX. A raw `.bin` is refused, and a `.uf2` is
-accepted for the nRF52840 only.
+These boards take the Intel HEX. The `.elf` works too: the CLI converts it
+to Intel HEX. A raw `.bin` is refused, and a `.uf2` is accepted for the
+nRF52840 only.
 
 ## BBC micro:bit V2
 

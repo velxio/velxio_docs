@@ -5,8 +5,10 @@ sidebar:
   order: 6.6
 ---
 
-The last line of a run, and every refusal, carries a **reason code**. Each
-one has an entry here under the same name, so
+A run that fails, errs or hits its limit carries a **reason code** on its
+last line, and so does every refusal (a `PASS` and a `TIMEOUT` carry none,
+and an expired sign-in is said in a sentence). Each code has an entry here
+under the same name, so
 `https://velxio.dev/docs/ci/troubleshooting/#wall_limit` is the entry for
 `wall_limit`.
 
@@ -430,6 +432,14 @@ the run got.
 Something in the project is accepted but not simulated in CI: a
 `compare-with` on a screenshot step, the camera of an ESP32-CAM. The run
 goes on without it.
+
+### feature_unsupported (a warning)
+
+With `--allow-unsupported`, a run that would have been refused with
+[`feature_unsupported`](#feature_unsupported) goes ahead and carries this
+warning instead. Today that is a micro:bit `.hex` that is not a MicroPython
+program (MakeCode, CODAL): it may stay silent or run only in part, and the
+run ends and is billed like any other.
 
 ### cli_outdated
 

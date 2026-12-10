@@ -30,8 +30,9 @@ and `/` would be the root of the runner's filesystem, where there is no
 project: write `path: .` for the repository root (it is the default, so you
 can also drop the line), or `path: firmware/blink` for a subfolder.
 
-**`elf:` is not taken for an ESP32.** The CLI converts an ELF for AVR and
-RP2040 boards only. For an ESP32 project, replace `elf:` with `firmware:`
+**`elf:` is not taken for an ESP32.** The CLI converts an ELF for the AVR,
+RP2040, RP2350 and XIAO ARM boards only. For an ESP32 project, replace
+`elf:` with `firmware:`
 and point it at the `.bin` in your build folder; the bootloader and the
 partition table beside it are merged in for you. See
 [Which file do I give CI](/docs/ci/firmware/#esp32).
@@ -60,7 +61,7 @@ Read as it is - you do not have to rename it to `velxio.toml`:
 [wokwi]
 version = 1
 firmware = "build/firmware.bin"   # used
-elf = "build/firmware.elf"        # used when firmware is absent (AVR, RP2040)
+elf = "build/firmware.elf"        # used when firmware is absent (AVR, RP2040, RP2350, XIAO ARM)
 gdbServerPort = 3333              # warning: not supported
 rfc2217ServerPort = 4000          # warning: not supported
 vcdFile = "trace.vcd"             # warning: not supported
@@ -156,8 +157,8 @@ loads:
   `build/flasher_args.json` instead.
 - A lone ESP32 `app.bin` with no siblings is refused, with the
   `esptool.py merge_bin` hint. An ESP32 `.elf` is refused too.
-- Pico `.uf2` and `.elf` are flattened to a flash image; an AVR `.elf`
-  becomes Intel HEX.
+- RP2040 and RP2350 `.uf2` and `.elf` are flattened to a flash image; an
+  AVR or XIAO ARM `.elf` becomes Intel HEX.
 - The bootloader's chip id must match the board: an ESP32-C3 image on an
   `esp32-s3` board is `firmware_format_mismatch`, exit 2.
 

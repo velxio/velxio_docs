@@ -246,8 +246,10 @@ workflow is in [GitHub Actions](/docs/ci/github-action/).
 
 ## When it does not work
 
-The last line of a run, and every refusal, names a reason code. Each one
-has an entry in [Troubleshooting](/docs/ci/troubleshooting/).
+A run that fails, errs or hits its limit names a reason code on its last
+line, and so does every refusal; a `PASS` and a `TIMEOUT` name none, and an
+expired sign-in says so in a sentence. Each code has an entry in
+[Troubleshooting](/docs/ci/troubleshooting/).
 
 - **`exit 2` before anything ran.** A configuration problem: the board is not
   one Velxio CI runs, the firmware does not match the board, or the scenario
@@ -259,12 +261,14 @@ has an entry in [Troubleshooting](/docs/ci/troubleshooting/).
 - **`exit 4`.** No minutes left this month; the message carries the reset
   date. A second job on a plan that runs one at a time is not an error: it
   waits for the first to finish, up to 10 minutes.
-- **`exit 5`.** Something went wrong on our side, or the connection dropped:
-  the run gave no verdict about your firmware, and it was not billed. Run it
-  again once. If the message says the service is restarting for an update,
-  wait about three minutes first. If it happens twice, the reason code has
-  an entry in [Troubleshooting](/docs/ci/troubleshooting/), and we want the
-  run id.
+- **`exit 5`.** Something went wrong on our side: the run gave no verdict
+  about your firmware, and it was not billed. Run it again once. If the
+  message says the service is restarting for an update, wait about three
+  minutes first. If it happens twice, the reason code has an entry in
+  [Troubleshooting](/docs/ci/troubleshooting/), and we want the run id. A
+  connection that dropped on your side (the network, or a job timeout of
+  your CI system) also exits 5, but that run is `cancelled /
+  client_disconnected` and bills the seconds it simulated before the drop.
 - **`exit 42`: the text never arrives.** Run without any expectation
   (`velxio-cli run --timeout 5000 --timeout-exit-code 0 .`) to read what the
   firmware actually prints. If it prints nothing at all, see
