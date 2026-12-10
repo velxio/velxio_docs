@@ -474,6 +474,24 @@ as without the warning.
 [When a correct firmware prints nothing](/docs/ci/firmware/#when-a-correct-firmware-prints-nothing)
 lists the causes and what to change.
 
+### early_lost
+
+The run ended waiting for serial text on a board whose USB console loses its
+first lines: the Raspberry Pi Pico and the other RP2040 and RP2350 boards,
+the XIAO boards with a USB console. CI opens the USB port a few milliseconds
+after the firmware starts its USB, as a terminal on your computer would, and
+what the firmware prints before that is dropped by the board itself, as on a
+real board with no terminal attached. A sketch that prints `READY` at the
+very start of `setup()` never shows it. Wait for the port before the first
+line:
+
+```cpp
+while (!Serial && millis() < 3000) {}
+```
+
+or print the line on `Serial1`, which CI reads too. The result, its exit
+code and what is billed are the same as without the warning.
+
 ### timeout_clamped
 
 `--timeout` was above what the run may have, and was cut: to the longest run
