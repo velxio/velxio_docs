@@ -1,186 +1,293 @@
 ---
 title: Piani gratuiti e a pagamento
-description: Esattamente cosa includono i piani Free, Maker e Pro — crediti AI, accesso alle schede, limiti di esecuzione, condivisione, librerie e fatturazione.
+description: "Cosa includono Free, No AI, Maker e Pro, con prezzi, crediti AI, limiti di compilazione e di esecuzione, le schede a pagamento, condivisione, librerie, integrazioni, minuti CI e fatturazione."
 sidebar:
   order: 8
 ---
 
-Velxio è gratuito da usare, e il piano gratuito non è una demo. L'editor
-di circuiti, l'editor di codice, il catalogo di componenti, la galleria
-di esempi e i progetti pubblici illimitati non costano nulla, e nessuna
-scheda ti è nascosta.
+Velxio è gratuito e il piano gratuito non è una demo. L'editor di circuiti,
+l'editor di codice, ogni componente del catalogo tranne uno, la galleria di
+esempi, il WiFi con accesso a internet sulle schede ESP32 e Pico W e i
+progetti pubblici illimitati non costano nulla, e ogni scheda può essere
+posizionata, collegata e salvata su tutti i piani.
 
-I piani a pagamento esistono per le due cose che costano davvero da
-gestire — **l'assistente AI**, dove ogni prompt è una chiamata al modello,
-e **l'emulazione lato server**, dove le schede STM32 e Raspberry Pi
-vengono eseguite come veri processi QEMU sulle macchine di Velxio — oltre
-alle funzionalità pensate per chi usa Velxio per lavoro: progetti privati,
-esportazioni, integrazioni e l'app desktop offline.
+I piani a pagamento esistono per ciò che costa denaro far funzionare e per
+ciò che chiedono le persone che usano Velxio per lavoro: le schede STM32,
+Raspberry Pi e UNIHIKER M10 senza limite di prova, l'agente AI su Maker e
+Pro (ogni prompt è una chiamata a un modello), progetti non elencati e
+privati, esportazioni, integrazioni e minuti CI.
 
-I livelli sono additivi: **Pro include tutto di Maker, che include tutto
-di Free.**
+Ci sono quattro piani. **No AI** è la postazione di lavoro Maker senza
+nessuna funzione AI, per chi non vuole AI nei propri strumenti, e costa meno
+di Maker. A parte questo i livelli sono cumulativi: **Pro include tutto ciò
+che è in Maker, che include tutto ciò che è in Free.**
 
-## I tre piani
+## I quattro piani
 
-| | Free | Maker | Pro |
-| --- | --- | --- | --- |
-| Prezzo | $0 | $7 / mese | $19 / mese |
-| Pagamento annuale | — | $69 / anno | $189 / anno |
-| Crediti AI al giorno | 20 | 1.500 | 5.000 |
-| Tetto mensile crediti AI | 600 | 15.000 | 60.000 |
-| Modalità Agent e Tutor | No | Sì | Sì |
-| Emulazione STM32 e Raspberry Pi | No | Sì | Sì |
-| Visibilità del progetto | Pubblico | Pubblico, non elencato | Pubblico, non elencato, privato |
-| Spazio di archiviazione librerie | 100 MB | 500 MB | 2 GB |
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Prezzo, pagamento mensile | $0 | $4 / mese | $7 / mese | $19 / mese |
+| Prezzo, pagamento annuale | $0 | $36 / anno | $69 / anno | $189 / anno |
+| Chat AI | Base | Nessuna | Base, Agente, Tutor | Base, Agente, Tutor |
+| Crediti AI al giorno | 20 | Nessuno | 1.500 | 5.000 |
+| Tetto mensile di crediti AI | 600 | Nessuno | 15.000 | 60.000 |
+| STM32, Raspberry Pi e UNIHIKER M10 | 3 sessioni di prova per famiglia | Sì | Sì | Sì |
+| Tempo di esecuzione ESP32 | 1 ora per esecuzione su dieci schede | Nessun limite | Nessun limite | Nessun limite |
+| Compilazioni | 150 al giorno | Illimitate | Illimitate | Illimitate |
+| Visibilità dei progetti | Pubblici | Pubblici, non elencati | Pubblici, non elencati | Pubblici, non elencati, privati |
+| Spazio per librerie caricate | Nessun caricamento | 500 MB | 500 MB | 2 GB |
+| Minuti CI al mese | Nessuno | 200 | 200 | 2.000 |
 
-Pagare annualmente costa circa due mesi in meno rispetto al pagamento
-mensile dello stesso piano. Entrambe le cadenze sono disponibili al
-checkout con carta (Stripe) o PayPal.
+Pagare annualmente costa meno di dodici pagamenti mensili: $36 invece di $48
+su No AI, $69 invece di $84 su Maker e $189 invece di $228 su Pro. Il
+pagamento accetta carta (Stripe) o PayPal, mensile o annuale.
 
 ## L'assistente AI
 
-L'assistente ha tre modalità, e non sono tutte limitate allo stesso modo.
+L'assistente ha tre modalità, e non sono tutte soggette agli stessi limiti.
 
 | Modalità | Cosa fa | Piani |
 | --- | --- | --- |
-| **Basic** | Risponde alle domande usando il tuo progetto come contesto — "perché il mio LED non si accende?", "cosa significa questo errore del compilatore?" Legge la tela e il codice ma non li modifica. | Ogni piano, incluso Free |
-| **Agent** | Agisce sul progetto: aggiunge e collega componenti, scrive e corregge codice, esegue la simulazione per verificare il proprio lavoro. | Maker e Pro |
-| **Tutor** | Insegna passo dopo passo sul tuo circuito — propone esercizi, controlla cosa hai costruito, spiega la teoria. | Maker e Pro |
+| **Base** | Risponde alle domande usando il tuo progetto come contesto: "perché il mio LED non si accende?", "cosa significa questo errore di compilazione?". Legge la tela e il codice ma non li modifica. | Free, Maker e Pro |
+| **Agente** | Agisce sul progetto: aggiunge e collega componenti, scrive e corregge codice, esegue la simulazione per verificare il proprio lavoro. | Maker e Pro |
+| **Tutor** | Insegna passo dopo passo sul tuo circuito: propone esercizi, verifica ciò che hai costruito, spiega la teoria. | Maker e Pro |
 
-La modalità Basic nel piano gratuito ha il suo **pool di 50 messaggi al
-giorno** che non tocca i tuoi crediti AI. Quindi un account gratuito non è
-limitato a 20 interazioni AI al giorno — riceve 50 messaggi di chat Basic
-più 20 crediti.
+Il piano No AI non ha alcuna chat, nemmeno la modalità Base, e nessun
+suggerimento di codice nell'editor.
+
+La modalità Base ha il **proprio pool di 50 messaggi al giorno** che non
+intacca i tuoi crediti AI. Il pool conta le chiamate al modello, quindi una
+risposta per cui l'assistente prima apre un file o legge il monitor seriale
+conta una volta per ogni chiamata. Su Free, i 20 crediti al giorno pagano
+ciò che la modalità Base fa oltre a questo: guardare un'immagine che alleghi
+alla chat, o un display sulla tela.
 
 ### Come vengono conteggiati i crediti AI
 
-I crediti (mostrati come contatore in fondo al pannello chat) misurano il
-lavoro svolto dalle modalità Agent e Tutor:
+I crediti misurano il lavoro che l'assistente svolge fuori dal pool della
+modalità Base; in modalità Agente e Tutor il contatore in fondo al pannello
+della chat li mostra:
 
-- Una richiesta normale costa **1 credito**.
-- Una richiesta grande — una che supera circa 30.000 token di contesto,
-  come una lunga conversazione su un grande sketch — costa
-  proporzionalmente di più, quindi un singolo prompt pesante può spendere
-  diversi crediti.
-- Il contatore giornaliero **si azzera a mezzanotte UTC**. I crediti non
+- Una richiesta richiede diversi **passi**, una chiamata al modello ciascuno.
+  Un passo costa **1 credito**; un passo che porta più di 30.000 token costa
+  un credito ogni 30.000, arrotondato per eccesso, quindi una conversazione
+  lunga su uno sketch grande spende di più per passo.
+- L'indennità giornaliera **si azzera alle 00:00 UTC**. I crediti non
   utilizzati non si accumulano.
-- Il tetto mensile è un secondo limite, indipendente, oltre a quello
-  giornaliero.
-- I completamenti di codice inline nell'editor sono conteggiati
-  separatamente e non spendono mai crediti Agent.
+- Il tetto mensile è un secondo limite oltre a quello giornaliero, contato
+  sul mese di calendario in UTC.
+- Un'attività Agente o Tutor già in corso quando raggiungi il numero
+  giornaliero può terminare, fino a 300 crediti oltre. Un nuovo messaggio
+  attende l'azzeramento, e il tetto mensile non si estende mai.
+- I suggerimenti di codice inline nell'editor (Maker e Pro) hanno il proprio
+  pool di 500 al giorno e non spendono mai crediti.
 
-Vedi la [sezione assistente AI](/docs/it/ai/overview/) per cosa può
-effettivamente fare ogni modalità.
+Vedi la [sezione sull'assistente AI](/docs/it/ai/overview/) per ciò che ogni
+modalità può effettivamente fare.
 
 ## Schede e simulazione
 
-**Ogni scheda nel catalogo è visibile e modificabile su ogni piano**, e la
-maggior parte di esse *viene eseguita* anche su ogni piano. Due famiglie
-fanno eccezione, perché sono quelle più costose da ospitare:
+**Ogni scheda del catalogo può essere posizionata, collegata e salvata su
+tutti i piani**, e ogni scheda a microcontrollore, STM32 inclusa, gira nel
+tuo browser per impostazione predefinita: l'emulatore è un programma nella
+scheda. Le schede Raspberry Pi e la UNIHIKER M10 hanno anche un motore Linux
+che gira sui server di Velxio.
 
-| Famiglia di schede | Dove viene eseguita | Free | A pagamento |
+| Schede | Dove girano | Free | Piani a pagamento |
 | --- | --- | --- | --- |
-| Arduino / AVR, RP2040 / RP2350 (Pico, Badger 2350) | Il tuo browser | Sì, senza limite di tempo | Sì |
-| Famiglia ESP32 (classic, S3, C3, C6), M5Stack, XIAO | I server di Velxio | Sì, 1 ora per esecuzione | Sì, nessun limite per esecuzione |
-| **STM32** (Blue Pill, Black Pill, F4 Discovery…) | I server di Velxio | No | Sì |
-| **Raspberry Pi Linux** (Zero, 1, 2, 3, 4, 5, UNIHIKER) | I server di Velxio | No | Sì |
+| ESP32 DevKit V1, ESP32 DevKit C V4, ESP32-CAM, Wemos Lolin32 Lite, ESP32-S3 DevKit, Arduino Nano ESP32, ESP32-C3 DevKit, ESP32-C3 SuperMini, XIAO ESP32-S3, XIAO ESP32-C3 | Il tuo browser | Sì, 1 ora per esecuzione | Sì, nessun limite per esecuzione |
+| Ogni altra scheda a microcontrollore, come le schede Arduino (AVR), Raspberry Pi Pico e Pico W, le schede RP2350, micro:bit, M5Stack e le altre schede ESP32 e XIAO (ESP32-C6, C5 e P4 incluse) | Il tuo browser | Sì, nessun limite di tempo | Sì |
+| **STM32** (Blue Pill, Black Pill, F4 Discovery, Olimex H405, Netduino) | Il tuo browser | 3 sessioni di prova | Sì |
+| **Raspberry Pi** (Zero, 1, 2, 3, 4, 5) | Il tuo browser (motore istantaneo) o i server di Velxio (motore Linux) | 3 sessioni di prova | Sì |
+| **UNIHIKER M10** | Gli stessi due motori del Pi | 3 sessioni di prova | Sì |
 
-Le schede che richiedono un piano a pagamento sono esattamente la famiglia
-STM32 e la famiglia Raspberry Pi Linux — portano un **badge PRO** nel
-selettore componenti. Schede di marca come la M5Stack Cardputer, la
-Pimoroni Badger 2350 o la famiglia XIAO **non** sono soggette a paywall,
-anche se fanno parte del catalogo ospitato.
+Quando l'ora scade su una di quelle dieci schede ESP32 la simulazione si
+ferma, e **Run** (Avvia) fa partire una nuova ora.
 
-Due limiti si applicano a tutti, inclusi i piani a pagamento:
+Le **schede a pagamento**, quelle che un account gratuito può eseguire solo
+in sessioni di prova, sono la famiglia STM32, la famiglia Raspberry Pi e la
+UNIHIKER M10, e portano un **badge PRO** nel selettore dei componenti.
+Chiunque può comunque **posizionarle**, collegare un circuito attorno a esse
+e salvare il progetto; solo **Run** è limitato. Le schede partner come la
+M5Stack Cardputer, la Pimoroni Badger 2350, la famiglia XIAO e la UNIHIKER
+K10 non sono schede a pagamento: girano anche su Free, con la XIAO ESP32-S3
+e ESP32-C3 soggette all'ora per esecuzione di cui sopra.
 
-- Una simulazione lasciata **inattiva per 2 ore** si ferma
-  automaticamente.
-- Una sessione Raspberry Pi ha un **tetto massimo di 2 ore** per sessione.
+### La prova delle schede a pagamento
 
-Anche alcune funzionalità individuali richiedono un piano a pagamento:
-emulazione WiFi Pico W, caricamento di file su una microSD simulata, il
-gateway IoT privato e un piccolo set di componenti premium (mostrano il
-badge PRO nel selettore).
+Un account gratuito ha **tre sessioni da 15 minuti** per ciascuna famiglia a
+pagamento: STM32, Raspberry Pi e UNIHIKER sono tre budget separati. Una
+sessione si apre quando premi **Run** su una scheda di quella famiglia mentre
+nessuna sessione di essa è aperta, e per i suoi 15 minuti puoi fermare e
+riavviare tutte le volte che vuoi. Il conteggio vale per tutta la vita
+dell'account e non si azzera, e una sessione viene consumata qualunque
+motore esegua la scheda: una STM32 nel tuo browser, o uno script Raspberry Pi
+eseguito dal motore istantaneo, ne consuma una proprio come fa un avvio
+Linux. Quando la terza sessione finisce puoi ancora modificare il circuito e
+il codice, ma **Run** chiede un piano. Senza un account, **Run** ti chiede
+prima di accedere.
+
+Non c'è una prova delle modalità Agente e Tutor che puoi avviare da solo. Un
+codice promozionale, quando ne hai uno, si riscatta sotto **Have a code?**
+nella [pagina dei prezzi](https://velxio.dev/pricing).
+
+Cosa l'emulazione Raspberry Pi può e non può fare oggi (due motori, un guest
+Alpine invece di Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, la UART
+dell'header e gli scatti della fotocamera, e nessun ingresso analogico su un
+GPIO, che nemmeno un Pi reale ha) è spiegato nella
+[pagina Raspberry Pi](/docs/it/boards/raspberry-pi/); leggila prima di spendere
+una sessione di prova su un progetto con sensori.
+
+### Limiti su tutti i piani
+
+Due limiti valgono per tutti, piani a pagamento inclusi:
+
+- Una delle dieci schede ESP32 di cui sopra, una STM32, un Raspberry Pi o una
+  UNIHIKER M10 si ferma dopo **2 ore senza attività di mouse o tastiera**
+  nella scheda. Premi **Run** per farla ripartire.
+- Una sessione Raspberry Pi o UNIHIKER nel **motore Linux** termina dopo
+  **2 ore** al massimo, qualunque sia il piano. **Run** ne avvia una nuova.
+
+### Funzioni a pagamento nel simulatore
+
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| WiFi con accesso a internet per gli sketch ESP32 e Pico W, sulle reti integrate | Sì | Sì | Sì | Sì |
+| [Le tue reti WiFi](/docs/it/wifi-iot/esp32-wifi/#your-own-networks) (il componente WiFi Access Point) | No | Sì | Sì | Sì |
+| Internet da uno script Raspberry Pi o UNIHIKER M10 (`requests` nel motore istantaneo, verso siti in una lista consentita) | No | Sì | Sì | Sì |
+| Caricare i tuoi file su una scheda microSD simulata | No | Sì | Sì | Sì |
+| [Chip personalizzati](/docs/it/custom-chips/overview/) e sensori programmabili, con slider in tempo reale | Sì | Sì | Sì | Sì |
+| Far scrivere all'AI un chip personalizzato per te | No | No | Sì | Sì |
+| [My Chips](/docs/it/custom-chips/my-chips/): salva i tuoi chip una volta e riutilizzali in ogni progetto | No | No | No | Sì |
+
+Il WiFi Access Point è l'unico componente del catalogo che oggi richiede un
+piano a pagamento; ogni altro componente si posiziona e si simula su Free.
+Su Free, i file di dati del progetto vengono comunque copiati
+automaticamente sulla scheda microSD; solo il caricamento dei tuoi file
+richiede un piano.
 
 ## Progetti e condivisione
 
-| | Free | Maker | Pro |
-| --- | --- | --- | --- |
-| Progetti pubblici (elencati nella galleria) | Illimitati | Illimitati | Illimitati |
-| Progetti non elencati (solo link, nascosti dalla galleria) | No | Sì | Sì |
-| Progetti privati (solo tu) | No | No | Sì |
-| Incorpora senza il badge "Powered by Velxio" | No | No | Sì |
-| Cronologia e replay della simulazione | No | No | Sì |
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Progetti pubblici (elencati nella galleria) | Illimitati | Illimitati | Illimitati | Illimitati |
+| Progetti non elencati (solo link, nascosti dalla galleria) | No | Sì | Sì | Sì |
+| Progetti privati (solo tu) | No | No | No | Sì |
+| Incorporamento senza il badge "Powered by Velxio" | No | Sì | Sì | Sì |
+| Cronologia e replay della simulazione | No | No | No | Sì |
 
-Se un piano a pagamento scade, **nulla viene eliminato**. I progetti che
-sono già privati o non elencati mantengono quella visibilità — semplicemente
-non puoi crearne di nuovi o cambiare la visibilità di un progetto finché
-non ti abboni di nuovo.
+Se un piano a pagamento scade, **non viene cancellato nulla**. I progetti
+già privati o non elencati mantengono quella visibilità; semplicemente non
+puoi impostare un progetto come non elencato o privato finché non ti
+abboni di nuovo.
 
 ## Librerie e compilazione
 
-La compilazione con `arduino-cli` e l'installazione di librerie tramite il
-Library Manager funzionano su ogni piano. Ciò che cambia è lo spazio di
-archiviazione e come le librerie vengono inserite:
+Compilare e installare librerie tramite il Library Manager funziona su tutti
+i piani. Ciò che cambia è quante build al giorno, se puoi caricare librerie
+tue e quanto spazio hanno:
 
-| | Free | Maker | Pro |
-| --- | --- | --- | --- |
-| Library Manager + compilazione | Sì | Sì | Sì |
-| Spazio per librerie installate e caricate | 100 MB | 500 MB | 2 GB |
-| Carica la tua libreria come `.zip` | No | Sì | Sì |
-| Coda di compilazione prioritaria nelle ore di punta | No | Sì | Sì |
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Library Manager + compilazione | Sì | Sì | Sì | Sì |
+| Compilazioni al giorno | 150 | Illimitate | Illimitate | Illimitate |
+| Caricare una tua libreria come `.zip` | No | Sì | Sì | Sì |
+| Spazio per librerie caricate | Nessun caricamento | 500 MB | 500 MB | 2 GB |
+| Coda di compilazione prioritaria nei momenti di carico | No | Sì | Sì | Sì |
 
-Vedi [Librerie](/docs/it/programming/libraries/) per come viene conteggiata
-la quota.
+- **Senza un account**, un browser ha 3 compilazioni. La quarta ti chiede di
+  accedere, e ciò che stavi costruendo torna non appena lo hai fatto.
+- **Su Free**, le 150 compilazioni al giorno si contano dalle 00:00 UTC. Un
+  avviso compare da 100, e a 150 la compilazione successiva viene rifiutata
+  fino all'azzeramento. Una build servita dalla cache non conta.
+- **La coda prioritaria** mette prima le build Pro, poi quelle No AI e Maker,
+  poi quelle gratuite. Cambia l'ordine della coda, mai se una build viene
+  eseguita.
+- **Lo spazio per le librerie** conta solo le librerie `.zip` che carichi.
+  Una libreria installata tramite il Library Manager proviene da una cache
+  condivisa e non conta su nessun piano. Un account che torna a Free
+  conserva i propri caricamenti; finché questi superano i 100 MB del piano
+  Free, il Library Manager non installa altro finché non ne elimini alcuni.
 
-## Desktop, esportazioni e integrazioni
+[Usare le librerie](/docs/it/programming/libraries/) mostra come installare e
+fissare le librerie in un progetto.
 
-| | Free | Maker | Pro |
-| --- | --- | --- | --- |
-| Velxio Desktop, offline (Linux, Windows, macOS) | No | Sì | Sì |
-| Gateway IoT privato | No | Sì | Sì |
-| Costruttore di parti personalizzate AI — programma i tuoi chip simulabili | No | No | Sì |
-| Esportazione BOM (CSV, pronto per Mouser o Digi-Key) | No | No | Sì |
-| Esportazione schema (PNG) | No | No | Sì |
-| [Sincronizzazione GitHub](/docs/it/getting-started/github-sync/) | No | No | Sì |
-| Supporto diretto dal manutentore | No | No | Sì |
+## Esportazioni e integrazioni
 
-## Prova gratuita
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Gateway IoT privato: apri la pagina web servita dalla tua scheda simulata dall'esterno dell'editor | No | Sì | Sì | Sì |
+| [Gateway di rete locale](/docs/it/wifi-iot/local-gateway/) (`velxiogw`): la scheda raggiunge la tua LAN e `localhost` | No | Sì | Sì | Sì |
+| Esportazione BOM (CSV, pronta per Mouser o Digi-Key) | No | No | No | Sì |
+| Esportazione dello schema (PNG) | No | No | No | Sì |
+| [GitHub Sync](/docs/it/getting-started/github-sync/) | No | No | No | Sì |
+| [Collega il tuo agente AI](/docs/it/ai/connect-external-agent/) (Claude Code, Codex) tramite MCP | No | No | No | Sì |
+| Supporto diretto dal manutentore | No | No | No | Sì |
 
-Puoi provare le modalità Agent e Tutor **gratuitamente per 7 giorni**,
-senza carta. La prova funziona con 1.500 crediti al giorno — la stessa
-dotazione giornaliera di Maker — e sblocca il set di funzionalità Pro così
-puoi valutare tutto. Una prova per account; avviala dalla
-[pagina dei prezzi](https://velxio.dev/pricing).
+Velxio Desktop non è più offerto ai nuovi utenti; le installazioni già
+esistenti continuano a funzionare.
+
+## Velxio CI
+
+[Velxio CI](/docs/it/ci/) esegue il tuo firmware compilato su una scheda
+simulata da un terminale o da un job CI, e fa fallire la build quando il
+firmware si comporta male. È incluso in ogni piano a pagamento: **No AI,
+Maker e Pro**.
+
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Minuti CI al mese (tempo simulato) | Nessuno | 200 | 200 | 2.000 |
+| Job CI contemporanei | Nessuno | 1 | 1 | 2 |
+| Budget massimo di una esecuzione (simulato) | Nessuno | 5 min | 5 min | 10 min |
+| Tempo reale massimo di una esecuzione | Nessuno | 30 min | 30 min | 60 min |
+
+Un job in più rispetto a quelli che il piano esegue contemporaneamente
+attende uno slot, fino a 10 minuti, invece di fallire. Quanto costa
+un'esecuzione e quanto può durare:
+[Velxio CI](/docs/it/ci/#what-it-costs).
 
 ## Fatturazione
 
-- **Metodi di pagamento**: carta tramite Stripe Checkout, o PayPal.
-  Entrambi supportano fatturazione mensile e annuale.
-- **Cancella quando vuoi**, dal portale di abbonamento nel menu del tuo
-  account. La cancellazione interrompe il rinnovo successivo; mantieni
-  l'accesso fino alla fine del periodo già pagato.
-- **Rimborsi**: entro 14 giorni dall'addebito più recente, senza fare
-  domande. Scrivi a davidmonterocrespo24@gmail.com.
-- **Cambio di livello**: cancella prima l'abbonamento corrente, poi
-  abbònati all'altro.
+- **Metodi di pagamento**: carta tramite Stripe Checkout, o PayPal. Entrambi
+  supportano la fatturazione mensile e annuale.
+- **Disdici quando vuoi** da **Manage subscription** nel tuo menu utente, che
+  apre il portale di fatturazione del processore che ti addebita. La disdetta
+  ferma il rinnovo successivo; mantieni l'accesso fino alla fine del periodo
+  che hai già pagato.
+- **L'upgrade**, a un piano superiore o da mensile ad annuale sullo stesso
+  piano, si fa dalla [pagina dei prezzi](https://velxio.dev/pricing). Con
+  carta l'abbonamento cambia subito e paghi la differenza proporzionale; con
+  PayPal il nuovo piano parte come un nuovo abbonamento, e quello vecchio
+  viene disdetto con il rimborso della parte non usata dell'ultimo pagamento.
+- **Il passaggio a un piano inferiore**, a un piano più economico o da
+  annuale a mensile: disdici, poi sottoscrivi l'altro piano una volta
+  terminato il periodo pagato.
+- **Rimborsi**: entro 14 giorni dall'ultimo addebito, senza domande. Scrivi a
+  davidmonterocrespo24@gmail.com.
 
-Le istruzioni passo passo si trovano in
+Quando un piano a pagamento termina l'account torna a Free: nulla viene
+cancellato, e le schede STM32, Raspberry Pi e UNIHIKER tornano alle sessioni
+di prova che restano all'account.
+
+Le istruzioni passo passo sono in
 [Abbonamento e fatturazione](/docs/it/account/subscription/).
 
 ## Classi e istituzioni
 
-[Velxio for Classroom](https://velxio.dev/for-schools) offre a ogni
-studente di un corso accesso Pro completo con un unico contratto
-istituzionale, a partire da $40 per studente all'anno con sconti sul
-volume.
+[Velxio per la classe](https://velxio.dev/classroom/) dà a ogni studente di
+un corso un account Pro completo sotto un unico contratto istituzionale:
+$40 per studente all'anno, meno uno sconto istruzione del 15% ($34), per 5
+studenti o più, con sconti di volume su richiesta da 100 postazioni.
 
 ## Self-hosting
 
-Velxio è open-source sotto licenza AGPLv3, e l'app ospitata su velxio.dev
-è costruita dalla stessa fonte. Puoi eseguirlo tu stesso gratuitamente — i
-piani a pagamento finanziano il servizio ospitato, i server di emulazione
-e i provider AI dietro di esso.
+L'editor e il simulatore principale sono open source sotto AGPLv3, e puoi
+eseguirli tu stesso gratuitamente. L'immagine self-hosted copre le schede
+Arduino, Raspberry Pi Pico ed ESP32 (classica, S3 e C3); le schede Linux
+STM32 e Raspberry Pi, il micro:bit, le ESP32-C6, C5 e P4, la maggior parte
+delle schede partner e l'assistente AI girano solo su velxio.dev. I piani a
+pagamento finanziano il servizio ospitato, i suoi emulatori e i provider AI
+che stanno dietro.
 
-Per i prezzi correnti e il checkout, vedi la
+Per i prezzi attuali e il pagamento, vedi la
 [pagina dei prezzi](https://velxio.dev/pricing).

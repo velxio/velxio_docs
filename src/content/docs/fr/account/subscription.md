@@ -1,42 +1,44 @@
 ---
 title: Abonnement et facturation
-description: Abonnez-vous à Maker ou Pro, gérez votre plan et trouvez vos factures.
+description: Souscrivez à une offre payante, gérez-la et retrouvez vos factures.
 sidebar:
   order: 3
 ---
 
-## S'abonner
+## Souscrire un abonnement
 
-Choisissez un plan sur la [page de tarification](https://velxio.dev/pricing) — **Maker**
-(7 $/mois ou 69 $/an) ou **Pro** (19 $/mois ou 189 $/an). Payer annuellement
-coûte environ deux mois de moins que le même plan facturé mensuellement. Le paiement
-accepte les cartes (Stripe) et PayPal. Les fonctionnalités sont débloquées sur votre compte
-immédiatement après le paiement ; consultez
-[ce que chaque plan inclut](/docs/fr/getting-started/plans/).
+Choisissez une offre sur la [page des tarifs](https://velxio.dev/pricing) : **No AI**
+(4 $/mois ou 36 $/an), **Maker** (7 $/mois ou 69 $/an) ou **Pro**
+(19 $/mois ou 189 $/an). Le paiement annuel coûte moins que douze paiements
+mensuels : trois mois de moins sur No AI, environ deux sur Maker et Pro. Le
+paiement est possible par carte (Stripe) et par PayPal. Les fonctionnalités
+sont débloquées sur votre compte immédiatement après le paiement ; consultez
+[ce que comprend chaque offre](/docs/fr/getting-started/plans/).
 
-## Gérer votre plan
+## Gérer votre offre
 
-Depuis le menu **Account** (Compte), vous pouvez accéder à votre portail de gestion
-d'abonnement : modifier le moyen de paiement, télécharger les factures, passer à un plan supérieur ou annuler.
+Depuis le menu **Account** (Compte), vous accédez au portail de gestion de
+votre abonnement : modifier le moyen de paiement, télécharger des factures,
+passer à une offre supérieure ou résilier.
 
-- **Annuler** (Cancelling) arrête les renouvellements futurs — le plan reste actif jusqu'à la
-  fin de la période payée.
-- Après son expiration, votre compte revient au niveau gratuit. Vos projets
-  ne sont jamais supprimés, et les projets privés ou non répertoriés conservent leur visibilité —
-  vous ne pouvez simplement plus en créer de nouveaux. Les projets STM32 et Raspberry Pi cessent
-  de fonctionner jusqu'à ce que vous vous réabonniez.
+- **Résilier** arrête les renouvellements futurs : l'offre reste active
+  jusqu'à la fin de la période payée.
+- Une fois l'abonnement expiré, votre compte revient à l'offre gratuite. Vos
+  projets ne sont jamais supprimés, et les projets privés ou non répertoriés
+  conservent leur visibilité : vous ne pouvez simplement plus en créer de
+  nouveaux. Les projets STM32 et Raspberry Pi cessent de fonctionner jusqu'à
+  ce que vous vous réabonniez.
 
 ## Quotas
 
-Le compteur de **cycles** (cycles) de l'assistant IA (en bas du panneau de chat) affiche
-votre allocation quotidienne et mensuelle restante ainsi que le moment où le quota
-quotidien est réinitialisé. Les compilations et la simulation sur les cartes ouvertes restent disponibles à
-tous les niveaux.
+Le compteur de **cycles** de l'assistant IA (en bas du panneau de chat)
+indique votre quota restant quotidien et mensuel ainsi que le moment où le
+quota quotidien est réinitialisé. La compilation et la simulation sur les
+cartes ouvertes restent disponibles sur toutes les offres ; un compte gratuit
+compile jusqu'à 150 fois par jour (UTC).
 
 ## Écoles et équipes
 
-Vous utilisez Velxio en classe ? Il existe un parcours dédié
-[Pour les écoles](https://velxio.dev/for-schools) — contactez-nous via
-ce parcours pour des configurations adaptées à une classe.
-
------ END PAGE -----
+Vous utilisez Velxio en classe ? Consultez
+[Velxio Classroom](https://velxio.dev/classroom/) pour les offres adaptées
+aux classes et demander un devis.

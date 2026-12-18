@@ -1,40 +1,45 @@
 ---
 title: Free and paid plans
-description: Exactly what Free, Maker and Pro include — AI credits, board access, run-time limits, sharing, libraries and billing.
+description: What Free, No AI, Maker and Pro include, with prices, AI credits, compile and run-time limits, the paid boards, sharing, libraries, integrations, CI minutes and billing.
 sidebar:
   order: 8
 ---
 
-Velxio is free to use, and the free tier is not a demo. The circuit
-editor, the code editor, the component catalog, the examples gallery and
-unlimited public projects cost nothing, and no board is hidden from you.
+Velxio is free to use, and the free plan is not a demo. The circuit
+editor, the code editor, every part in the component catalog but one, the
+examples gallery, WiFi with internet access on ESP32 and Pico W boards and
+unlimited public projects cost nothing, and every board can be placed,
+wired and saved on every plan.
 
-Paid plans exist for the two things that cost real money to run — **the
-AI assistant**, where every prompt is a model call, and **server-side
-emulation**, where STM32 and Raspberry Pi boards run as real QEMU
-processes on Velxio's machines — plus the features aimed at people who
-use Velxio for work: private projects, exports, integrations and the
-offline desktop app.
+Paid plans exist for what costs money to run and for what people who use
+Velxio for work ask for: the STM32, Raspberry Pi and UNIHIKER M10 boards
+with no trial limit, the AI agent on Maker and Pro (every prompt is a model
+call), unlisted and private projects, exports, integrations and CI minutes.
 
-Tiers are additive: **Pro includes everything in Maker, which includes
-everything in Free.**
+There are four plans. **No AI** is the Maker workbench with every AI
+feature taken out, for people who want no AI in their tools, and it costs
+less than Maker. Apart from that the tiers are additive: **Pro includes
+everything in Maker, which includes everything in Free.**
 
-## The three plans
+## The four plans
 
-| | Free | Maker | Pro |
-| --- | --- | --- | --- |
-| Price | $0 | $7 / month | $19 / month |
-| Paid yearly | — | $69 / year | $189 / year |
-| AI credits per day | 20 | 1,500 | 5,000 |
-| AI credit ceiling per month | 600 | 15,000 | 60,000 |
-| Agent and Tutor modes | No | Yes | Yes |
-| STM32 and Raspberry Pi emulation | 3 trial sessions per family | Yes | Yes |
-| Project visibility | Public | Public, unlisted | Public, unlisted, private |
-| Library storage | 100 MB | 500 MB | 2 GB |
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Price, paid monthly | $0 | $4 / month | $7 / month | $19 / month |
+| Price, paid yearly | $0 | $36 / year | $69 / year | $189 / year |
+| AI chat | Basic | None | Basic, Agent, Tutor | Basic, Agent, Tutor |
+| AI credits per day | 20 | None | 1,500 | 5,000 |
+| AI credit ceiling per month | 600 | None | 15,000 | 60,000 |
+| STM32, Raspberry Pi and UNIHIKER M10 | 3 trial sessions per family | Yes | Yes | Yes |
+| ESP32 run time | 1 hour per run on ten boards | No limit | No limit | No limit |
+| Compiles | 150 per day | Unlimited | Unlimited | Unlimited |
+| Project visibility | Public | Public, unlisted | Public, unlisted | Public, unlisted, private |
+| Storage for uploaded libraries | No uploads | 500 MB | 500 MB | 2 GB |
+| CI minutes per month | None | 200 | 200 | 2,000 |
 
-Paying yearly costs about two months less than paying the same plan
-monthly. Both cadences are available at checkout with card (Stripe) or
-PayPal.
+Paying yearly costs less than twelve monthly payments: $36 instead of $48
+on No AI, $69 instead of $84 on Maker and $189 instead of $228 on Pro.
+Checkout takes a card (Stripe) or PayPal, monthly or yearly.
 
 ## The AI assistant
 
@@ -42,133 +47,186 @@ The assistant has three modes, and they are not all gated the same way.
 
 | Mode | What it does | Plans |
 | --- | --- | --- |
-| **Basic** | Answers questions with your project as context — "why doesn't my LED light up?", "what does this compiler error mean?" It reads the canvas and the code but does not change them. | Every plan, including Free |
+| **Basic** | Answers questions with your project as context: "why doesn't my LED light up?", "what does this compiler error mean?" It reads the canvas and the code but does not change them. | Free, Maker and Pro |
 | **Agent** | Acts on the project: adds and wires components, writes and fixes code, runs the simulation to check its own work. | Maker and Pro |
-| **Tutor** | Teaches step by step over your own circuit — proposes exercises, checks what you built, explains the theory. | Maker and Pro |
+| **Tutor** | Teaches step by step over your own circuit: proposes exercises, checks what you built, explains the theory. | Maker and Pro |
 
-Basic mode on the free tier has its **own pool of 50 messages per day**
-that does not touch your AI credits. So a free account is not limited to
-20 AI interactions a day — it gets 50 Basic chat messages plus 20 credits.
+The No AI plan has no chat at all, Basic included, and no code
+suggestions in the editor.
+
+Basic mode has its **own pool of 50 messages per day** that does not
+touch your AI credits. The pool counts calls to the model, so an answer
+for which the assistant first opens a file or reads the serial monitor
+counts once for each call. On Free, the 20 credits a day pay for what
+Basic does beyond that: looking at a picture you attach to the chat, or at
+a display on the canvas.
 
 ### How AI credits are counted
 
-Credits (shown as the counter at the bottom of the chat panel) meter the
-work Agent and Tutor mode do:
+Credits meter the work the assistant does outside Basic's pool; in Agent
+and Tutor mode the counter at the bottom of the chat panel shows them:
 
-- A normal request costs **1 credit**.
-- A large request — one that pushes more than about 30,000 tokens of
-  context, such as a long conversation over a big sketch — costs
-  proportionally more, so one heavy prompt can spend several credits.
-- The daily counter **resets at midnight UTC**. Unused credits do not
-  roll over.
-- The monthly ceiling is a second, independent limit on top of the daily
-  one.
-- Inline code completions in the editor are metered separately and never
-  spend agent credits.
+- A request takes several **steps**, one call to the model each. A step
+  costs **1 credit**; a step that carries more than 30,000 tokens costs one
+  credit for every 30,000, rounded up, so a long conversation over a big
+  sketch spends more per step.
+- The daily allowance **resets at 00:00 UTC**. Unused credits do not roll
+  over.
+- The monthly ceiling is a second limit on top of the daily one, counted
+  over the calendar month in UTC.
+- An Agent or Tutor task that is already running when you reach the
+  daily number is allowed to finish, up to 300 credits past it. A new
+  message waits for the reset, and the monthly ceiling never stretches.
+- Inline code suggestions in the editor (Maker and Pro) have their own
+  pool of 500 a day and never spend credits.
 
 See the [AI assistant section](/docs/ai/overview/) for what each mode can
 actually do.
 
 ## Boards and simulation
 
-**Every board in the catalog is visible and editable on every plan**, and
-most of them also *run* on every plan. Two families are the exception,
-because they are the expensive ones to host:
+**Every board in the catalog can be placed, wired and saved on every
+plan**, and every microcontroller board, STM32 included, runs in your
+browser by default: the emulator is a program in the tab. The Raspberry Pi
+boards and the UNIHIKER M10 also have a Linux engine that runs on Velxio's
+servers.
 
-| Board family | Where it runs | Free | Paid |
+| Boards | Where they run | Free | Paid plans |
 | --- | --- | --- | --- |
-| Arduino / AVR, RP2040 / RP2350 (Pico, Badger 2350) | Your browser | Yes, no time limit | Yes |
-| ESP32 family (classic, S3, C3, C6), M5Stack, XIAO | Velxio's servers | Yes, 1 hour per run | Yes, no per-run limit |
-| **STM32** (Blue Pill, Black Pill, F4 Discovery…) | Velxio's servers | 3 trial sessions | Yes |
-| **Raspberry Pi Linux** (Zero, 1, 2, 3, 4, 5) | Your browser (instant engine) or Velxio's servers (Linux engine) | 3 trial sessions | Yes |
+| ESP32 DevKit V1, ESP32 DevKit C V4, ESP32-CAM, Wemos Lolin32 Lite, ESP32-S3 DevKit, Arduino Nano ESP32, ESP32-C3 DevKit, ESP32-C3 SuperMini, XIAO ESP32-S3, XIAO ESP32-C3 | Your browser | Yes, 1 hour per run | Yes, no limit per run |
+| Every other microcontroller board, such as the Arduino (AVR) boards, Raspberry Pi Pico and Pico W, the RP2350 boards, micro:bit, M5Stack and the other ESP32 and XIAO boards (ESP32-C6, C5 and P4 included) | Your browser | Yes, no time limit | Yes |
+| **STM32** (Blue Pill, Black Pill, F4 Discovery, Olimex H405, Netduino) | Your browser | 3 trial sessions | Yes |
+| **Raspberry Pi** (Zero, 1, 2, 3, 4, 5) | Your browser (instant engine) or Velxio's servers (Linux engine) | 3 trial sessions | Yes |
 | **UNIHIKER M10** | Same two engines as the Pi | 3 trial sessions | Yes |
 
-The boards that need a paid plan to *run* are exactly the STM32 family,
-the Raspberry Pi Linux family and the UNIHIKER — they carry a **PRO
-badge** in the component picker. Anyone can still **place** them, wire a
-circuit around them and save the project; only pressing Run is gated.
-Branded boards like the M5Stack Cardputer, the Pimoroni Badger 2350 or
-the XIAO family are **not** paywalled, even though they are part of the
-hosted catalog.
+When the hour runs out on one of those ten ESP32 boards the simulation
+stops, and Run starts a new hour.
+
+The **paid boards**, the ones a free account can only run in trial
+sessions, are the STM32 family, the Raspberry Pi family and the UNIHIKER
+M10, and they carry a **PRO badge** in the component picker. Anyone can
+still **place** them, wire a circuit around them and save the project;
+only Run is limited. Partner boards such as the M5Stack Cardputer, the
+Pimoroni Badger 2350, the XIAO family and the UNIHIKER K10 are not paid
+boards: they run on Free too, the XIAO ESP32-S3 and ESP32-C3 with the hour
+per run above.
 
 ### The paid-board trial
 
-Every signed-in account, free ones included, gets **three sessions of 15
-minutes** for each paid family — STM32, Raspberry Pi and UNIHIKER are
-three separate budgets. A session opens the first time you press Run on a
-board of that family and, while it lasts, you can start and stop as often
-as you like. The count is for the life of the account, it does not reset,
-and it is charged whichever engine runs the board: a Raspberry Pi script
-executed by the instant engine in your browser spends a Pi session just
-like a Linux boot does. When the third session ends, the board keeps
-working on the canvas but Run asks for a plan. Anonymous visitors are
-asked to sign in first.
+A free account gets **three sessions of 15 minutes** for each paid family:
+STM32, Raspberry Pi and UNIHIKER are three separate budgets. A session
+opens when you press Run on a board of that family while no session of it
+is open, and for its 15 minutes you can stop and start as often as you
+like. The count is for the life of the account and does not reset, and a
+session is spent whichever engine runs the board: an STM32 in your
+browser, or a Raspberry Pi script run by the instant engine, spends one
+just like a Linux boot does. When
+the third session ends you can still edit the circuit and the code, but
+Run asks for a plan. Without an account, Run asks you to sign in first.
+
+There is no trial of Agent and Tutor mode that you can start yourself. A
+promotional code, when you have one, is redeemed under **Have a code?** on
+the [pricing page](https://velxio.dev/pricing).
 
 What the Raspberry Pi emulation can and cannot do today (two engines, an
-Alpine guest rather than Raspberry Pi OS, GPIO and UART but no I2C, SPI,
-1-Wire or analog reads yet) is spelled out on the
+Alpine guest rather than Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, the
+header UART and camera stills, and no analog input on a GPIO, which a real
+Pi does not have either) is spelled out on the
 [Raspberry Pi page](/docs/boards/raspberry-pi/); read it before spending
 a trial session on a sensor project.
 
-Two limits apply to everyone, paid included:
+### Limits on every plan
 
-- A simulation left **idle for 2 hours** stops automatically.
-- A Raspberry Pi or UNIHIKER **Linux guest** session has a **2-hour hard
-  ceiling**, whatever the plan.
+Two limits apply to everyone, paid plans included:
 
-A few individual features also need a paid plan: Pico W WiFi emulation,
-uploading files to a simulated microSD card, the private IoT gateway, and
-a small set of premium components (they show the PRO badge in the picker).
+- One of the ten ESP32 boards above, an STM32, a Raspberry Pi or a
+  UNIHIKER M10 stops after **2 hours with no mouse or keyboard activity**
+  in the tab. Press Run to start it again.
+- A Raspberry Pi or UNIHIKER session in the **Linux engine** ends after
+  **2 hours** at the latest, whatever the plan. Run boots a fresh one.
+
+### Paid features in the simulator
+
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| WiFi with internet access for ESP32 and Pico W sketches, on the built-in networks | Yes | Yes | Yes | Yes |
+| [Your own WiFi networks](/docs/wifi-iot/esp32-wifi/#your-own-networks) (the WiFi Access Point part) | No | Yes | Yes | Yes |
+| Internet from a Raspberry Pi or UNIHIKER M10 script (`requests` in the instant engine, to sites on an allowlist) | No | Yes | Yes | Yes |
+| Upload your own files to a simulated microSD card | No | Yes | Yes | Yes |
+| [Custom chips](/docs/custom-chips/overview/) and programmable sensors, with live sliders | Yes | Yes | Yes | Yes |
+| Have the AI write a custom chip for you | No | No | Yes | Yes |
+| [My Chips](/docs/custom-chips/my-chips/): save your chips once and reuse them in every project | No | No | No | Yes |
+
+The WiFi Access Point is the only part in the catalog that needs a paid
+plan today; every other part places and simulates on Free. On Free, the
+data files of the project are still copied onto the microSD card
+automatically; only uploading your own files needs a plan.
 
 ## Projects and sharing
 
-| | Free | Maker | Pro |
-| --- | --- | --- | --- |
-| Public projects (listed in the gallery) | Unlimited | Unlimited | Unlimited |
-| Unlisted projects (link only, hidden from the gallery) | No | Yes | Yes |
-| Private projects (only you) | No | No | Yes |
-| Embed without the "Powered by Velxio" badge | No | No | Yes |
-| Simulation history and replay | No | No | Yes |
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Public projects (listed in the gallery) | Unlimited | Unlimited | Unlimited | Unlimited |
+| Unlisted projects (link only, hidden from the gallery) | No | Yes | Yes | Yes |
+| Private projects (only you) | No | No | No | Yes |
+| Embed without the "Powered by Velxio" badge | No | Yes | Yes | Yes |
+| Simulation history and replay | No | No | No | Yes |
 
 If a paid plan lapses, **nothing is deleted**. Projects that are already
-private or unlisted keep that visibility — you simply cannot create new
-ones or change a project's visibility until you subscribe again.
+private or unlisted keep that visibility; you simply cannot set a project
+to unlisted or private until you subscribe again.
 
 ## Libraries and compiling
 
-Compiling with `arduino-cli` and installing libraries through the Library
-Manager works on every plan. What changes is storage and how libraries get
-in:
+Compiling and installing libraries through the Library Manager work on
+every plan. What changes is how many builds a day, whether you can upload
+libraries of your own and how much room they get:
 
-| | Free | Maker | Pro |
-| --- | --- | --- | --- |
-| Library Manager + compile | Yes | Yes | Yes |
-| Storage for installed and uploaded libraries | 100 MB | 500 MB | 2 GB |
-| Upload your own library as a `.zip` | No | Yes | Yes |
-| Priority compile queue at peak times | No | Yes | Yes |
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Library Manager + compile | Yes | Yes | Yes | Yes |
+| Compiles per day | 150 | Unlimited | Unlimited | Unlimited |
+| Upload your own library as a `.zip` | No | Yes | Yes | Yes |
+| Storage for uploaded libraries | No uploads | 500 MB | 500 MB | 2 GB |
+| Priority compile queue at busy times | No | Yes | Yes | Yes |
 
-See [Libraries](/docs/programming/libraries/) for how the quota is
-counted.
+- **Without an account**, a browser gets 3 compiles. The fourth asks you
+  to sign in, and what you were building comes back once you have.
+- **On Free**, the 150 compiles a day count from 00:00 UTC. A notice
+  appears from 100, and at 150 the next compile is refused until the
+  reset. A build served from the cache does not count.
+- **The priority queue** puts Pro builds first, then No AI and Maker
+  builds, then free ones. It changes the order of the queue, never whether
+  a build runs.
+- **Library storage** counts only the `.zip` libraries you upload. A
+  library installed through the Library Manager comes from a shared cache
+  and counts on no plan. An account that goes back to Free keeps its
+  uploads; while they add up to more than the Free plan's 100 MB, the
+  Library Manager installs nothing more until you delete some of them.
 
-## Desktop, exports and integrations
+[Using libraries](/docs/programming/libraries/) shows how to install and
+pin libraries in a project.
 
-| | Free | Maker | Pro |
-| --- | --- | --- | --- |
-| Velxio Desktop, offline (Linux, Windows, macOS) | No | Yes | Yes |
-| Private IoT gateway | No | Yes | Yes |
-| AI custom-part builder — program your own simulatable chips | No | No | Yes |
-| BOM export (CSV, ready for Mouser or Digi-Key) | No | No | Yes |
-| Schematic export (PNG) | No | No | Yes |
-| [GitHub Sync](/docs/getting-started/github-sync/) | No | No | Yes |
-| Direct support from the maintainer | No | No | Yes |
+## Exports and integrations
+
+| | Free | No AI | Maker | Pro |
+| --- | --- | --- | --- | --- |
+| Private IoT gateway: open the web page your simulated board serves from outside the editor | No | Yes | Yes | Yes |
+| [Local network gateway](/docs/wifi-iot/local-gateway/) (`velxiogw`): the board reaches your LAN and `localhost` | No | Yes | Yes | Yes |
+| BOM export (CSV, ready for Mouser or Digi-Key) | No | No | No | Yes |
+| Schematic export (PNG) | No | No | No | Yes |
+| [GitHub Sync](/docs/getting-started/github-sync/) | No | No | No | Yes |
+| [Connect your own AI agent](/docs/ai/connect-external-agent/) (Claude Code, Codex) over MCP | No | No | No | Yes |
+| Direct support from the maintainer | No | No | No | Yes |
+
+Velxio Desktop is no longer offered to new users; installs that already
+exist keep working.
 
 ## Velxio CI
 
 [Velxio CI](/docs/ci/) runs your compiled firmware on a simulated board from
 a terminal or a CI job, and fails the build when the firmware misbehaves. It
-comes with every paid plan: **No AI, Maker and Pro**. No AI is the paid
-workbench without the AI agent, and the least expensive plan with CI; its
-price is on the [pricing page](https://velxio.dev/pricing).
+comes with every paid plan: **No AI, Maker and Pro**.
 
 | | Free | No AI | Maker | Pro |
 | --- | --- | --- | --- | --- |
@@ -177,48 +235,51 @@ price is on the [pricing page](https://velxio.dev/pricing).
 | Longest budget of one run (simulated) | None | 5 min | 5 min | 10 min |
 | Longest wall time of one run | None | 30 min | 30 min | 60 min |
 
-One more job than the plan runs at a time waits for a slot instead of
-failing. The 7-day trial does not include CI minutes. What a run costs and
-how long it may take: [Velxio CI](/docs/ci/#what-it-costs).
-
-## Free trial
-
-You can try Agent and Tutor mode **free for 7 days**, with no card. The
-trial runs at 1,500 credits per day — the same daily allowance as Maker —
-and unlocks the Pro feature set so you can evaluate everything. One trial
-per account; start it from the [pricing page](https://velxio.dev/pricing).
-
-The paid boards have their own, separate trial that needs no sign-up
-beyond an account: three 15-minute sessions per family, described under
-[Boards and simulation](#the-paid-board-trial).
+One more job than the plan runs at a time waits for a slot, up to 10
+minutes, instead of failing. What a run costs and how long it may take:
+[Velxio CI](/docs/ci/#what-it-costs).
 
 ## Billing
 
 - **Payment methods**: card through Stripe Checkout, or PayPal. Both
   support monthly and yearly billing.
-- **Cancel anytime**, from the subscription portal in your account menu.
-  Cancelling stops the next renewal; you keep access until the end of the
-  period you already paid for.
+- **Cancel anytime** from **Manage subscription** in your user menu, which
+  opens the billing portal of the processor that charges you. Cancelling
+  stops the next renewal; you keep access until the end of the period you
+  already paid for.
+- **Upgrading**, to a higher plan or from monthly to yearly on the same
+  plan, is done from the [pricing page](https://velxio.dev/pricing). On a
+  card the subscription switches at once and you pay the prorated
+  difference; on PayPal the new plan starts as a new subscription, and the
+  old one is cancelled with the unused part of its last payment refunded.
+- **Moving down**, to a cheaper plan or from yearly to monthly: cancel,
+  then subscribe to the other plan once the paid period has ended.
 - **Refunds**: within 14 days of the most recent charge, no questions
   asked. Email davidmonterocrespo24@gmail.com.
-- **Switching tiers**: cancel the current subscription first, then
-  subscribe to the other one.
+
+When a paid plan ends the account goes back to Free: nothing is deleted,
+and the STM32, Raspberry Pi and UNIHIKER boards go back to whatever trial
+sessions the account has left.
 
 Step-by-step instructions live in
 [Subscription and billing](/docs/account/subscription/).
 
 ## Classrooms and institutions
 
-[Velxio for Classroom](https://velxio.dev/for-schools) gives every student
-in a course full Pro access under one institutional contract, from
-$40 per student per year with volume discounts.
+[Velxio for the classroom](https://velxio.dev/classroom/) gives every
+student in a course a full Pro account under one institution contract:
+$40 per student per year, less a 15% education discount ($34), for 5
+students or more, with volume discounts on request from 100 seats.
 
 ## Self-hosting
 
-Velxio is open-source under the AGPLv3, and the hosted app at velxio.dev
-is built from that same source. You can run it yourself for free — the
-paid plans fund the hosted service, the emulation servers and the AI
-providers behind it.
+The editor and the core simulator are open source under the AGPLv3, and
+you can run them yourself for free. The self-hosted image covers the
+Arduino, Raspberry Pi Pico and ESP32 (classic, S3 and C3) boards; the
+STM32 and Raspberry Pi Linux boards, the micro:bit, the ESP32-C6, C5 and
+P4, most partner boards and the AI assistant run only on velxio.dev. The
+paid plans fund the hosted service, its emulators and the AI providers
+behind it.
 
 For current prices and checkout, see the
 [pricing page](https://velxio.dev/pricing).

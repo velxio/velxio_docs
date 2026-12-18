@@ -1,40 +1,42 @@
 ---
 title: Abonnement und Abrechnung
-description: Abonnieren Sie Maker oder Pro, verwalten Sie Ihren Plan und finden Sie Rechnungen.
+description: Abonnieren Sie einen kostenpflichtigen Tarif, verwalten Sie ihn und finden Sie Rechnungen.
 sidebar:
   order: 3
 ---
 
 ## Abonnieren
 
-Wählen Sie einen Plan auf der [Preisseite](https://velxio.dev/pricing) — **Maker**
-(7 $/Monat oder 69 $/Jahr) oder **Pro** (19 $/Monat oder 189 $/Jahr). Bei jährlicher
-Zahlung sparen Sie etwa zwei Monatsbeiträge im Vergleich zur monatlichen Abrechnung desselben Plans. Der
-Checkout unterstützt Karte (Stripe) und PayPal. Die Funktionen werden auf Ihrem Konto
-sofort nach der Zahlung freigeschaltet; siehe
-[was jeder Plan beinhaltet](/docs/de/getting-started/plans/).
+Wählen Sie einen Tarif auf der [Preisseite](https://velxio.dev/pricing): **No AI**
+(4 $/Monat oder 36 $/Jahr), **Maker** (7 $/Monat oder 69 $/Jahr) oder **Pro**
+(19 $/Monat oder 189 $/Jahr). Die jährliche Zahlung kostet weniger als zwölf
+Monatszahlungen: drei Monate weniger bei No AI, etwa zwei bei Maker und Pro. Der
+Checkout unterstützt Karte (Stripe) und PayPal. Die Funktionen werden auf Ihrem
+Konto sofort nach der Zahlung freigeschaltet; siehe
+[was jeder Tarif enthält](/docs/de/getting-started/plans/).
 
-## Verwalten Ihres Plans
+## Ihren Tarif verwalten
 
-Über das Menü **Account** (Konto) gelangen Sie zu Ihrem Abonnementverwaltungs-
-Portal: Zahlungsmethode ändern, Rechnungen herunterladen, upgraden oder kündigen.
+Über das Menü **Account** (Konto) erreichen Sie Ihr Portal zur
+Abonnementverwaltung: Zahlungsmethode ändern, Rechnungen herunterladen,
+upgraden oder kündigen.
 
-- **Cancelling** (Kündigen) stoppt zukünftige Verlängerungen — der Plan bleibt bis zum
+- **Kündigen** stoppt künftige Verlängerungen: Der Tarif bleibt bis zum
   Ende des bezahlten Zeitraums aktiv.
-- Nach Ablauf wird Ihr Konto wieder auf den kostenlosen Tarif zurückgesetzt. Ihre Projekte
-  werden nie gelöscht, und private oder nicht gelistete Projekte behalten ihre Sichtbarkeit —
-  Sie können nur keine neuen erstellen. STM32- und Raspberry-Pi-Projekte
-  laufen nicht mehr, bis Sie sich erneut anmelden.
+- Nach Ablauf wechselt Ihr Konto in den kostenlosen Tarif zurück. Ihre Projekte
+  werden niemals gelöscht, und private oder nicht gelistete Projekte behalten
+  ihre Sichtbarkeit; Sie können lediglich keine neuen erstellen. STM32- und
+  Raspberry-Pi-Projekte laufen nicht mehr, bis Sie erneut abonnieren.
 
 ## Kontingente
 
-Der **cycles**-Zähler (Zyklen) des KI-Assistenten (unten im Chat-Bedienfeld) zeigt
-Ihr verbleibendes tägliches und monatliches Kontingent sowie den Zeitpunkt der täglichen
-Kontingentzurücksetzung an. Kompilierungen und Simulationen auf offenen Boards bleiben auf jeder
-Tarifstufe verfügbar.
+Der **cycles**-Zähler des KI-Assistenten (unten im Chat-Panel) zeigt
+Ihr verbleibendes Tages- und Monatskontingent sowie an, wann das Tageskontingent
+zurückgesetzt wird. Kompilieren und Simulation auf offenen Boards bleiben in jedem
+Tarif verfügbar; ein kostenloses Konto kompiliert bis zu 150 Mal pro Tag (UTC).
 
 ## Schulen und Teams
 
-Nutzen Sie Velxio im Klassenzimmer? Es gibt einen speziellen
-[Für Schulen](https://velxio.dev/for-schools)-Bereich — wenden Sie sich darüber
-für klassenweise Einrichtungen an uns.
+Nutzen Sie Velxio im Unterricht? Siehe
+[Velxio Classroom](https://velxio.dev/classroom/) für Tarife in Klassengröße
+und ein Angebot.

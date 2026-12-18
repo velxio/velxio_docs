@@ -1,40 +1,43 @@
 ---
 title: Abbonamento e fatturazione
-description: Abbonati a Maker o Pro, gestisci il tuo piano e trova le fatture.
+description: Sottoscrivi un piano a pagamento, gestiscilo e trova le fatture.
 sidebar:
   order: 3
 ---
 
-## Come abbonarsi
+## Sottoscrivere un abbonamento
 
-Scegli un piano nella [pagina dei prezzi](https://velxio.dev/pricing) — **Maker**
-($7/mese o $69/anno) o **Pro** ($19/mese o $189/anno). Pagando annualmente
-si risparmiano circa due mesi rispetto allo stesso piano fatturato mensilmente.
-Il pagamento supporta carta (Stripe) e PayPal. Le funzionalità vengono attivate
-sul tuo account immediatamente dopo il pagamento; consulta
+Scegli un piano nella [pagina dei prezzi](https://velxio.dev/pricing): **No AI**
+(4 $/mese o 36 $/anno), **Maker** (7 $/mese o 69 $/anno) o **Pro**
+(19 $/mese o 189 $/anno). Il pagamento annuale costa meno di dodici
+pagamenti mensili: tre mesi in meno su No AI, circa due su Maker e Pro. Il
+checkout supporta carta (Stripe) e PayPal. Le funzionalità si sbloccano sul
+tuo account immediatamente dopo il pagamento; vedi
 [cosa include ogni piano](/docs/it/getting-started/plans/).
 
-## Gestione del piano
+## Gestire il piano
 
-Dal menu **Account** puoi accedere al portale di gestione dell'abbonamento:
-modificare il metodo di pagamento, scaricare le fatture, fare upgrade o annullare.
+Dal menu **Account** puoi accedere al portale di gestione
+dell'abbonamento: cambiare il metodo di pagamento, scaricare le fatture,
+effettuare l'upgrade o disdire.
 
-- **Cancelling** (Annullamento) interrompe i rinnovi futuri — il piano resta attivo fino
+- **La disdetta** interrompe i rinnovi futuri: il piano resta attivo fino
   alla fine del periodo pagato.
-- Dopo la scadenza, il tuo account torna al piano gratuito. I tuoi progetti
-  non vengono mai eliminati e quelli privati o non elencati mantengono la loro visibilità —
-  semplicemente non puoi crearne di nuovi. I progetti STM32 e Raspberry Pi smettono
-  di funzionare finché non ti riabboni.
+- Alla scadenza, il tuo account torna al livello gratuito. I tuoi progetti
+  non vengono mai eliminati, e quelli privati o non elencati mantengono la
+  loro visibilità: semplicemente non puoi crearne di nuovi. I progetti
+  STM32 e Raspberry Pi smettono di funzionare finché non ti riabboni.
 
 ## Quote
 
-Il contatore dei **cycles** (cicli) dell'assistente AI (in fondo al pannello chat) mostra
-la tua rimanenza giornaliera e mensile e quando la quota giornaliera
-si azzera. Le compilazioni e le simulazioni su schede aperte restano disponibili su ogni
-piano.
+Il contatore **cycles** dell'assistente AI (in fondo al pannello della
+chat) mostra la tua quota giornaliera e mensile rimanente e quando la
+quota giornaliera si azzera. Le compilazioni e la simulazione sulle schede
+aperte restano disponibili su tutti i livelli; un account gratuito può
+compilare fino a 150 volte al giorno (UTC).
 
 ## Scuole e team
 
-Usi Velxio in classe? C'è un percorso dedicato
-[For schools](https://velxio.dev/for-schools) — contattaci tramite
-quel canale per configurazioni a misura di classe.
+Usi Velxio per una classe? Vedi
+[Velxio Classroom](https://velxio.dev/classroom/) per piani dedicati alle
+classi e un preventivo.

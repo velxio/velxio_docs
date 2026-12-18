@@ -16,7 +16,7 @@ circuit on the canvas _and_ the code in the editor. It works in three modes:
 - **Tutor** — a guided electronics teacher: it proposes exercises, checks
   your circuit and explains the theory as you go.
 
-**Basic** mode is available on every plan, including Free, with its own
-pool of 50 messages per day. **Agent** and **Tutor** need a paid plan and
-spend AI credits, with a per-plan daily and monthly allowance — see
-[plans](/docs/getting-started/plans/).
+**Basic** mode is available on Free, Maker and Pro, with its own daily
+pool of 50; the No AI plan has no assistant. **Agent** and **Tutor** need
+Maker or Pro and spend AI credits, with a per-plan daily and monthly
+allowance: see [plans](/docs/getting-started/plans/).
