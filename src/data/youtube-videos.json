@@ -36,6 +36,184 @@
  ],
  "videos": [
   {
+   "id": "I-FVDeK-ylU",
+   "kind": "long",
+   "lang": "en",
+   "title": "XIAO ESP32S3 + Round Display: analogue clock with real RTC",
+   "examples": [
+    "seeed-round-display-clock"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/pro-boards",
+    "boards/reference/xiao-esp32s3-sense"
+   ]
+  },
+  {
+   "id": "K0YXMBuDHvk",
+   "kind": "long",
+   "lang": "en",
+   "title": "Sky Duel: A Biplane Dogfight on the XIAO ESP32-S3, in Your Browser",
+   "examples": [
+    "xiao-sky-duel"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32-s3-c3",
+    "boards/reference/xiao-esp32-s3",
+    "parts/displays/ili9341",
+    "parts/input/pushbutton"
+   ]
+  },
+  {
+   "id": "OuuqcDo2y40",
+   "kind": "long",
+   "lang": "en",
+   "title": "Grove PAG7660 Gesture Sensor + ESP32: Read a Wave over I2C",
+   "examples": [
+    "grove-pag7660-gesture"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32",
+    "boards/reference/esp32"
+   ]
+  },
+  {
+   "id": "5xeM5j9gUb0",
+   "kind": "long",
+   "lang": "en",
+   "title": "ESP32-CAM Webcam Demo: Live Camera Feed in Your Browser",
+   "examples": [
+    "esp32cam-webcam-demo"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32",
+    "boards/reference/esp32-cam"
+   ]
+  },
+  {
+   "id": "MvT7ORRT0QI",
+   "kind": "long",
+   "lang": "en",
+   "title": "ESP32-S3-EYE: live camera on the built-in 240x240 LCD",
+   "examples": [
+    "esp32-s3-eye-camera-lcd"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32-s3-c3"
+   ]
+  },
+  {
+   "id": "i8S2N4zq0L0",
+   "kind": "long",
+   "lang": "en",
+   "title": "ESP32-CAM + ILI9341 Live Camera Preview on a TFT",
+   "examples": [
+    "esp32cam-lcd-preview"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32",
+    "boards/reference/esp32-cam",
+    "parts/displays/ili9341"
+   ]
+  },
+  {
+   "id": "AcOowvRmgHk",
+   "kind": "long",
+   "lang": "en",
+   "title": "Arduino Nano Weather Station: NTC + LDR Sensor Readings",
+   "examples": [
+    "nano-sensor-station"
+   ],
+   "group": "arduino",
+   "docs": [
+    "boards/arduino",
+    "boards/reference/arduino-nano",
+    "parts/sensors/ntc-temperature-sensor",
+    "parts/sensors/photoresistor-sensor"
+   ]
+  },
+  {
+   "id": "0MYQJYks-po",
+   "kind": "long",
+   "lang": "en",
+   "title": "ePaper 1.54\" Hello on Arduino Uno: 200x200 E-Ink Display",
+   "examples": [
+    "epaper-1in54-uno-hello"
+   ],
+   "group": "arduino",
+   "docs": [
+    "boards/arduino",
+    "boards/reference/arduino-uno",
+    "parts/displays/epaper-1in54-bw"
+   ]
+  },
+  {
+   "id": "OTi-AiUvdic",
+   "kind": "long",
+   "lang": "en",
+   "title": "microSD Card with ESP32: List, Write and Read Files",
+   "examples": [
+    "microsd-card-esp32"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32",
+    "boards/reference/esp32",
+    "parts/other/microsd-card"
+   ]
+  },
+  {
+   "id": "G4m071sp_Q8",
+   "kind": "long",
+   "lang": "en",
+   "title": "Heart-rate monitor with ESP32, ECG sensor and OLED",
+   "examples": [
+    "dfr-heart-monitor"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32",
+    "parts/displays/ssd1306-i2c-4pin",
+    "parts/output/buzzer",
+    "parts/output/led"
+   ]
+  },
+  {
+   "id": "L8xfMJq85qw",
+   "kind": "long",
+   "lang": "en",
+   "title": "Arduino UNO + DFRobot MQ7: CO Alarm at 200 ppm",
+   "examples": [
+    "dfr-mq7-alarm"
+   ],
+   "group": "arduino",
+   "docs": [
+    "boards/arduino",
+    "boards/reference/arduino-uno",
+    "parts/output/led"
+   ]
+  },
+  {
+   "id": "3UZKFR6V6PU",
+   "kind": "long",
+   "lang": "en",
+   "title": "ESP32: MPU-6050 Accelerometer & Gyroscope Tutorial",
+   "examples": [
+    "esp32-mpu6050"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32",
+    "boards/reference/esp32",
+    "parts/sensors/mpu6050"
+   ]
+  },
+  {
    "id": "YkhSGp-RKHg",
    "kind": "long",
    "lang": "en",
@@ -444,6 +622,218 @@
    ]
   },
   {
+   "id": "DiYCDEqvXug",
+   "kind": "short",
+   "lang": "en",
+   "title": "A whole city game on a tiny ESP32-S3 handheld",
+   "examples": [
+    "xiao-open-city"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/pro-boards",
+    "boards/reference/xiao-esp32s3-sense",
+    "parts/displays/ili9341",
+    "parts/input/pushbutton",
+    "parts/other/analog-joystick"
+   ]
+  },
+  {
+   "id": "YsHlZ_JjAF4",
+   "kind": "short",
+   "lang": "en",
+   "title": "HuskyLens 2 learns what it sees, real and in Velxio (part 2)",
+   "examples": [
+    "dfr-huskylens-servo"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32",
+    "boards/reference/esp32",
+    "parts/motors/servo"
+   ]
+  },
+  {
+   "id": "74gJcIHKp7U",
+   "kind": "short",
+   "lang": "en",
+   "title": "HuskyLens 2: an AI camera that knows my face (part 1)",
+   "examples": [
+    "dfr-huskylens-servo"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32",
+    "boards/reference/esp32",
+    "parts/motors/servo"
+   ]
+  },
+  {
+   "id": "Q-YsMe9lfBY",
+   "kind": "short",
+   "lang": "en",
+   "title": "This ESP32-S3-EYE is simulated, and its camera is my video (part 2)",
+   "examples": [
+    "esp32-s3-eye-motion"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32-s3-c3"
+   ]
+  },
+  {
+   "id": "00y5jbOixo4",
+   "kind": "short",
+   "lang": "en",
+   "title": "ESP32-S3-EYE: an ESP32 with a camera and a screen (part 1)",
+   "examples": [
+    "esp32-s3-eye-motion"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/esp32-s3-c3"
+   ]
+  },
+  {
+   "id": "E3usdLFLkJc",
+   "kind": "short",
+   "lang": "en",
+   "title": "UNIHIKER M10: a Linux computer in your hand",
+   "examples": [
+    "unihiker-hello-gui"
+   ],
+   "group": "dfrobot",
+   "docs": [
+    "boards/pro-boards",
+    "boards/raspberry-pi",
+    "boards/reference/unihiker-m10"
+   ]
+  },
+  {
+   "id": "2QtMTmajXdw",
+   "kind": "short",
+   "lang": "en",
+   "title": "An AI made this chess game, and it plays against me",
+   "examples": [],
+   "group": "other",
+   "docs": []
+  },
+  {
+   "id": "P23F2a9BiKI",
+   "kind": "short",
+   "lang": "en",
+   "title": "Heart-rate monitor with ECG sensor and OLED in the browser",
+   "examples": [
+    "dfr-heart-monitor"
+   ],
+   "group": "esp32",
+   "docs": []
+  },
+  {
+   "id": "ObtrewDz0GM",
+   "kind": "short",
+   "lang": "en",
+   "title": "Knock sensor KY-031: tap the table (real + Velxio)",
+   "examples": [],
+   "group": "other",
+   "docs": []
+  },
+  {
+   "id": "kv7ptyq0Wvk",
+   "kind": "short",
+   "lang": "en",
+   "title": "A 3D racing game on a tiny ESP32-S3 handheld",
+   "examples": [
+    "xiao-arcade-3d"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/pro-boards",
+    "boards/reference/xiao-esp32s3-sense",
+    "parts/displays/ili9341",
+    "parts/input/pushbutton",
+    "parts/other/analog-joystick"
+   ]
+  },
+  {
+   "id": "yK5q3n86XXI",
+   "kind": "short",
+   "lang": "en",
+   "title": "A 3D flight game on a tiny ESP32-S3 handheld",
+   "examples": [
+    "xiao-skythread-3d"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/pro-boards",
+    "boards/reference/xiao-esp32s3-sense",
+    "parts/displays/ili9341",
+    "parts/input/pushbutton",
+    "parts/other/analog-joystick"
+   ]
+  },
+  {
+   "id": "T2kEbrj3omw",
+   "kind": "short",
+   "lang": "en",
+   "title": "IR obstacle sensor KY-032: it sees your hand (real + Velxio)",
+   "examples": [],
+   "group": "other",
+   "docs": []
+  },
+  {
+   "id": "fLAL0oC8TbQ",
+   "kind": "short",
+   "lang": "en",
+   "title": "Reed switch KY-021: a magnet flips it (real + Velxio)",
+   "examples": [],
+   "group": "other",
+   "docs": []
+  },
+  {
+   "id": "F4Vm1tJw7_8",
+   "kind": "short",
+   "lang": "en",
+   "title": "DS18B20: a digital thermometer on one wire (real + Velxio)",
+   "examples": [],
+   "group": "other",
+   "docs": []
+  },
+  {
+   "id": "GhYHPz65qDc",
+   "kind": "short",
+   "lang": "en",
+   "title": "Touch sensor KY-036: the real module, then in Velxio",
+   "examples": [
+    "grove-touch-sensor-xiao-esp32c6"
+   ],
+   "group": "esp32",
+   "docs": [
+    "boards/pro-boards",
+    "boards/reference/xiao-esp32c6"
+   ]
+  },
+  {
+   "id": "gwvdC90ilIE",
+   "kind": "short",
+   "lang": "en",
+   "title": "I built a weather station, then an AI agent rebuilt it in Velxio",
+   "examples": [],
+   "group": "other",
+   "docs": []
+  },
+  {
+   "id": "gKLB0LBcwxI",
+   "kind": "short",
+   "lang": "en",
+   "title": "Arduino Mega 8-LED Chase (Knight Rider)",
+   "examples": [
+    "mega-led-chase"
+   ],
+   "group": "arduino",
+   "docs": []
+  },
+  {
    "id": "_Iz8sdVffAk",
    "kind": "short",
    "lang": "en",
@@ -634,7 +1024,7 @@
    "id": "xYOGRLBl6vs",
    "kind": "short",
    "lang": "en",
-   "title": "Espressif ESP-VoCat: Browser-Simulated AI Voice",
+   "title": "ESP-VoCat de Espressif: voz con IA simulado en el navegador",
    "examples": [],
    "group": "esp32",
    "docs": [
@@ -669,7 +1059,7 @@
    "id": "eDLq0lSIJQc",
    "kind": "short",
    "lang": "es",
-   "title": "Pimoroni Stellar Unicorn: lluvia Matrix en su matriz LED 16x16",
+   "title": "Pimoroni Stellar Unicorn: Matrix rain on its 16x16 LED matrix",
    "examples": [
     "stellar-unicorn-the-matrix"
    ],

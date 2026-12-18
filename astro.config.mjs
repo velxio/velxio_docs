@@ -19,6 +19,8 @@ export default defineConfig({
       social: [
         { icon: "github", label: "GitHub", href: "https://github.com/velxio" },
         { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@velxio" },
+        { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/velxiodev/" },
+        { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/velxio" },
         { icon: "seti:html", label: "velxio.dev", href: "https://velxio.dev" },
       ],
       customCss: ["./src/styles/custom.css"],
