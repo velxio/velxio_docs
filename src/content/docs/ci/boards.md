@@ -14,7 +14,7 @@ server's own table, the one `velxio-cli boards` prints and
 [the capabilities document](https://velxio.dev/api/pro/ci/capabilities) publishes.
 
 Today 64 kinds are `ready`: a real firmware has run on each one through CI.
-21 more are `planned`: a run on one is refused before it starts, with
+29 more are `planned`: a run on one is refused before it starts, with
 `board_not_supported_in_ci` and what the board waits for. Nothing is billed for a refusal,
 and no nearby board is ever substituted.
 
@@ -282,6 +282,14 @@ and the message names what the board waits for.
 | `stm32-olimex-h405`           | Olimex STM32-H405             | planned | a later release, not scheduled |
 | `stm32-netduino-plus2`        | Netduino Plus 2               | planned | a later release, not scheduled |
 | `stm32-netduino2`             | Netduino 2                    | planned | a later release, not scheduled |
+| `stm32-nucleo-f103rb`         | STM32 Nucleo-F103RB           | planned | a later release, not scheduled |
+| `stm32-nucleo-f401re`         | STM32 Nucleo-F401RE           | planned | a later release, not scheduled |
+| `stm32-nucleo-f411re`         | STM32 Nucleo-F411RE           | planned | a later release, not scheduled |
+| `stm32-black-f407ve`          | STM32 Black F407VE            | planned | a later release, not scheduled |
+| `stm32-black-f407vg`          | STM32 Black F407VG            | planned | a later release, not scheduled |
+| `stm32-maple-mini`            | Maple Mini                    | planned | a later release, not scheduled |
+| `stm32-blackpill-f103c8`      | STM32 Black Pill (F103C8)     | planned | a later release, not scheduled |
+| `stm32-feather-f405`          | Adafruit Feather STM32F405    | planned | a later release, not scheduled |
 
 ## A board that is not here
 
