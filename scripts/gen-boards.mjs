@@ -245,7 +245,11 @@ for (const [kind, def] of Object.entries(BOARDS)) {
       ({ tag, attrs }) => {
         if (!customElements.get(tag)) return { error: `tag ${tag} not defined` };
         document.body.innerHTML = "";
+        // The app paints its canvas colour on :root as well as on body:
+        // clear both, or omitBackground below shoots every board on an
+        // opaque near-black box (#0a0a0c) instead of a transparent one.
         document.body.style.background = "transparent";
+        document.documentElement.style.background = "transparent";
         const el = document.createElement(tag);
         el.id = "shot-target";
         for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
