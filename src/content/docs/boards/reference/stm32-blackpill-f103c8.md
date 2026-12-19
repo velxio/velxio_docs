@@ -41,9 +41,11 @@ pages of their own.
 - `PC13` is a header pin here, not an LED: a Blue Pill sketch that blinks
   `PC13` leaves the LED dark, as on the real board. Use `LED_BUILTIN`.
 - The board has no user button: reset only.
-- No schematic of this board is published. The LED on `PB12` and its level
-  come from the core's variant and Zephyr's board file; its colour, and
-  which of the two LEDs is the power one, come from photos.
+- The STM32duino wiki publishes this board's schematic: the LED on `PB12`
+  runs from 3.3 V through a 1 kohm resistor to the pin, so it lights while
+  `PB12` is LOW, and the power LED runs from 3.3 V through another 1 kohm.
+  No source gives the LEDs' colour (Velxio lights both red), and no silk
+  names them: Velxio takes the one beside the `B12` pad as the `PB12` LED.
 
 ## Start here
 

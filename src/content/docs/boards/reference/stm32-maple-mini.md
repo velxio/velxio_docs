@@ -23,7 +23,8 @@ clones are sold today: an STM32F103CB (Cortex-M3) at 72 MHz from an 8 MHz
 crystal, with 128 KB of flash and 20 KB of RAM, on two rows of 20 pins. The
 chip sits on the bottom of the board. Velxio builds it with the core's
 `MAPLEMINI_F103CB` variant, which numbers the pins as the silkscreen does: 0
-to 31 on the headers, 32 for BUT and 33 for the LED.
+to 32 on the headers, where 32 is BUT's pin (`PB8`, the pad marked `but`),
+and 33 for the LED.
 
 | On the board | Pin                                           | Notes                                                        |
 | ------------ | --------------------------------------------- | ------------------------------------------------------------ |
