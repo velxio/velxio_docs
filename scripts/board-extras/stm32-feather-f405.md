@@ -1,0 +1,45 @@
+## About this board
+
+Adafruit's Feather STM32F405 Express: an STM32F405RG (Cortex-M4 with FPU) at
+168 MHz from a 12 MHz crystal, with 1 MB of flash and 192 KB of RAM, a red
+LED, a NeoPixel and a STEMMA QT connector in the Feather shape. Velxio builds
+it with the core's `FEATHER_F405` variant, so the pin numbers are the ones on
+the silkscreen. The USB-C port, the microSD slot, the 2 MB SPI flash and the
+LiPo charger are not simulated, and the board runs Arduino C++ here, not
+CircuitPython.
+
+| On the board   | Pin                                      | Notes                                     |
+| -------------- | ---------------------------------------- | ----------------------------------------- |
+| Red LED, "#13" | `PC1` (pin 13, `LED_BUILTIN`)            | Lit while HIGH                            |
+| NeoPixel, "D8" | `PC0` (pin 8)                            | Drive it with Adafruit NeoPixel           |
+| CHG LED        | charger                                  | Stays dark: there is no battery here      |
+| RST            | `NRST`                                   | Restarts the board                        |
+| `Serial`       | `PB10` TX, `PB11` RX                     | USART3, the TX and RX pads                |
+| `Wire`         | `PB7` SDA, `PB6` SCL                     | 10 kohm pull-ups on the board (STEMMA QT) |
+| `SPI`          | `PB13` SCK, `PB14` MISO, `PB15` MOSI     | SPI2, the SCK, MI and MO pads             |
+| A0 to A5       | `PA4`, `PA5`, `PA6`, `PA7`, `PC4`, `PC5` | A0 and A1 are also the chip's DAC outputs |
+
+## What breaks a sketch on this board
+
+- `Serial` prints on the **TX and RX pads**, not on the USB-C port: the board
+  is built with USB support set to None, which is what the real board does
+  with that setting. `SerialUSB` is not simulated.
+- The board has no user button: reset only.
+- For a TFT's CS and RST pick pins such as `PC6` and `PC7`, not the analog
+  pins: the Adafruit TFT libraries take those for "no pin".
+
+## Start here
+
+[Blink the red LED and Serial](https://velxio.dev/example/stm32-feather-f405-blink)
+blinks the red LED and prints the clock and the flash size the chip reports
+on the TX pad. STM32 boards need a **paid plan** (a free account gets three
+trial sessions): see [plans](/docs/getting-started/plans/).
+
+{{example:stm32-feather-f405-blink}}
+
+Next:
+
+- [NeoPixel colour wheel](https://velxio.dev/example/stm32-feather-f405-neopixel):
+  the board's own NeoPixel, nothing to wire.
+- [0.91" OLED 128x32 (I2C)](https://velxio.dev/example/stm32-feather-f405-oled):
+  the FeatherWing OLED's panel on `PB7` and `PB6`.

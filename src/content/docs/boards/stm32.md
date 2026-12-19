@@ -1,22 +1,29 @@
 ---
 title: STM32
-description: Blue Pill, Black Pill, F4 Discovery and friends — ARM Cortex-M boards that run in your browser.
+description: "Blue Pill, Black Pill, Nucleo, F4 Discovery and friends: ARM Cortex-M boards that run in your browser."
 sidebar:
   badge: PRO
   order: 6
 ---
 
-The classic hobbyist STM32 boards, emulated chip and board, in your browser:
+The classic STM32 boards, emulated chip and board, in your browser:
 
-| Board                            | MCU                  | Core           |
-| -------------------------------- | -------------------- | -------------- |
-| **Blue Pill**                    | STM32F103C8 (64 KB)  | Cortex-M3      |
-| **Blue Pill F103CB**             | STM32F103CB (128 KB) | Cortex-M3      |
-| **Black Pill**                   | STM32F411CE          | Cortex-M4      |
-| **Black Pill F401**              | STM32F401CE          | Cortex-M4      |
-| **STM32F4 Discovery**            | STM32F407VG          | Cortex-M4      |
-| **Olimex STM32-H405**            | STM32F405RG          | Cortex-M4      |
-| **Netduino Plus 2 / Netduino 2** | STM32F405 / F205     | Cortex-M4 / M3 |
+| Board                            | MCU                              | Core           |
+| -------------------------------- | -------------------------------- | -------------- |
+| **Blue Pill**                    | STM32F103C8 (64 KB)              | Cortex-M3      |
+| **Blue Pill F103CB**             | STM32F103CB (128 KB)             | Cortex-M3      |
+| **Black Pill**                   | STM32F411CE                      | Cortex-M4      |
+| **Black Pill F401**              | STM32F401CE                      | Cortex-M4      |
+| **STM32F4 Discovery**            | STM32F407VG                      | Cortex-M4      |
+| **Olimex STM32-H405**            | STM32F405RG                      | Cortex-M4      |
+| **Netduino Plus 2 / Netduino 2** | STM32F405 / F205                 | Cortex-M4 / M3 |
+| **Nucleo-F103RB**                | STM32F103RB (128 KB)             | Cortex-M3      |
+| **Nucleo-F401RE**                | STM32F401RE                      | Cortex-M4      |
+| **Nucleo-F411RE**                | STM32F411RE                      | Cortex-M4      |
+| **Black F407VE / F407VG**        | STM32F407VE (512 KB) / VG (1 MB) | Cortex-M4      |
+| **Maple Mini**                   | STM32F103CB (128 KB)             | Cortex-M3      |
+| **Black Pill F103C8**            | STM32F103C8 (64 KB)              | Cortex-M3      |
+| **Adafruit Feather STM32F405**   | STM32F405RG                      | Cortex-M4      |
 
 **Language:** Arduino C++ (the STM32duino core).
 
@@ -35,35 +42,49 @@ with three trial sessions on a free account: see
 [plans](/docs/getting-started/plans/).
 
 Pick the exact variant you own: flash size, pinout and clock differences
-between the F103C8 and F103CB, or the F401 and F411, are modeled.
+between the F103C8 and F103CB, the F401 and F411, or the F407VE and F407VG,
+are modeled. The Nucleos are drawn as they leave the factory, solder bridges
+included, and the Nucleo-F103RB runs at the 64 MHz the core sets up for it,
+not 72.
 
 ## Board by board
 
-| Board                      | LED on the board                | Button                                          | `Serial`            | `Wire` SDA / SCL |
-| -------------------------- | ------------------------------- | ----------------------------------------------- | ------------------- | ---------------- |
-| Blue Pill (F103C8, F103CB) | `PC13`, lit when low            | reset only                                      | `PA9` TX, `PA10` RX | `PB7` / `PB6`    |
-| Black Pill (F411, F401)    | `PC13`, lit when low            | KEY on `PA0`, low when pressed (`INPUT_PULLUP`) | `PA9` TX, `PA10` RX | `PB7` / `PB6`    |
-| STM32F4 Discovery          | `PD12` to `PD15`, lit when high | B1 on `PA0`, high when pressed                  | `PA2` TX, `PA3` RX  | `PB7` / `PB8`    |
-| Olimex STM32-H405          | `PC12`, lit when low            | BUT on `PA0`, low when pressed                  | `PA0` TX, `PA1` RX  | `PB7` / `PB6`    |
-| Netduino 2 / Plus 2        | `PA10`, lit when high           | SW1 on `PB11`, high when pressed                | `PA0` TX, `PA1` RX  | `PB7` / `PB6`    |
+| Board                         | LED on the board                                     | Button                                                                                                              | `Serial`                                  | `Wire` SDA / SCL          |
+| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------- |
+| Blue Pill (F103C8, F103CB)    | `PC13`, lit when low                                 | reset only                                                                                                          | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
+| Black Pill (F411, F401)       | `PC13`, lit when low                                 | KEY on `PA0`, low when pressed (`INPUT_PULLUP`)                                                                     | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
+| STM32F4 Discovery             | `PD12` to `PD15`, lit when high                      | B1 on `PA0`, high when pressed                                                                                      | `PA2` TX, `PA3` RX                        | `PB7` / `PB8`             |
+| Olimex STM32-H405             | `PC12`, lit when low                                 | BUT on `PA0`, low when pressed                                                                                      | `PA0` TX, `PA1` RX                        | `PB7` / `PB6`             |
+| Netduino 2 / Plus 2           | `PA10`, lit when high                                | SW1 on `PB11`, high when pressed                                                                                    | `PA0` TX, `PA1` RX                        | `PB7` / `PB6`             |
+| Nucleo-F103RB, F401RE, F411RE | LD2 `PA5` (D13), lit when high                       | B1 on `PC13`, low when pressed (pull-up on the board)                                                               | `PA2` TX, `PA3` RX, to the ST-LINK        | `PB9` / `PB8` (D14 / D15) |
+| Black F407VE / F407VG         | `LED_D2` `PA6` and `LED_D3` `PA7`, lit when low      | K0 on `PE4` and K1 on `PE3`, low when pressed (`INPUT_PULLUP`); K_UP on `PA0`, high when pressed (`INPUT_PULLDOWN`) | `PA9` TX, `PA10` RX                       | `PB9` / `PB8`             |
+| Maple Mini                    | `PB1` (pin 33), lit when high                        | BUT on `PB8` (pin 32), high when pressed                                                                            | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
+| Black Pill F103C8             | `PB12`, lit when low                                 | reset only                                                                                                          | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
+| Feather STM32F405             | red `PC1` (13), lit when high; NeoPixel on `PC0` (8) | reset only                                                                                                          | `PB10` TX, `PB11` RX (the TX and RX pads) | `PB7` / `PB6`             |
 
-SPI is on `PA5` (SCK), `PA6` (MISO) and `PA7` (MOSI) on every board. Logic is
-3.3 V. `analogRead()` gives 0 to 1023 until `analogReadResolution(12)`; the
-analog pads are `PA0` to `PA7`, `PB0` and `PB1`, plus `PC0` to `PC5` on the
-Discovery, the Olimex and the Netduinos.
+SPI is on `PA5` (SCK), `PA6` (MISO) and `PA7` (MOSI), except on the black
+F407 (`PB3`, `PB4`, `PB5`, the NRF24L01 socket's) and the Feather (SPI2 on
+`PB13`, `PB14`, `PB15`, its SCK, MI and MO pads). On a Nucleo those three are
+D13 to D11, and SCK flickers LD2. Logic is 3.3 V. `analogRead()` gives 0 to
+1023 until `analogReadResolution(12)`; the analog pads are `PA0` to `PA7`,
+`PB0` and `PB1`, plus `PC0` to `PC5` on every board but the pills and the
+Maple Mini. A0 to A5 are `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` on a Nucleo
+and `PA4` to `PA7`, `PC4`, `PC5` on the Feather.
 
 ## What breaks a sketch here, and on the real board too
 
 - **Adafruit TFT libraries** (ILI9341, ST7735, ST7789): put CS and RST on a
-  plain digital pad such as `PB12` and `PB10`, never on `PA0` to `PA7`, `PB0`
-  or `PB1`. The library keeps those pins in an 8-bit signed number, the core
-  numbers the analog pads above 127, and the library takes them for "no pin":
-  CS never moves and the screen stays black. D/C can go anywhere.
+  plain digital pad such as `PB12` and `PB10` (`PC6` and `PC7` on the
+  Feather), never on `PA0` to `PA7`, `PB0`, `PB1` or `PC0` to `PC5`. The
+  library keeps those pins in an 8-bit signed number, the core numbers the
+  analog pads above 127, and the library takes them for "no pin": CS never
+  moves and the screen stays black. D/C can go anywhere.
 - **`Keypad.h`** misses or repeats keys with the core 3.x: its rows get no
   pull-up. Add a file `hal_conf_extra.h` to the project with
   `#define INPUT_PULLUP INPUT_PULLUP`.
 - **`pulseIn()`** returns 0 on pins 8 to 15 of a port (`PB8`...`PB15`) with the
-  core 3.x. Use `PB1` or `PA0` for an HC-SR04's ECHO.
+  core 3.x. Use a pin 0 to 7 of a port, such as `PB1` or `PA0`, for an
+  HC-SR04's ECHO.
 - **`printf`** has no floats: print them with `Serial.print(x, 2)`.
 - **FastLED** does not work on these boards: use **Adafruit NeoPixel**.
 - **A byte buffer read as a `uint64_t`, a `double` or a struct at an odd
@@ -72,13 +93,28 @@ Discovery, the Olimex and the Netduinos.
 - On the **Olimex STM32-H405** the button shares `PA0` with `Serial`'s TX: a
   sketch that prints cannot read it. `LED_BUILTIN` does not exist on the Olimex
   or the Netduinos: use the pin name.
+- On a **Nucleo** the Arduino D0 and D1 pins are not connected as the board
+  ships (solder bridges SB62 and SB63 open): `Serial` goes to the ST-LINK, and
+  a wire on `D0` or `D1` reaches nothing. Its A4 and A5 are `PC1` and `PC0`,
+  not I2C. On the **Nucleo-F103RB** `analogWrite()` on LD2 only switches it:
+  `PA5` has no timer there; the F401RE and F411RE dim it.
+- On the **black F407**, `D2` and `D3` are the core's names for Arduino pins 2
+  and 3, so `const int D2 = PA6;` does not compile: the LEDs are `LED_D2` and
+  `LED_D3`, and they light on LOW.
+- On the **Black Pill F103C8** the LED is `PB12`, not `PC13`: a Blue Pill
+  sketch that blinks `PC13` leaves it dark, as on the real board.
+- On the **Feather STM32F405**, `Serial` prints on the TX and RX pads, not on
+  the USB-C port.
+- The **Maple Mini** has no 32.768 kHz crystal: an RTC set to run from the
+  LSE never starts.
 
 ## What the simulator does not have
 
 - **USB**: `Serial` over USB CDC, `Keyboard` and `Mouse`. `Serial` is on a
   UART, as in the table above.
 - The chip as an **I2C or SPI slave** of another board: link two boards by UART.
-- The Discovery's own accelerometer, audio DAC and microphone.
+- The Discovery's own accelerometer, audio DAC and microphone, and the
+  microSD slots and SPI flash chips of the black F407 and the Feather.
 - The multi-ADC modes, and the RTC's tamper and time-stamp inputs.
 
 ## Board art and pinouts
@@ -92,4 +128,12 @@ Each board's canvas art and full pin map, generated from the simulator:
 [F4 Discovery](/docs/boards/reference/stm32-f4-discovery/) ·
 [Olimex H405](/docs/boards/reference/stm32-olimex-h405/) ·
 [Netduino Plus 2](/docs/boards/reference/stm32-netduino-plus2/) ·
-[Netduino 2](/docs/boards/reference/stm32-netduino2/)
+[Netduino 2](/docs/boards/reference/stm32-netduino2/) ·
+[Nucleo-F103RB](/docs/boards/reference/stm32-nucleo-f103rb/) ·
+[Nucleo-F401RE](/docs/boards/reference/stm32-nucleo-f401re/) ·
+[Nucleo-F411RE](/docs/boards/reference/stm32-nucleo-f411re/) ·
+[Black F407VE](/docs/boards/reference/stm32-black-f407ve/) ·
+[Black F407VG](/docs/boards/reference/stm32-black-f407vg/) ·
+[Maple Mini](/docs/boards/reference/stm32-maple-mini/) ·
+[Black Pill F103C8](/docs/boards/reference/stm32-blackpill-f103c8/) ·
+[Feather STM32F405](/docs/boards/reference/stm32-feather-f405/)

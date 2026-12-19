@@ -95,7 +95,7 @@ servers.
 | --- | --- | --- | --- |
 | ESP32 DevKit V1, ESP32 DevKit C V4, ESP32-CAM, Wemos Lolin32 Lite, ESP32-S3 DevKit, Arduino Nano ESP32, ESP32-C3 DevKit, ESP32-C3 SuperMini, XIAO ESP32-S3, XIAO ESP32-C3 | Your browser | Yes, 1 hour per run | Yes, no limit per run |
 | Every other microcontroller board, such as the Arduino (AVR) boards, Raspberry Pi Pico and Pico W, the RP2350 boards, micro:bit, M5Stack and the other ESP32 and XIAO boards (ESP32-C6, C5 and P4 included) | Your browser | Yes, no time limit | Yes |
-| **STM32** (Blue Pill, Black Pill, F4 Discovery, Olimex H405, Netduino) | Your browser | 3 trial sessions | Yes |
+| **STM32** (Blue Pill, Black Pill, Nucleo-64, F4 Discovery, black F407, Maple Mini, Feather STM32F405, Olimex H405, Netduino) | Your browser | 3 trial sessions | Yes |
 | **Raspberry Pi** (Zero, 1, 2, 3, 4, 5) | Your browser (instant engine) or Velxio's servers (Linux engine) | 3 trial sessions | Yes |
 | **UNIHIKER M10** | Same two engines as the Pi | 3 trial sessions | Yes |
 
