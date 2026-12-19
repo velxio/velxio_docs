@@ -50,11 +50,11 @@ sidebar:
 | Black Pill F103C8             | `PB12`，低电平时点亮                                   | 仅复位                                                                                                                | `PA9` TX, `PA10` RX                   | `PB7` / `PB6`              |
 | Feather STM32F405             | 红色 `PC1`（13），高电平时点亮；NeoPixel 在 `PC0`（8） | 仅复位                                                                                                                | `PB10` TX, `PB11` RX（TX 和 RX 焊盘） | `PB7` / `PB6`              |
 
-SPI 位于 `PA5`（SCK）、`PA6`（MISO）和 `PA7`（MOSI），黑色 F407 和 Feather 除外：黑色 F407 用 NRF24L01 插座的 `PB3`、`PB4`、`PB5`，Feather 用 SPI2，位于 `PB13`、`PB14`、`PB15`，即它的 SCK、MI 和 MO 焊盘。在 Nucleo 上这三个引脚是 D13 到 D11，SCK 会让 LD2 闪烁。逻辑电平为 3.3 V。在调用 `analogReadResolution(12)` 之前，`analogRead()` 返回 0 到 1023；模拟引脚为 `PA0` 至 `PA7`、`PB0` 和 `PB1`，除药丸形开发板和 Maple Mini 外，其他开发板还有 `PC0` 至 `PC5`。A0 到 A5 在 Nucleo 上是 `PA0`、`PA1`、`PA4`、`PB0`、`PC1`、`PC0`，在 Feather 上是 `PA4` 至 `PA7`、`PC4`、`PC5`。
+SPI 位于 `PA5`（SCK）、`PA6`（MISO）和 `PA7`（MOSI），黑色 F407 和 Feather 除外：黑色 F407 用 NRF24L01 插座的 `PB3`、`PB4`、`PB5`，Feather 用 SPI2，位于 `PB13`、`PB14`、`PB15`，即它的 SCK、MI 和 MO 焊盘。在 Nucleo 上这三个引脚是 D13 到 D11，SCK 会让 LD2 闪烁。逻辑电平为 3.3 V。在调用 `analogReadResolution(12)` 之前，`analogRead()` 返回 0 到 1023。模拟引脚：药丸形开发板为 `PA0` 至 `PA7`、`PB0` 和 `PB1`；Nucleo、Discovery、黑色 F407、Olimex 和 Netduino 在此之外还有 `PC0` 至 `PC5`；Maple Mini 为 `PA0` 至 `PA7` 和 `PB0`（`PB1` 是它的 LED）；Feather 只有 A0 到 A5（`PA4` 至 `PA7`、`PC4`、`PC5`），这是它的核心接到 ADC 的仅有焊盘。A0 到 A5 在 Nucleo 上是 `PA0`、`PA1`、`PA4`、`PB0`、`PC1`、`PC0`。
 
 ## 在此处（以及真实开发板上）会导致草图失败的情况
 
-- **Adafruit TFT 库**（ILI9341、ST7735、ST7789）：将 CS 和 RST 放在普通数字引脚上，例如 `PB12` 和 `PB10`（Feather 上用 `PC6` 和 `PC7`），绝不要放在 `PA0` 至 `PA7`、`PB0`、`PB1` 或 `PC0` 至 `PC5` 上。该库将这些引脚保存在 8 位有符号数中，核心会将模拟引脚编号为 127 以上，库便将其视为“无引脚”：CS 永远不会动作，屏幕保持黑屏。D/C 可以放在任意引脚。
+- **Adafruit TFT 库**（ILI9341、ST7735、ST7789）：将 CS 和 RST 放在核心按数字引脚编号的引脚上，例如 `PB12` 和 `PB10`（Feather 上用 11 和 12，即 `PC3` 和 `PC2`），绝不要放在核心按模拟引脚编号的引脚上。该库将 CS 和 RST 保存在最大只能到 127 的 8 位有符号数中，而核心把模拟引脚编号为 192 及以上，库便将其视为“无引脚”：CS 永远不会动作，屏幕保持黑屏。D/C 可以放在任意引脚。按模拟编号的引脚：药丸形开发板为 `PA0` 至 `PA7`、`PB0` 和 `PB1`，Maple Mini 为 `PA0` 至 `PA7` 和 `PB0`，Feather 为 A0 到 A5（`PA4` 至 `PA7`、`PC4`、`PC5`），其他开发板为 `PA0` 至 `PA7`、`PB0`、`PB1` 和 `PC0` 至 `PC5`（Nucleo-F103RB 把 `PA2` 和 `PA3` 编号为数字引脚 1 和 0）。
 - **`Keypad.h`** 在核心 3.x 下会漏键或重复按键：其行线没有上拉。在项目中添加文件 `hal_conf_extra.h`，内容为 `#define INPUT_PULLUP INPUT_PULLUP`。
 - **`pulseIn()`** 在核心 3.x 下对端口的 8 至 15 号引脚（`PB8`...`PB15`）返回 0。HC-SR04 的 ECHO 请使用端口的 0 至 7 号引脚，例如 `PB1` 或 `PA0`。
 - **`printf`** 不支持浮点数：请用 `Serial.print(x, 2)` 打印。

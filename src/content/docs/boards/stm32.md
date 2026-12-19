@@ -65,20 +65,26 @@ not 72.
 SPI is on `PA5` (SCK), `PA6` (MISO) and `PA7` (MOSI), except on the black
 F407 (`PB3`, `PB4`, `PB5`, the NRF24L01 socket's) and the Feather (SPI2 on
 `PB13`, `PB14`, `PB15`, its SCK, MI and MO pads). On a Nucleo those three are
-D13 to D11, and SCK flickers LD2. Logic is 3.3 V. `analogRead()` gives 0 to
-1023 until `analogReadResolution(12)`; the analog pads are `PA0` to `PA7`,
-`PB0` and `PB1`, plus `PC0` to `PC5` on every board but the pills and the
-Maple Mini. A0 to A5 are `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` on a Nucleo
-and `PA4` to `PA7`, `PC4`, `PC5` on the Feather.
+D13 to D11, and SCK flickers LD2. Logic is 3.3 V. `analogRead()` gives 0 to 1023
+until `analogReadResolution(12)`. The analog pads are `PA0` to `PA7`, `PB0` and
+`PB1` on the pills; the same and `PC0` to `PC5` on the Nucleos, the Discovery, the
+black F407, the Olimex and the Netduinos; `PA0` to `PA7` and `PB0` on the Maple
+Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`,
+`PC5`), the only pads its core maps to the ADC. A0 to A5 are `PA0`, `PA1`, `PA4`,
+`PB0`, `PC1`, `PC0` on a Nucleo.
 
 ## What breaks a sketch here, and on the real board too
 
-- **Adafruit TFT libraries** (ILI9341, ST7735, ST7789): put CS and RST on a
-  plain digital pad such as `PB12` and `PB10` (`PC6` and `PC7` on the
-  Feather), never on `PA0` to `PA7`, `PB0`, `PB1` or `PC0` to `PC5`. The
-  library keeps those pins in an 8-bit signed number, the core numbers the
-  analog pads above 127, and the library takes them for "no pin": CS never
-  moves and the screen stays black. D/C can go anywhere.
+- **Adafruit TFT libraries** (ILI9341, ST7735, ST7789): put CS and RST on a pin
+  the core numbers as a digital pin, such as `PB12` and `PB10` (11 and 12, `PC3`
+  and `PC2`, on the Feather), never on one it numbers as an analog pin. The
+  library keeps CS and RST in an 8-bit signed number, which holds up to 127, the
+  core numbers its analog pins from 192 up, and the library takes them for "no
+  pin": CS never moves and the screen stays black. D/C can go anywhere. The pins
+  numbered as analog are `PA0` to `PA7`, `PB0` and `PB1` on the pills, `PA0` to
+  `PA7` and `PB0` on the Maple Mini, A0 to A5 (`PA4` to `PA7`, `PC4`, `PC5`) on
+  the Feather, and `PA0` to `PA7`, `PB0`, `PB1` and `PC0` to `PC5` on the other
+  boards (the Nucleo-F103RB numbers `PA2` and `PA3` as digital pins 1 and 0).
 - **`Keypad.h`** misses or repeats keys with the core 3.x: its rows get no
   pull-up. Add a file `hal_conf_extra.h` to the project with
   `#define INPUT_PULLUP INPUT_PULLUP`.

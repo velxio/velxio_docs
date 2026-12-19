@@ -67,21 +67,27 @@ SPI liegt auf `PA5` (SCK), `PA6` (MISO) und `PA7` (MOSI), außer beim schwarzen
 F407 (`PB3`, `PB4`, `PB5`, die des NRF24L01-Sockels) und beim Feather (SPI2 auf
 `PB13`, `PB14`, `PB15`, seinen Pads SCK, MI und MO). Auf einem Nucleo sind diese
 drei D13 bis D11, und SCK lässt LD2 flackern. Die Logik ist 3,3 V.
-`analogRead()` liefert 0 bis 1023, bis du `analogReadResolution(12)` aufrufst;
-die analogen Pads sind `PA0` bis `PA7`, `PB0` und `PB1`, plus `PC0` bis `PC5` auf
-jedem Board außer den Pills und dem Maple Mini. A0 bis A5 sind `PA0`, `PA1`,
-`PA4`, `PB0`, `PC1`, `PC0` auf einem Nucleo und `PA4` bis `PA7`, `PC4`, `PC5` auf
-dem Feather.
+`analogRead()` liefert 0 bis 1023, bis du `analogReadResolution(12)` aufrufst. Die
+analogen Pads sind `PA0` bis `PA7`, `PB0` und `PB1` auf den Pills; dieselben und
+`PC0` bis `PC5` auf den Nucleos, dem Discovery, dem schwarzen F407, dem Olimex und
+den Netduinos; `PA0` bis `PA7` und `PB0` auf dem Maple Mini (`PB1` ist seine LED);
+und auf dem Feather nur A0 bis A5 (`PA4` bis `PA7`, `PC4`, `PC5`), die einzigen
+Pads, die sein Core mit dem ADC verbindet. A0 bis A5 sind `PA0`, `PA1`, `PA4`,
+`PB0`, `PC1`, `PC0` auf einem Nucleo.
 
 ## Was einen Sketch hier und auch auf dem echten Board scheitern lässt
 
 - **Adafruit-TFT-Bibliotheken** (ILI9341, ST7735, ST7789): Lege CS und RST auf
-  ein normales digitales Pad wie `PB12` und `PB10` (`PC6` und `PC7` beim
-  Feather), niemals auf `PA0` bis `PA7`, `PB0`, `PB1` oder `PC0` bis `PC5`. Die
-  Bibliothek speichert diese Pins in einer 8-Bit-Ganzzahl mit Vorzeichen, der
-  Core nummeriert die analogen Pads über 127, und die Bibliothek hält sie für
-  "kein Pin": CS bewegt sich nie und der Bildschirm bleibt schwarz. D/C kann
-  überall hin.
+  einen Pin, den der Core als digitalen Pin nummeriert, wie `PB12` und `PB10` (11
+  und 12, `PC3` und `PC2`, beim Feather), niemals auf einen, den er als analogen
+  Pin nummeriert. Die Bibliothek speichert CS und RST in einer 8-Bit-Ganzzahl mit
+  Vorzeichen, die bis 127 reicht, der Core nummeriert seine analogen Pins ab 192,
+  und die Bibliothek hält sie für "kein Pin": CS bewegt sich nie und der
+  Bildschirm bleibt schwarz. D/C kann überall hin. Als analog nummeriert sind
+  `PA0` bis `PA7`, `PB0` und `PB1` auf den Pills, `PA0` bis `PA7` und `PB0` auf
+  dem Maple Mini, A0 bis A5 (`PA4` bis `PA7`, `PC4`, `PC5`) auf dem Feather und
+  `PA0` bis `PA7`, `PB0`, `PB1` und `PC0` bis `PC5` auf den anderen Boards (das
+  Nucleo-F103RB nummeriert `PA2` und `PA3` als digitale Pins 1 und 0).
 - **`Keypad.h`** verpasst oder wiederholt Tasten mit dem Core 3.x: Seine
   Zeilen bekommen keinen Pull-up. Füge dem Projekt eine Datei
   `hal_conf_extra.h` mit `#define INPUT_PULLUP INPUT_PULLUP` hinzu.

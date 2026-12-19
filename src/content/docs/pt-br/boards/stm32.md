@@ -65,20 +65,27 @@ ela, não a 72.
 O SPI fica em `PA5` (SCK), `PA6` (MISO) e `PA7` (MOSI), exceto na F407 preta
 (`PB3`, `PB4`, `PB5`, os do soquete do NRF24L01) e na Feather (SPI2 em `PB13`,
 `PB14`, `PB15`, os pads SCK, MI e MO dela). Em uma Nucleo esses três são D13 a
-D11, e o SCK faz o LD2 piscar. A lógica é de 3,3 V. `analogRead()` retorna de 0
-a 1023 até `analogReadResolution(12)`; os pads analógicos são `PA0` a `PA7`,
-`PB0` e `PB1`, além de `PC0` a `PC5` em todas as placas, menos as do formato
-pill e a Maple Mini. A0 a A5 são `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` em uma
-Nucleo e `PA4` a `PA7`, `PC4`, `PC5` na Feather.
+D11, e o SCK faz o LD2 piscar. A lógica é de 3,3 V. `analogRead()` retorna de 0 a
+1023 até `analogReadResolution(12)`. Os pads analógicos são `PA0` a `PA7`, `PB0` e
+`PB1` nas placas do formato pill; esses mesmos e `PC0` a `PC5` nas Nucleo, na
+Discovery, na F407 preta, na Olimex e nas Netduino; `PA0` a `PA7` e `PB0` na Maple
+Mini (`PB1` é o LED dela); e na Feather apenas A0 a A5 (`PA4` a `PA7`, `PC4`,
+`PC5`), os únicos pads que o core dela liga ao ADC. A0 a A5 são `PA0`, `PA1`,
+`PA4`, `PB0`, `PC1`, `PC0` em uma Nucleo.
 
 ## O que quebra um sketch aqui, e na placa real também
 
-- **Bibliotecas TFT da Adafruit** (ILI9341, ST7735, ST7789): coloque CS e RST
-  em um pad digital comum, como `PB12` e `PB10` (`PC6` e `PC7` na Feather),
-  nunca em `PA0` a `PA7`, `PB0`, `PB1` ou `PC0` a `PC5`. A biblioteca guarda
-  esses pinos em um número inteiro de 8 bits com sinal, o core numera os pads
-  analógicos acima de 127, e a biblioteca os interpreta como "sem pino": CS
-  nunca se move e a tela fica preta. D/C pode ir em qualquer lugar.
+- **Bibliotecas TFT da Adafruit** (ILI9341, ST7735, ST7789): coloque CS e RST em
+  um pino que o core numera como digital, como `PB12` e `PB10` (11 e 12, `PC3` e
+  `PC2`, na Feather), nunca em um que ele numera como analógico. A biblioteca
+  guarda CS e RST em um número inteiro de 8 bits com sinal, que vai até 127, o
+  core numera os pinos analógicos a partir de 192, e a biblioteca os interpreta
+  como "sem pino": CS nunca se move e a tela fica preta. D/C pode ir em qualquer
+  lugar. Os pinos numerados como analógicos são `PA0` a `PA7`, `PB0` e `PB1` nas
+  placas do formato pill, `PA0` a `PA7` e `PB0` na Maple Mini, A0 a A5 (`PA4` a
+  `PA7`, `PC4`, `PC5`) na Feather, e `PA0` a `PA7`, `PB0`, `PB1` e `PC0` a `PC5`
+  nas demais placas (a Nucleo-F103RB numera `PA2` e `PA3` como pinos digitais 1 e
+  0).
 - **`Keypad.h`** perde ou repete teclas com o core 3.x: as linhas dele não
   recebem pull-up. Adicione um arquivo `hal_conf_extra.h` ao projeto com
   `#define INPUT_PULLUP INPUT_PULLUP`.

@@ -65,19 +65,25 @@ Lo SPI è su `PA5` (SCK), `PA6` (MISO) e `PA7` (MOSI), tranne sulla F407 nera (`
 `PB4`, `PB5`, quelli dello zoccolo dell'NRF24L01) e sulla Feather (SPI2 su `PB13`,
 `PB14`, `PB15`, i suoi pad SCK, MI e MO). Su una Nucleo quei tre sono D13, D12 e D11,
 e SCK fa tremolare LD2. La logica è 3.3 V. `analogRead()` restituisce da 0 a 1023
-finché non si usa `analogReadResolution(12)`; i pad analogici sono `PA0` a `PA7`,
-`PB0` e `PB1`, più `PC0` a `PC5` su tutte le schede tranne quelle in formato pill e la Maple Mini.
-I pin da A0 ad A5 sono `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` su una Nucleo e `PA4` a `PA7`,
-`PC4`, `PC5` sulla Feather.
+finché non si usa `analogReadResolution(12)`. I pad analogici sono `PA0` a `PA7`,
+`PB0` e `PB1` sulle schede in formato pill; gli stessi più `PC0` a `PC5` sulle
+Nucleo, sulla Discovery, sulla F407 nera, sulla Olimex e sulle Netduino; `PA0` a
+`PA7` e `PB0` sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo A0 ad A5
+(`PA4` a `PA7`, `PC4`, `PC5`), gli unici pad che il suo core collega all'ADC. I
+pin da A0 ad A5 sono `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` su una Nucleo.
 
 ## Cosa rompe uno sketch qui, e anche sulla scheda reale
 
-- **Le librerie Adafruit TFT** (ILI9341, ST7735, ST7789): metti CS e RST su un
-  pad digitale semplice come `PB12` e `PB10` (`PC6` e `PC7` sulla Feather), mai su
-  `PA0` a `PA7`, `PB0`, `PB1` o `PC0` a `PC5`. La libreria tiene quei pin in un
-  numero con segno a 8 bit, il core numera i pad analogici oltre 127, e la libreria
-  li interpreta come "nessun pin": CS non si muove mai e lo schermo resta nero. D/C
-  può andare ovunque.
+- **Le librerie Adafruit TFT** (ILI9341, ST7735, ST7789): metti CS e RST su un pin
+  che il core numera come digitale, come `PB12` e `PB10` (11 e 12, `PC3` e `PC2`,
+  sulla Feather), mai su uno che numera come analogico. La libreria tiene CS e RST
+  in un numero con segno a 8 bit, che arriva a 127, il core numera i suoi pin
+  analogici da 192 in su, e la libreria li interpreta come "nessun pin": CS non si
+  muove mai e lo schermo resta nero. D/C può andare ovunque. I pin numerati come
+  analogici sono `PA0` a `PA7`, `PB0` e `PB1` sulle schede in formato pill, `PA0`
+  a `PA7` e `PB0` sulla Maple Mini, A0 ad A5 (`PA4` a `PA7`, `PC4`, `PC5`) sulla
+  Feather, e `PA0` a `PA7`, `PB0`, `PB1` e `PC0` a `PC5` sulle altre schede (la
+  Nucleo-F103RB numera `PA2` e `PA3` come pin digitali 1 e 0).
 - **`Keypad.h`** salta o ripete tasti con il core 3.x: le sue righe non hanno
   pull-up. Aggiungi un file `hal_conf_extra.h` al progetto con
   `#define INPUT_PULLUP INPUT_PULLUP`.

@@ -65,20 +65,29 @@ configure pour elle, pas à 72.
 Le SPI est sur `PA5` (SCK), `PA6` (MISO) et `PA7` (MOSI), sauf sur la F407 noire (`PB3`,
 `PB4`, `PB5`, ceux du support du NRF24L01) et sur la Feather (SPI2 sur `PB13`, `PB14`,
 `PB15`, ses pastilles SCK, MI et MO). Sur une Nucleo, ces trois broches sont D13 à D11,
-et SCK fait scintiller LD2. La logique est en 3,3 V. `analogRead()` renvoie de 0 à 1023
-jusqu'à `analogReadResolution(12)` ; les broches analogiques sont `PA0` à `PA7`, `PB0`
-et `PB1`, plus `PC0` à `PC5` sur toutes les cartes sauf les cartes au format pilule et
-la Maple Mini. A0 à A5 sont `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` sur une Nucleo et
-`PA4` à `PA7`, `PC4`, `PC5` sur la Feather.
+et SCK fait scintiller LD2. La logique est en 3,3 V. `analogRead()` renvoie de 0 à
+1023 jusqu'à `analogReadResolution(12)`. Les broches analogiques sont `PA0` à
+`PA7`, `PB0` et `PB1` sur les cartes au format pilule ; les mêmes plus `PC0` à
+`PC5` sur les Nucleo, la Discovery, la F407 noire, l'Olimex et les Netduino ;
+`PA0` à `PA7` et `PB0` sur la Maple Mini (`PB1` est sa LED) ; et sur la Feather
+seulement A0 à A5 (`PA4` à `PA7`, `PC4`, `PC5`), les seules pastilles que son cœur
+relie à l'ADC. A0 à A5 sont `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` sur une
+Nucleo.
 
 ## Ce qui casse un sketch ici, et sur la vraie carte aussi
 
-- **Les bibliothèques TFT Adafruit** (ILI9341, ST7735, ST7789) : placez CS et RST sur une
-  broche numérique ordinaire comme `PB12` et `PB10` (`PC6` et `PC7` sur la Feather),
-  jamais sur `PA0` à `PA7`, `PB0`, `PB1` ou `PC0` à `PC5`. La bibliothèque stocke ces
-  broches dans un nombre signé de 8 bits, le cœur numérote les broches analogiques
-  au-delà de 127, et la bibliothèque les prend pour « pas de broche » : CS ne bouge
-  jamais et l'écran reste noir. D/C peut aller n'importe où.
+- **Les bibliothèques TFT Adafruit** (ILI9341, ST7735, ST7789) : placez CS et RST
+  sur une broche que le cœur numérote comme numérique, comme `PB12` et `PB10` (11
+  et 12, `PC3` et `PC2`, sur la Feather), jamais sur une broche qu'il numérote
+  comme analogique. La bibliothèque stocke CS et RST dans un nombre signé de 8
+  bits, qui va jusqu'à 127, le cœur numérote ses broches analogiques à partir de
+  192, et la bibliothèque les prend pour « pas de broche » : CS ne bouge jamais et
+  l'écran reste noir. D/C peut aller n'importe où. Les broches numérotées comme
+  analogiques sont `PA0` à `PA7`, `PB0` et `PB1` sur les cartes au format pilule,
+  `PA0` à `PA7` et `PB0` sur la Maple Mini, A0 à A5 (`PA4` à `PA7`, `PC4`, `PC5`)
+  sur la Feather, et `PA0` à `PA7`, `PB0`, `PB1` et `PC0` à `PC5` sur les autres
+  cartes (la Nucleo-F103RB numérote `PA2` et `PA3` comme broches numériques 1 et
+  0).
 - **`Keypad.h`** rate ou répète des touches avec le cœur 3.x : ses lignes n'ont pas de
   pull-up. Ajoutez un fichier `hal_conf_extra.h` au projet avec
   `#define INPUT_PULLUP INPUT_PULLUP`.
