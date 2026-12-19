@@ -46,3 +46,9 @@ Next:
   the board's own NeoPixel, nothing to wire.
 - [0.91" OLED 128x32 (I2C)](https://velxio.dev/example/stm32-feather-f405-oled):
   the FeatherWing OLED's panel on `PB7` and `PB6`.
+
+**Drawing credit.** The board drawing is adapted from the Adafruit Feather
+STM32F405 Express PCB by Limor Fried (Ladyada) for Adafruit Industries
+([design files](https://github.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB)),
+licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); the
+drawing is shared under the same licence.

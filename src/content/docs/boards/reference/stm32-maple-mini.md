@@ -87,6 +87,11 @@ Next:
   the Arduino Knob example, with a potentiometer on `PA0` and a servo on
   `PA8`.
 
+**Drawing credit.** The board drawing is adapted from LeafLabs' Maple Mini
+([design files](https://github.com/leaflabs/maplemini)), licensed
+[CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/); the drawing
+is shared under the same licence.
+
 ## Pins (40)
 
 <ul class="pin-grid">
