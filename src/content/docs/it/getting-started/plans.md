@@ -97,7 +97,7 @@ che gira sui server di Velxio.
 | --- | --- | --- | --- |
 | ESP32 DevKit V1, ESP32 DevKit C V4, ESP32-CAM, Wemos Lolin32 Lite, ESP32-S3 DevKit, Arduino Nano ESP32, ESP32-C3 DevKit, ESP32-C3 SuperMini, XIAO ESP32-S3, XIAO ESP32-C3 | Il tuo browser | Sì, 1 ora per esecuzione | Sì, nessun limite per esecuzione |
 | Ogni altra scheda a microcontrollore, come le schede Arduino (AVR), Raspberry Pi Pico e Pico W, le schede RP2350, micro:bit, M5Stack e le altre schede ESP32 e XIAO (ESP32-C6, C5 e P4 incluse) | Il tuo browser | Sì, nessun limite di tempo | Sì |
-| **STM32** (Blue Pill, Black Pill, F4 Discovery, Olimex H405, Netduino) | Il tuo browser | 3 sessioni di prova | Sì |
+| **STM32** (Blue Pill, Black Pill, Nucleo-64, F4 Discovery, F407 nera, Maple Mini, Feather STM32F405, Olimex H405, Netduino) | Il tuo browser | 3 sessioni di prova | Sì |
 | **Raspberry Pi** (Zero, 1, 2, 3, 4, 5) | Il tuo browser (motore istantaneo) o i server di Velxio (motore Linux) | 3 sessioni di prova | Sì |
 | **UNIHIKER M10** | Gli stessi due motori del Pi | 3 sessioni di prova | Sì |
 

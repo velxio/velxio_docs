@@ -63,7 +63,7 @@ Consultez la [section assistant IA](/docs/fr/ai/overview/) pour savoir ce que ch
 | --- | --- | --- | --- |
 | ESP32 DevKit V1, ESP32 DevKit C V4, ESP32-CAM, Wemos Lolin32 Lite, ESP32-S3 DevKit, Arduino Nano ESP32, ESP32-C3 DevKit, ESP32-C3 SuperMini, XIAO ESP32-S3, XIAO ESP32-C3 | Votre navigateur | Oui, 1 heure par exécution | Oui, sans limite par exécution |
 | Toute autre carte à microcontrôleur, comme les cartes Arduino (AVR), Raspberry Pi Pico et Pico W, les cartes RP2350, micro:bit, M5Stack et les autres cartes ESP32 et XIAO (ESP32-C6, C5 et P4 comprises) | Votre navigateur | Oui, sans limite de durée | Oui |
-| **STM32** (Blue Pill, Black Pill, F4 Discovery, Olimex H405, Netduino) | Votre navigateur | 3 sessions d'essai | Oui |
+| **STM32** (Blue Pill, Black Pill, Nucleo-64, F4 Discovery, F407 noire, Maple Mini, Feather STM32F405, Olimex H405, Netduino) | Votre navigateur | 3 sessions d'essai | Oui |
 | **Raspberry Pi** (Zero, 1, 2, 3, 4, 5) | Votre navigateur (moteur instantané) ou les serveurs de Velxio (moteur Linux) | 3 sessions d'essai | Oui |
 | **UNIHIKER M10** | Les deux mêmes moteurs que le Pi | 3 sessions d'essai | Oui |
 

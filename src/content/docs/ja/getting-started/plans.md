@@ -63,7 +63,7 @@ No AI プランにはチャットがまったくなく、基本モードも含�
 | --- | --- | --- | --- |
 | ESP32 DevKit V1、ESP32 DevKit C V4、ESP32-CAM、Wemos Lolin32 Lite、ESP32-S3 DevKit、Arduino Nano ESP32、ESP32-C3 DevKit、ESP32-C3 SuperMini、XIAO ESP32-S3、XIAO ESP32-C3 | ブラウザ | あり、1 回の実行につき 1 時間 | あり、1 回の実行に制限なし |
 | その他のすべてのマイクロコントローラボード。たとえば Arduino（AVR）ボード、Raspberry Pi Pico と Pico W、RP2350 ボード、micro:bit、M5Stack、その他の ESP32 と XIAO ボード（ESP32-C6、C5、P4 を含む） | ブラウザ | あり、時間制限なし | あり |
-| **STM32**（Blue Pill、Black Pill、F4 Discovery、Olimex H405、Netduino） | ブラウザ | 3 回の試用セッション | あり |
+| **STM32**（Blue Pill、Black Pill、Nucleo-64、F4 Discovery、黒い F407、Maple Mini、Feather STM32F405、Olimex H405、Netduino） | ブラウザ | 3 回の試用セッション | あり |
 | **Raspberry Pi**（Zero、1、2、3、4、5） | ブラウザ（インスタントエンジン）または Velxio のサーバー（Linux エンジン） | 3 回の試用セッション | あり |
 | **UNIHIKER M10** | Pi と同じ 2 つのエンジン | 3 回の試用セッション | あり |
 

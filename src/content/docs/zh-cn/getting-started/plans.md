@@ -63,7 +63,7 @@ No AI 方案完全没有聊天功能，基础模式也不例外，编辑器中�
 | --- | --- | --- | --- |
 | ESP32 DevKit V1、ESP32 DevKit C V4、ESP32-CAM、Wemos Lolin32 Lite、ESP32-S3 DevKit、Arduino Nano ESP32、ESP32-C3 DevKit、ESP32-C3 SuperMini、XIAO ESP32-S3、XIAO ESP32-C3 | 你的浏览器 | 是，每次运行 1 小时 | 是，每次运行无限制 |
 | 其他所有微控制器开发板，例如 Arduino（AVR）开发板、Raspberry Pi Pico 和 Pico W、RP2350 开发板、micro:bit、M5Stack 以及其他 ESP32 和 XIAO 开发板（包括 ESP32-C6、C5 和 P4） | 你的浏览器 | 是，无时间限制 | 是 |
-| **STM32**（Blue Pill、Black Pill、F4 Discovery、Olimex H405、Netduino） | 你的浏览器 | 3 次试用会话 | 是 |
+| **STM32**（Blue Pill、Black Pill、Nucleo-64、F4 Discovery、黑色 F407、Maple Mini、Feather STM32F405、Olimex H405、Netduino） | 你的浏览器 | 3 次试用会话 | 是 |
 | **Raspberry Pi**（Zero、1、2、3、4、5） | 你的浏览器（即时引擎）或 Velxio 的服务器（Linux 引擎） | 3 次试用会话 | 是 |
 | **UNIHIKER M10** | 与 Pi 相同的两个引擎 | 3 次试用会话 | 是 |
 

@@ -63,7 +63,7 @@ Velxio можно использовать бесплатно, и бесплат
 | --- | --- | --- | --- |
 | ESP32 DevKit V1, ESP32 DevKit C V4, ESP32-CAM, Wemos Lolin32 Lite, ESP32-S3 DevKit, Arduino Nano ESP32, ESP32-C3 DevKit, ESP32-C3 SuperMini, XIAO ESP32-S3, XIAO ESP32-C3 | Ваш браузер | Да, 1 час на запуск | Да, без ограничения на запуск |
 | Все остальные платы с микроконтроллером, например платы Arduino (AVR), Raspberry Pi Pico и Pico W, платы RP2350, micro:bit, M5Stack и остальные платы ESP32 и XIAO (включая ESP32-C6, C5 и P4) | Ваш браузер | Да, без ограничения по времени | Да |
-| **STM32** (Blue Pill, Black Pill, F4 Discovery, Olimex H405, Netduino) | Ваш браузер | 3 пробные сессии | Да |
+| **STM32** (Blue Pill, Black Pill, Nucleo-64, F4 Discovery, чёрная плата F407, Maple Mini, Feather STM32F405, Olimex H405, Netduino) | Ваш браузер | 3 пробные сессии | Да |
 | **Raspberry Pi** (Zero, 1, 2, 3, 4, 5) | Ваш браузер (мгновенный движок) или серверы Velxio (движок Linux) | 3 пробные сессии | Да |
 | **UNIHIKER M10** | Те же два движка, что и у Pi | 3 пробные сессии | Да |
 

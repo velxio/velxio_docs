@@ -63,7 +63,7 @@ Was jeder Modus tatsächlich kann, steht im [Abschnitt zum AI-Assistenten](/docs
 | --- | --- | --- | --- |
 | ESP32 DevKit V1, ESP32 DevKit C V4, ESP32-CAM, Wemos Lolin32 Lite, ESP32-S3 DevKit, Arduino Nano ESP32, ESP32-C3 DevKit, ESP32-C3 SuperMini, XIAO ESP32-S3, XIAO ESP32-C3 | Dein Browser | Ja, 1 Stunde pro Lauf | Ja, kein Limit pro Lauf |
 | Jedes andere Mikrocontroller-Board, etwa die Arduino-Boards (AVR), Raspberry Pi Pico und Pico W, die RP2350-Boards, micro:bit, M5Stack und die übrigen ESP32- und XIAO-Boards (ESP32-C6, C5 und P4 eingeschlossen) | Dein Browser | Ja, kein Zeitlimit | Ja |
-| **STM32** (Blue Pill, Black Pill, F4 Discovery, Olimex H405, Netduino) | Dein Browser | 3 Testsitzungen | Ja |
+| **STM32** (Blue Pill, Black Pill, Nucleo-64, F4 Discovery, schwarzes F407-Board, Maple Mini, Feather STM32F405, Olimex H405, Netduino) | Dein Browser | 3 Testsitzungen | Ja |
 | **Raspberry Pi** (Zero, 1, 2, 3, 4, 5) | Dein Browser (Instant-Engine) oder Velxios Server (Linux-Engine) | 3 Testsitzungen | Ja |
 | **UNIHIKER M10** | Dieselben zwei Engines wie beim Pi | 3 Testsitzungen | Ja |
 

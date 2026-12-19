@@ -18,7 +18,7 @@ Velxio は 8 つのファミリーのボードをシミュレーションしま�
 | RP2040 / RP2350      | Raspberry Pi Pico、Pico W、Badger 2350 (Pro)                                                                                                                                                        | Arduino C++、MicroPython                                      |
 | Seeed XIAO           | ESP32S3 Sense、ESP32C6、RP2040、RP2350、nRF52840 Sense、SAMD21、RA4M1、MG24 Sense、nRF54L15 Sense、IPS Display ボード                                                                           | Arduino C++ (ESP32 および RP2040/RP2350 のものは MicroPython) |
 | BBC micro:bit        | micro:bit V2 (単体、または 7 種類の DFRobot ボードに装着: Maqueen Lite と Lite V5、micro:Driver、micro:IO-BOX、IO Extender、micro:Mate、Robotics & Power IO Extender) ([ページ](/docs/ja/boards/microbit/)) | MicroPython                                                   |
-| STM32                | Blue Pill、Black Pill、F4 Discovery、Olimex H405、Netduino                                                                                                                                          | Arduino C++                                                   |
+| STM32                | Blue Pill、Black Pill（F411、F401、F103C8）、Nucleo-F103RB、F401RE、F411RE、F4 Discovery、黒い F407VE/VG、Maple Mini、Adafruit Feather STM32F405、Olimex H405、Netduino                                         | Arduino C++                                                   |
 | Raspberry Pi (Linux) | Zero、1、2、3、4、5                                                                                                                                                                                 | フル Linux ターミナル上の Python                               |
 
 **STM32** と **Raspberry Pi (Linux)** ファミリーには有料プランが必要です。
