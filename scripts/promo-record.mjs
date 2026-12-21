@@ -310,8 +310,9 @@ if (!gpio2 || !r1 || !r2 || !a || !gnd || !c)
 
 const wireCount = () =>
   page.evaluate(
-    // every wire renders an outline path with this exact stroke
-    () => document.querySelectorAll('path[stroke="#1a1a1a"]').length
+    // every wire is one group with its id (the app's WireRenderer, 2026-12-21);
+    // its edge takes the wire's own colour, so no stroke counts them all
+    () => document.querySelectorAll('g[data-wire-id]').length
   );
 
 /** Click two pins and confirm a wire actually landed; retry once. */

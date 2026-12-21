@@ -156,7 +156,7 @@ const BBOX = `(() => {
     if(/^(velxio-agent|velxio-news)/i.test(el.tagName))continue;
     eat(el.getBoundingClientRect());
   }
-  for (const p of document.querySelectorAll('path[stroke="#1a1a1a"]')) eat(p.getBoundingClientRect());
+  for (const p of document.querySelectorAll('g[data-wire-id]')) eat(p.getBoundingClientRect());
   return n?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null;
 })()`;
 
@@ -512,10 +512,11 @@ for (const slug of slugs) {
     );
   }
 
-  // Each finished wire draws two endpoint dots with a fixed #1a1a1a ring;
-  // its outline path now takes a theme variable, so it cannot be counted.
+  // Each finished wire is one group with its id (the app's WireRenderer,
+  // 2026-12-21): its edge and end dots take the wire's own colour, so no
+  // stroke counts them all.
   const wireCount = () =>
-    page.evaluate(() => document.querySelectorAll('circle[stroke="#1a1a1a"]').length / 2);
+    page.evaluate(() => document.querySelectorAll('g[data-wire-id]').length);
 
   /** Ease down the sketch and back up. setValue lands the whole file at
    *  once, so without this the camera only ever sees its first screen and
@@ -879,7 +880,7 @@ for (const slug of slugs) {
       if (landed) wired++;
     }
     const finalWires = await page.evaluate(() => ({
-      outline: document.querySelectorAll('circle[stroke="#1a1a1a"]').length / 2,
+      outline: document.querySelectorAll('g[data-wire-id]').length,
       allPaths: document.querySelectorAll("svg path").length,
       colored: document.querySelectorAll('path[stroke="#22c55e"], path[stroke="#cc0000"]').length,
     }));

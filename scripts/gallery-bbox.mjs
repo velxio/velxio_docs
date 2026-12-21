@@ -34,7 +34,8 @@ const BBOX = `(() => {
     if (/^(velxio-agent|velxio-news)/i.test(el.tagName)) continue;
     eat(el.getBoundingClientRect());
   }
-  for (const p of document.querySelectorAll('path[stroke="#1a1a1a"]'))
+  // every wire is one group with its id (the app's WireRenderer, 2026-12-21)
+  for (const p of document.querySelectorAll('g[data-wire-id]'))
     eat(p.getBoundingClientRect());
   return n ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null;
 })()`;
