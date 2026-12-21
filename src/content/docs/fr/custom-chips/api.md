@@ -142,13 +142,38 @@ caractères, microcode) injectées par l'hôte avant `chip_setup()`.
 
 ## Le visage de la puce
 
-Le corps est dessiné à partir de `chip.json` : la liste des broches place les
-pads et leurs étiquettes, et un `display: { width, height }` optionnel réserve
-une zone de framebuffer. Une puce peut aussi porter une **image** — un PNG,
-JPEG ou SVG ajouté à sa section de fichiers sous le nom `chip.png` /
-`chip.jpg` / `chip.svg` — qui recouvre le corps sans déplacer aucune broche.
-Voir
+Le corps est dessiné à partir de `chip.json`. Les broches données par leur
+nom remplissent deux colonnes : la première moitié (la plus grande si le
+nombre est impair) descend le côté gauche, le reste descend le côté droit,
+**les deux de haut en bas** ; écrivez donc la colonne de droite telle que
+vous la lisez sur la puce, broche du haut en premier. Une chaîne vide laisse
+sa rangée vide. Une broche avec `x` et `y` va exactement là. Un
+`display: { width, height }` optionnel réserve une zone de framebuffer.
+
+Une puce est dessinée selon l'une de deux mises en page, le champ **Layout**
+de ses propriétés :
+
+- **Breakout** — toute puce placée maintenant : une carte aux pastilles
+  espacées de 0,1 po (2,54 mm), le pas des connecteurs des cartes ; la
+  pastille de la broche 1 est carrée.
+- **Classic** — la mise en page plus grande avec laquelle les puces étaient
+  dessinées auparavant. Une puce enregistrée avant la mise en page breakout
+  la conserve, et les fils qui y ont été tirés restent où ils étaient.
+
+Changer de mise en page déplace les broches, et les fils les suivent.
+
+Une puce peut aussi porter une **image** — un PNG, JPEG ou SVG ajouté à sa
+section de fichiers sous le nom `chip.png` / `chip.jpg` / `chip.svg` — qui
+recouvre le corps sans déplacer aucune broche. Voir
 [Donner un visage à la puce](/docs/fr/custom-chips/getting-started/#giving-the-chip-a-face).
+
+:::note[Puces écrites pour Wokwi]
+Wokwi numérote les broches d'une puce dans le sens antihoraire, comme un DIP
+: sa colonne de droite va de bas en haut. Velxio parcourt les deux colonnes
+de haut en bas, si bien que les broches de droite d'une puce Wokwi
+apparaissent dans l'ordre inverse. Les broches, leurs noms et le câblage
+sont les mêmes.
+:::
 
 ## Le manifeste (`chip.json`)
 

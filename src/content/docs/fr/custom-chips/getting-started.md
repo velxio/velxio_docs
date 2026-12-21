@@ -72,10 +72,12 @@ avec son manifeste :
 
 ## Donner un visage à la puce
 
-Par défaut, une puce est dessinée comme un corps sombre avec son nom sur une bande de
-sérigraphie et ses étiquettes de broches autour du bord. Vous pouvez remplacer ce visage par
-votre propre illustration — une photo du vrai module de développement, un dessin de
-fiche technique, une icône :
+Par défaut, une puce est dessinée comme un petit module (breakout) : des
+pastilles dorées espacées de 0,1 po (2,54 mm) sur les deux côtés, le pas des
+connecteurs des cartes, avec les noms des broches à côté et le nom de la
+puce au milieu. Vous pouvez remplacer ce visage par votre propre
+illustration — une photo du vrai module de développement, un dessin de fiche
+technique, une icône :
 
 Cliquez sur le bouton **image** dans la section de l'explorateur de fichiers de la puce (à côté de
 Compile) et choisissez un **PNG, JPEG ou SVG** jusqu'à 256 Ko. Il rejoint `chip.c`

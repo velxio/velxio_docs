@@ -143,13 +143,38 @@ microcodice) iniettati dall'host prima di `chip_setup()`.
 
 ## Il volto del chip
 
-Il corpo è disegnato da `chip.json`: l'elenco dei pin posiziona i pad e le
-loro etichette, e un `display: { width, height }` opzionale riserva
-un'area framebuffer. Un chip può anche trasportare un'**immagine** — un
-PNG, JPEG o SVG aggiunto alla sua sezione file come `chip.png` /
-`chip.jpg` / `chip.svg` — che copre il corpo senza spostare alcun pin.
-Vedi
+Il corpo è disegnato da `chip.json`. I pin indicati per nome riempiono due
+colonne: la prima metà (la maggiore, se sono dispari) scende lungo il lato
+sinistro, il resto lungo il lato destro, **entrambe dall'alto in basso**:
+scrivi quindi la colonna destra come la leggi sul chip, partendo dal pin in
+alto. Una stringa vuota lascia vuota la sua riga. Un pin con `x` e `y` va
+esattamente lì. Un `display: { width, height }` opzionale riserva un'area
+framebuffer.
+
+Un chip è disegnato in uno di due layout, il campo **Layout** delle sue
+proprietà:
+
+- **Breakout** — ogni chip posizionato ora: una scheda con i pad a
+  0,1 pollici (2,54 mm), il passo dei connettori delle schede; il pad del
+  pin 1 è quadrato.
+- **Classic** — il layout più grande con cui i chip venivano disegnati
+  prima. Un chip salvato prima del layout breakout lo mantiene, così i fili
+  collegati restano dov'erano.
+
+Cambiare layout sposta i pin, e i fili li seguono.
+
+Un chip può anche trasportare un'**immagine** — un PNG, JPEG o SVG aggiunto
+alla sua sezione file come `chip.png` / `chip.jpg` / `chip.svg` — che copre
+il corpo senza spostare alcun pin. Vedi
 [Dare un volto al chip](/docs/it/custom-chips/getting-started/#giving-the-chip-a-face).
+
+:::note[Chip scritti per Wokwi]
+Wokwi numera i pin di un chip in senso antiorario, come un DIP: la sua
+colonna destra va dal basso verso l'alto. Velxio percorre entrambe le
+colonne dall'alto in basso, quindi i pin del lato destro di un chip Wokwi
+appaiono in ordine inverso. I pin, i loro nomi e il cablaggio sono gli
+stessi.
+:::
 
 ## Il manifest (`chip.json`)
 

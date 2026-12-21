@@ -140,13 +140,38 @@ die vom Host vor `chip_setup()` injiziert werden.
 
 ## Das Gesicht des Chips
 
-Der Körper wird aus `chip.json` gezeichnet: Die Pin-Liste platziert die Pads und
-ihre Beschriftungen, und ein optionales `display: { width, height }` reserviert
-einen Framebuffer-Bereich. Ein Chip kann auch ein **Bild** mitführen — ein PNG,
-JPEG oder SVG, das in seinem Dateiabschnitt als `chip.png` / `chip.jpg` /
-`chip.svg` hinzugefügt wird —, das den Körper überdeckt, ohne einen Pin zu
-verschieben. Siehe
+Der Körper wird aus `chip.json` gezeichnet. Als Namen angegebene Pins füllen
+zwei Spalten: die erste Hälfte (bei ungerader Anzahl die größere) die linke
+Seite hinunter, der Rest die rechte Seite hinunter, **beide von oben nach
+unten**. Schreiben Sie die rechte Spalte also so, wie Sie sie auf dem Chip
+lesen, den obersten Pin zuerst. Ein leerer String lässt seine Zeile frei.
+Ein Pin mit `x` und `y` sitzt genau dort. Ein optionales
+`display: { width, height }` reserviert einen Framebuffer-Bereich.
+
+Ein Chip wird in einem von zwei Layouts gezeichnet, dem Feld **Layout** in
+seinen Eigenschaften:
+
+- **Breakout** — jeder jetzt platzierte Chip: eine Platine mit Pads im
+  Abstand von 0,1 Zoll (2,54 mm), dem Raster der Stiftleisten der Boards;
+  das Pad von Pin 1 ist quadratisch.
+- **Classic** — das größere Layout, mit dem Chips früher gezeichnet wurden.
+  Ein vor dem Breakout-Layout gespeicherter Chip behält es, sodass die zu
+  ihm gezogenen Drähte bleiben, wo sie waren.
+
+Ein Wechsel des Layouts verschiebt die Pins, und die Drähte folgen ihnen.
+
+Ein Chip kann auch ein **Bild** mitführen — ein PNG, JPEG oder SVG, das in
+seinem Dateiabschnitt als `chip.png` / `chip.jpg` / `chip.svg` hinzugefügt
+wird —, das den Körper überdeckt, ohne einen Pin zu verschieben. Siehe
 [Dem Chip ein Gesicht geben](/docs/de/custom-chips/getting-started/#giving-the-chip-a-face).
+
+:::note[Für Wokwi geschriebene Chips]
+Wokwi nummeriert die Pins eines Chips gegen den Uhrzeigersinn, wie bei einem
+DIP: Seine rechte Spalte läuft von unten nach oben. Velxio lässt beide
+Spalten von oben nach unten laufen, daher erscheinen die rechten Pins eines
+Wokwi-Chips in umgekehrter Reihenfolge. Die Pins, ihre Namen und die
+Verdrahtung sind dieselben.
+:::
 
 ## Das Manifest (`chip.json`)
 

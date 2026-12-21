@@ -142,12 +142,38 @@ microcódigo) inyectados por el host antes de `chip_setup()`.
 
 ## La cara del chip
 
-El cuerpo se dibuja desde `chip.json`: la lista de pines coloca los pads y
-sus etiquetas, y un `display: { width, height }` opcional reserva un área
-de framebuffer. Un chip también puede llevar una **imagen** — un PNG, JPEG
-o SVG añadido a su sección de archivos como `chip.png` / `chip.jpg` /
-`chip.svg` — que cubre el cuerpo sin mover ningún pin. Consulta
+El cuerpo se dibuja desde `chip.json`. Los pines dados como nombres llenan
+dos columnas: la primera mitad (la mayor, si son impares) baja por el lado
+izquierdo y el resto por el derecho, **ambas de arriba abajo**, así que
+escribe la columna derecha como la lees en el chip, empezando por el pin de
+arriba. Una cadena vacía deja su fila vacía. Un pin con `x` e `y` va
+exactamente ahí. Un `display: { width, height }` opcional reserva un área de
+framebuffer.
+
+Un chip se dibuja con uno de dos diseños, el campo **Layout** de sus
+propiedades:
+
+- **Breakout** — todo chip que se coloca ahora: una placa con sus pads a
+  0,1 in (2,54 mm), el paso de los conectores de las placas; el pad del pin
+  1 es cuadrado.
+- **Classic** — el diseño más grande con el que se dibujaban los chips
+  antes. Un chip guardado antes del diseño breakout lo conserva, así los
+  cables que se tendieron hacia él quedan donde estaban.
+
+Cambiar el diseño mueve los pines, y los cables los siguen.
+
+Un chip también puede llevar una **imagen** — un PNG, JPEG o SVG añadido a
+su sección de archivos como `chip.png` / `chip.jpg` / `chip.svg` — que cubre
+el cuerpo sin mover ningún pin. Consulta
 [Darle una cara al chip](/docs/es/custom-chips/getting-started/#giving-the-chip-a-face).
+
+:::note[Chips escritos para Wokwi]
+Wokwi numera los pines de un chip en sentido antihorario, como un DIP: su
+columna derecha va de abajo hacia arriba. Velxio recorre ambas columnas de
+arriba abajo, así que los pines del lado derecho de un chip de Wokwi
+aparecen en orden inverso. Los pines, sus nombres y el cableado son los
+mismos.
+:::
 
 ## El manifiesto (`chip.json`)
 

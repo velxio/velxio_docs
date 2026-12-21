@@ -112,7 +112,20 @@ ROM 让芯片可以携带由宿主在 `chip_setup()` 之前注入的外部数据
 
 ## 芯片的外观
 
-主体由 `chip.json` 绘制：引脚列表放置焊盘及其标签，可选的 `display: { width, height }` 预留一块帧缓冲区域。芯片还可以携带一张**图像**——将 PNG、JPEG 或 SVG 作为 `chip.png` / `chip.jpg` / `chip.svg` 添加到其文件区——它会覆盖主体而不移动任何引脚。参见[给芯片一张脸](/docs/zh-cn/custom-chips/getting-started/#giving-the-chip-a-face)。
+主体由 `chip.json` 绘制。以名称给出的引脚排成两列：前一半（数量为奇数时取较多的一半）沿左侧向下排列，其余沿右侧向下排列，**两列都是从上到下**，因此请按照在芯片上读到的顺序书写右列，从最上面的引脚开始。空字符串会让该行留空。带有 `x` 和 `y` 的引脚会精确放在该位置。可选的 `display: { width, height }` 预留一块帧缓冲区域。
+
+芯片以两种布局之一绘制，即其属性中的 **Layout** 字段：
+
+- **Breakout** —— 现在放置的每个芯片：焊盘间距为 0.1 英寸（2.54 mm）的板子，与开发板排针的间距相同；引脚 1 的焊盘为方形。
+- **Classic** —— 以前绘制芯片所用的较大布局。在 breakout 布局出现之前保存的芯片会保留它，因此连到它的导线仍留在原处。
+
+切换布局会移动引脚，导线会随之移动。
+
+芯片还可以携带一张**图像**——将 PNG、JPEG 或 SVG 作为 `chip.png` / `chip.jpg` / `chip.svg` 添加到其文件区——它会覆盖主体而不移动任何引脚。参见[给芯片一张脸](/docs/zh-cn/custom-chips/getting-started/#giving-the-chip-a-face)。
+
+:::note[为 Wokwi 编写的芯片]
+Wokwi 像 DIP 一样按逆时针方向为芯片引脚编号：右列从下往上排列。Velxio 的两列都从上往下排列，因此 Wokwi 芯片右侧的引脚会以相反的顺序显示。引脚、引脚名称和接线都相同。
+:::
 
 ## 清单（`chip.json`）
 

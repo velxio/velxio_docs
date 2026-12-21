@@ -139,12 +139,35 @@ by the host before `chip_setup()`.
 
 ## The chip's face
 
-The body is drawn from `chip.json`: the pin list places the pads and their
-labels, and an optional `display: { width, height }` reserves a
-framebuffer area. A chip can also carry an **image** — a PNG, JPEG or SVG
-added to its file section as `chip.png` / `chip.jpg` / `chip.svg` — which
-covers the body without moving any pin. See
+The body is drawn from `chip.json`. Pins given as names fill two columns:
+the first half (the larger half for an odd count) down the left side, the
+rest down the right side, **both top to bottom**, so write the right column
+as you read it on the chip, top pin first. An empty string keeps its row
+empty. A pin with `x` and `y` goes exactly there. An optional
+`display: { width, height }` reserves a framebuffer area.
+
+A chip is drawn in one of two layouts, the **Layout** field of its
+properties:
+
+- **Breakout** — every chip placed now: a board with its pads 0.1 in
+  (2.54 mm) apart, the pitch of the boards' headers; pin 1's pad is square.
+- **Classic** — the larger layout chips were drawn with before. A chip saved
+  before the breakout layout keeps it, so the wires laid to it stay where
+  they were.
+
+Switching the layout moves the pins, and the wires follow them.
+
+A chip can also carry an **image** — a PNG, JPEG or SVG added to its file
+section as `chip.png` / `chip.jpg` / `chip.svg` — which covers the body
+without moving any pin. See
 [Giving the chip a face](/docs/custom-chips/getting-started/#giving-the-chip-a-face).
+
+:::note[Chips written for Wokwi]
+Wokwi numbers a chip's pins counter-clockwise, like a DIP: its right column
+runs bottom to top. Velxio runs both columns top to bottom, so a Wokwi
+chip's right-hand pins appear in the reverse order. The pins, their names
+and the wiring are the same.
+:::
 
 ## The manifest (`chip.json`)
 

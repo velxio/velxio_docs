@@ -139,12 +139,37 @@ pelo host antes de `chip_setup()`.
 
 ## A face do chip
 
-O corpo é desenhado a partir de `chip.json`: a lista de pinos posiciona os pads e seus
-rótulos, e um `display: { width, height }` opcional reserva uma
-área de framebuffer. Um chip também pode carregar uma **imagem** — um PNG, JPEG ou SVG
-adicionado à sua seção de arquivos como `chip.png` / `chip.jpg` / `chip.svg` — que
+O corpo é desenhado a partir de `chip.json`. Os pinos dados por nome
+preenchem duas colunas: a primeira metade (a maior, se a quantidade for
+ímpar) desce pelo lado esquerdo e o restante pelo lado direito, **ambas de
+cima para baixo**, então escreva a coluna da direita como você a lê no chip,
+começando pelo pino de cima. Uma string vazia deixa sua linha vazia. Um pino
+com `x` e `y` vai exatamente ali. Um `display: { width, height }` opcional
+reserva uma área de framebuffer.
+
+Um chip é desenhado em um de dois layouts, o campo **Layout** de suas
+propriedades:
+
+- **Breakout** — todo chip posicionado agora: uma placa com os pads a
+  0,1 pol (2,54 mm), o passo dos conectores das placas; o pad do pino 1 é
+  quadrado.
+- **Classic** — o layout maior com que os chips eram desenhados antes. Um
+  chip salvo antes do layout breakout o mantém, então os fios ligados a ele
+  ficam onde estavam.
+
+Trocar o layout move os pinos, e os fios os acompanham.
+
+Um chip também pode carregar uma **imagem** — um PNG, JPEG ou SVG adicionado
+à sua seção de arquivos como `chip.png` / `chip.jpg` / `chip.svg` — que
 cobre o corpo sem mover nenhum pino. Veja
 [Dando uma face ao chip](/docs/pt-br/custom-chips/getting-started/#giving-the-chip-a-face).
+
+:::note[Chips escritos para o Wokwi]
+O Wokwi numera os pinos de um chip no sentido anti-horário, como um DIP: sua
+coluna da direita vai de baixo para cima. O Velxio percorre as duas colunas
+de cima para baixo, então os pinos do lado direito de um chip do Wokwi
+aparecem na ordem inversa. Os pinos, seus nomes e a fiação são os mesmos.
+:::
 
 ## O manifesto (`chip.json`)
 

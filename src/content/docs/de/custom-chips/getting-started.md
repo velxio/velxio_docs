@@ -72,10 +72,12 @@ mit seinem Manifest:
 
 ## Dem Chip ein Gesicht geben
 
-Standardmäßig wird ein Chip als dunkler Körper mit seinem Namen auf einem Siebdruck-
-Band und seinen Pin-Beschriftungen am Rand gezeichnet. Sie können dieses Gesicht durch
-Ihre eigene Grafik ersetzen — ein Foto der echten Breakout-Platine, eine Zeichnung aus
-dem Datenblatt, ein Symbol:
+Standardmäßig wird ein Chip als kleine Breakout-Platine gezeichnet: goldene
+Pads im Abstand von 0,1 Zoll (2,54 mm) an beiden Seiten, im Raster der
+Stiftleisten der Boards, mit den Pin-Namen daneben und dem Namen des Chips
+in der Mitte. Sie können dieses Gesicht durch Ihre eigene Grafik ersetzen —
+ein Foto der echten Breakout-Platine, eine Zeichnung aus dem Datenblatt, ein
+Symbol:
 
 Klicken Sie auf die **image**-Schaltfläche (Bild) im Datei-Explorer-Abschnitt des Chips (neben
 Kompilieren) und wählen Sie eine **PNG-, JPEG- oder SVG-Datei** bis zu 256 KB. Sie gesellt sich zu `chip.c`

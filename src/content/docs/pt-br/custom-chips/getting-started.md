@@ -72,10 +72,11 @@ com seu manifesto:
 
 ## Dando uma cara ao chip
 
-Por padrão, um chip é desenhado como um corpo escuro com seu nome em uma faixa
-de serigrafia e seus rótulos de pinos ao redor da borda. Você pode substituir essa cara por
-sua própria arte — uma foto da placa de desenvolvimento real, um desenho
-de datasheet, um ícone:
+Por padrão, um chip é desenhado como uma pequena placa breakout: pads
+dourados a 0,1 pol (2,54 mm) um do outro nos dois lados, o passo dos
+conectores das placas, com os nomes dos pinos ao lado e o nome do chip no
+meio. Você pode substituir essa cara por sua própria arte — uma foto da
+placa de desenvolvimento real, um desenho de datasheet, um ícone:
 
 Clique no botão **image** (imagem) na seção do chip no explorador de arquivos (ao lado de
 Compile) e escolha um **PNG, JPEG ou SVG** de até 256 KB. Ele se junta ao `chip.c`

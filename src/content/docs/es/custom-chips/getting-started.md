@@ -72,10 +72,11 @@ con su manifiesto:
 
 ## Dando una cara al chip
 
-Por defecto, un chip se dibuja como un cuerpo oscuro con su nombre en una banda
-de serigrafía y sus etiquetas de pines alrededor del borde. Puedes reemplazar esa cara con
-tu propio arte: una foto de la placa de conexión real, un dibujo de la
-hoja de datos, un icono:
+Por defecto, un chip se dibuja como una pequeña placa de conexión
+(breakout): pads dorados a 0,1 in (2,54 mm) a ambos lados, el paso de los
+conectores de las placas, con los nombres de los pines al lado y el nombre
+del chip en el centro. Puedes reemplazar esa cara con tu propio arte: una
+foto de la placa de conexión real, un dibujo de la hoja de datos, un icono:
 
 Haz clic en el botón **image** (imagen) en la sección del explorador de archivos del chip (junto a
 Compile) y elige un **PNG, JPEG o SVG** de hasta 256 KB. Se une a `chip.c`

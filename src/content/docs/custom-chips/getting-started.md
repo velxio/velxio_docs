@@ -72,10 +72,11 @@ with its manifest:
 
 ## Giving the chip a face
 
-By default a chip is drawn as a dark body with its name on a silkscreen
-band and its pin labels around the edge. You can replace that face with
-your own artwork — a photo of the real breakout board, a datasheet
-drawing, an icon:
+By default a chip is drawn as a small breakout board: gold pads 0.1 in
+(2.54 mm) apart down both sides, the pitch of the boards' headers, with the
+pin names beside them and the chip's name in the middle. You can replace
+that face with your own artwork — a photo of the real breakout board, a
+datasheet drawing, an icon:
 
 Click the **image** button in the chip's file-explorer section (next to
 Compile) and pick a **PNG, JPEG or SVG** up to 256 KB. It joins `chip.c`

@@ -74,10 +74,12 @@ con il suo manifest:
 
 ## Dare un aspetto al chip
 
-Per impostazione predefinita, un chip viene disegnato come un corpo scuro con
-il suo nome su una fascia serigrafica e le etichette dei pin attorno al bordo.
-Puoi sostituire quell'aspetto con la tua grafica — una foto del vero modulo
-di sviluppo, un disegno dal datasheet, un'icona:
+Per impostazione predefinita, un chip viene disegnato come una piccola
+scheda breakout: pad dorati a 0,1 pollici (2,54 mm) l'uno dall'altro su
+entrambi i lati, il passo dei connettori delle schede, con i nomi dei pin
+accanto e il nome del chip al centro. Puoi sostituire quell'aspetto con la
+tua grafica — una foto del vero modulo di sviluppo, un disegno dal
+datasheet, un'icona:
 
 Fai clic sul pulsante **image** nella sezione dell'esplora file del chip
 (accanto a Compile) e scegli un **PNG, JPEG o SVG** fino a 256 KB. Si unisce
