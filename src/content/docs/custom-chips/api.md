@@ -18,6 +18,8 @@ int    vx_pin_read(vx_pin p);
 void   vx_pin_write(vx_pin p, int value);          // VX_LOW / VX_HIGH
 double vx_pin_read_analog(vx_pin p);               // volts
 void   vx_pin_dac_write(vx_pin p, double voltage); // drive analog out
+void   vx_pin_pwm_write(vx_pin p, double duty);    // duty 0.0 .. 1.0
+int    vx_pin_wired(vx_pin p);                     // 1: a wire reaches it
 void   vx_pin_set_mode(vx_pin p, vx_pin_mode mode);
 ```
 
@@ -25,6 +27,18 @@ Modes: `VX_INPUT`, `VX_OUTPUT`, `VX_INPUT_PULLUP`, `VX_INPUT_PULLDOWN`,
 `VX_ANALOG`, plus `VX_OUTPUT_LOW` / `VX_OUTPUT_HIGH` to come up already
 driving a known level (no glitch between registration and the first
 write).
+
+A plain `VX_OUTPUT` drives nothing until the chip's first `vx_pin_write`:
+until then the line is left to the rest of the circuit (a pull resistor,
+another driver), which is what a shared line such as MISO wants.
+
+`vx_pin_pwm_write` reports a duty cycle, from 0.0 to 1.0, for a driver
+stage that chops its output: the part at the other end of the wire reads
+it as a motor's speed or an LED's brightness, where a bare digital level
+would read as full on. The pin's digital level stays as it was.
+`vx_pin_wired` answers 1 when the diagram puts a wire on the pin and 0
+when its pad is in the air, so a model with a slider that stands in for a
+missing wire (an ADC channel) reads the slider only on a free pin.
 
 Watch for edges:
 
@@ -65,6 +79,8 @@ The config carries the 7-bit `address`, the `scl`/`sda` pins and four
 callbacks: `on_connect(addr, is_read)`, `on_read()` (return the next
 byte), `on_write(byte)` (ack/nack), `on_stop()`. Enough to implement any
 register-style I2C device — see the PCF8574 and DS3231 examples.
+Like the UART and SPI configs, it also carries `user_data`: the pointer
+each callback gets as its first argument, usually your chip's state.
 
 ## UART
 
@@ -86,6 +102,30 @@ void   vx_spi_stop(vx_spi s);
 
 Exchange buffers while chip-select is asserted — the MCP3008 example
 shows the full request/response dance.
+
+The config names the `sck`, `mosi`, `miso` and `cs` pins and the SPI
+`mode` (0 to 3). `on_done(buffer, count)` fires once per transfer: when
+the buffer is full, or when `vx_spi_stop` ends it part-way, with the bytes
+exchanged so far.
+
+A buffer answers one byte behind the question: the host loads MISO from
+it before the chip has seen the byte it answers. A chip whose answer
+depends on bits of the same byte (the MCP3008 puts the top bits of its
+result in the byte that carries the channel number) also sets
+`on_exchange`. The host calls it with each byte a hardware SPI controller
+exchanges, and sends its return value as the MISO of that same byte:
+
+```c
+static uint8_t on_exchange(void* ud, uint8_t mosi) {
+  chip_state_t* s = ud;
+  return clock_byte(s, mosi);  /* your shift logic: DIN in, DOUT out */
+}
+```
+
+Keep a transfer armed with `vx_spi_start` as well: a bit-banged master
+reads MISO before its byte is complete, and that comes from the buffer.
+If `on_exchange` fails (a failed `assert`, a bad pointer), the master
+reads `0xFF` for that byte, the level an undriven MISO line idles at.
 
 ## Time and timers
 
@@ -136,6 +176,22 @@ void     vx_log(const char* msg);   // appears in the browser console
 
 ROM lets a chip carry external data (character ROMs, microcode) injected
 by the host before `chip_setup()`.
+
+Named blobs are byte storage that a part gives its chip and the chip can
+write back to, such as a microSD card's image:
+
+```c
+uint32_t vx_blob_size(const char* name);
+uint32_t vx_blob_read(const char* name, uint32_t offset, uint8_t* dst, uint32_t len);
+uint32_t vx_blob_write(const char* name, uint32_t offset, const uint8_t* src, uint32_t len);
+```
+
+`vx_blob_size` answers the blob's length. `vx_blob_read` and
+`vx_blob_write` copy what fits and return how many bytes they copied:
+check it, since it is the only sign of a short transfer. A blob never
+grows, and a chip cannot create one. For now the only part that declares a blob
+is the microSD card (its `card` image); a chip you write yourself has
+none, so every name answers 0.
 
 ## The chip's face
 
