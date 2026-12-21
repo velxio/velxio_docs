@@ -115,10 +115,11 @@ sie auf dem Canvas.
 
 Die Größe ist diejenige, die `chip.json` unter `display: { width, height }`
 deklariert — das ist es, was `vx_framebuffer_init` zurückgibt, und Schreibvorgänge
-darüber hinaus werden verworfen. Ein Chip, der kein `display` deklariert,
-bekommt einen 128x64-Puffer. **Ein aus Wokwi portierter Chip braucht diesen
-Schlüssel zusätzlich**: Wokwis `chip.json` hat keine Display-Größe, also zeichnet
-ein 480x320-ILI9488-Port ohne ihn in einen 128x64-Puffer und zeigt fast nichts.
+darüber hinaus werden verworfen. Wokwis `chip.json` deklariert ein Display mit
+demselben Schlüssel, daher behält ein aus Wokwi portierter Display-Chip seine
+Größe. **Eine `chip.json` ohne `display` bekommt einen 128x64-Puffer**: Ein
+480x320-ILI9488-Chip, dessen `chip.json` der Schlüssel fehlt, zeichnet in
+128x64 und zeigt fast nichts.
 
 Wo der Chip läuft, entscheidet hier nichts. Im Browser (AVR, Pico, die
 In-Browser-ESP32-Engines) malt das Bauteil den Puffer direkt auf seinen Canvas;

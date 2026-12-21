@@ -114,10 +114,10 @@ no canvas.
 
 O tamanho é o que `chip.json` declara em `display: { width, height }`
 — é o que `vx_framebuffer_init` retorna, e escritas além disso são
-descartadas. Um chip que não declara `display` recebe um buffer de 128x64. **Um chip
-portado do Wokwi precisa dessa chave adicionada**: o `chip.json` do Wokwi não tem
-tamanho de display, então um port de ILI9488 480x320 sem ela desenha em um buffer 128x64
-e mostra quase nada.
+descartadas. O `chip.json` do Wokwi declara o display com a mesma chave, então
+um chip de display portado do Wokwi mantém o seu tamanho. **Um `chip.json` sem
+`display` recebe um buffer de 128x64**: um chip ILI9488 480x320 cujo `chip.json`
+não tem a chave desenha em 128x64 e mostra quase nada.
 
 Onde o chip roda não decide nada aqui. No navegador (AVR, Pico, os
 motores ESP32 no navegador) a peça pinta o buffer direto em seu

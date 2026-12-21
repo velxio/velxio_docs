@@ -116,11 +116,11 @@ renderiza en el lienzo.
 
 El tamaño es el que declara `chip.json` bajo `display: { width, height }`
 — eso es lo que devuelve `vx_framebuffer_init`, y las escrituras más allá
-se descartan. Un chip que no declara `display` obtiene un búfer de 128x64.
-**Un chip portado desde Wokwi necesita que se le añada esta clave**: el
-`chip.json` de Wokwi no tiene tamaño de pantalla, así que un port de
-ILI9488 de 480x320 sin ella dibuja en un búfer de 128x64 y muestra casi
-nada.
+se descartan. El `chip.json` de Wokwi declara la pantalla con la misma
+clave, así que un chip de pantalla portado desde Wokwi conserva su tamaño.
+**Un `chip.json` sin `display` obtiene un búfer de 128x64**: un chip ILI9488
+de 480x320 cuyo `chip.json` no tiene la clave dibuja en 128x64 y no muestra
+casi nada.
 
 Dónde se ejecuta el chip no decide nada aquí. En el navegador (AVR, Pico,
 los motores ESP32 en el navegador) la pieza pinta el búfer directamente en

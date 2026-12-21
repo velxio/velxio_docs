@@ -116,10 +116,10 @@ les affiche sur le canvas.
 
 La taille est celle que `chip.json` déclare sous `display: { width, height }`
 — c'est ce que renvoie `vx_framebuffer_init`, et les écritures au-delà sont
-ignorées. Une puce qui ne déclare pas de `display` obtient un tampon 128x64.
-**Une puce portée depuis Wokwi doit voir cette clé ajoutée** : le `chip.json`
-de Wokwi n'a pas de taille d'affichage, donc un port ILI9488 480x320 sans
-elle dessine dans un tampon 128x64 et n'affiche presque rien.
+ignorées. Le `chip.json` de Wokwi déclare l'écran avec la même clé, donc une
+puce d'affichage portée depuis Wokwi garde sa taille. **Un `chip.json` sans
+`display` obtient un tampon 128x64** : une puce ILI9488 480x320 dont le
+`chip.json` n'a pas la clé dessine dans 128x64 et n'affiche presque rien.
 
 L'endroit où la puce s'exécute ne change rien ici. Dans le navigateur (AVR,
 Pico, les moteurs ESP32 dans le navigateur), le composant peint le tampon

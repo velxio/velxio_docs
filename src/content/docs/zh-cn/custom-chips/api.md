@@ -96,7 +96,7 @@ void      vx_buffer_read(vx_buffer b, uint32_t offset,
 
 用于那些_本身就是_显示器的芯片：写入 RGBA 像素，元件会将它们渲染到画布上。
 
-尺寸就是 `chip.json` 在 `display: { width, height }` 下声明的那个——这正是 `vx_framebuffer_init` 返回的值，超出范围的写入会被丢弃。未声明 `display` 的芯片会获得一个 128x64 的缓冲区。**从 Wokwi 移植过来的芯片需要添加这个键**：Wokwi 的 `chip.json` 没有显示尺寸，因此一个 480x320 的 ILI9488 移植版若缺少它，就会绘制到一个 128x64 的缓冲区中，几乎什么都显示不出来。
+尺寸就是 `chip.json` 在 `display: { width, height }` 下声明的那个——这正是 `vx_framebuffer_init` 返回的值，超出范围的写入会被丢弃。Wokwi 的 `chip.json` 用同一个键声明显示器，因此从 Wokwi 移植过来的显示芯片会保留它的尺寸。**没有 `display` 的 `chip.json` 会获得一个 128x64 的缓冲区**：一个 480x320 的 ILI9488 芯片若其 `chip.json` 缺少这个键，就会绘制到 128x64 中，几乎什么都显示不出来。
 
 芯片在哪里运行在这里并不重要。在浏览器中（AVR、Pico、浏览器内的 ESP32 引擎），元件会将缓冲区直接绘制到其画布上；在 QEMU ESP32 路径上，芯片在客户机旁边运行，worker 会将它所触及的行流式传回给元件，最高可达每秒 20 帧。无论芯片调用 `vx_buffer_write` 的频率有多高，两者每个动画帧最多只绘制一次。
 
