@@ -116,10 +116,10 @@ sul canvas.
 
 La dimensione è quella dichiarata da `chip.json` sotto `display: { width, height }`
 — è ciò che restituisce `vx_framebuffer_init`, e le scritture oltre quel
-limite vengono scartate. Un chip che non dichiara alcun `display` ottiene
-un buffer 128x64. **Un chip portato da Wokwi deve avere questa chiave
-aggiunta**: il `chip.json` di Wokwi non ha una dimensione del display,
-quindi un port ILI9488 480x320 senza di essa disegna in un buffer 128x64
+limite vengono scartate. Il `chip.json` di Wokwi dichiara il display con la
+stessa chiave, quindi un chip display portato da Wokwi mantiene la sua
+dimensione. **Un `chip.json` senza `display` ottiene un buffer 128x64**: un
+chip ILI9488 480x320 il cui `chip.json` non ha la chiave disegna in 128x64
 e non mostra quasi nulla.
 
 Dove viene eseguito il chip non decide nulla in questo caso. Nel browser

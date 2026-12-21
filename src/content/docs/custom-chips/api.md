@@ -114,10 +114,10 @@ them on the canvas.
 
 The size is the one `chip.json` declares under `display: { width, height }`
 — that is what `vx_framebuffer_init` returns, and writes past it are
-dropped. A chip that declares no `display` gets a 128x64 buffer. **A chip
-ported from Wokwi needs this key added**: Wokwi's `chip.json` has no
-display size, so a 480x320 ILI9488 port without it draws into a 128x64
-buffer and shows almost nothing.
+dropped. Wokwi's `chip.json` declares a display with the same key, so a
+display chip ported from Wokwi keeps its size. **A `chip.json` without
+`display` gets a 128x64 buffer**: a 480x320 ILI9488 chip whose `chip.json`
+lacks the key draws into 128x64 and shows almost nothing.
 
 Where the chip runs decides nothing here. In the browser (AVR, Pico, the
 in-browser ESP32 engines) the part paints the buffer straight to its
