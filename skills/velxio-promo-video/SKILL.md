@@ -169,6 +169,78 @@ crop, `playbackRate` for sped-up spans), LogoMark (the favicon IC drawn
 in), BoardsScene (12 board images from pro/frontend/public/boards),
 claim and outro.
 
+## Agent loop for the landings (16-20 s, zoomed) — 2026-12-21
+
+The clip of the agent on the home hero, the home's AI section and
+`/ai-arduino-simulator` (velxio-prod `/landing/agent-breadboard`). The old
+one (`agent-build`, 2026-08) was the whole editor sped up 14x at 1280x800:
+no text was readable, no breadboard, the old chat. This one is ONE real
+run of the agent on a breadboard, with a camera that eases from one place
+to the next (the request in the chat, the breadboard while parts and wires
+land, the code, the running circuit with its serial monitor, the full
+editor at the end so the loop closes).
+
+```bash
+# 1. take (velxio-prod; a paid account, VELXIO_SHOTS_* or VELXIO_SMOKE_*)
+cd /home/dave/velxio-prod
+node scripts/capture-agent-promo.mjs --base https://velxio.dev --no-follow \
+  --hide-explorer --editor-pct 30 --out out/agent-loop-1 \
+  --prompt "Build a traffic light on a breadboard: plug an Arduino Nano into the breadboard, put red, yellow and green LEDs with 220 ohm resistors on the breadboard next to it, wire them with short jumpers, then write the sketch that cycles the lights and run it." \
+  --tutor "Explain how this circuit works, then give me a quick quiz on it."
+# ~3 min agent + ~1 min tutor; stills frame-built/-tutor/-quiz.png
+
+# 2. cut + camera (velxio_docs/promo)
+cd /home/dave/velxio_docs/promo
+python3 prepare-agent-loop.py /home/dave/velxio-prod/out/agent-loop-1 [--target 18]
+# -> public/agent-loop/take.mp4 (sped-up cut, crf 16, keyframe every 15)
+#    src/agent-loop.json (props: src, seconds, view, shots)
+
+# 3. render (composition "agent-loop", 1280x800, ~2 min for 540 frames)
+CHROME=$(ls -d $HOME/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | sort | tail -1)
+npx remotion render src/index.ts agent-loop out/agent-loop.mp4 --codec h264 --crf 24 \
+  --browser-executable "$CHROME" --concurrency 4
+# then re-encode for the page: crf 28-30, -movflags +faststart, about 1.3 MB
+```
+
+How the cut is timed (`prepare-agent-loop.py`): the typed request at 4x,
+1.9 s around every visible change (`part-added`, `wire-added`,
+`code-changed`, `sim-started`, `serial-first`) at 3x, the stretches where
+the model only thinks at whatever speed reaches `--target` (clamped
+12-80x), and the running circuit at 1x for `--tail` seconds after
+`agent-done`. The shots are boxes in CSS px of the take: `chat` (the
+composer), `bench` (the `circuit` box the recorder measures, the parts and
+wires without the breadboard, grown 30 %; `--circuit x,y,w,h` overrides),
+`code` (0.3 s before the biggest code change, back to the bench 1.9 s
+later), `live` (the bench plus the serial monitor) and `full`.
+`AgentLoop.tsx` eases between boxes in log space and never zooms past the
+take's own pixels (`minScale`, 2 by default for a 2x take), so nothing goes
+soft.
+
+What the recorder does for this clip (flags in the header of
+`capture-agent-promo.mjs`): `--hide-explorer` and `--editor-pct 30` give
+the canvas the width; the board dock and the selection action bar are
+hidden (the agent leaves the Nano selected and both cover the breadboard);
+the SPICE pill is hidden (a close shot blows it up into the middle of the
+frame); `--tutor` switches the panel to Tutor after the build, asks, and
+answers the first quiz RIGHT on camera (the option is found through the
+quiz card's React props, `card.answer_index`).
+
+Prompt lessons from the 12-21 takes:
+
+- The plain request above wires well (jumpers along the Nano's header,
+  LEDs in a row). A longer prompt that told the agent where to put the
+  LEDs and which holes to use came out WORSE (wires round the outside of
+  the breadboard). Record two or three takes of the same plain prompt and
+  pick the cleanest wiring instead.
+- Only the Nano seats on a breadboard (the Uno and the Mega never do): a
+  breadboard clip needs a Nano, or a board-on-the-side layout.
+- The tutor's quiz asks about the circuit it can see ("which Nano pin
+  drives the yellow LED?"), which makes a good still for the Tutor row.
+
+Review: sample frames of the render at each shot's `t`
+(`src/agent-loop.json`), not at guessed times; look at every bench shot
+for a part or wire cut by the frame.
+
 ## Gallery demo videos (basic mode)
 
 One short video per gallery example — open it, run it, film it working —

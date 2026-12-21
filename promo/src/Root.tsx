@@ -4,6 +4,8 @@ import { Promo, OUTRO_SEC } from "./Promo";
 import { GalleryDemo, galleryDuration, type GalleryProps } from "./GalleryDemo";
 import { RebuildDemo, rebuildDuration, type RebuildProps } from "./RebuildDemo";
 import { AgentPromo, agentDuration } from "./AgentPromo";
+import { AgentLoop, agentLoopDuration, type AgentLoopProps } from "./AgentLoop";
+import agentLoop from "./agent-loop.json";
 import { ReelDemo, reelDuration, type ReelProps } from "./ReelDemo";
 import { ReelAssemble, assembleDuration, type AssembleProps } from "./ReelAssemble";
 import data from "./data.json";
@@ -119,6 +121,18 @@ export const Root: React.FC = () => {
       width={1920}
       height={1080}
       durationInFrames={agentDuration(30)}
+    />
+    <Composition
+      id="agent-loop"
+      component={AgentLoop}
+      fps={30}
+      width={1280}
+      height={800}
+      defaultProps={agentLoop as AgentLoopProps}
+      durationInFrames={agentLoopDuration(agentLoop as AgentLoopProps, 30)}
+      calculateMetadata={({ props }) => ({
+        durationInFrames: agentLoopDuration(props as AgentLoopProps, 30),
+      })}
     />
     </>
   );

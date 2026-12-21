@@ -8,3 +8,5 @@ public/agent/agent-raw.webm
 public/agent/agent-cut.mp4
 public/rebuild/
 public/reels-copy/.examples.json
+src/agent-loop.json
+public/agent-loop*/
