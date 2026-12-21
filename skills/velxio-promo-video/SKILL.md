@@ -172,30 +172,44 @@ claim and outro.
 ## Agent loop for the landings (16-20 s, zoomed) — 2026-12-21
 
 The clip of the agent on the home hero, the home's AI section and
-`/ai-arduino-simulator` (velxio-prod `/landing/agent-breadboard`). The old
+`/ai-arduino-simulator` (velxio-prod `/landing/agent-co2-monitor`: an ESP32
+DevKit on a breadboard with an SCD41 and an ILI9341, the agent trying the
+sensor at three CO2 levels so the number turns green, yellow and red). The old
 one (`agent-build`, 2026-08) was the whole editor sped up 14x at 1280x800:
 no text was readable, no breadboard, the old chat. This one is ONE real
 run of the agent on a breadboard, with a camera that eases from one place
 to the next (the request in the chat, the breadboard while parts and wires
-land, the code, the running circuit with its serial monitor, the full
-editor at the end so the loop closes).
+land, the code, the display at the end, the full editor so the loop closes).
+
+**The agent's panel is on screen from the first part to the end** (David,
+2026-12-21: without it "the breadboard seems to build itself"). Those shots
+are SPLIT: the circuit, the code or the display on the left, the panel's
+messages down to the composer in a column on the right (`side` in a shot,
+`sideShare` 0.4), both from the same instant of the take. The panel shows
+the tool calls ticking ("Connecting wires", "Starting the simulation") and
+the agent's own photos of the display, which is what makes it read as the
+agent's work.
 
 ```bash
 # 1. take (velxio-prod; a paid account, VELXIO_SHOTS_* or VELXIO_SMOKE_*)
 cd /home/dave/velxio-prod
 node scripts/capture-agent-promo.mjs --base https://velxio.dev --no-follow \
   --hide-explorer --editor-pct 30 --out out/agent-loop-1 \
-  --prompt "Build a traffic light on a breadboard: plug an Arduino Nano into the breadboard, put red, yellow and green LEDs with 220 ohm resistors on the breadboard next to it, wire them with short jumpers, then write the sketch that cycles the lights and run it." \
+  --prompt "Build a CO2 monitor on a breadboard: plug an ESP32 DevKit into the breadboard, wire an SCD41 CO2 sensor and an ILI9341 color TFT display to it, then write a sketch that shows CO2 in ppm, temperature and humidity on the display with big numbers, the CO2 colored green, yellow or red by level, and run it." \
   --tutor "Explain how this circuit works, then give me a quick quiz on it."
-# ~3 min agent + ~1 min tutor; stills frame-built/-tutor/-quiz.png
+# ~10 min agent + ~1 min tutor; stills frame-built/-tutor/-quiz.png
 
 # 2. cut + camera (velxio_docs/promo)
 cd /home/dave/velxio_docs/promo
-python3 prepare-agent-loop.py /home/dave/velxio-prod/out/agent-loop-1 [--target 18]
+python3 prepare-agent-loop.py /home/dave/velxio-prod/out/agent-loop-1 --target 20 \
+  --tail-at 488 --tail-end 575 --tail 8 --active 4 --type 5 --idle-max 160
 # -> public/agent-loop/take.mp4 (sped-up cut, crf 16, keyframe every 15)
-#    src/agent-loop.json (props: src, seconds, view, shots)
+#    src/agent-loop.json (props: src, seconds, view, sideShare, shots)
+# --tail-at/--tail-end: the span where the agent tries the sensor (find it
+# in a contact sheet of the display), squeezed into --tail seconds
 
-# 3. render (composition "agent-loop", 1280x800, ~2 min for 540 frames)
+# 3. render (composition "agent-loop", 1280x800; split frames decode the
+#    take twice, ~10 min for 600 frames)
 CHROME=$(ls -d $HOME/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | sort | tail -1)
 npx remotion render src/index.ts agent-loop out/agent-loop.mp4 --codec h264 --crf 24 \
   --browser-executable "$CHROME" --concurrency 4
@@ -206,12 +220,19 @@ How the cut is timed (`prepare-agent-loop.py`): the typed request at 4x,
 1.9 s around every visible change (`part-added`, `wire-added`,
 `code-changed`, `sim-started`, `serial-first`) at 3x, the stretches where
 the model only thinks at whatever speed reaches `--target` (clamped
-12-80x), and the running circuit at 1x for `--tail` seconds after
-`agent-done`. The shots are boxes in CSS px of the take: `chat` (the
-composer), `bench` (the `circuit` box the recorder measures, the parts and
-wires without the breadboard, grown 30 %; `--circuit x,y,w,h` overrides),
-`code` (0.3 s before the biggest code change, back to the bench 1.9 s
-later), `live` (the bench plus the serial monitor) and `full`.
+12x to `--idle-max`), and the running circuit for `--tail` seconds after
+`agent-done` (or the `--tail-at`..`--tail-end` span). Each segment is
+encoded on its own and joined with the concat demuxer, held to its exact
+frame count: one filter graph trimming a 3360x2000 take 30 times buffered
+every branch and died. The shots are boxes in CSS px of the take: `chat`
+(the composer, single frame), then split: `bench` (the UNION of where the
+circuit sat over the whole build, read from the take's own frames after
+each change, compile card excluded: the agent moves parts and the canvas
+zooms out, so the `built` box alone cut the early layout; `--circuit
+x,y,w,h` overrides), `code` (0.3 s before the biggest code change, back to
+the bench 1.9 s later), the display close at the tail (`--display`
+overrides) and `full`. Left-pane boxes are slid back inside the canvas so
+the panel never shows twice.
 `AgentLoop.tsx` eases between boxes in log space and never zooms past the
 take's own pixels (`minScale`, 2 by default for a 2x take), so nothing goes
 soft.
@@ -220,6 +241,10 @@ What the recorder does for this clip (flags in the header of
 `capture-agent-promo.mjs`): `--hide-explorer` and `--editor-pct 30` give
 the canvas the width; the board dock and the selection action bar are
 hidden (the agent leaves the Nano selected and both cover the breadboard);
+the canvas is zoomed OUT (wheel at its centre, never in) whenever a part or
+wire leaves the visible canvas, since the agent drops parts where it likes
+(the 12-21 weather-station take put its TFT under the serial monitor for
+the whole run); it measures the display (`boxes.built.display`);
 the SPICE pill is hidden (a close shot blows it up into the middle of the
 frame); `--tutor` switches the panel to Tutor after the build, asks, and
 answers the first quiz RIGHT on camera (the option is found through the
@@ -232,10 +257,16 @@ Prompt lessons from the 12-21 takes:
   LEDs and which holes to use came out WORSE (wires round the outside of
   the breadboard). Record two or three takes of the same plain prompt and
   pick the cleanest wiring instead.
-- Only the Nano seats on a breadboard (the Uno and the Mega never do): a
-  breadboard clip needs a Nano, or a board-on-the-side layout.
-- The tutor's quiz asks about the circuit it can see ("which Nano pin
-  drives the yellow LED?"), which makes a good still for the Tutor row.
+- Boards that seat on a breadboard: the Nano family, the ESP32 DevKits,
+  the Picos, the Blue/Black Pills, the XIAOs (`pin_geometry.json`, `boards`
+  with `seat_scale`). The Uno and the Mega never do.
+- A circuit with a color display and a sensor beats LEDs: the agent tried
+  the SCD41 at 1250, 1800 and 700 ppm on its own and photographed the
+  display each time, so the tail shows the colors change. Of two takes the
+  one that seated the sensor next to the breadboard and the display to its
+  right was cleaner than the one that left both off it.
+- The tutor's quiz asks about the circuit it can see ("what color does the
+  number turn at 1400 ppm?"), which makes a good still for the Tutor row.
 
 Review: sample frames of the render at each shot's `t`
 (`src/agent-loop.json`), not at guessed times; look at every bench shot
