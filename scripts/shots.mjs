@@ -23,6 +23,7 @@ import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { chooseMode } from "./agentMode.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "..", "src", "assets", "docs");
@@ -981,15 +982,32 @@ const SCENES = {
     await shot(page, "programming/micropython-running");
   },
 
-  /** The AI panel in each of its three modes (right-hand column clip). */
+  /** The AI panel, open in Auto, Ask and Tutor. */
   "ai/modes": async page => {
     await loadExample(page, "esp32-blink-led", { keepAi: true });
-    const clip = { x: 900, y: 0, width: 380, height: 720 };
-    for (const mode of ["Basic", "Agent", "Tutor"]) {
-      await page.locator(`button.mode-pill:has-text("${mode}")`).click();
+    const clip = await clipOf(page, [".velxio-agent-panel"], 0);
+    for (const mode of ["auto", "ask", "tutor"]) {
+      await chooseMode(page, mode);
       await page.waitForTimeout(1200);
-      await shot(page, `ai/mode-${mode.toLowerCase()}`, { clip });
+      await shot(page, `ai/mode-${mode}`, { clip });
     }
+  },
+
+  /** What Plan answers with: the steps, over the button that builds them. One
+   *  real turn of the shots account. The nine ai/plan-mode.md hold its picture
+   *  inside a comment until this has run once. */
+  "ai/plan": async page => {
+    await loadExample(page, "esp32-blink-led", { keepAi: true });
+    await chooseMode(page, "plan");
+    await page
+      .locator(".velxio-agent-composer textarea")
+      .fill("Add a button that changes how fast the LED blinks");
+    await page.keyboard.press("Enter");
+    const steps = page.locator(".vx-acard-steps").last();
+    await steps.waitFor({ state: "visible", timeout: 180000 });
+    await steps.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1500);
+    await shot(page, "ai/mode-plan", { clip: await clipOf(page, [".velxio-agent-panel"], 0) });
   },
 
   /** The "Connect AI agent" modal: per-project token + CLI setup for driving
