@@ -48,10 +48,10 @@ planifier la même demande étape par étape en [Plan](/docs/fr/ai/plan-mode/).
 ## Ce qu'il utilise
 
 Auto utilise des **crédits** : une requête utilise ce que coûte son travail,
-additionné et arrondi au supérieur une seule fois. Une question en prend de 1
-à 3, une petite modification de 2 à 6, et un gros morceau, comme une nouvelle
-partie d'un grand jeu, de 15 à 40. Sous la dernière réponse, vous voyez
-combien elle en a pris, et sous la zone de message combien vous en avez
+additionné et arrondi au supérieur une seule fois. D'habitude, une question en
+prend de 1 à 3, une petite modification de 2 à 6, et un gros morceau, comme
+une nouvelle partie d'un grand jeu, de 15 à 40. Sous la dernière réponse, vous
+voyez combien elle en a pris, et sous la zone de message combien vous en avez
 utilisé aujourd'hui. Quand les crédits du jour sont épuisés,
 [Demander](/docs/fr/ai/chat/) fonctionne toujours. Voir [les
 forfaits](/docs/fr/getting-started/plans/).

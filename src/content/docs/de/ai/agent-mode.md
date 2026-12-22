@@ -49,10 +49,10 @@ Bitte in [Plan](/docs/de/ai/plan-mode/) Schritt für Schritt planen lassen.
 ## Was es verbraucht
 
 Auto verbraucht **Guthaben**: Eine Anfrage verbraucht, was ihre Arbeit kostet,
-zusammengezählt und ein einziges Mal aufgerundet. Eine Frage braucht 1 bis 3,
-eine kleine Änderung 2 bis 6 und ein großes Stück, etwa ein neuer Teil eines
-großen Spiels, 15 bis 40. Unter der letzten Antwort sehen Sie, wie viel es
-war, und unter dem Nachrichtenfeld, wie viel Sie heute schon verbraucht haben.
-Wenn das Guthaben des Tages aufgebraucht ist, funktioniert
+zusammengezählt und ein einziges Mal aufgerundet. Eine Frage braucht meist 1
+bis 3, eine kleine Änderung 2 bis 6 und ein großes Stück, etwa ein neuer Teil
+eines großen Spiels, 15 bis 40. Unter der letzten Antwort sehen Sie, wie viel
+es war, und unter dem Nachrichtenfeld, wie viel Sie heute schon verbraucht
+haben. Wenn das Guthaben des Tages aufgebraucht ist, funktioniert
 [Fragen](/docs/de/ai/chat/) weiterhin. Siehe
 [Tarife](/docs/de/getting-started/plans/).
