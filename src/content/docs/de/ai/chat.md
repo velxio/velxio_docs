@@ -26,10 +26,10 @@ Fragen funktioniert bei Free, Maker und Pro.
 
 Wenn für Ihre Bitte etwas gebaut werden muss, bietet der Assistent an, es zu
 tun. Bei Maker und Pro schickt **In Auto machen** Ihre Bitte an
-[Auto](/docs/de/ai/agent-mode/), und mit **Bei „Fragen“ bleiben** wird nichts
-angefasst. Bei Free nennt das Angebot den Tarif, der Auto enthält. Um zuerst
-die Schritte zu sehen, verwenden Sie in jedem der drei Tarife
-[Plan](/docs/de/ai/plan-mode/).
+[Auto](/docs/de/ai/agent-mode/), und **Bei „Fragen“ bleiben** lässt Ihre
+Schaltung und Ihren Code, wie sie sind. Bei Free nennt das Angebot den
+Tarif, der Auto enthält. Um zuerst die Schritte zu sehen, verwenden Sie in
+jedem der drei Tarife [Plan](/docs/de/ai/plan-mode/).
 
 ## Den Chat benutzen
 

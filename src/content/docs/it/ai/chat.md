@@ -26,10 +26,10 @@ Chiedi funziona su Free, Maker e Pro.
 
 Se quello che chiedi va costruito, l'assistente si offre di farlo. Su Maker
 e Pro, **Passa ad Auto e fallo** manda la tua richiesta ad
-[Auto](/docs/it/ai/agent-mode/), e con **Resta in Chiedi** non si tocca
-niente. Su Free l'offerta porta il nome del piano che include Auto. Per
-vedere prima i passi, su uno qualsiasi dei tre piani, usa
-[Piano](/docs/it/ai/plan-mode/).
+[Auto](/docs/it/ai/agent-mode/), e con **Resta in Chiedi** il tuo circuito e
+il tuo codice restano come sono. Su Free l'offerta porta il nome del piano
+che include Auto. Per vedere prima i passi, su uno qualsiasi dei tre piani,
+usa [Piano](/docs/it/ai/plan-mode/).
 
 ## Usare la chat
 

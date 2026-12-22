@@ -26,9 +26,10 @@ Ask works on Free, Maker and Pro.
 
 If what you ask for has to be built, the assistant offers to do it. On
 Maker and Pro, **Go to Auto and do it** sends your request to
-[Auto](/docs/ai/agent-mode/), and with **Stay in Ask** nothing is touched.
-On Free the offer names the plan that includes Auto. To see the steps
-first, on any of the three plans, use [Plan](/docs/ai/plan-mode/).
+[Auto](/docs/ai/agent-mode/), and **Stay in Ask** leaves your circuit
+and your code as they are. On Free the offer names the plan that
+includes Auto. To see the steps first, on any of the three plans, use
+[Plan](/docs/ai/plan-mode/).
 
 ## Using the chat
 
