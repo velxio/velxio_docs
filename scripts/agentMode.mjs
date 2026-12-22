@@ -6,9 +6,10 @@
  *   await chooseMode(page, 'tutor', { click: clickEl });  // on camera, with the script's own click
  *
  * Since 2026-12-22 the mode is a button of the message box that opens a menu
- * (components/ModeMenu.tsx). Before, it was three tabs in the header: Agent,
- * Basic, Tutor. velxio.dev has the tabs until that is deployed, and again after
- * a rollback, so a script says 'auto' to either one.
+ * (components/ModeMenu.tsx). The button and the rows say which mode they are
+ * with `data-stance`, whatever the language of the page. Before, it was three
+ * tabs in the header: Agent, Basic, Tutor. velxio.dev has the tabs until that is
+ * deployed, and again after a rollback, so a script says 'auto' to either one.
  *
  * It opens the panel when it is folded, and it throws when the chat did not end
  * in that mode. The scripts used to go on without a word when their tab was not
@@ -18,17 +19,15 @@
  * scripts/agentMode.mjs of velxio_docs: change both.
  */
 
-/** In the order of the menu: a row is found by its place, because its name is
- *  in the language of the page. Each with the tab that did the same. */
+/** Each with the tab that did the same. */
 const TAB_OF = { auto: 'Agent', plan: null, ask: 'Basic', tutor: 'Tutor' };
 const MODES = Object.keys(TAB_OF);
 
 const PANEL = '.velxio-agent-panel';
 const FOLDED = '.velxio-agent-strip';
 const TABS = `${PANEL} .mode-pills button`;
-const BUTTON = `${PANEL} button.vx-mode`;
-const BUTTON_NAME = `${BUTTON} .vx-mode-name`;
-const ROWS = `${PANEL} .vx-mode-menu .vx-mode-row`;
+const BUTTON = `${PANEL} .vx-mode[data-stance]`;
+const MENU = `${PANEL} .vx-mode-menu`;
 
 /** 'auto' of 'auto', 'Auto' and the tab's 'Agent'. */
 export function modeOf(name) {
@@ -56,16 +55,11 @@ export async function chooseMode(page, name, { click = (el) => el.click(), timeo
 
   const button = page.locator(BUTTON);
   await click(button);
-  const rows = page.locator(ROWS);
-  await rows.first().waitFor({ state: 'visible', timeout: 5000 });
-  const found = await rows.count();
-  if (found !== MODES.length) throw new Error(`the menu has ${found} modes, and this script knows ${MODES.join(', ')}`);
-  const row = rows.nth(MODES.indexOf(mode));
-  // Its name alone: after it comes the plan that has the mode, or "Free".
-  const said = await row.locator('strong').evaluate((el) => el.firstChild.textContent);
+  const row = page.locator(`${MENU} [data-stance="${mode}"]`);
+  await row.waitFor({ state: 'visible', timeout: 5000 });
   await click(row);
   await settle(page, mode, async () =>
-    !(await rows.count()) && (await page.locator(BUTTON_NAME).textContent()) === said);
+    !(await page.locator(MENU).count()) && (await button.getAttribute('data-stance')) === mode);
   return button;
 }
 
