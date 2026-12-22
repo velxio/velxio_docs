@@ -44,6 +44,6 @@ Preguntar **no usa créditos**. Puedes enviar 300 mensajes al día, y un
 mensaje cuenta una vez, por muchos archivos que el asistente abra para
 responderlo. La cuenta vuelve a empezar a las 00:00 UTC.
 
-La excepción es mirar una imagen que adjuntas o una pantalla del lienzo:
-cada mirada cuesta un crédito en Maker y Pro, y Free tiene 20 al día.
+Mirar una imagen que adjuntas, o una pantalla del lienzo, tampoco usa
+créditos. Tiene su propio límite: 200 veces al día en Maker y Pro, 20 en Free.
 Consulta [planes](/docs/es/getting-started/plans/).

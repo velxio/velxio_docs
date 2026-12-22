@@ -45,6 +45,6 @@ Demander **n'utilise aucun crédit**. Vous pouvez envoyer 300 messages par
 jour, et un message compte une fois, quel que soit le nombre de fichiers que
 l'assistant ouvre pour y répondre. Le compte repart à 00:00 UTC.
 
-L'exception est de regarder une image que vous joignez ou un écran sur le
-canevas : chaque regard coûte un crédit sur Maker et Pro, et Free en a 20 par
-jour. Voir [les forfaits](/docs/fr/getting-started/plans/).
+Regarder une image que vous joignez, ou un écran sur le canevas, n'utilise pas
+de crédits non plus. Il y a une limite à part : 200 fois par jour sur Maker et
+Pro, 20 sur Free. Voir [les forfaits](/docs/fr/getting-started/plans/).

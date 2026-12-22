@@ -45,7 +45,7 @@ Fragen **verbraucht kein Guthaben**. Sie können 300 Nachrichten pro Tag
 senden, und eine Nachricht zählt einmal, egal wie viele Dateien der Assistent
 für die Antwort öffnet. Die Zählung beginnt um 00:00 UTC von vorn.
 
-Die Ausnahme ist das Ansehen eines Bildes, das Sie anhängen, oder eines
-Displays auf der Arbeitsfläche: Jeder Blick kostet bei Maker und Pro 1
-Guthaben, und Free hat 20 solcher Blicke pro Tag. Siehe
+Das Ansehen eines Bildes, das Sie anhängen, oder eines Displays auf der
+Arbeitsfläche verbraucht auch kein Guthaben. Dafür gilt eine eigene Grenze:
+200 Mal pro Tag bei Maker und Pro, 20 Mal bei Free. Siehe
 [Tarife](/docs/de/getting-started/plans/).

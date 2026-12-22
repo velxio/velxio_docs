@@ -45,6 +45,6 @@ Chiedi **non usa crediti**. Puoi inviare 300 messaggi al giorno, e un
 messaggio conta una volta sola, per quanti file l'assistente apra per
 rispondere. Il conto riparte alle 00:00 UTC.
 
-L'eccezione è guardare un'immagine che alleghi o un display sulla tela: ogni
-sguardo costa un credito su Maker e Pro, e Free ne ha 20 al giorno. Vedi
-[piani](/docs/it/getting-started/plans/).
+Nemmeno guardare un'immagine che alleghi, o un display sulla tela, usa
+crediti. Ha un limite a parte: 200 volte al giorno su Maker e Pro, 20 su Free.
+Vedi [piani](/docs/it/getting-started/plans/).

@@ -55,7 +55,7 @@ Auto und Tutor verbrauchen Guthaben, Plan in Maker und Pro ebenso. Die Zeile unt
 - Das Tageskontingent **wird um 00:00 UTC zurückgesetzt**. Ungenutztes Guthaben verfällt.
 - Die Monatsobergrenze ist ein zweites Limit zusätzlich zum Tageslimit und wird über den Kalendermonat in UTC gezählt.
 - Eine Aufgabe, die noch läuft, wenn du die Tageszahl erreichst, darf zu Ende laufen, bis zu 300 Guthaben darüber hinaus. Die nächste wartet auf den Reset, und die Monatsobergrenze wird nie gestreckt. Fragen funktioniert in der Zwischenzeit weiter.
-- Ein Bild anzusehen, das du anhängst, oder ein Display auf der Zeichenfläche, kostet jedes Mal 1 Guthaben, auch in Fragen. Free hat kein Guthaben für Aufgaben, aber 20 solcher Blicke pro Tag.
+- Ein Bild anzusehen, das du anhängst, oder ein Display auf der Zeichenfläche, verbraucht in keinem Modus Guthaben. Dafür gilt eine eigene Grenze: 200 Mal pro Tag in Maker und Pro, 20 Mal in Free.
 - Inline-Codevorschläge im Editor (Maker und Pro) haben ihren eigenen Pool von 500 pro Tag und verbrauchen nie Guthaben.
 
 Was du in jedem Modus tun kannst, steht im [Abschnitt zum AI-Assistenten](/docs/de/ai/overview/).

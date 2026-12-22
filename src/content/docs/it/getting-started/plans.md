@@ -83,9 +83,9 @@ casella del messaggio della chat mostra quanti ne hai usati oggi:
   terminare, fino a 300 crediti oltre. La successiva attende l'azzeramento, e
   il tetto mensile non si estende mai. Nel frattempo Chiedi continua a
   funzionare.
-- Guardare un'immagine che alleghi, o un display sulla tela, costa 1 credito
-  ogni volta, anche in Chiedi. Free non ha crediti per le attività, ma ha 20
-  di questi sguardi al giorno.
+- Guardare un'immagine che alleghi, o un display sulla tela, non usa crediti
+  in nessuna modalità. Ha un limite a parte: 200 volte al giorno su Maker e
+  Pro, 20 su Free.
 - I suggerimenti di codice inline nell'editor (Maker e Pro) hanno il proprio
   pool di 500 al giorno e non spendono mai crediti.
 

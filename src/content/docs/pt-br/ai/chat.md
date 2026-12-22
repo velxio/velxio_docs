@@ -45,6 +45,6 @@ O Perguntar **não usa créditos**. Você pode enviar 300 mensagens por dia, e
 uma mensagem conta uma vez, não importa quantos arquivos o assistente abra
 para respondê-la. A contagem recomeça às 00:00 UTC.
 
-A exceção é olhar uma imagem que você anexa ou um display no canvas: cada
-olhada custa um crédito no Maker e no Pro, e o Free tem 20 por dia. Veja
-[planos](/docs/pt-br/getting-started/plans/).
+Olhar uma imagem que você anexa, ou um display no canvas, também não usa
+créditos. Tem um limite próprio: 200 vezes por dia no Maker e no Pro, 20 no
+Free. Veja [planos](/docs/pt-br/getting-started/plans/).

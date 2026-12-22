@@ -44,6 +44,6 @@ Ask uses **no credits**. You can send 300 messages a day, and a message
 counts once, however many files the assistant opens to answer it. The
 count starts again at 00:00 UTC.
 
-The exception is looking at a picture you attach or at a display on the
-canvas: each look costs one credit on Maker and Pro, and Free has 20 looks
-a day. See [plans](/docs/getting-started/plans/).
+Looking at a picture you attach, or at a display on the canvas, uses no
+credits either. It has a limit of its own: 200 looks a day on Maker and Pro,
+20 on Free. See [plans](/docs/getting-started/plans/).

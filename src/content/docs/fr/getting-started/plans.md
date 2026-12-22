@@ -55,7 +55,7 @@ Auto et Tutor utilisent des crédits, et Plan aussi sur Maker et Pro. La ligne s
 - L'allocation quotidienne **se réinitialise à 00:00 UTC**. Les crédits non utilisés ne sont pas reportés.
 - Le plafond mensuel est une seconde limite en plus de la limite quotidienne, comptée sur le mois calendaire en UTC.
 - Une tâche déjà en cours lorsque vous atteignez le nombre quotidien est autorisée à se terminer, jusqu'à 300 crédits au-delà. La suivante attend la réinitialisation, et le plafond mensuel ne s'étend jamais. En attendant, Demander fonctionne toujours.
-- Regarder une image que vous joignez, ou un écran sur le canevas, coûte 1 crédit à chaque fois, en Demander aussi. Free n'a pas de crédits pour les tâches, mais il a 20 de ces regards par jour.
+- Regarder une image que vous joignez, ou un écran sur le canevas, n'utilise aucun crédit, quel que soit le mode. Il y a une limite à part : 200 fois par jour sur Maker et Pro, 20 sur Free.
 - Les suggestions de code en ligne dans l'éditeur (Maker et Pro) disposent de leur propre pool de 500 par jour et ne dépensent jamais de crédits.
 
 Consultez la [section assistant IA](/docs/fr/ai/overview/) pour savoir ce que vous pouvez faire dans chaque mode.

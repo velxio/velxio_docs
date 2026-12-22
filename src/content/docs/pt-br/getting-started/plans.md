@@ -55,7 +55,7 @@ Auto e Tutor usam créditos, e o Plano também, no Maker e no Pro. A linha abaix
 - A cota diária **é reiniciada às 00:00 UTC**. Créditos não usados não acumulam.
 - O teto mensal é um segundo limite além do diário, contado ao longo do mês civil em UTC.
 - Uma tarefa que já está em execução quando você atinge o número diário pode terminar, até 300 créditos além dele. A próxima espera o reinício, e o teto mensal nunca é estendido. Enquanto isso, o Perguntar continua funcionando.
-- Olhar uma imagem que você anexa, ou um display no canvas, custa 1 crédito por vez, também no Perguntar. O Free não tem créditos para tarefas, mas tem 20 dessas olhadas por dia.
+- Olhar uma imagem que você anexa, ou um display no canvas, não usa créditos em nenhum modo. Tem um limite próprio: 200 vezes por dia no Maker e no Pro, 20 no Free.
 - As sugestões de código inline no editor (Maker e Pro) têm a sua própria cota de 500 por dia e nunca gastam créditos.
 
 Veja a [seção do assistente de IA](/docs/pt-br/ai/overview/) para saber o que você pode fazer em cada modo.

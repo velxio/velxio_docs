@@ -55,7 +55,7 @@ Auto y Tutor usan créditos, y Plan también en Maker y Pro. La línea debajo de
 - La asignación diaria **se reinicia a las 00:00 UTC**. Los créditos no usados no se acumulan.
 - El tope mensual es un segundo límite además del diario, contado sobre el mes natural en UTC.
 - Una tarea que ya está en marcha cuando alcanzas la cifra diaria puede terminar, hasta 300 créditos por encima. La siguiente espera al reinicio, y el tope mensual nunca se amplía. Mientras tanto, Preguntar sigue funcionando.
-- Mirar una imagen que adjuntas, o una pantalla del lienzo, cuesta 1 crédito cada vez, también en Preguntar. Free no tiene créditos para tareas, pero tiene 20 de esas miradas al día.
+- Mirar una imagen que adjuntas, o una pantalla del lienzo, no usa créditos en ningún modo. Tiene su propio límite: 200 veces al día en Maker y Pro, 20 en Free.
 - Las sugerencias de código en línea del editor (Maker y Pro) tienen su propio cupo de 500 al día y nunca gastan créditos.
 
 Consulta la [sección del asistente de IA](/docs/es/ai/overview/) para saber qué puedes hacer en cada modo.

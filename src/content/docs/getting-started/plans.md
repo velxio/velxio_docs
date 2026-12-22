@@ -82,9 +82,9 @@ under the chat's message box shows how many you have used today:
   allowed to finish, up to 300 credits past it. The next one waits for the
   reset, and the monthly ceiling never stretches. Ask goes on working in
   the meantime.
-- Looking at a picture you attach, or at a display on the canvas, costs 1
-  credit a look, in Ask too. Free has no credits for tasks, but it has 20
-  of these looks a day.
+- Looking at a picture you attach, or at a display on the canvas, uses no
+  credits, in any mode. It has a limit of its own: 200 looks a day on Maker
+  and Pro, 20 on Free.
 - Inline code suggestions in the editor (Maker and Pro) have their own
   pool of 500 a day and never spend credits.
 
