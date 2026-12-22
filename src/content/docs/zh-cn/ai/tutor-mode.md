@@ -17,4 +17,4 @@ sidebar:
 
 由于模拟器是真实的（[真正运行固件](/docs/zh-cn/getting-started/faq/)），它教授的一切都可以当场验证：用[示波器](/docs/zh-cn/instruments/oscilloscope/)测量，在[串口监视器](/docs/zh-cn/programming/serial-monitor/)中读取。
 
-Tutor 包含在 Maker 和 Pro 套餐中，与 [Auto](/docs/zh-cn/ai/agent-mode/) 一样消耗**积分**。请参阅[套餐](/docs/zh-cn/getting-started/plans/)。
+Tutor 包含在 Maker 和 Pro 套餐中，与 [Auto](/docs/zh-cn/ai/agent-mode/) 一样消耗**积分**：大多数回答消耗 1 到 4 个。请参阅[套餐](/docs/zh-cn/getting-started/plans/)。

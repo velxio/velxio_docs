@@ -29,10 +29,13 @@ assinatura: alterar a forma de pagamento, baixar faturas, fazer upgrade ou cance
 
 ## Cotas
 
-A linha abaixo da caixa de mensagem do chat de IA mostra quantos **créditos** do dia você
-já usou. Eles recomeçam às 00:00 UTC, e fazer perguntas no
-[Perguntar](/docs/pt-br/ai/chat/) não usa nenhum. Compilações e simulação em placas abertas
-continuam disponíveis em todos os níveis; uma conta gratuita compila até 150 vezes por dia (UTC).
+A linha abaixo da caixa de mensagem do chat de IA mostra quantos **créditos**
+do dia você já usou. Eles recomeçam às 00:00 UTC, e fazer perguntas no
+[Perguntar](/docs/pt-br/ai/chat/) não usa nenhum. Uma solicitação gasta o que
+o trabalho dela custa, e metade delas gasta 4 créditos ou menos ([como eles
+são contados](/docs/pt-br/getting-started/plans/)). Compilações e simulação em
+placas abertas continuam disponíveis em todos os níveis; uma conta gratuita
+compila até 150 vezes por dia (UTC).
 
 ## Escolas e equipes
 

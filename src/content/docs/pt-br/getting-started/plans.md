@@ -49,12 +49,22 @@ O Perguntar tem **300 mensagens por dia** só dele, em todos os planos com IA, e
 
 ### Como os créditos de IA são contados
 
-Auto e Tutor usam créditos, e o Plano também, no Maker e no Pro. A linha abaixo da caixa de mensagem do chat mostra quantos você já usou hoje:
+Auto e Tutor usam créditos, e o Plano também, no Maker e no Pro. Uma solicitação gasta o que o trabalho dela custa: tudo o que foi feito, somado e arredondado para cima uma única vez.
 
-- Uma solicitação leva vários **passos**, uma chamada ao modelo cada. Um passo custa **1 crédito**; um passo que carrega mais de 30.000 tokens custa um crédito a cada 30.000, arredondado para cima, então uma conversa longa sobre um sketch grande gasta mais por passo.
+| O que você pede | Créditos que costuma gastar |
+| --- | --- |
+| Uma pergunta, ou algo que ele responde na hora | 1 a 3 |
+| Uma mudança pequena, como mais um valor na tela | 2 a 6 |
+| Uma peça nova com os fios e o código dela, ou um projeto pequeno do zero | 3 a 12 |
+| Algo grande, como uma parte nova de um jogo grande | 15 a 40 |
+
+Metade das solicitações gasta 4 créditos ou menos, e nove em cada dez gastam 15 ou menos. Abaixo da última resposta você vê quantos ela gastou, e abaixo da caixa de mensagem do chat, quantos você já usou hoje.
+
+- O que custa é o que o assistente lê pela primeira vez e, mais do que isso, o que ele escreve. O que ele já leu no chat, ele lê de novo a cada passo por quase nada. Uma busca longa em um projeto grande gasta pouco mais do que os arquivos que ele abre.
+- Se você sabe o que são tokens: um crédito são 30.000 tokens lidos pela primeira vez, 7.500 escritos ou 1.500.000 lidos de novo.
 - A cota diária **é reiniciada às 00:00 UTC**. Créditos não usados não acumulam.
 - O teto mensal é um segundo limite além do diário, contado ao longo do mês civil em UTC.
-- Uma tarefa que já está em execução quando você atinge o número diário pode terminar, até 300 créditos além dele. A próxima espera o reinício, e o teto mensal nunca é estendido. Enquanto isso, o Perguntar continua funcionando.
+- Uma tarefa que já está em execução quando você atinge o número diário pode terminar, até 110 créditos além dele. A próxima espera o reinício, e o teto mensal nunca é estendido. Enquanto isso, o Perguntar continua funcionando.
 - Olhar uma imagem que você anexa, ou um display no canvas, não usa créditos em nenhum modo. Tem um limite próprio: 200 vezes por dia no Maker e no Pro, 20 no Free.
 - As sugestões de código inline no editor (Maker e Pro) têm a sua própria cota de 500 por dia e nunca gastam créditos.
 

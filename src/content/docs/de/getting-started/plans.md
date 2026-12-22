@@ -49,12 +49,22 @@ Fragen hat eigene **300 Nachrichten pro Tag**, in jedem Plan mit AI, und verbrau
 
 ### Wie AI-Guthaben gezählt wird
 
-Auto und Tutor verbrauchen Guthaben, Plan in Maker und Pro ebenso. Die Zeile unter dem Nachrichtenfeld des Chats zeigt, wie viel du heute schon verbraucht hast:
+Auto und Tutor verbrauchen Guthaben, Plan in Maker und Pro ebenso. Eine Anfrage verbraucht, was ihre Arbeit kostet: alles, was dabei getan wurde, zusammengezählt und ein einziges Mal aufgerundet.
 
-- Eine Anfrage umfasst mehrere **Schritte**, jeweils ein Aufruf des Modells. Ein Schritt kostet **1 Guthaben**; ein Schritt mit mehr als 30.000 Tokens kostet 1 Guthaben je 30.000, aufgerundet, sodass eine lange Unterhaltung über einen großen Sketch pro Schritt mehr verbraucht.
+| Was du verlangst | Guthaben, das es meist braucht |
+| --- | --- |
+| Eine Frage oder etwas, das sofort beantwortet ist | 1 bis 3 |
+| Eine kleine Änderung, etwa ein Wert mehr auf dem Display | 2 bis 6 |
+| Ein neues Bauteil mit Kabeln und Code oder ein kleines Projekt von null an | 3 bis 12 |
+| Ein großes Stück, etwa ein neuer Teil eines großen Spiels | 15 bis 40 |
+
+Die Hälfte aller Anfragen braucht höchstens 4 Guthaben, neun von zehn brauchen höchstens 15. Unter der letzten Antwort siehst du, wie viel sie gebraucht hat, und unter dem Nachrichtenfeld des Chats, wie viel du heute schon verbraucht hast.
+
+- Was kostet, ist das, was der Assistent zum ersten Mal liest, und mehr noch das, was er schreibt. Was er im Chat schon gelesen hat, liest er bei jedem Schritt für fast nichts noch einmal. Eine lange Suche in einem großen Projekt braucht kaum mehr als die Dateien, die er öffnet.
+- Falls du weißt, was Tokens sind: 1 Guthaben sind 30.000 zum ersten Mal gelesene Tokens, 7.500 geschriebene oder 1.500.000 noch einmal gelesene.
 - Das Tageskontingent **wird um 00:00 UTC zurückgesetzt**. Ungenutztes Guthaben verfällt.
 - Die Monatsobergrenze ist ein zweites Limit zusätzlich zum Tageslimit und wird über den Kalendermonat in UTC gezählt.
-- Eine Aufgabe, die noch läuft, wenn du die Tageszahl erreichst, darf zu Ende laufen, bis zu 300 Guthaben darüber hinaus. Die nächste wartet auf den Reset, und die Monatsobergrenze wird nie gestreckt. Fragen funktioniert in der Zwischenzeit weiter.
+- Eine Aufgabe, die noch läuft, wenn du die Tageszahl erreichst, darf zu Ende laufen, bis zu 110 Guthaben darüber hinaus. Die nächste wartet auf den Reset, und die Monatsobergrenze wird nie gestreckt. Fragen funktioniert in der Zwischenzeit weiter.
 - Ein Bild anzusehen, das du anhängst, oder ein Display auf der Zeichenfläche, verbraucht in keinem Modus Guthaben. Dafür gilt eine eigene Grenze: 200 Mal pro Tag in Maker und Pro, 20 Mal in Free.
 - Inline-Codevorschläge im Editor (Maker und Pro) haben ihren eigenen Pool von 500 pro Tag und verbrauchen nie Guthaben.
 

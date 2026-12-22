@@ -33,9 +33,11 @@ passer à une offre supérieure ou résilier.
 
 La ligne sous la zone de message du chat IA montre combien des **crédits** du
 jour vous avez utilisés. Ils repartent à 00:00 UTC, et poser des questions en
-[Demander](/docs/fr/ai/chat/) n'en utilise aucun. La compilation et la
-simulation sur les cartes ouvertes restent disponibles sur toutes les offres ;
-un compte gratuit compile jusqu'à 150 fois par jour (UTC).
+[Demander](/docs/fr/ai/chat/) n'en utilise aucun. Une requête utilise ce que
+coûte son travail, et la moitié des requêtes utilisent 4 crédits ou moins
+([comment ils sont comptés](/docs/fr/getting-started/plans/)). La compilation
+et la simulation sur les cartes ouvertes restent disponibles sur toutes les
+offres ; un compte gratuit compile jusqu'à 150 fois par jour (UTC).
 
 ## Écoles et équipes
 

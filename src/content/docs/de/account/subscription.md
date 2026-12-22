@@ -31,10 +31,13 @@ upgraden oder kündigen.
 ## Kontingente
 
 Die Zeile unter dem Nachrichtenfeld des KI-Chats zeigt, wie viel des
-**Guthabens** des Tages Sie verbraucht haben. Es beginnt um 00:00 UTC von vorn,
-und Fragen zu stellen, in [Fragen](/docs/de/ai/chat/), verbraucht keines.
-Kompilieren und Simulation auf offenen Boards bleiben in jedem Tarif verfügbar;
-ein kostenloses Konto kompiliert bis zu 150 Mal pro Tag (UTC).
+**Guthabens** des Tages Sie verbraucht haben. Es beginnt um 00:00 UTC von
+vorn, und Fragen zu stellen, in [Fragen](/docs/de/ai/chat/), verbraucht
+keines. Eine Anfrage verbraucht, was ihre Arbeit kostet, und die Hälfte aller
+Anfragen braucht höchstens 4 Guthaben ([wie es gezählt
+wird](/docs/de/getting-started/plans/)). Kompilieren und Simulation auf
+offenen Boards bleiben in jedem Tarif verfügbar; ein kostenloses Konto
+kompiliert bis zu 150 Mal pro Tag (UTC).
 
 ## Schulen und Teams
 

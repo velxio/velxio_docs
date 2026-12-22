@@ -46,8 +46,10 @@ pianificata passo per passo in [Piano](/docs/it/ai/plan-mode/).
 
 ## Cosa usa
 
-Auto usa **crediti**: uno per ogni passo dell'attività, e di più per passo
-quando la conversazione è molto lunga. Sotto l'ultima risposta vedi quanti
-ne ha usati, e sotto la casella del messaggio quanti ne hai usati oggi.
-Quando i crediti del giorno finiscono, [Chiedi](/docs/it/ai/chat/) continua
-a funzionare. Vedi [piani](/docs/it/getting-started/plans/).
+Auto usa **crediti**: una richiesta usa quanto costa il suo lavoro, sommato e
+arrotondato per eccesso una volta sola. Una domanda ne usa da 1 a 3, una
+piccola modifica da 2 a 6, e un pezzo grande, come una parte nuova di un gioco
+grande, da 15 a 40. Sotto l'ultima risposta vedi quanti ne ha usati, e sotto
+la casella del messaggio quanti ne hai usati oggi. Quando i crediti del giorno
+finiscono, [Chiedi](/docs/it/ai/chat/) continua a funzionare. Vedi
+[piani](/docs/it/getting-started/plans/).

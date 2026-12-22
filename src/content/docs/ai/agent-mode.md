@@ -45,8 +45,9 @@ request planned step by step in [Plan](/docs/ai/plan-mode/).
 
 ## What it uses
 
-Auto uses **credits**: one for each step of the task, and more per step
-when the conversation is very long. Under the last answer you see how many
-it took, and under the message box how many you have used today. When the
-day's credits are gone, [Ask](/docs/ai/chat/) still works. See
-[plans](/docs/getting-started/plans/).
+Auto uses **credits**: a request takes what its work costs, added up and
+rounded up once. A question takes 1 to 3, a small change 2 to 6, and a big
+piece, such as a new part of a large game, 15 to 40. Under the last answer
+you see how many it took, and under the message box how many you have used
+today. When the day's credits are gone, [Ask](/docs/ai/chat/) still works.
+See [plans](/docs/getting-started/plans/).

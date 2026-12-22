@@ -27,4 +27,5 @@ the [oscilloscope](/docs/instruments/oscilloscope/), read it in the
 [serial monitor](/docs/programming/serial-monitor/).
 
 Tutor comes with the Maker and Pro plans and uses **credits**, like
-[Auto](/docs/ai/agent-mode/). See [plans](/docs/getting-started/plans/).
+[Auto](/docs/ai/agent-mode/): most answers take 1 to 4. See
+[plans](/docs/getting-started/plans/).

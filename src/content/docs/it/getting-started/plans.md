@@ -68,19 +68,33 @@ riparte alle 00:00 UTC.
 
 ### Come vengono conteggiati i crediti AI
 
-Auto e Tutor usano crediti, e anche Piano su Maker e Pro. La riga sotto la
-casella del messaggio della chat mostra quanti ne hai usati oggi:
+Auto e Tutor usano crediti, e anche Piano su Maker e Pro. Una richiesta usa
+quanto costa il suo lavoro: tutto quello che ha fatto, sommato e arrotondato
+per eccesso una volta sola.
 
-- Una richiesta richiede diversi **passi**, una chiamata al modello ciascuno.
-  Un passo costa **1 credito**; un passo che porta più di 30.000 token costa
-  un credito ogni 30.000, arrotondato per eccesso, quindi una conversazione
-  lunga su uno sketch grande spende di più per passo.
+| Che cosa chiedi | Crediti che usa di solito |
+| --- | --- |
+| Una domanda, o qualcosa a cui risponde subito | da 1 a 3 |
+| Una piccola modifica, come un valore in più sullo schermo | da 2 a 6 |
+| Un componente nuovo con i suoi fili e il suo codice, o un piccolo progetto da zero | da 3 a 12 |
+| Un pezzo grande, come una parte nuova di un gioco grande | da 15 a 40 |
+
+Metà delle richieste usa 4 crediti o meno, e nove su dieci ne usano 15 o
+meno. Sotto l'ultima risposta vedi quanti ne ha usati, e sotto la casella del
+messaggio della chat quanti ne hai usati oggi.
+
+- Quello che costa è ciò che l'assistente legge per la prima volta e, più di
+  questo, ciò che scrive. Quello che ha già letto nella chat lo rilegge a ogni
+  passo quasi per niente. Una ricerca lunga in un progetto grande usa poco più
+  dei file che apre.
+- Se sai che cosa sono i token: un credito sono 30.000 token letti per la
+  prima volta, 7.500 scritti o 1.500.000 riletti.
 - L'indennità giornaliera **si azzera alle 00:00 UTC**. I crediti non
   utilizzati non si accumulano.
 - Il tetto mensile è un secondo limite oltre a quello giornaliero, contato
   sul mese di calendario in UTC.
 - Un'attività già in corso quando raggiungi il numero giornaliero può
-  terminare, fino a 300 crediti oltre. La successiva attende l'azzeramento, e
+  terminare, fino a 110 crediti oltre. La successiva attende l'azzeramento, e
   il tetto mensile non si estende mai. Nel frattempo Chiedi continua a
   funzionare.
 - Guardare un'immagine che alleghi, o un display sulla tela, non usa crediti

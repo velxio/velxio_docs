@@ -27,5 +27,5 @@ sidebar:
 [последовательном мониторе](/docs/ru/programming/serial-monitor/).
 
 Tutor входит в тарифы Maker и Pro и расходует **кредиты**, как и
-[Auto](/docs/ru/ai/agent-mode/). См.
+[Auto](/docs/ru/ai/agent-mode/): большинство ответов берёт от 1 до 4. См.
 [тарифы](/docs/ru/getting-started/plans/).

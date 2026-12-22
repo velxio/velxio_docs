@@ -47,8 +47,10 @@ planeado paso a paso en [Plan](/docs/es/ai/plan-mode/).
 
 ## Qué usa
 
-Auto usa **créditos**: uno por cada paso de la tarea, y más por paso cuando
-la conversación es muy larga. Debajo de la última respuesta ves cuántos
-gastó, y debajo del cuadro de mensaje cuántos llevas hoy. Cuando se acaban
-los créditos del día, [Preguntar](/docs/es/ai/chat/) sigue funcionando.
-Consulta [planes](/docs/es/getting-started/plans/).
+Auto usa **créditos**: una petición gasta lo que cuesta su trabajo, sumado y
+redondeado hacia arriba una sola vez. Una pregunta gasta de 1 a 3, un cambio
+pequeño de 2 a 6, y algo grande, como una parte nueva de un juego grande, de
+15 a 40. Debajo de la última respuesta ves cuántos gastó, y debajo del cuadro
+de mensaje cuántos llevas hoy. Cuando se acaban los créditos del día,
+[Preguntar](/docs/es/ai/chat/) sigue funcionando. Consulta
+[planes](/docs/es/getting-started/plans/).

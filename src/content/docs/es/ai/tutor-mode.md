@@ -27,5 +27,5 @@ todo lo que enseña el tutor se puede comprobar en el momento: mídelo con el
 [monitor serie](/docs/es/programming/serial-monitor/).
 
 Tutor viene con los planes Maker y Pro y usa **créditos**, como
-[Auto](/docs/es/ai/agent-mode/). Consulta
-[planes](/docs/es/getting-started/plans/).
+[Auto](/docs/es/ai/agent-mode/): la mayoría de las respuestas gasta de 1 a 4.
+Consulta [planes](/docs/es/getting-started/plans/).

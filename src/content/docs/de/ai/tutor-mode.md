@@ -29,5 +29,5 @@ ist alles, was der Tutor lehrt, sofort überprüfbar: Messen Sie es mit dem
 [seriellen Monitor](/docs/de/programming/serial-monitor/).
 
 Tutor gehört zu den Tarifen Maker und Pro und verbraucht **Guthaben**, wie
-[Auto](/docs/de/ai/agent-mode/). Siehe
+[Auto](/docs/de/ai/agent-mode/): Die meisten Antworten brauchen 1 bis 4. Siehe
 [Tarife](/docs/de/getting-started/plans/).

@@ -67,19 +67,32 @@ starts again at 00:00 UTC.
 
 ### How AI credits are counted
 
-Auto and Tutor use credits, and so does Plan on Maker and Pro. The line
-under the chat's message box shows how many you have used today:
+Auto and Tutor use credits, and so does Plan on Maker and Pro. A request
+uses what its work costs: everything it did, added up and rounded up once.
 
-- A request takes several **steps**, one call to the model each. A step
-  costs **1 credit**; a step that carries more than 30,000 tokens costs one
-  credit for every 30,000, rounded up, so a long conversation over a big
-  sketch spends more per step.
+| What you ask for | Credits it usually takes |
+| --- | --- |
+| A question, or something it answers at once | 1 to 3 |
+| A small change, such as one more value on the screen | 2 to 6 |
+| A new part with its wires and its code, or a small project from nothing | 3 to 12 |
+| A big piece, such as a new part of a large game | 15 to 40 |
+
+Half of all requests take 4 credits or fewer, and nine in ten take 15 or
+fewer. Under the last answer you see what it took, and under the chat's
+message box how many you have used today.
+
+- Credits pay for what the assistant reads for the first time and, even
+  more, for what it writes. What it has already read in the chat it reads
+  again at every step for almost nothing, so a long search through a big
+  project takes little more than the files it opens.
+- If you know what tokens are: a credit is 30,000 tokens read for the first
+  time, 7,500 written, or 1,500,000 read again.
 - The daily allowance **resets at 00:00 UTC**. Unused credits do not roll
   over.
 - The monthly ceiling is a second limit on top of the daily one, counted
   over the calendar month in UTC.
 - A task that is already running when you reach the daily number is
-  allowed to finish, up to 300 credits past it. The next one waits for the
+  allowed to finish, up to 110 credits past it. The next one waits for the
   reset, and the monthly ceiling never stretches. Ask goes on working in
   the meantime.
 - Looking at a picture you attach, or at a display on the canvas, uses no

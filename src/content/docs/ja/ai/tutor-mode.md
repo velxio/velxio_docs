@@ -17,4 +17,4 @@ sidebar:
 
 シミュレータは本物なので（[実際にファームウェアが動作しています](/docs/ja/getting-started/faq/)）、教わったことはすべてその場で確かめられます。[オシロスコープ](/docs/ja/instruments/oscilloscope/)で測ったり、[シリアルモニタ](/docs/ja/programming/serial-monitor/)で読んだりできます。
 
-TutorはMakerプランとProプランに含まれ、[Auto](/docs/ja/ai/agent-mode/)と同じように**クレジット**を使います。[料金プラン](/docs/ja/getting-started/plans/)をご覧ください。
+TutorはMakerプランとProプランに含まれ、[Auto](/docs/ja/ai/agent-mode/)と同じように**クレジット**を使います。ほとんどの回答は1から4です。[料金プラン](/docs/ja/getting-started/plans/)をご覧ください。

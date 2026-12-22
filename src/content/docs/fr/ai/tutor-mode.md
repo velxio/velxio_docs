@@ -28,5 +28,5 @@ l'[oscilloscope](/docs/fr/instruments/oscilloscope/), lisez-le dans le
 [moniteur série](/docs/fr/programming/serial-monitor/).
 
 Tutor est inclus dans les forfaits Maker et Pro et utilise des **crédits**,
-comme [Auto](/docs/fr/ai/agent-mode/). Voir
-[les forfaits](/docs/fr/getting-started/plans/).
+comme [Auto](/docs/fr/ai/agent-mode/) : la plupart des réponses en prennent de
+1 à 4. Voir [les forfaits](/docs/fr/getting-started/plans/).

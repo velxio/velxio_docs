@@ -27,5 +27,5 @@ l'[oscilloscopio](/docs/it/instruments/oscilloscope/), leggilo nel
 [monitor seriale](/docs/it/programming/serial-monitor/).
 
 Tutor fa parte dei piani Maker e Pro e usa **crediti**, come
-[Auto](/docs/it/ai/agent-mode/). Vedi
-[piani](/docs/it/getting-started/plans/).
+[Auto](/docs/it/ai/agent-mode/): quasi tutte le risposte ne usano da 1 a 4.
+Vedi [piani](/docs/it/getting-started/plans/).

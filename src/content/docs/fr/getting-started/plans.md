@@ -49,12 +49,22 @@ Demander dispose de ses propres **300 messages par jour**, sur chaque forfait av
 
 ### Comment les crédits IA sont comptés
 
-Auto et Tutor utilisent des crédits, et Plan aussi sur Maker et Pro. La ligne sous la zone de message du chat montre combien vous en avez utilisé aujourd'hui :
+Auto et Tutor utilisent des crédits, et Plan aussi sur Maker et Pro. Une requête utilise ce que coûte son travail : tout ce qu'elle a fait, additionné et arrondi au supérieur une seule fois.
 
-- Une requête comporte plusieurs **étapes**, chacune étant un appel au modèle. Une étape coûte **1 crédit** ; une étape qui transporte plus de 30 000 tokens coûte un crédit par tranche de 30 000, arrondie au supérieur, si bien qu'une longue conversation sur un gros croquis dépense davantage par étape.
+| Ce que vous demandez | Crédits utilisés d'habitude |
+| --- | --- |
+| Une question, ou une réponse immédiate | 1 à 3 |
+| Une petite modification, comme une valeur de plus à l'écran | 2 à 6 |
+| Un nouveau composant avec ses fils et son code, ou un petit projet à partir de rien | 3 à 12 |
+| Un gros morceau, comme une nouvelle partie d'un grand jeu | 15 à 40 |
+
+La moitié des requêtes utilisent 4 crédits ou moins, et neuf sur dix en utilisent 15 ou moins. Sous la dernière réponse, vous voyez combien elle en a pris, et sous la zone de message du chat, combien vous en avez utilisé aujourd'hui.
+
+- Ce qui coûte, c'est ce que l'assistant lit pour la première fois et, plus encore, ce qu'il écrit. Ce qu'il a déjà lu dans le chat, il le relit à chaque étape pour presque rien. Une longue recherche dans un gros projet n'utilise guère plus que les fichiers qu'il ouvre.
+- Si vous savez ce que sont les tokens : un crédit correspond à 30 000 tokens lus pour la première fois, 7 500 écrits ou 1 500 000 relus.
 - L'allocation quotidienne **se réinitialise à 00:00 UTC**. Les crédits non utilisés ne sont pas reportés.
 - Le plafond mensuel est une seconde limite en plus de la limite quotidienne, comptée sur le mois calendaire en UTC.
-- Une tâche déjà en cours lorsque vous atteignez le nombre quotidien est autorisée à se terminer, jusqu'à 300 crédits au-delà. La suivante attend la réinitialisation, et le plafond mensuel ne s'étend jamais. En attendant, Demander fonctionne toujours.
+- Une tâche déjà en cours lorsque vous atteignez le nombre quotidien est autorisée à se terminer, jusqu'à 110 crédits au-delà. La suivante attend la réinitialisation, et le plafond mensuel ne s'étend jamais. En attendant, Demander fonctionne toujours.
 - Regarder une image que vous joignez, ou un écran sur le canevas, n'utilise aucun crédit, quel que soit le mode. Il y a une limite à part : 200 fois par jour sur Maker et Pro, 20 sur Free.
 - Les suggestions de code en ligne dans l'éditeur (Maker et Pro) disposent de leur propre pool de 500 par jour et ne dépensent jamais de crédits.
 
