@@ -1,6 +1,6 @@
 ---
 title: "Demander : des réponses sur votre projet"
-description: Un chat qui connaît votre projet. Posez une question sur une erreur, un composant, une broche ou une ligne de code. Il explique et ne touche à rien.
+description: Un chat qui connaît votre projet. Posez une question sur une erreur, un composant, une broche ou une ligne de code. Il explique et ne modifie ni votre circuit ni votre code.
 sidebar:
   order: 4
 ---
@@ -8,7 +8,7 @@ sidebar:
 En **Demander** (Ask), l'assistant répond avec votre projet sous les yeux :
 il voit le circuit sur le canevas et le code dans l'éditeur, vous pouvez donc
 poser vos questions comme à un collègue au poste voisin. Il explique et écrit
-du code dans le chat, et ne change rien à votre projet :
+du code dans le chat, et ne modifie ni votre circuit ni votre code :
 
 ![Le panneau IA en Demander](../../../../assets/docs/ai/mode-ask.png)
 

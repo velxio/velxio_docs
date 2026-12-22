@@ -1,13 +1,13 @@
 ---
 title: "Plano: os passos antes de construir"
-description: O assistente estuda o seu projeto e propõe os passos. Nada é tocado até você dizer.
+description: O assistente estuda o seu projeto e propõe os passos. O seu circuito e o seu código não mudam até você dizer.
 sidebar:
   order: 3
 ---
 
 No **Plano** (Plan) o assistente estuda o seu projeto e propõe como fazer o
-que você pede, passo a passo. Ele não toca em nada: nem peças, nem fios,
-nem código, e também não compila nem executa.
+que você pede, passo a passo. Ele não altera o seu circuito nem o seu
+código, e também não compila nem executa.
 
 <!-- ![Um plano no painel de IA, com seus passos e seus três botões](../../../../assets/docs/ai/mode-plan.png) -->
 

@@ -7,7 +7,7 @@ sidebar:
 
 **Tutor** convierte al asistente en un profesor de electrónica que enseña
 _sobre tu circuito_, no desde un libro de texto en abstracto. Construyes
-tú; él no cambia nada en tu proyecto:
+tú; él no cambia tu circuito ni tu código:
 
 ![El panel de IA en Tutor](../../../../assets/docs/ai/mode-tutor.png)
 

@@ -1,6 +1,6 @@
 ---
 title: "Fragen: Antworten zu Ihrem Projekt"
-description: Ein Chat, der Ihr Projekt kennt. Fragen Sie nach einem Fehler, einem Bauteil, einem Pin oder einer Codezeile. Er erklärt und fasst nichts an.
+description: Ein Chat, der Ihr Projekt kennt. Fragen Sie nach einem Fehler, einem Bauteil, einem Pin oder einer Codezeile. Er erklärt und ändert weder Ihre Schaltung noch Ihren Code.
 sidebar:
   order: 4
 ---
@@ -8,7 +8,7 @@ sidebar:
 In **Fragen** (Ask) antwortet der Assistent mit Ihrem Projekt vor Augen: Er
 sieht die Schaltung auf der Arbeitsfläche und den Code im Editor, sodass Sie
 fragen können wie einen Kollegen am nächsten Arbeitsplatz. Er erklärt und
-schreibt Code in den Chat und ändert nichts an Ihrem Projekt:
+schreibt Code in den Chat und ändert weder Ihre Schaltung noch Ihren Code:
 
 ![Das KI-Panel in Fragen](../../../../assets/docs/ai/mode-ask.png)
 

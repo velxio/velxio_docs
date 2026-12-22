@@ -37,8 +37,8 @@ Velxio 可以免费使用，而且免费方案并不是演示版。电路编辑�
 | 模式 | 作用 | 可用方案 | 消耗什么 |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/zh-cn/ai/agent-mode/) | 连接电路、编写代码、运行并修正，直到能正常工作。 | Maker 和 Pro | 积分 |
-| [**计划**](/docs/zh-cn/ai/plan-mode/)（Plan） | 研究项目并给出步骤，不改动任何内容；按**搭建**后，计划会交给 Auto。 | Free、Maker 和 Pro | 在 Maker 和 Pro 上消耗积分，在 Free 上算作当天的一条消息 |
-| [**询问**](/docs/zh-cn/ai/chat/)（Ask） | 看着你的项目来回答和讲解：“为什么我的 LED 不亮？”、“这个编译器错误是什么意思？”不改动任何内容。 | Free、Maker 和 Pro | 消息，不消耗积分 |
+| [**计划**](/docs/zh-cn/ai/plan-mode/)（Plan） | 研究项目并给出步骤，不改动你的电路和代码；按**搭建**后，计划会交给 Auto。 | Free、Maker 和 Pro | 在 Maker 和 Pro 上消耗积分，在 Free 上算作当天的一条消息 |
+| [**询问**](/docs/zh-cn/ai/chat/)（Ask） | 看着你的项目来回答和讲解：“为什么我的 LED 不亮？”、“这个编译器错误是什么意思？”不改动你的电路和代码。 | Free、Maker 和 Pro | 消息，不消耗积分 |
 | [**Tutor**](/docs/zh-cn/ai/tutor-mode/) | 在你动手搭建时引导你：提出练习、检查你搭建的内容、讲解原理。 | Maker 和 Pro | 积分 |
 
 No AI 方案没有助手，询问模式也不例外，编辑器中也没有代码建议。

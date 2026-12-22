@@ -1,13 +1,13 @@
 ---
 title: "Plan : les étapes avant de construire"
-description: L'assistant étudie votre projet et propose les étapes. Rien n'est touché tant que vous ne le dites pas.
+description: L'assistant étudie votre projet et propose les étapes. Votre circuit et votre code ne changent pas tant que vous ne le dites pas.
 sidebar:
   order: 3
 ---
 
 En **Plan**, l'assistant étudie votre projet et propose comment faire ce que
-vous demandez, étape par étape. Il ne touche à rien : ni composants, ni fils,
-ni code, et il ne compile pas et n'exécute rien.
+vous demandez, étape par étape. Il ne modifie ni votre circuit ni votre code,
+et il ne compile pas et n'exécute rien.
 
 <!-- ![Un plan dans le panneau IA, avec ses étapes et ses trois boutons](../../../../assets/docs/ai/mode-plan.png) -->
 

@@ -1,14 +1,13 @@
 ---
 title: "Plan: die Schritte vor dem Bauen"
-description: Der Assistent sieht sich Ihr Projekt an und schlägt die Schritte vor. Es wird nichts angefasst, bis Sie es sagen.
+description: Der Assistent sieht sich Ihr Projekt an und schlägt die Schritte vor. Ihre Schaltung und Ihr Code bleiben, wie sie sind, bis Sie es sagen.
 sidebar:
   order: 3
 ---
 
 In **Plan** sieht sich der Assistent Ihr Projekt an und schlägt Schritt für
-Schritt vor, wie sich Ihre Bitte umsetzen lässt. Er fasst nichts an: keine
-Bauteile, keine Leitungen, keinen Code, und er kompiliert nicht und führt
-nichts aus.
+Schritt vor, wie sich Ihre Bitte umsetzen lässt. Er ändert weder Ihre
+Schaltung noch Ihren Code, und er kompiliert nicht und führt nichts aus.
 
 <!-- ![Ein Plan im KI-Panel mit seinen Schritten und seinen drei Schaltflächen](../../../../assets/docs/ai/mode-plan.png) -->
 
