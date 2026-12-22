@@ -34,9 +34,10 @@ En Free tiene dos. El primero nombra el plan que puede construirlo, y con
 **Lo armo yo** el asistente te guía en [Preguntar](/docs/es/ai/chat/). Para
 cambiar los pasos, escribe qué quieres distinto.
 
-Si más adelante pasas a ese plan, la tarjeta sigue ahí, lista para
-construirse: en el chat de un proyecto guardado, o durante 7 días en este
-navegador si no lo guardaste.
+Si más adelante pasas a ese plan, la tarjeta sigue ahí para construirse. En
+un proyecto guardado se queda en el chat. En uno que no has guardado, ve a los
+planes con ese primer botón: este navegador guarda entonces la tarjeta durante
+7 días.
 
 Si lo único que necesitabas era una respuesta, recibes la respuesta, sin
 tarjeta.

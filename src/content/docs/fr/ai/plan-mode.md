@@ -36,8 +36,9 @@ construire, et avec **Je m'en charge** l'assistant vous guide en
 voulez de différent.
 
 Si vous passez plus tard à ce forfait, la carte est toujours là, prête à être
-construite : dans le chat d'un projet enregistré, ou pendant 7 jours dans ce
-navigateur si vous ne l'avez pas enregistré.
+construite. Dans un projet enregistré, elle reste dans le chat. Dans un projet
+que vous n'avez pas enregistré, allez aux forfaits avec ce premier bouton : ce
+navigateur garde alors la carte pendant 7 jours.
 
 S'il ne vous fallait qu'une réponse, vous recevez la réponse, sans carte.
 

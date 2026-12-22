@@ -35,9 +35,10 @@ costruirlo, e con **Lo monto io** l'assistente ti guida in
 [Chiedi](/docs/it/ai/chat/). Per cambiare i passi, scrivi cosa vuoi di
 diverso.
 
-Se più avanti passi a quel piano, la scheda è ancora lì, pronta da costruire:
-nella chat di un progetto salvato, o per 7 giorni in questo browser se non
-l'hai salvato.
+Se più avanti passi a quel piano, la scheda è ancora lì, pronta da costruire.
+In un progetto salvato resta nella chat. In uno che non hai salvato, vai ai
+piani con quel primo pulsante: questo browser conserva allora la scheda per 7
+giorni.
 
 Se ti serviva solo una risposta, ricevi la risposta, senza scheda.
 

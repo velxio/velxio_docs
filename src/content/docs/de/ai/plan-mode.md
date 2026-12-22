@@ -38,8 +38,10 @@ Bei Free hat sie zwei. Die erste nennt den Tarif, der ihn bauen kann, und mit
 anders sein soll.
 
 Wenn Sie später zu diesem Tarif wechseln, ist die Karte noch da und kann
-gebaut werden: im Chat eines gespeicherten Projekts, oder 7 Tage lang in
-diesem Browser, wenn Sie es nicht gespeichert haben.
+gebaut werden. In einem gespeicherten Projekt bleibt sie im Chat. In einem
+Projekt, das Sie nicht gespeichert haben, gehen Sie über diese erste
+Schaltfläche zu den Tarifen: Dieser Browser hebt die Karte dann 7 Tage lang
+auf.
 
 Wenn Sie nur eine Antwort brauchten, bekommen Sie die Antwort, ohne Karte.
 

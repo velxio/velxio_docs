@@ -34,9 +34,9 @@ On Free it has two. The first names the plan that can build it, and **I will
 build it** has the assistant guide you in [Ask](/docs/ai/chat/). To change the
 steps, write what you want different.
 
-If you move to that plan later, the card is still there, ready to be built: in
-the chat of a saved project, or for 7 days in this browser if you did not save
-it.
+If you move to that plan later, the card is there to be built. In a saved
+project it stays in the chat. In one you have not saved, go to the plans with
+that first button: this browser then keeps the card for 7 days.
 
 If all you needed was an answer, you get the answer and no card.
 

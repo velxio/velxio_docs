@@ -35,8 +35,9 @@ com **Eu monto** o assistente guia você no [Perguntar](/docs/pt-br/ai/chat/).
 Para mudar os passos, escreva o que você quer diferente.
 
 Se depois você mudar para esse plano, o cartão ainda está lá, pronto para ser
-construído: no chat de um projeto salvo, ou por 7 dias neste navegador se
-você não salvou o projeto.
+construído. Em um projeto salvo, ele fica no chat. Em um que você não salvou,
+vá para os planos por esse primeiro botão: este navegador guarda então o
+cartão por 7 dias.
 
 Se tudo o que você precisava era uma resposta, você recebe a resposta, sem
 cartão.
