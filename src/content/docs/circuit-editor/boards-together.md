@@ -135,6 +135,11 @@ print it when it is over.
   master never takes it LOW.
 - **Two masters**: two boards that both call `Wire.begin()` with no address do
   not hear each other. One of them has to be the slave.
+- **The two UARTs are not set up alike**: at another baud rate, or with a parity
+  bit on one side only, wrong bytes arrive, as on the bench. An Uno, Nano or Mega
+  and an STM32 also have the errors in their registers (`FE0` and `UPE0` in
+  `UCSR0A`, `FE` and `PE` in `USART_SR`), and see the break that begins a LIN or a
+  DMX frame.
 - **`Wire.endTransmission()` returns 2**: nobody answers at that address. On an
   STM32 it returns 4 while SDA or SCL is held LOW: look for a wire on `GND`.
 

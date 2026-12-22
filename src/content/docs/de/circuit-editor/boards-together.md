@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Setze ein zweites Board auf die Arbeitsfläche und verdrahte die beiden so, wie du es am Labortisch tun würdest.
+Setze ein zweites Board auf die Zeichenfläche und verdrahte die beiden so, wie du es am Labortisch tun würdest.
 Jedes hat seine eigenen Dateien, seinen eigenen Serial-Monitor-Tab und sein eigenes Run und Stop:
 Die Board-Auswahl in der Werkzeugleiste bestimmt, welches du gerade bearbeitest.
 
@@ -16,12 +16,12 @@ Die Boards müssen nicht vom selben Typ sein. Ein Arduino Uno spricht mit einem 
 Verbinde zuerst die Massen: einen `GND`-Pin des einen Boards mit einem `GND`-Pin des anderen.
 Dann die Signale:
 
-| Verbindung      | Leitungen                                                                                        | Wer teilnehmen kann                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| **UART**        | TX des einen mit RX des anderen, in beide Richtungen                                             | Jedes Board. Beim Uno sind die Pins 0 und 1 auch die des Serial-Monitors: nutze `SoftwareSerial` auf zwei anderen. |
-| **I2C**         | SDA mit SDA, SCL mit SCL                                                                         | Master: jedes Board. Slave: Arduino Uno, Nano und Mega sowie die STM32-Boards.                          |
-| **SPI**         | SCK mit SCK, MOSI mit MOSI, MISO mit MISO und ein Pin des Masters mit dem SS-Pin (NSS) des Slaves | Master: jedes Board. Slave: Arduino Uno, Nano und Mega sowie die STM32-Boards.                          |
-| **Eine einfache Leitung** | Ein Pin mit einem anderen                                                              | Jedes Board. Ein Pegel erreicht das andere Board etwa 20 ms später, und ein Impuls behält seine Länge.  |
+| Verbindung       | Leitungen                                                                                        | Wer teilnehmen kann                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| **UART**         | TX des einen mit RX des anderen, in beide Richtungen                                             | Jedes Board. Bei einem Uno sind die Pins 0 und 1 auch die des Serial-Monitors: nutze `SoftwareSerial` auf zwei anderen. |
+| **I2C**          | SDA mit SDA, SCL mit SCL                                                                         | Master: jedes Board. Slave: Arduino Uno, Nano und Mega sowie die STM32-Boards.                          |
+| **SPI**          | SCK mit SCK, MOSI mit MOSI, MISO mit MISO und ein Pin des Masters mit dem SS- (NSS-)Pin des Slaves | Master: jedes Board. Slave: Arduino Uno, Nano und Mega sowie die STM32-Boards.                          |
+| **Eine einfache Leitung** | Ein Pin mit einem anderen                                                                 | Jedes Board. Ein Pegel erreicht das andere Board etwa 20 ms später, und ein Impuls behält seine Länge.  |
 
 Ein ESP32, ein Pico, ein XIAO oder ein Raspberry Pi können vorerst nur der Master eines I2C- oder SPI-Busses sein. Ein 5-V-Board wie der Uno legt 5 V auf seine Leitungen: Der Schaltungsprüfer nennt die Pins des anderen Boards, die diese nicht vertragen.
 
@@ -70,13 +70,17 @@ void loop() {
 }
 ```
 
-Drücke Run auf beiden. Der Monitor des Uno gibt aus, was der Blue Pill auf `PA0` liest, und -1, solange der Blue Pill nicht läuft. Am Labortisch brauchen die beiden Leitungen außerdem je einen Pull-up-Widerstand, sofern kein Modul an ihnen einen eigenen mitbringt.
+Drücke Run auf beiden. Der Monitor des Uno gibt aus, was der Blue Pill auf `PA0` liest,
+und -1, solange der Blue Pill nicht läuft. Am Labortisch brauchen die beiden Leitungen außerdem
+je einen Pull-up-Widerstand, sofern kein Modul an ihnen einen eigenen mitbringt.
 
 ## SPI: Das Board, das der Slave ist
 
-Der Master ist ein gewöhnlicher SPI-Sketch: Er zieht den Select-Pin auf LOW, sendet seine Bytes mit `SPI.transfer()` und zieht den Pin wieder auf HIGH.
+Der Master ist ein gewöhnlicher SPI-Sketch: Er zieht den Select-Pin auf LOW, sendet seine
+Bytes mit `SPI.transfer()` und zieht den Pin wieder auf HIGH.
 
-Bei einem **Uno, Nano oder Mega** arbeitet der Slave mit den Registern des Chips selbst, da die Arduino-Bibliothek keinen Slave-Modus hat. Der Select-Pin ist 10 (53 beim Mega):
+Bei einem **Uno, Nano oder Mega** arbeitet der Slave mit den Registern des Chips selbst, da
+die Arduino-Bibliothek keinen Slave-Modus hat. Der Select-Pin ist 10 (53 beim Mega):
 
 ```cpp
 volatile byte last = 0;
@@ -98,7 +102,8 @@ void loop() {
 }
 ```
 
-Bei einem **STM32** hat der Core einen. Der Select-Pin ist das NSS-Pad der Einheit, `PA4` für `SPI`:
+Bei einem **STM32** hat der Core einen. Der Select-Pin ist das NSS-Pad der Einheit,
+`PA4` für `SPI`:
 
 ```cpp
 #include <SPI.h>
@@ -115,14 +120,25 @@ void loop() {
 }
 ```
 
-Der Master wartet nicht auf den Slave: Ein Byte, das eintrifft, während der Slave druckt, geht verloren, hier wie am Labortisch. Halte eine lange Nachricht in einem Puffer und drucke sie, wenn sie vollständig ist.
+Der Master wartet nicht auf den Slave: Ein Byte, das eintrifft, während der Slave
+ausgibt, geht verloren, hier wie am Labortisch. Sammle eine lange Nachricht in einem Puffer und
+gib sie aus, wenn sie vollständig ist.
 
 ## Wenn nichts ankommt
 
 - **Die Massen sind nicht verbunden**, oder TX geht auf TX.
-- **Das andere Board läuft nicht.** Jedes hat seinen eigenen Run-Button.
-- **Der Slave ist nicht ausgewählt**: Sein SS-Pin ist nicht mit dem Master verdrahtet, oder der Master zieht ihn nie auf LOW.
-- **Zwei Master**: Zwei Boards, die beide `Wire.begin()` ohne Adresse aufrufen, hören einander nicht. Eines von ihnen muss der Slave sein.
-- **`Wire.endTransmission()` gibt 2 zurück**: Niemand antwortet unter dieser Adresse. Bei einem STM32 gibt sie 4 zurück, während SDA oder SCL auf LOW gehalten wird: Suche nach einer Leitung auf `GND`.
+- **Das andere Board läuft nicht.** Jedes hat seine eigene Run-Schaltfläche.
+- **Der Slave ist nicht ausgewählt**: Sein SS-Pin ist nicht mit dem Master verdrahtet, oder der
+  Master zieht ihn nie auf LOW.
+- **Zwei Master**: Zwei Boards, die beide `Wire.begin()` ohne Adresse aufrufen,
+  hören einander nicht. Eines von ihnen muss der Slave sein.
+- **Die beiden UARTs sind nicht gleich eingestellt**: Bei einer anderen Baudrate oder mit einem
+  Paritätsbit nur auf einer Seite kommen falsche Bytes an, wie am Labortisch. Ein Uno, Nano oder Mega
+  und ein STM32 haben außerdem die Fehler in ihren Registern (`FE0` und `UPE0` in
+  `UCSR0A`, `FE` und `PE` in `USART_SR`) und erkennen die Break-Bedingung, die einen LIN- oder
+  DMX-Frame einleitet.
+- **`Wire.endTransmission()` gibt 2 zurück**: Unter dieser Adresse antwortet niemand. Bei einem
+  STM32 gibt sie 4 zurück, während SDA oder SCL auf LOW gehalten wird: Suche nach einer Leitung auf `GND`.
 
-Das [Oszilloskop](/docs/de/instruments/oscilloscope/) zeichnet die Leitungen beider Boards auf einer Zeitachse.
+Das [Oszilloskop](/docs/de/instruments/oscilloscope/) zeichnet die Leitungen beider
+Boards auf einer Zeitachse.

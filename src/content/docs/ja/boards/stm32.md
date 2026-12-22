@@ -6,7 +6,7 @@ sidebar:
   order: 6
 ---
 
-定番の STM32 ボードを、チップとボードごとブラウザでエミュレートします：
+定番の STM32 ボードを、チップとボードごとブラウザでエミュレート：
 
 | ボード                            | MCU                              | コア           |
 | -------------------------------- | -------------------------------- | -------------- |
@@ -31,62 +31,64 @@ sidebar:
 
 ## 動作環境
 
-ボードはブラウザのタブ内で、Velxio 独自の STM32 エンジン上で、チップ本来の速度で動作します。ファームウェアは実機のボードが受け取るものと同じで、本物の `stm32` Arduino コア（STM32duino 3.1.0）でビルドされるため、レジスタレベルのコード（`HAL_` 呼び出し、ペリフェラルへの直接アクセス）も机上の実機と同じようにビルドされ、動作します。GPIO、割り込み、タイマーと PWM、`Servo`、`tone()`、ADC、すべての UART、I2C、SPI、CAN、RTC、`EEPROM`、ウォッチドッグ、スリープモード、FreeRTOS が動作し、[3D World](/docs/ja/worlds/overview/) も同様です。STM32 ボードは有料ファミリーで、無料アカウントでは 3 回のトライアルセッションが利用できます：[プラン](/docs/ja/getting-started/plans/)をご覧ください。
+ボードはブラウザのタブ内で、Velxio 独自の STM32 エンジン上で、チップ本来の速度で動作します。ファームウェアは実機のボードが受け取るものと同じで、本物の `stm32` Arduino コア（STM32duino 3.1.0）でビルドされるため、レジスタレベルのコード（`HAL_` 呼び出し、ペリフェラルへの直接アクセス）も机上の実機と同じようにビルドされ、動作します。GPIO、割り込み、タイマーと PWM、`Servo`、`tone()`、ADC、すべての UART（RTS と CTS、LIN ブレーク、同期クロックを含む）、SMBus 付きの I2C、SPI、CAN、RTC、`EEPROM`、ウォッチドッグ、スリープモード、メモリ保護ユニット、FreeRTOS が動作し、[3D World](/docs/ja/worlds/overview/) も同様です。STM32 ボードは有料ファミリーで、無料アカウントでは 3 回の試用セッションがあります。詳しくは[プラン](/docs/ja/getting-started/plans/)をご覧ください。
 
 STM32 は UART、I2C、SPI を介してあらゆる種類の他のボードと通信でき、スレーブになることもできます：`Wire.begin(8)`、または `SPI.setSSEL(PA4)` と `SPI.begin(SPI_PERIPHERAL)`。詳しくは[相互に通信するボード](/docs/ja/circuit-editor/boards-together/)をご覧ください。
 
-所有している正確なバリアントを選んでください：F103C8 と F103CB、F401 と F411、F407VE と F407VG の間のフラッシュサイズ、ピン配置、クロックの違いがモデル化されています。Nucleo は出荷時の状態（はんだブリッジを含む）で描画され、Nucleo-F103RB はコアが設定する 64 MHz で動作し、72 MHz ではありません。
+お持ちの正確なバリアントを選んでください：F103C8 と F103CB、F401 と F411、F407VE と F407VG の間のフラッシュ容量、ピン配置、クロックの違いがモデル化されています。Nucleo は工場出荷時のまま（はんだブリッジを含む）描かれており、Nucleo-F103RB はコアが設定する 64 MHz で動作し、72 MHz ではありません。
 
 ## ボードごとの詳細
 
-| ボード                         | ボード上の LED                                       | ボタン                                                                                                              | `Serial`                                  | `Wire` SDA / SCL          |
+| ボード                         | ボード上の LED                                     | ボタン                                                                                                              | `Serial`                                  | `Wire` SDA / SCL          |
 | ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------- |
-| Blue Pill (F103C8, F103CB)    | `PC13`、LOW で点灯                                   | リセットのみ                                                                                                        | `PA9` TX、`PA10` RX                       | `PB7` / `PB6`             |
-| Black Pill (F411, F401)       | `PC13`、LOW で点灯                                   | `PA0` の KEY、押すと LOW（`INPUT_PULLUP`）                                                                          | `PA9` TX、`PA10` RX                       | `PB7` / `PB6`             |
-| STM32F4 Discovery             | `PD12` から `PD15`、HIGH で点灯                      | `PA0` の B1、押すと HIGH                                                                                            | `PA2` TX、`PA3` RX                        | `PB7` / `PB8`             |
-| Olimex STM32-H405             | `PC12`、LOW で点灯                                   | `PA0` の BUT、押すと LOW                                                                                            | `PA0` TX、`PA1` RX                        | `PB7` / `PB6`             |
-| Netduino 2 / Plus 2           | `PA10`、HIGH で点灯                                  | `PB11` の SW1、押すと HIGH                                                                                          | `PA0` TX、`PA1` RX                        | `PB7` / `PB6`             |
-| Nucleo-F103RB, F401RE, F411RE | LD2 `PA5` (D13)、HIGH で点灯                         | `PC13` の B1、押すと LOW（ボード上にプルアップ）                                                                    | `PA2` TX、`PA3` RX、ST-LINK へ            | `PB9` / `PB8` (D14 / D15) |
-| Black F407VE / F407VG         | `LED_D2` `PA6` と `LED_D3` `PA7`、LOW で点灯          | `PE4` の K0 と `PE3` の K1、押すと LOW（`INPUT_PULLUP`）；`PA0` の K_UP、押すと HIGH（`INPUT_PULLDOWN`）           | `PA9` TX、`PA10` RX                       | `PB9` / `PB8`             |
-| Maple Mini                    | `PB1`（ピン 33）、HIGH で点灯                        | `PB8`（ピン 32）の BUT、押すと HIGH                                                                                 | `PA9` TX、`PA10` RX                       | `PB7` / `PB6`             |
-| Black Pill F103C8             | `PB12`、LOW で点灯                                   | リセットのみ                                                                                                        | `PA9` TX、`PA10` RX                       | `PB7` / `PB6`             |
-| Feather STM32F405             | 赤 `PC1` (13)、HIGH で点灯；`PC0` (8) の NeoPixel    | リセットのみ                                                                                                        | `PB10` TX、`PB11` RX（TX と RX パッド）   | `PB7` / `PB6`             |
+| Blue Pill (F103C8, F103CB)    | `PC13`、LOW で点灯                                 | リセットのみ                                                                                                          | `PA9` TX、`PA10` RX                       | `PB7` / `PB6`             |
+| Black Pill (F411, F401)       | `PC13`、LOW で点灯                                 | `PA0` の KEY、押すと LOW（`INPUT_PULLUP`）                                                                     | `PA9` TX、`PA10` RX                       | `PB7` / `PB6`             |
+| STM32F4 Discovery             | `PD12` から `PD15`、HIGH で点灯                      | `PA0` の B1、押すと HIGH                                                                                      | `PA2` TX、`PA3` RX                        | `PB7` / `PB8`             |
+| Olimex STM32-H405             | `PC12`、LOW で点灯                                 | `PA0` の BUT、押すと LOW                                                                                      | `PA0` TX、`PA1` RX                        | `PB7` / `PB6`             |
+| Netduino 2 / Plus 2           | `PA10`、HIGH で点灯                                | `PB11` の SW1、押すと HIGH                                                                                    | `PA0` TX、`PA1` RX                        | `PB7` / `PB6`             |
+| Nucleo-F103RB, F401RE, F411RE | LD2 `PA5` (D13)、HIGH で点灯                       | `PC13` の B1、押すと LOW（ボード上にプルアップ）                                                               | `PA2` TX、`PA3` RX、ST-LINK へ        | `PB9` / `PB8` (D14 / D15) |
+| Black F407VE / F407VG         | `LED_D2` `PA6` と `LED_D3` `PA7`、LOW で点灯      | `PE4` の K0 と `PE3` の K1、押すと LOW（`INPUT_PULLUP`）；`PA0` の K_UP、押すと HIGH（`INPUT_PULLDOWN`） | `PA9` TX、`PA10` RX                       | `PB9` / `PB8`             |
+| Maple Mini                    | `PB1`（ピン 33）、HIGH で点灯                        | `PB8`（ピン 32）の BUT、押すと HIGH                                                                            | `PA9` TX、`PA10` RX                       | `PB7` / `PB6`             |
+| Black Pill F103C8             | `PB12`、LOW で点灯                                 | リセットのみ                                                                                                          | `PA9` TX、`PA10` RX                       | `PB7` / `PB6`             |
+| Feather STM32F405             | 赤 `PC1` (13)、HIGH で点灯；`PC0` (8) の NeoPixel | リセットのみ                                                                                                          | `PB10` TX、`PB11` RX（TX と RX パッド） | `PB7` / `PB6`             |
 
-SPI は `PA5` (SCK)、`PA6` (MISO)、`PA7` (MOSI) にあります。ただし black F407（`PB3`、`PB4`、`PB5`、NRF24L01 ソケットのもの）と Feather（`PB13`、`PB14`、`PB15` の SPI2、その SCK、MI、MO パッド）は例外です。Nucleo ではこの 3 本は D13 から D11 で、SCK は LD2 を点滅させます。ロジックは 3.3 V、Discovery では 3.0 V で、レギュレータの後にダイオードがあります：その HIGH ピン、`3V3` パッド、`analogRead()` のフルスケールがそれです。`analogRead()` は `analogReadResolution(12)` を呼ぶまで 0 から 1023 を返します。アナログパッドは、ピル系では `PA0` から `PA7`、`PB0`、`PB1`；Nucleo、Discovery、black F407、Olimex、Netduino では同じものに加えて `PC0` から `PC5`；Maple Mini では `PA0` から `PA7` と `PB0`（`PB1` は LED）；Feather では A0 から A5（`PA4` から `PA7`、`PC4`、`PC5`）のみで、これがそのコアが ADC にマップする唯一のパッドです。Nucleo では A0 から A5 は `PA0`、`PA1`、`PA4`、`PB0`、`PC1`、`PC0` です。
+SPI は `PA5` (SCK)、`PA6` (MISO)、`PA7` (MOSI) にありますが、black F407（`PB3`、`PB4`、`PB5`、NRF24L01 ソケットのもの）と Feather（`PB13`、`PB14`、`PB15` の SPI2、その SCK、MI、MO パッド）は例外です。Nucleo ではこの 3 つは D13 から D11 で、SCK が LD2 を点滅させます。ロジックは 3.3 V、Discovery では 3.0 V で、レギュレータの後にダイオードがあります：その HIGH ピン、`3V3` パッド、`analogRead()` のフルスケールがそれです。`analogRead()` は `analogReadResolution(12)` を呼ぶまで 0 から 1023 を返します。アナログパッドは、ピルでは `PA0` から `PA7`、`PB0`、`PB1`；Nucleo、Discovery、black F407、Olimex、Netduino では同じものに加えて `PC0` から `PC5`；Maple Mini では `PA0` から `PA7` と `PB0`（`PB1` は LED）；Feather では A0 から A5（`PA4` から `PA7`、`PC4`、`PC5`）のみで、コアが ADC にマップするのはこれらのパッドだけです。Nucleo では A0 から A5 は `PA0`、`PA1`、`PA4`、`PB0`、`PC1`、`PC0` です。
 
 ## ボード自体がピンに与えるもの
 
-- **リセットパッド**（シルクの `NRST`、`RST`、`R`）は動作します：回路が LOW に保っている間チップはリセット状態のままで、どのピンも駆動されず、離すとスケッチが最初から始まります。独自のプルアップがあるため、リセットボタンを `GND` との間に置くのに抵抗は不要です。
-- **ボードにはんだ付けされた抵抗**は回路の一部です：Blue Pill では `PA12` から 3.3 V へ 10 kohm、Discovery では `PB6` と `PB9` に 4.7 kohm、Feather では `PB6` と `PB7` に 10 kohm（その I2C はこれ以上不要です）。
-- **Discovery の加速度センサー**（LIS3DSH）は `SPI`（`PA5`、`PA6`、`PA7`）で応答し、CS は `PE3`、INT1 は `PE0`、INT2 は `PE1` です。ボードの下の **Sensors**（センサー）を押し、Tilt パッドをドラッグして傾けます。X はボードの左端、Y は下端を指し、平置きでは Z が 1 g を読み取ります。新しいサンプルは INT1 で通知されます。FIFO とステートマシンは実装されていないため、INT2 は決して動きません。別の部品が `SPI` を使っている間は `PE3` を HIGH に保ってください。
+- **リセットパッド**（シルクの `NRST`、`RST`、`R`）は動作します：回路が LOW に保っている間チップはリセット状態のままで、どのピンも駆動されず、離すとスケッチが最初からやり直されます。専用のプルアップがあるため、リセットボタンを `GND` との間に置くのに抵抗は不要です。
+- **ボードにはんだ付けされた抵抗**は回路の一部です：Blue Pill では `PA12` から 3.3 V へ 10 kohm、Discovery の `PB6` と `PB9` に 4.7 kohm、Feather の `PB6` と `PB7` に 10 kohm（その I2C はこれ以上不要です）。
+- **Discovery の加速度センサー**、LIS3DSH は `SPI`（`PA5`、`PA6`、`PA7`）で応答し、CS は `PE3`、INT1 は `PE0`、INT2 は `PE1` です。ボードの下の **Sensors**（センサー）を押し、Tilt パッドをドラッグして傾けます。X はボードの左端を、Y は下端を指します。平らに置くと Z は 1 g を読みます。新しいサンプルは INT1 で通知されます。FIFO とステートマシンは実装されていないため、INT2 は決して動きません。別の部品が `SPI` を使っている間は `PE3` を HIGH に保ってください。
 
-## ここでも実機でもスケッチが壊れる原因
+## ここでスケッチが壊れる原因（実機でも同じ）
 
-- **Adafruit TFT ライブラリ**（ILI9341、ST7735、ST7789）：CS と RST は、コアがデジタルピンとして番号付けするピン（`PB12` と `PB10`、Feather では 11 と 12、`PC3` と `PC2` など）に置き、アナログピンとして番号付けするピンには決して置かないでください。ライブラリは CS と RST を 8 ビット符号付き数値で保持し、127 までしか表せません。コアはアナログピンを 192 から番号付けするため、ライブラリはそれらを「ピンなし」と解釈します：CS は動かず、画面は黒いままです。D/C はどこでも構いません。アナログとして番号付けされるピンは、ピル系では `PA0` から `PA7`、`PB0`、`PB1`；Maple Mini では `PA0` から `PA7` と `PB0`；Feather では A0 から A5（`PA4` から `PA7`、`PC4`、`PC5`）；その他のボードでは `PA0` から `PA7`、`PB0`、`PB1`、`PC0` から `PC5` です（Nucleo-F103RB は `PA2` と `PA3` をデジタルピン 1 と 0 として番号付けします）。
-- **`Keypad.h`** はコア 3.x でキーを取りこぼしたり重複したりします：その行にプルアップが付きません。プロジェクトに `hal_conf_extra.h` ファイルを追加し、`#define INPUT_PULLUP INPUT_PULLUP` を書いてください。
-- **`pulseIn()`** はコア 3.x でポートのピン 8 から 15（`PB8`...`PB15`）では 0 を返します。HC-SR04 の ECHO には `PB1` や `PA0` など、ポートのピン 0 から 7 を使ってください。
+- **Adafruit TFT ライブラリ**（ILI9341、ST7735、ST7789）：CS と RST は、コアがデジタルピンとして番号付けするピン（`PB12` と `PB10`、Feather では 11 と 12、`PC3` と `PC2`）に置き、アナログピンとして番号付けするピンには決して置かないでください。ライブラリは CS と RST を 8 ビット符号付き数値に保持し、127 までしか表せません。コアはアナログピンを 192 から番号付けし、ライブラリはそれを「ピンなし」と解釈します：CS は決して動かず、画面は黒いままです。D/C はどこでも構いません。アナログとして番号付けされるピンは、ピルでは `PA0` から `PA7`、`PB0`、`PB1`、Maple Mini では `PA0` から `PA7` と `PB0`、Feather では A0 から A5（`PA4` から `PA7`、`PC4`、`PC5`）、その他のボードでは `PA0` から `PA7`、`PB0`、`PB1`、`PC0` から `PC5` です（Nucleo-F103RB は `PA2` と `PA3` をデジタルピン 1 と 0 として番号付けします）。
+- **`Keypad.h`** はコア 3.x でキーを見逃したり繰り返したりします：その行にプルアップが付きません。プロジェクトに `hal_conf_extra.h` ファイルを追加し、`#define INPUT_PULLUP INPUT_PULLUP` を書いてください。
+- **`pulseIn()`** はコア 3.x でポートのピン 8 から 15（`PB8`...`PB15`）で 0 を返します。HC-SR04 の ECHO には、ポートのピン 0 から 7（`PB1` や `PA0` など）を使ってください。
 - **`printf`** は浮動小数点数に対応していません：`Serial.print(x, 2)` で出力してください。
 - **FastLED** はこれらのボードでは動作しません：**Adafruit NeoPixel** を使ってください。
 - **`GND` に接続された I2C ライン**はバスをビジーに保ち、`Wire.endTransmission()` はそれが離されるまで 4 を返します。間違ったピンに配線がないか確認してください。
-- **バイトバッファを `uint64_t`、`double`、または奇数アドレスの構造体として読む**と、実機のチップと同様にここでもボードが `HardFault_Handler` で停止します：先に `memcpy` でバイトをコピーしてください。
-- **Olimex STM32-H405** ではボタンが `PA0` を `Serial` の TX と共有しています：出力するスケッチはボタンを読めません。Olimex と Netduino には `LED_BUILTIN` が存在しません：ピン名を使ってください。
-- **Nucleo** では Arduino の D0 と D1 ピンは出荷時の状態では接続されていません（はんだブリッジ SB62 と SB63 が開いています）：`Serial` は ST-LINK へ行き、`D0` や `D1` に配線しても何にも届きません。その A4 と A5 は `PC1` と `PC0` で、I2C ではありません。**Nucleo-F103RB** では LD2 への `analogWrite()` はオンオフするだけです：`PA5` にタイマーがないためです。F401RE と F411RE では調光できます。
-- **black F407** では `D2` と `D3` はコアが Arduino ピン 2 と 3 に付ける名前なので、`const int D2 = PA6;` はコンパイルできません：LED は `LED_D2` と `LED_D3` で、LOW で点灯します。
-- **Black Pill F103C8** では LED は `PB12` で、`PC13` ではありません：`PC13` を点滅させる Blue Pill のスケッチでは、実機のボードと同様に暗いままです。
-- **Feather STM32F405** では `Serial` は TX と RX パッドに出力され、USB-C ポートには出力されません。
-- **Maple Mini** には 32.768 kHz の水晶がありません：LSE で動かすよう設定された RTC は決して起動しません。
+- **`Wire` と `PB3`、`PB4`、`PB5` の SPI** は STM32F103（Blue Pill、Black Pill F103C8、Maple Mini、Nucleo-F103RB）では併用できません。I2C1 が有効な間、そのアラート信号が `PB5` を占有します：SPI は 1 しか送らず、`PB5` の PWM は HIGH のままです。ST はチップのエラッタシート（ES096、2.3.7）でこれを述べており、シリアルモニターには `[Velxio]` で始まる行が出ます。SPI は `PA5`、`PA6`、`PA7` に置くか、`Wire.begin()` の前に `Wire.setSDA(PB11)` と `Wire.setSCL(PB10)` で `Wire` を I2C2 に移してください。
+- **一度も設定されない変数**は任意の値を持ちます。電源を入れたばかりのチップのメモリはノイズを含み、ここでも同様で、Run のたびに別のノイズになります：スケッチが書き込む前に読むローカル変数や `malloc()` は毎回異なる値を返します。グローバル変数は 0 から始まります。
+- **`uint64_t`、`double`、または構造体として奇数アドレスから読まれるバイトバッファ**は、ここでもチップ上でも `HardFault_Handler` でボードを停止させます：まず `memcpy` でバイトをコピーしてください。
+- **Olimex STM32-H405** ではボタンが `PA0` を `Serial` の TX と共有します：出力するスケッチはボタンを読めません。`LED_BUILTIN` は Olimex と Netduino には存在しません：ピン名を使ってください。
+- **Nucleo** では Arduino の D0 と D1 ピンは出荷時のままでは接続されていません（はんだブリッジ SB62 と SB63 が開いています）：`Serial` は ST-LINK へ行き、`D0` や `D1` に配線しても何にも届きません。その A4 と A5 は `PC1` と `PC0` で、I2C ではありません。**Nucleo-F103RB** では LD2 の `analogWrite()` は点灯を切り替えるだけです：そこでは `PA5` にタイマーがありません。F401RE と F411RE は調光できます。
+- **black F407** では、`D2` と `D3` はコアが Arduino ピン 2 と 3 に付けた名前なので、`const int D2 = PA6;` はコンパイルできません：LED は `LED_D2` と `LED_D3` で、LOW で点灯します。
+- **Black Pill F103C8** では LED は `PB12` で、`PC13` ではありません：`PC13` を点滅させる Blue Pill のスケッチでは、実機と同じく暗いままです。
+- **Feather STM32F405** では、`Serial` は USB-C ポートではなく TX と RX パッドに出力します。
+- **Maple Mini** には 32.768 kHz のクリスタルがありません：LSE で動かすよう設定された RTC は決して起動しません。
 
 ## シミュレータにないもの
 
-- **USB**：USB CDC 経由の `Serial`、`Keyboard`、`Mouse`。`Serial` は上の表のとおり UART 上にあります。
+- **USB**：USB CDC 経由の `Serial`、`Keyboard`、`Mouse`。`Serial` は上の表のように UART 上にあります。
 - **I2S、SDIO、Ethernet、FSMC、カメラインターフェース**、したがって black F407 と Feather の microSD スロット、Discovery のオーディオ DAC とマイクもありません。`SPI` 上の microSD モジュールは動作します。
 - black F407 と Feather の SPI フラッシュチップ。
-- UART の LIN、スマートカード、IrDA、クロック同期モード、および RTS / CTS。
-- 電源電圧検出器（PVD）とクロックセキュリティシステム。
+- UART のスマートカードモードと IrDA モード。
+- 故障する電源やクリスタル：電圧検出器（PVD）はボードの電源を読み、それは決して変動せず、クロックセキュリティシステムも報告するものがありません。
 
-## ボードの図とピン配置
+## ボードのアートとピン配置
 
-各ボードのキャンバス図と完全なピンマップ（シミュレータから生成）：
+各ボードのキャンバスアートと完全なピンマップ（シミュレータから生成）：
 
 [Blue Pill F103C8](/docs/ja/boards/reference/stm32-bluepill/) ·
 [Blue Pill F103CB](/docs/ja/boards/reference/stm32-bluepill-f103cb/) ·

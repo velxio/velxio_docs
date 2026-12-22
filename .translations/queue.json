@@ -10,9 +10,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.156Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.915Z",
-      "completedAt": "2026-12-22T16:08:22.906Z",
-      "sourceHash": "796193c294cdfbb4",
+      "nextAttemptAt": "2026-12-22T20:24:47.978Z",
+      "completedAt": "2026-12-22T20:25:04.137Z",
+      "sourceHash": "ba2eeeb5c1eee48a",
       "providerUsed": "deepseek"
     },
     {
@@ -25,9 +25,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.916Z",
-      "completedAt": "2026-12-22T16:08:13.661Z",
-      "sourceHash": "796193c294cdfbb4",
+      "nextAttemptAt": "2026-12-22T20:24:47.979Z",
+      "completedAt": "2026-12-22T20:25:04.037Z",
+      "sourceHash": "ba2eeeb5c1eee48a",
       "providerUsed": "deepseek"
     },
     {
@@ -40,9 +40,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.916Z",
-      "completedAt": "2026-12-22T16:08:13.972Z",
-      "sourceHash": "796193c294cdfbb4",
+      "nextAttemptAt": "2026-12-22T20:24:47.979Z",
+      "completedAt": "2026-12-22T20:25:04.494Z",
+      "sourceHash": "ba2eeeb5c1eee48a",
       "providerUsed": "deepseek"
     },
     {
@@ -55,9 +55,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.916Z",
-      "completedAt": "2026-12-22T16:08:14.031Z",
-      "sourceHash": "796193c294cdfbb4",
+      "nextAttemptAt": "2026-12-22T20:24:47.979Z",
+      "completedAt": "2026-12-22T20:25:04.569Z",
+      "sourceHash": "ba2eeeb5c1eee48a",
       "providerUsed": "deepseek"
     },
     {
@@ -70,9 +70,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.916Z",
-      "completedAt": "2026-12-22T16:08:32.877Z",
-      "sourceHash": "796193c294cdfbb4",
+      "nextAttemptAt": "2026-12-22T20:24:47.979Z",
+      "completedAt": "2026-12-22T20:25:14.829Z",
+      "sourceHash": "ba2eeeb5c1eee48a",
       "providerUsed": "deepseek"
     },
     {
@@ -85,9 +85,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.916Z",
-      "completedAt": "2026-12-22T16:08:24.518Z",
-      "sourceHash": "796193c294cdfbb4",
+      "nextAttemptAt": "2026-12-22T20:24:47.980Z",
+      "completedAt": "2026-12-22T20:25:15.575Z",
+      "sourceHash": "ba2eeeb5c1eee48a",
       "providerUsed": "deepseek"
     },
     {
@@ -100,9 +100,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.162Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.916Z",
-      "completedAt": "2026-12-22T16:08:25.678Z",
-      "sourceHash": "796193c294cdfbb4",
+      "nextAttemptAt": "2026-12-22T20:24:47.980Z",
+      "completedAt": "2026-12-22T20:25:17.176Z",
+      "sourceHash": "ba2eeeb5c1eee48a",
       "providerUsed": "deepseek"
     },
     {
@@ -115,9 +115,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.164Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.916Z",
-      "completedAt": "2026-12-22T16:08:24.636Z",
-      "sourceHash": "796193c294cdfbb4",
+      "nextAttemptAt": "2026-12-22T20:24:47.980Z",
+      "completedAt": "2026-12-22T20:25:16.530Z",
+      "sourceHash": "ba2eeeb5c1eee48a",
       "providerUsed": "deepseek"
     },
     {
@@ -4634,9 +4634,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.922Z",
-      "completedAt": "2026-12-22T16:09:10.610Z",
-      "sourceHash": "0c66dc69f1ffba50",
+      "nextAttemptAt": "2026-12-22T20:24:47.982Z",
+      "completedAt": "2026-12-22T20:25:19.204Z",
+      "sourceHash": "7937a6f508170d77",
       "providerUsed": "deepseek"
     },
     {
@@ -4649,9 +4649,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.922Z",
-      "completedAt": "2026-12-22T16:09:14.829Z",
-      "sourceHash": "0c66dc69f1ffba50",
+      "nextAttemptAt": "2026-12-22T20:24:47.982Z",
+      "completedAt": "2026-12-22T20:25:19.943Z",
+      "sourceHash": "7937a6f508170d77",
       "providerUsed": "deepseek"
     },
     {
@@ -4724,9 +4724,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.922Z",
-      "completedAt": "2026-12-22T16:09:10.982Z",
-      "sourceHash": "0c66dc69f1ffba50",
+      "nextAttemptAt": "2026-12-22T20:24:47.982Z",
+      "completedAt": "2026-12-22T20:25:21.617Z",
+      "sourceHash": "7937a6f508170d77",
       "providerUsed": "deepseek"
     },
     {
@@ -4739,9 +4739,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.922Z",
-      "completedAt": "2026-12-22T16:09:15.335Z",
-      "sourceHash": "0c66dc69f1ffba50",
+      "nextAttemptAt": "2026-12-22T20:24:47.982Z",
+      "completedAt": "2026-12-22T20:25:21.187Z",
+      "sourceHash": "7937a6f508170d77",
       "providerUsed": "deepseek"
     },
     {
@@ -4814,9 +4814,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.922Z",
-      "completedAt": "2026-12-22T16:09:10.910Z",
-      "sourceHash": "0c66dc69f1ffba50",
+      "nextAttemptAt": "2026-12-22T20:24:47.982Z",
+      "completedAt": "2026-12-22T20:25:23.831Z",
+      "sourceHash": "7937a6f508170d77",
       "providerUsed": "deepseek"
     },
     {
@@ -4829,9 +4829,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.922Z",
-      "completedAt": "2026-12-22T16:09:15.778Z",
-      "sourceHash": "0c66dc69f1ffba50",
+      "nextAttemptAt": "2026-12-22T20:24:47.982Z",
+      "completedAt": "2026-12-22T20:25:25.178Z",
+      "sourceHash": "7937a6f508170d77",
       "providerUsed": "deepseek"
     },
     {
@@ -4904,9 +4904,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.922Z",
-      "completedAt": "2026-12-22T16:09:14.347Z",
-      "sourceHash": "0c66dc69f1ffba50",
+      "nextAttemptAt": "2026-12-22T20:24:47.982Z",
+      "completedAt": "2026-12-22T20:25:26.163Z",
+      "sourceHash": "7937a6f508170d77",
       "providerUsed": "deepseek"
     },
     {
@@ -4919,9 +4919,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
-      "nextAttemptAt": "2026-12-22T16:04:46.922Z",
-      "completedAt": "2026-12-22T16:09:18.674Z",
-      "sourceHash": "0c66dc69f1ffba50",
+      "nextAttemptAt": "2026-12-22T20:24:47.982Z",
+      "completedAt": "2026-12-22T20:25:25.696Z",
+      "sourceHash": "7937a6f508170d77",
       "providerUsed": "deepseek"
     },
     {

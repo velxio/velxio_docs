@@ -35,9 +35,10 @@ The board runs in your browser tab, on Velxio's own STM32 engine, at the
 chip's own speed: the firmware is the one a real board takes, built with the
 real `stm32` Arduino core (STM32duino 3.1.0), so register-level code (`HAL_`
 calls, direct peripheral access) builds and behaves as on your desk. GPIO,
-interrupts, timers and PWM, `Servo`, `tone()`, the ADC, every UART, I2C,
-SPI, CAN, the RTC, `EEPROM`, the watchdogs, the sleep modes and FreeRTOS work,
-and so does a [3D World](/docs/worlds/overview/). STM32 boards are a paid family
+interrupts, timers and PWM, `Servo`, `tone()`, the ADC, every UART (with RTS and
+CTS, LIN breaks and the synchronous clock), I2C with SMBus, SPI, CAN, the RTC,
+`EEPROM`, the watchdogs, the sleep modes, the memory protection unit and FreeRTOS
+work, and so does a [3D World](/docs/worlds/overview/). STM32 boards are a paid family
 with three trial sessions on a free account: see
 [plans](/docs/getting-started/plans/).
 
@@ -118,6 +119,17 @@ Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`
 - **FastLED** does not work on these boards: use **Adafruit NeoPixel**.
 - **An I2C line on `GND`** keeps the bus busy, and `Wire.endTransmission()`
   returns 4 until it is let go. Look for a wire on the wrong pin.
+- **`Wire` and an SPI on `PB3`, `PB4`, `PB5`** do not work together on an
+  STM32F103 (the Blue Pills, the Black Pill F103C8, the Maple Mini and the
+  Nucleo-F103RB). While I2C1 is on, its alert signal has `PB5`: the SPI sends
+  nothing but ones, and a PWM on `PB5` stays HIGH. ST says so in the chip's errata
+  sheet (ES096, 2.3.7), and the serial monitor in a line that begins with
+  `[Velxio]`. Leave the SPI on `PA5`, `PA6`, `PA7`, or put `Wire` on I2C2 with
+  `Wire.setSDA(PB11)` and `Wire.setSCL(PB10)` ahead of `Wire.begin()`.
+- **A variable that is never set** has any value. The memory of a chip that has
+  just been switched on holds noise, here too, and another noise at each Run: a
+  local variable or a `malloc()` that the sketch reads before it writes gives
+  something else each time. Global variables start at 0.
 - **A byte buffer read as a `uint64_t`, a `double` or a struct at an odd
   address** stops the board in `HardFault_Handler`, here as on the chip: copy
   the bytes out with `memcpy` first.
@@ -147,8 +159,9 @@ Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`
   slots of the black F407 and the Feather, and the Discovery's audio DAC and
   microphone. A microSD module on `SPI` works.
 - The SPI flash chips of the black F407 and the Feather.
-- The LIN, smartcard, IrDA and clocked modes of the UARTs, and RTS / CTS.
-- The supply voltage detector (PVD) and the clock security system.
+- The smartcard and IrDA modes of the UARTs.
+- A supply or a crystal that fails: the voltage detector (PVD) reads the board's
+  supply, which never moves, and the clock security system has nothing to report.
 
 ## Board art and pinouts
 

@@ -31,11 +31,28 @@ Les cartes STM32 classiques, puce et carte émulées, dans votre navigateur :
 
 ## Où elle tourne
 
-La carte tourne dans l'onglet de votre navigateur, sur le moteur STM32 propre à Velxio, à la vitesse de la puce elle-même : le firmware est celui qu'accepte une vraie carte, compilé avec le vrai cœur Arduino `stm32` (STM32duino 3.1.0), si bien que le code au niveau des registres (appels `HAL_`, accès direct aux périphériques) se compile et se comporte comme sur votre bureau. GPIO, interruptions, timers et PWM, `Servo`, `tone()`, l'ADC, tous les UART, I2C, SPI, CAN, la RTC, `EEPROM`, les watchdogs, les modes de veille et FreeRTOS fonctionnent, et un [3D World](/docs/fr/worlds/overview/) aussi. Les cartes STM32 forment une famille payante avec trois sessions d'essai sur un compte gratuit : voir les [formules](/docs/fr/getting-started/plans/).
+La carte tourne dans l'onglet de votre navigateur, sur le moteur STM32 propre à
+Velxio, à la vitesse de la puce elle-même : le firmware est celui qu'accepte une
+carte réelle, compilé avec le vrai cœur Arduino `stm32` (STM32duino 3.1.0), si
+bien que le code au niveau des registres (appels `HAL_`, accès direct aux
+périphériques) se compile et se comporte comme sur votre bureau. GPIO, interruptions,
+timers et PWM, `Servo`, `tone()`, l'ADC, chaque UART (avec RTS et CTS, les breaks
+LIN et l'horloge synchrone), I2C avec SMBus, SPI, CAN, la RTC, `EEPROM`, les
+chiens de garde, les modes de veille, l'unité de protection mémoire et FreeRTOS
+fonctionnent, et un [3D World](/docs/fr/worlds/overview/) aussi. Les cartes STM32
+forment une famille payante avec trois sessions d'essai sur un compte gratuit :
+voir [les formules](/docs/fr/getting-started/plans/).
 
-Un STM32 dialogue aussi avec d'autres cartes, de toute sorte, par UART, I2C et SPI, et il peut être l'esclave : `Wire.begin(8)`, ou `SPI.setSSEL(PA4)` et `SPI.begin(SPI_PERIPHERAL)`. Voir [Cartes qui dialoguent entre elles](/docs/fr/circuit-editor/boards-together/).
+Une STM32 parle aussi à d'autres cartes, de toute sorte, par UART, I2C et SPI, et
+elle peut être l'esclave : `Wire.begin(8)`, ou `SPI.setSSEL(PA4)` et
+`SPI.begin(SPI_PERIPHERAL)`. Voir
+[Des cartes qui se parlent](/docs/fr/circuit-editor/boards-together/).
 
-Choisissez la variante exacte que vous possédez : la taille de flash, le brochage et les différences d'horloge entre la F103C8 et la F103CB, la F401 et la F411, ou la F407VE et la F407VG, sont modélisés. Les Nucleo sont dessinées telles qu'elles sortent d'usine, ponts de soudure compris, et la Nucleo-F103RB tourne à 64 MHz, la fréquence que le cœur lui configure, pas 72.
+Choisissez la variante exacte que vous possédez : la taille de la flash, le
+brochage et les différences d'horloge entre la F103C8 et la F103CB, la F401 et la
+F411, ou la F407VE et la F407VG, sont modélisés. Les Nucleo sont dessinées telles
+qu'elles sortent d'usine, ponts de soudure compris, et la Nucleo-F103RB tourne à
+64 MHz, la fréquence que le cœur lui configure, pas à 72.
 
 ## Carte par carte
 
@@ -52,41 +69,105 @@ Choisissez la variante exacte que vous possédez : la taille de flash, le brocha
 | Black Pill F103C8             | `PB12`, allumée à l'état bas                         | réinitialisation uniquement                                                                                         | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
 | Feather STM32F405             | rouge `PC1` (13), allumée à l'état haut ; NeoPixel sur `PC0` (8) | réinitialisation uniquement                                                                                         | `PB10` TX, `PB11` RX (les pads TX et RX)  | `PB7` / `PB6`             |
 
-Le SPI est sur `PA5` (SCK), `PA6` (MISO) et `PA7` (MOSI), sauf sur la black F407 (`PB3`, `PB4`, `PB5`, ceux du support NRF24L01) et sur la Feather (SPI2 sur `PB13`, `PB14`, `PB15`, ses pads SCK, MI et MO). Sur une Nucleo, ces trois broches sont D13 à D11, et SCK fait clignoter LD2. La logique est en 3,3 V, et en 3,0 V sur la Discovery, où une diode suit le régulateur : ses broches HIGH, ses pads `3V3` et la pleine échelle de son `analogRead()`. `analogRead()` renvoie 0 à 1023 jusqu'à `analogReadResolution(12)`. Les pads analogiques sont `PA0` à `PA7`, `PB0` et `PB1` sur les pills ; les mêmes plus `PC0` à `PC5` sur les Nucleo, la Discovery, la black F407, l'Olimex et les Netduino ; `PA0` à `PA7` et `PB0` sur la Maple Mini (`PB1` est sa LED) ; et sur la Feather seulement A0 à A5 (`PA4` à `PA7`, `PC4`, `PC5`), les seuls pads que son cœur mappe sur l'ADC. A0 à A5 sont `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` sur une Nucleo.
+Le SPI est sur `PA5` (SCK), `PA6` (MISO) et `PA7` (MOSI), sauf sur la black
+F407 (`PB3`, `PB4`, `PB5`, ceux du support NRF24L01) et sur la Feather (SPI2 sur
+`PB13`, `PB14`, `PB15`, ses pads SCK, MI et MO). Sur une Nucleo, ces trois-là sont
+D13 à D11, et SCK fait clignoter LD2. La logique est en 3,3 V, et en 3,0 V sur la
+Discovery, où une diode suit le régulateur : ses broches HIGH, ses pads `3V3` et
+la pleine échelle de son `analogRead()`. `analogRead()` renvoie 0 à 1023
+jusqu'à `analogReadResolution(12)`. Les pads analogiques sont `PA0` à `PA7`, `PB0` et
+`PB1` sur les pills ; les mêmes plus `PC0` à `PC5` sur les Nucleo, la Discovery, la
+black F407, l'Olimex et les Netduino ; `PA0` à `PA7` et `PB0` sur la Maple
+Mini (`PB1` est sa LED) ; et sur la Feather seulement A0 à A5 (`PA4` à `PA7`, `PC4`,
+`PC5`), les seuls pads que son cœur associe à l'ADC. A0 à A5 sont `PA0`, `PA1`, `PA4`,
+`PB0`, `PC1`, `PC0` sur une Nucleo.
 
 ## Ce que la carte elle-même met sur ses broches
 
-- **Le pad de réinitialisation** (`NRST`, `RST` ou `R` sur la sérigraphie) fonctionne : la puce reste en réinitialisation tant que le circuit le maintient à l'état BAS, sans aucune de ses broches pilotée, et le sketch redémarre quand on le relâche. Il a son propre pull-up, donc un bouton de réinitialisation entre lui et `GND` n'a besoin d'aucune résistance.
-- **Les résistances soudées sur la carte** font partie du circuit : 10 kohm de `PA12` à 3,3 V sur les Blue Pill, 4,7 kohm sur `PB6` et `PB9` de la Discovery, 10 kohm sur `PB6` et `PB7` de la Feather, dont l'I2C n'en demande pas plus.
-- **L'accéléromètre de la Discovery**, un LIS3DSH, répond sur `SPI` (`PA5`, `PA6`, `PA7`) avec CS sur `PE3`, INT1 sur `PE0` et INT2 sur `PE1`. Appuyez sur **Sensors** sous la carte et faites glisser le pad Tilt pour l'incliner. X pointe vers le bord gauche de la carte et Y vers le bord inférieur ; à plat, Z lit 1 g. Un nouvel échantillon est signalé sur INT1. Sa FIFO et ses machines à états ne sont pas là, donc INT2 ne bouge jamais. Gardez `PE3` à l'état HIGH pendant qu'un autre composant utilise `SPI`.
+- **Le pad de réinitialisation** (`NRST`, `RST` ou `R` sur la sérigraphie) fonctionne :
+  la puce reste en réinitialisation tant que le circuit le maintient à l'état BAS,
+  sans aucune de ses broches pilotée, et le sketch redémarre quand on le relâche.
+  Il a son propre pull-up, donc un bouton de réinitialisation entre lui et `GND` n'a
+  besoin d'aucune résistance.
+- **Les résistances soudées sur la carte** font partie du circuit : 10 kohm de
+  `PA12` à 3,3 V sur les Blue Pill, 4,7 kohm sur `PB6` et `PB9` de la Discovery,
+  10 kohm sur `PB6` et `PB7` de la Feather, dont l'I2C n'en demande pas plus.
+- **L'accéléromètre de la Discovery**, un LIS3DSH, répond sur `SPI` (`PA5`, `PA6`,
+  `PA7`) avec CS sur `PE3`, INT1 sur `PE0` et INT2 sur `PE1`. Appuyez sur **Sensors**
+  sous la carte et faites glisser le pad Tilt pour l'incliner. X pointe vers le bord
+  gauche de la carte et Y vers le bord inférieur ; à plat, Z lit 1 g. Un nouvel
+  échantillon est signalé sur INT1. Sa FIFO et ses machines à états ne sont pas là,
+  donc INT2 ne bouge jamais. Gardez `PE3` HIGH pendant qu'un autre composant utilise `SPI`.
 
 ## Ce qui casse un sketch ici, et sur la vraie carte aussi
 
-- **Les bibliothèques TFT d'Adafruit** (ILI9341, ST7735, ST7789) : placez CS et RST sur une broche que le cœur numérote comme broche numérique, comme `PB12` et `PB10` (11 et 12, `PC3` et `PC2`, sur la Feather), jamais sur une broche qu'il numérote comme broche analogique. La bibliothèque garde CS et RST dans un nombre signé de 8 bits, qui va jusqu'à 127, le cœur numérote ses broches analogiques à partir de 192, et la bibliothèque les prend pour « aucune broche » : CS ne bouge jamais et l'écran reste noir. D/C peut aller n'importe où. Les broches numérotées comme analogiques sont `PA0` à `PA7`, `PB0` et `PB1` sur les pills, `PA0` à `PA7` et `PB0` sur la Maple Mini, A0 à A5 (`PA4` à `PA7`, `PC4`, `PC5`) sur la Feather, et `PA0` à `PA7`, `PB0`, `PB1` et `PC0` à `PC5` sur les autres cartes (la Nucleo-F103RB numérote `PA2` et `PA3` comme broches numériques 1 et 0).
-- **`Keypad.h`** rate ou répète des touches avec le cœur 3.x : ses lignes n'ont pas de pull-up. Ajoutez au projet un fichier `hal_conf_extra.h` contenant `#define INPUT_PULLUP INPUT_PULLUP`.
-- **`pulseIn()`** renvoie 0 sur les broches 8 à 15 d'un port (`PB8`...`PB15`) avec le cœur 3.x. Utilisez une broche 0 à 7 d'un port, comme `PB1` ou `PA0`, pour l'ECHO d'un HC-SR04.
+- **Les bibliothèques TFT Adafruit** (ILI9341, ST7735, ST7789) : mettez CS et RST sur une
+  broche que le cœur numérote comme broche numérique, comme `PB12` et `PB10` (11 et 12, `PC3`
+  et `PC2`, sur la Feather), jamais sur une broche qu'il numérote comme broche analogique. La
+  bibliothèque garde CS et RST dans un nombre signé de 8 bits, qui va jusqu'à 127, le
+  cœur numérote ses broches analogiques à partir de 192, et la bibliothèque les prend pour « aucune
+  broche » : CS ne bouge jamais et l'écran reste noir. D/C peut aller n'importe où. Les broches
+  numérotées comme analogiques sont `PA0` à `PA7`, `PB0` et `PB1` sur les pills, `PA0` à
+  `PA7` et `PB0` sur la Maple Mini, A0 à A5 (`PA4` à `PA7`, `PC4`, `PC5`) sur
+  la Feather, et `PA0` à `PA7`, `PB0`, `PB1` et `PC0` à `PC5` sur les autres
+  cartes (la Nucleo-F103RB numérote `PA2` et `PA3` comme broches numériques 1 et 0).
+- **`Keypad.h`** rate ou répète des touches avec le cœur 3.x : ses lignes n'ont pas de
+  pull-up. Ajoutez un fichier `hal_conf_extra.h` au projet avec
+  `#define INPUT_PULLUP INPUT_PULLUP`.
+- **`pulseIn()`** renvoie 0 sur les broches 8 à 15 d'un port (`PB8`...`PB15`) avec le
+  cœur 3.x. Utilisez une broche 0 à 7 d'un port, comme `PB1` ou `PA0`, pour l'ECHO
+  d'un HC-SR04.
 - **`printf`** n'a pas de flottants : imprimez-les avec `Serial.print(x, 2)`.
 - **FastLED** ne fonctionne pas sur ces cartes : utilisez **Adafruit NeoPixel**.
-- **Une ligne I2C sur `GND`** garde le bus occupé, et `Wire.endTransmission()` renvoie 4 jusqu'à ce qu'elle soit relâchée. Cherchez un fil sur la mauvaise broche.
-- **Un tampon d'octets lu comme un `uint64_t`, un `double` ou une structure à une adresse impaire** arrête la carte dans `HardFault_Handler`, ici comme sur la puce : copiez d'abord les octets avec `memcpy`.
-- Sur l'**Olimex STM32-H405**, le bouton partage `PA0` avec le TX de `Serial` : un sketch qui imprime ne peut pas le lire. `LED_BUILTIN` n'existe pas sur l'Olimex ni sur les Netduino : utilisez le nom de la broche.
-- Sur une **Nucleo**, les broches Arduino D0 et D1 ne sont pas connectées telles que la carte sort d'usine (ponts de soudure SB62 et SB63 ouverts) : `Serial` va vers le ST-LINK, et un fil sur `D0` ou `D1` n'atteint rien. Ses A4 et A5 sont `PC1` et `PC0`, pas de l'I2C. Sur la **Nucleo-F103RB**, `analogWrite()` sur LD2 ne fait que l'allumer ou l'éteindre : `PA5` n'a pas de timer là ; les F401RE et F411RE la gradue.
-- Sur la **black F407**, `D2` et `D3` sont les noms du cœur pour les broches Arduino 2 et 3, donc `const int D2 = PA6;` ne compile pas : les LED sont `LED_D2` et `LED_D3`, et elles s'allument à l'état LOW.
-- Sur la **Black Pill F103C8**, la LED est `PB12`, pas `PC13` : un sketch de Blue Pill qui fait clignoter `PC13` la laisse éteinte, comme sur la vraie carte.
-- Sur la **Feather STM32F405**, `Serial` imprime sur les pads TX et RX, pas sur le port USB-C.
-- La **Maple Mini** n'a pas de quartz 32,768 kHz : une RTC réglée pour fonctionner sur le LSE ne démarre jamais.
+- **Une ligne I2C sur `GND`** garde le bus occupé, et `Wire.endTransmission()`
+  renvoie 4 jusqu'à ce qu'on la relâche. Cherchez un fil sur la mauvaise broche.
+- **`Wire` et un SPI sur `PB3`, `PB4`, `PB5`** ne fonctionnent pas ensemble sur une
+  STM32F103 (les Blue Pill, la Black Pill F103C8, la Maple Mini et la
+  Nucleo-F103RB). Tant qu'I2C1 est actif, son signal d'alerte occupe `PB5` : le SPI n'envoie
+  que des uns, et un PWM sur `PB5` reste HIGH. ST le dit dans l'errata de la puce
+  (ES096, 2.3.7), et le moniteur série dans une ligne qui commence par
+  `[Velxio]`. Laissez le SPI sur `PA5`, `PA6`, `PA7`, ou mettez `Wire` sur I2C2 avec
+  `Wire.setSDA(PB11)` et `Wire.setSCL(PB10)` avant `Wire.begin()`.
+- **Une variable jamais initialisée** a n'importe quelle valeur. La mémoire d'une puce qui vient
+  d'être allumée contient du bruit, ici aussi, et un autre bruit à chaque Run : une
+  variable locale ou un `malloc()` que le sketch lit avant de l'écrire donne
+  autre chose à chaque fois. Les variables globales commencent à 0.
+- **Un tampon d'octets lu comme un `uint64_t`, un `double` ou une structure à une adresse
+  impaire** arrête la carte dans `HardFault_Handler`, ici comme sur la puce : copiez
+  d'abord les octets avec `memcpy`.
+- Sur l'**Olimex STM32-H405**, le bouton partage `PA0` avec le TX de `Serial` : un
+  sketch qui imprime ne peut pas le lire. `LED_BUILTIN` n'existe pas sur l'Olimex
+  ni sur les Netduino : utilisez le nom de la broche.
+- Sur une **Nucleo**, les broches Arduino D0 et D1 ne sont pas connectées telles que la carte
+  sort d'usine (ponts de soudure SB62 et SB63 ouverts) : `Serial` va vers le ST-LINK, et
+  un fil sur `D0` ou `D1` n'atteint rien. Ses A4 et A5 sont `PC1` et `PC0`,
+  pas de l'I2C. Sur la **Nucleo-F103RB**, `analogWrite()` sur LD2 ne fait que l'allumer ou
+  l'éteindre : `PA5` n'a pas de timer là ; la F401RE et la F411RE la gradue.
+- Sur la **black F407**, `D2` et `D3` sont les noms du cœur pour les broches Arduino 2
+  et 3, donc `const int D2 = PA6;` ne compile pas : les LED sont `LED_D2` et
+  `LED_D3`, et elles s'allument à l'état BAS.
+- Sur la **Black Pill F103C8**, la LED est `PB12`, pas `PC13` : un sketch de Blue Pill
+  qui fait clignoter `PC13` la laisse éteinte, comme sur la vraie carte.
+- Sur la **Feather STM32F405**, `Serial` imprime sur les pads TX et RX, pas sur
+  le port USB-C.
+- La **Maple Mini** n'a pas de quartz 32,768 kHz : une RTC réglée pour tourner sur le
+  LSE ne démarre jamais.
 
 ## Ce que le simulateur n'a pas
 
-- **USB** : `Serial` sur USB CDC, `Keyboard` et `Mouse`. `Serial` est sur un UART, comme dans le tableau ci-dessus.
-- **I2S, SDIO, Ethernet, FSMC et l'interface caméra**, et donc les emplacements microSD de la black F407 et de la Feather, ainsi que le DAC audio et le microphone de la Discovery. Un module microSD sur `SPI` fonctionne.
+- **USB** : `Serial` sur USB CDC, `Keyboard` et `Mouse`. `Serial` est sur un
+  UART, comme dans le tableau ci-dessus.
+- **I2S, SDIO, Ethernet, FSMC et l'interface caméra**, et donc les emplacements
+  microSD de la black F407 et de la Feather, ainsi que le DAC audio et le
+  microphone de la Discovery. Un module microSD sur `SPI` fonctionne.
 - Les puces de flash SPI de la black F407 et de la Feather.
-- Les modes LIN, smartcard, IrDA et synchronisé des UART, ainsi que RTS / CTS.
-- Le détecteur de tension d'alimentation (PVD) et le système de sécurité d'horloge.
+- Les modes smartcard et IrDA des UART.
+- Une alimentation ou un quartz qui tombe en panne : le détecteur de tension (PVD) lit l'alimentation
+  de la carte, qui ne bouge jamais, et le système de sécurité d'horloge n'a rien à signaler.
 
-## Illustrations des cartes et brochages
+## Illustration des cartes et brochages
 
-L'illustration sur le canevas et le brochage complet de chaque carte, générés depuis le simulateur :
+L'illustration de chaque carte sur le canevas et sa carte complète des broches, générées depuis le simulateur :
 
 [Blue Pill F103C8](/docs/fr/boards/reference/stm32-bluepill/) ·
 [Blue Pill F103CB](/docs/fr/boards/reference/stm32-bluepill-f103cb/) ·

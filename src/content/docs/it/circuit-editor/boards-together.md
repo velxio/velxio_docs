@@ -1,6 +1,6 @@
 ---
 title: Schede che comunicano tra loro
-description: Collega due o più schede tramite UART, I2C, SPI o una singola linea, e scopri quali schede possono fare da slave.
+description: Collega due o più schede tramite UART, I2C, SPI o una singola linea e scopri quali schede possono fare da slave.
 sidebar:
   order: 6
 ---
@@ -22,15 +22,15 @@ Poi i segnali:
 | **UART**         | TX di una a RX dell'altra, in entrambe le direzioni                                              | Ogni scheda. Su un Uno, i pin 0 e 1 sono anche quelli del monitor seriale: usa `SoftwareSerial` su altri due. |
 | **I2C**          | SDA a SDA, SCL a SCL                                                                             | Master: ogni scheda. Slave: Arduino Uno, Nano e Mega, e le schede STM32.                                |
 | **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, e un pin del master al pin SS (NSS) dello slave             | Master: ogni scheda. Slave: Arduino Uno, Nano e Mega, e le schede STM32.                                |
-| **Una linea semplice** | Un pin a un altro                                                                          | Ogni scheda. Un livello raggiunge l'altra scheda circa 20 ms dopo, e un impulso mantiene la sua durata. |
+| **Una linea semplice** | Un pin a un altro                                                                          | Ogni scheda. Un livello raggiunge l'altra scheda dopo circa 20 ms, e un impulso mantiene la sua durata. |
 
-Un ESP32, un Pico, un XIAO o un Raspberry Pi possono essere solo il master di un bus I2C o
-SPI per ora. Una scheda a 5 V, come l'Uno, mette 5 V sulle sue linee: il verificatore
-di circuito indica i pin dell'altra scheda che non li tollerano.
+Un ESP32, un Pico, un XIAO o un Raspberry Pi per ora possono essere solo il master di un bus I2C o
+SPI. Una scheda a 5 V, come l'Uno, mette 5 V sulle sue linee: il verificatore di circuito
+indica i pin dell'altra scheda che non li tollerano.
 
 ## I2C: un Uno interroga una Blue Pill
 
-Collega `A4` (SDA) a `PB7`, `A5` (SCL) a `PB6`, e `GND` a `GND`.
+Collega `A4` (SDA) a `PB7`, `A5` (SCL) a `PB6` e `GND` a `GND`.
 
 L'Uno, il master:
 
@@ -74,8 +74,8 @@ void loop() {
 ```
 
 Premi Run su entrambe. Il monitor dell'Uno stampa ciò che la Blue Pill legge su `PA0`,
-e -1 mentre la Blue Pill non è in esecuzione. Sul banco le due linee hanno bisogno anche
-di una resistenza di pull-up ciascuna, a meno che un modulo su di esse non ne porti una propria.
+e -1 mentre la Blue Pill non è in esecuzione. Sul banco le due linee hanno bisogno anche di
+una resistenza di pull-up ciascuna, a meno che un modulo collegato non ne porti una propria.
 
 ## SPI: la scheda che fa da slave
 
@@ -135,6 +135,11 @@ stampalo quando è finito.
   master non lo porta mai a LOW.
 - **Due master**: due schede che chiamano entrambe `Wire.begin()` senza indirizzo non
   si sentono. Una delle due deve fare da slave.
+- **Le due UART non sono configurate allo stesso modo**: a un'altra velocità di baud, o con un bit di parità
+  su un solo lato, arrivano byte sbagliati, come sul banco. Un Uno, Nano o Mega
+  e un STM32 hanno anche gli errori nei loro registri (`FE0` e `UPE0` in
+  `UCSR0A`, `FE` e `PE` in `USART_SR`), e rilevano il break che inizia un frame LIN o
+  DMX.
 - **`Wire.endTransmission()` restituisce 2**: nessuno risponde a quell'indirizzo. Su un
   STM32 restituisce 4 mentre SDA o SCL è tenuto a LOW: cerca un filo su `GND`.
 

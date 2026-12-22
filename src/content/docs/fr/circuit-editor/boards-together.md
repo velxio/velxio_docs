@@ -1,6 +1,6 @@
 ---
 title: Cartes qui communiquent entre elles
-description: Reliez deux cartes ou plus par UART, I2C, SPI ou une simple ligne, et voyez quelles cartes peuvent être l'esclave.
+description: Reliez deux cartes ou plus par un UART, I2C, SPI ou une simple ligne, et voyez quelles cartes peuvent être l'esclave.
 sidebar:
   order: 6
 ---
@@ -10,7 +10,7 @@ Chacune a ses propres fichiers, son propre onglet de moniteur série et ses prop
 le sélecteur de carte dans la barre d'outils choisit celle que vous êtes en train de modifier.
 
 Les cartes n'ont pas besoin d'être du même type. Un Arduino Uno parle à une Blue Pill,
-et un Raspberry Pi Pico à un ESP32, par les mêmes fils que les vraies.
+et une Raspberry Pi Pico à un ESP32, par les mêmes fils que les vraies.
 
 ## Ce qu'il faut câbler
 
@@ -24,9 +24,9 @@ Puis les signaux :
 | **SPI**          | SCK vers SCK, MOSI vers MOSI, MISO vers MISO, et une broche du maître vers la broche SS (NSS) de l'esclave | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, et les cartes STM32.                   |
 | **Une simple ligne** | Une broche vers une autre                                                                     | Toutes les cartes. Un niveau atteint l'autre carte environ 20 ms plus tard, et une impulsion conserve sa durée. |
 
-Un ESP32, un Pico, un XIAO ou un Raspberry Pi ne peuvent être que le maître d'un bus
-I2C ou SPI pour l'instant. Une carte 5 V, comme l'Uno, met 5 V sur ses lignes : le
-vérificateur de circuit nomme les broches de l'autre carte qui ne les supportent pas.
+Un ESP32, une Pico, une XIAO ou une Raspberry Pi ne peuvent être que le maître d'un bus
+I2C ou SPI pour l'instant. Une carte 5 V, comme l'Uno, met 5 V sur ses lignes : le vérificateur
+de circuit nomme les broches de l'autre carte qui ne les supportent pas.
 
 ## I2C : un Uno interroge une Blue Pill
 
@@ -82,7 +82,7 @@ d'une résistance de tirage chacune, sauf si un module présent sur ces lignes e
 Le maître est un sketch SPI ordinaire : il met la broche de sélection à LOW, envoie ses
 octets avec `SPI.transfer()` et remet la broche à HIGH.
 
-Sur un **Uno, Nano ou Mega**, l'esclave fonctionne avec les registres de la puce, car
+Sur un **Uno, Nano ou Mega**, l'esclave fonctionne avec les registres de la puce, puisque
 la bibliothèque Arduino n'a pas de mode esclave. La broche de sélection est 10 (53 sur la Mega) :
 
 ```cpp
@@ -134,9 +134,14 @@ imprimez-le une fois terminé.
 - **L'esclave n'est pas sélectionné** : sa broche SS n'est pas câblée au maître, ou le
   maître ne la met jamais à LOW.
 - **Deux maîtres** : deux cartes qui appellent toutes deux `Wire.begin()` sans adresse ne
-  s'entendent pas. L'une d'elles doit être l'esclave.
+  s'entendent pas. L'une des deux doit être l'esclave.
+- **Les deux UART ne sont pas configurés de la même façon** : à un autre débit, ou avec un
+  bit de parité d'un seul côté, des octets erronés arrivent, comme sur le banc. Un Uno, Nano ou Mega
+  et un STM32 ont aussi les erreurs dans leurs registres (`FE0` et `UPE0` dans
+  `UCSR0A`, `FE` et `PE` dans `USART_SR`), et voient la coupure qui commence une trame LIN ou
+  DMX.
 - **`Wire.endTransmission()` renvoie 2** : personne ne répond à cette adresse. Sur un
-  STM32, elle renvoie 4 tant que SDA ou SCL est maintenu à LOW : cherchez un fil sur `GND`.
+  STM32, il renvoie 4 tant que SDA ou SCL est maintenu à LOW : cherchez un fil sur `GND`.
 
 L'[oscilloscope](/docs/fr/instruments/oscilloscope/) trace les lignes des deux
 cartes sur une même échelle de temps.

@@ -1,15 +1,15 @@
 ---
 title: Placas que se comunican entre sí
-description: Conecta dos o más placas mediante UART, I2C, SPI o una sola línea, y descubre qué placas pueden ser el esclavo.
+description: Conecta dos o más placas por UART, I2C, SPI o una sola línea, y descubre qué placas pueden ser el esclavo.
 sidebar:
   order: 6
 ---
 
-Coloca una segunda placa en el lienzo y cablea ambas como lo harías en el banco de trabajo.
+Coloca una segunda placa en el lienzo y cablea las dos como lo harías en el banco de trabajo.
 Cada una tiene sus propios archivos, su propia pestaña de monitor serie y su propio Run y Stop:
 el selector de placa de la barra de herramientas elige cuál estás editando.
 
-Las placas no tienen por qué ser del mismo tipo. Un Arduino Uno se comunica con una Blue Pill,
+Las placas no tienen que ser del mismo tipo. Un Arduino Uno se comunica con una Blue Pill,
 y una Raspberry Pi Pico con un ESP32, por los mismos cables que las reales.
 
 ## Qué cablear
@@ -75,7 +75,7 @@ void loop() {
 
 Pulsa Run en ambas. El monitor del Uno imprime lo que la Blue Pill lee en `PA0`,
 y -1 mientras la Blue Pill no está en ejecución. En el banco de trabajo las dos líneas también necesitan
-una resistencia de pull-up cada una, a menos que un módulo conectado a ellas traiga la suya.
+una resistencia de pull-up cada una, salvo que un módulo conectado a ellas traiga la suya.
 
 ## SPI: la placa que es el esclavo
 
@@ -133,10 +133,15 @@ imprímelo cuando termine.
 - **La otra placa no está en ejecución.** Cada una tiene su propio botón Run.
 - **El esclavo no está seleccionado**: su pin SS no está cableado al maestro, o el
   maestro nunca lo pone en LOW.
-- **Dos maestros**: dos placas que ambas llaman a `Wire.begin()` sin dirección no
+- **Dos maestros**: dos placas que llaman a `Wire.begin()` sin dirección no
   se oyen entre sí. Una de ellas tiene que ser el esclavo.
+- **Las dos UART no están configuradas igual**: a otra velocidad en baudios, o con un bit
+  de paridad solo en un lado, llegan bytes incorrectos, como en el banco de trabajo. Un Uno, Nano o Mega
+  y un STM32 también tienen los errores en sus registros (`FE0` y `UPE0` en
+  `UCSR0A`, `FE` y `PE` en `USART_SR`), y detectan la interrupción que inicia una trama LIN o
+  DMX.
 - **`Wire.endTransmission()` devuelve 2**: nadie responde en esa dirección. En un
-  STM32 devuelve 4 mientras SDA o SCL está en LOW: busca un cable en `GND`.
+  STM32 devuelve 4 mientras SDA o SCL está en LOW: busca un cable conectado a `GND`.
 
 El [osciloscopio](/docs/es/instruments/oscilloscope/) dibuja las líneas de ambas
 placas en una misma línea de tiempo.
