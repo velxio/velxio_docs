@@ -37,8 +37,8 @@ L'assistant a quatre modes. Deux d'entre eux fonctionnent sur Free.
 | Mode | Ce qu'il fait | Forfaits | Ce qu'il utilise |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/fr/ai/agent-mode/) | Câble le circuit, écrit le code, l'exécute et le corrige jusqu'à ce que ça marche. | Maker et Pro | Crédits |
-| [**Plan**](/docs/fr/ai/plan-mode/) | Étudie le projet et propose les étapes. Il ne touche à rien ; **Construire** passe le plan à Auto. | Free, Maker et Pro | Crédits sur Maker et Pro, un des messages du jour sur Free |
-| [**Demander**](/docs/fr/ai/chat/) (Ask) | Répond et explique avec votre projet sous les yeux : « pourquoi ma LED ne s'allume-t-elle pas ? », « que signifie cette erreur de compilation ? » Il ne touche à rien. | Free, Maker et Pro | Messages, aucun crédit |
+| [**Plan**](/docs/fr/ai/plan-mode/) | Étudie le projet et propose les étapes. Il ne modifie ni votre circuit ni votre code ; **Construire** passe le plan à Auto. | Free, Maker et Pro | Crédits sur Maker et Pro, un des messages du jour sur Free |
+| [**Demander**](/docs/fr/ai/chat/) (Ask) | Répond et explique avec votre projet sous les yeux : « pourquoi ma LED ne s'allume-t-elle pas ? », « que signifie cette erreur de compilation ? » Il ne modifie ni votre circuit ni votre code. | Free, Maker et Pro | Messages, aucun crédit |
 | [**Tutor**](/docs/fr/ai/tutor-mode/) | Vous guide pendant que vous construisez : propose des exercices, vérifie ce que vous avez construit, explique la théorie. | Maker et Pro | Crédits |
 
 Le forfait No AI n'a pas d'assistant, Demander compris, et aucune suggestion de code dans l'éditeur.

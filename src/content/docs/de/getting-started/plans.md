@@ -37,8 +37,8 @@ Der Assistent hat vier Modi. Zwei davon funktionieren in Free.
 | Modus | Was er tut | Pläne | Was er verbraucht |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/de/ai/agent-mode/) | Verdrahtet die Schaltung, schreibt den Code, führt ihn aus und korrigiert, bis es funktioniert. | Maker und Pro | Guthaben |
-| [**Plan**](/docs/de/ai/plan-mode/) | Sieht sich das Projekt an und schlägt die Schritte vor. Er fasst nichts an; **Bauen** übergibt den Plan an Auto. | Free, Maker und Pro | Guthaben in Maker und Pro, eine der Nachrichten des Tages in Free |
-| [**Fragen**](/docs/de/ai/chat/) (Ask) | Antwortet und erklärt mit deinem Projekt vor Augen: "Warum leuchtet meine LED nicht?", "Was bedeutet dieser Compilerfehler?" Er fasst nichts an. | Free, Maker und Pro | Nachrichten, kein Guthaben |
+| [**Plan**](/docs/de/ai/plan-mode/) | Sieht sich das Projekt an und schlägt die Schritte vor. Er ändert weder deine Schaltung noch deinen Code; **Bauen** übergibt den Plan an Auto. | Free, Maker und Pro | Guthaben in Maker und Pro, eine der Nachrichten des Tages in Free |
+| [**Fragen**](/docs/de/ai/chat/) (Ask) | Antwortet und erklärt mit deinem Projekt vor Augen: "Warum leuchtet meine LED nicht?", "Was bedeutet dieser Compilerfehler?" Er ändert weder deine Schaltung noch deinen Code. | Free, Maker und Pro | Nachrichten, kein Guthaben |
 | [**Tutor**](/docs/de/ai/tutor-mode/) | Begleitet dich, während du selbst baust: schlägt Übungen vor, prüft, was du gebaut hast, erklärt die Theorie. | Maker und Pro | Guthaben |
 
 Der Plan No AI hat keinen Assistenten, Fragen eingeschlossen, und keine Codevorschläge im Editor.

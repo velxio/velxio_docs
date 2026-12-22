@@ -14,7 +14,7 @@ quatro modos:
 | --- | --- | --- | --- |
 | [**Auto**](/docs/pt-br/ai/agent-mode/) | Pedir algo e receber pronto: ele conecta o circuito, escreve o código, executa e corrige até funcionar. | Maker e Pro | Créditos |
 | [**Plano**](/docs/pt-br/ai/plan-mode/) (Plan) | Ver os passos antes que qualquer coisa seja tocada, mudá-los e mandar construir quando quiser. | Free, Maker e Pro | Créditos. No Free, uma das mensagens do dia |
-| [**Perguntar**](/docs/pt-br/ai/chat/) (Ask) | Perguntar sobre um erro, um pino ou uma linha do sketch. Ele responde e explica, e não toca em nada. | Free, Maker e Pro | Sem créditos: 300 mensagens por dia |
+| [**Perguntar**](/docs/pt-br/ai/chat/) (Ask) | Perguntar sobre um erro, um pino ou uma linha do sketch. Ele responde e explica, e não altera o seu circuito nem o seu código. | Free, Maker e Pro | Sem créditos: 300 mensagens por dia |
 | [**Tutor**](/docs/pt-br/ai/tutor-mode/) | Construir você mesmo, com um guia que dá o próximo passo e confere o que você fez. | Maker e Pro | Créditos |
 
 O plano No AI não tem assistente. Quantos créditos cada plano tem, e como

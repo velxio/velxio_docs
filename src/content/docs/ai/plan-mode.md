@@ -1,13 +1,13 @@
 ---
 title: "Plan: the steps before building"
-description: The assistant studies your project and proposes the steps. Nothing is touched until you say so.
+description: The assistant studies your project and proposes the steps. Your circuit and your code do not change until you say so.
 sidebar:
   order: 3
 ---
 
 In **Plan** the assistant studies your project and proposes how to do what
-you ask, step by step. It touches nothing: no parts, no wires, no code, and
-it does not compile or run.
+you ask, step by step. It does not change your circuit or your code, and it
+does not compile or run.
 
 <!-- ![A plan in the AI panel, with its steps and its three buttons](../../../assets/docs/ai/mode-plan.png) -->
 

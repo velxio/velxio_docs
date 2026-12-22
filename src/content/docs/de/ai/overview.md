@@ -14,7 +14,7 @@ Nachrichtenfeld des Chats hat vier Modi:
 | --- | --- | --- | --- |
 | [**Auto**](/docs/de/ai/agent-mode/) | Etwas verlangen und es bauen lassen: Er verdrahtet die Schaltung, schreibt den Code, führt ihn aus und korrigiert, bis es funktioniert. | Maker und Pro | Guthaben (Credits) |
 | [**Plan**](/docs/de/ai/plan-mode/) | Die Schritte sehen, bevor etwas angefasst wird, sie ändern und bauen lassen, wenn Sie es sagen. | Free, Maker und Pro | Guthaben. Bei Free eine der Nachrichten des Tages |
-| [**Fragen**](/docs/de/ai/chat/) (Ask) | Nach einem Fehler, einem Pin oder einer Zeile des Sketches fragen. Er antwortet und erklärt und fasst nichts an. | Free, Maker und Pro | Kein Guthaben: 300 Nachrichten pro Tag |
+| [**Fragen**](/docs/de/ai/chat/) (Ask) | Nach einem Fehler, einem Pin oder einer Zeile des Sketches fragen. Er antwortet und erklärt und ändert weder Ihre Schaltung noch Ihren Code. | Free, Maker und Pro | Kein Guthaben: 300 Nachrichten pro Tag |
 | [**Tutor**](/docs/de/ai/tutor-mode/) | Selbst bauen, mit einem Begleiter, der den nächsten Schritt nennt und prüft, was Sie gemacht haben. | Maker und Pro | Guthaben |
 
 Der Tarif No AI hat keinen Assistenten. Wie viel Guthaben jeder Tarif hat und

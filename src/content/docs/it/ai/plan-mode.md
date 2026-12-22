@@ -1,13 +1,13 @@
 ---
 title: "Piano: i passi prima di costruire"
-description: L'assistente studia il tuo progetto e propone i passi. Non si tocca niente finché non lo dici tu.
+description: L'assistente studia il tuo progetto e propone i passi. Il circuito e il codice non cambiano finché non lo dici tu.
 sidebar:
   order: 3
 ---
 
 In **Piano** (Plan) l'assistente studia il tuo progetto e propone come fare
-quello che chiedi, passo per passo. Non tocca niente: né componenti, né
-fili, né codice, e non compila e non esegue.
+quello che chiedi, passo per passo. Non cambia né il tuo circuito né il tuo
+codice, e non compila e non esegue.
 
 <!-- ![Un piano nel pannello AI, con i suoi passi e i suoi tre pulsanti](../../../../assets/docs/ai/mode-plan.png) -->
 

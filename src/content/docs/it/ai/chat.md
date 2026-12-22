@@ -1,6 +1,6 @@
 ---
 title: "Chiedi: risposte sul tuo progetto"
-description: Una chat che conosce il tuo progetto. Chiedi di un errore, di un componente, di un pin o di una riga di codice. Spiega e non tocca niente.
+description: Una chat che conosce il tuo progetto. Chiedi di un errore, di un componente, di un pin o di una riga di codice. Spiega, e non cambia né il tuo circuito né il tuo codice.
 sidebar:
   order: 4
 ---
@@ -8,7 +8,7 @@ sidebar:
 In **Chiedi** (Ask) l'assistente risponde con il tuo progetto davanti: vede
 il circuito sulla tela e il codice nell'editor, così puoi fare domande come
 le faresti a un collega al banco accanto. Spiega e scrive codice nella chat,
-e non cambia niente nel tuo progetto:
+e non cambia né il tuo circuito né il tuo codice:
 
 ![Il pannello AI in Chiedi](../../../../assets/docs/ai/mode-ask.png)
 

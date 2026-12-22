@@ -7,7 +7,7 @@ sidebar:
 
 **Tutor** verwandelt den Assistenten in einen Elektroniklehrer, der _an Ihrer
 Schaltung_ unterrichtet, nicht abstrakt aus einem Lehrbuch. Sie bauen selbst;
-er ändert nichts an Ihrem Projekt:
+er ändert weder Ihre Schaltung noch Ihren Code:
 
 ![Das KI-Panel in Tutor](../../../../assets/docs/ai/mode-tutor.png)
 

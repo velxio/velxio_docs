@@ -51,8 +51,8 @@ L'assistente ha quattro modalità. Due di esse funzionano su Free.
 | Modalità | Cosa fa | Piani | Cosa usa |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/it/ai/agent-mode/) | Collega il circuito, scrive il codice, lo esegue e lo corregge finché funziona. | Maker e Pro | Crediti |
-| [**Piano**](/docs/it/ai/plan-mode/) (Plan) | Studia il progetto e propone i passi. Non tocca niente; **Costruisci** passa il piano ad Auto. | Free, Maker e Pro | Crediti su Maker e Pro, uno dei messaggi del giorno su Free |
-| [**Chiedi**](/docs/it/ai/chat/) (Ask) | Risponde e spiega con il tuo progetto davanti: "perché il mio LED non si accende?", "cosa significa questo errore di compilazione?". Non tocca niente. | Free, Maker e Pro | Messaggi, nessun credito |
+| [**Piano**](/docs/it/ai/plan-mode/) (Plan) | Studia il progetto e propone i passi. Non cambia né il tuo circuito né il tuo codice; **Costruisci** passa il piano ad Auto. | Free, Maker e Pro | Crediti su Maker e Pro, uno dei messaggi del giorno su Free |
+| [**Chiedi**](/docs/it/ai/chat/) (Ask) | Risponde e spiega con il tuo progetto davanti: "perché il mio LED non si accende?", "cosa significa questo errore di compilazione?". Non cambia né il tuo circuito né il tuo codice. | Free, Maker e Pro | Messaggi, nessun credito |
 | [**Tutor**](/docs/it/ai/tutor-mode/) | Ti guida mentre costruisci tu: propone esercizi, verifica ciò che hai costruito, spiega la teoria. | Maker e Pro | Crediti |
 
 Il piano No AI non ha l'assistente, nemmeno Chiedi, e nessun suggerimento di

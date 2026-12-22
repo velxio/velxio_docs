@@ -7,7 +7,7 @@ sidebar:
 
 **Tutor** turns the assistant into an electronics teacher that teaches
 _over your circuit_, not from a textbook in the abstract. You do the
-building; it changes nothing in your project:
+building; it does not change your circuit or your code:
 
 ![The AI panel in Tutor](../../../assets/docs/ai/mode-tutor.png)
 

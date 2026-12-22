@@ -14,7 +14,7 @@ box has four modes:
 | --- | --- | --- | --- |
 | [**Auto**](/docs/ai/agent-mode/) | Ask for something and have it built: it wires the circuit, writes the code, runs it and corrects it until it works. | Maker and Pro | Credits |
 | [**Plan**](/docs/ai/plan-mode/) | See the steps before anything is touched, change them, and have them built when you say so. | Free, Maker and Pro | Credits. On Free, one of the day's messages |
-| [**Ask**](/docs/ai/chat/) | Ask about an error, a pin or a line of the sketch. It answers and explains, and touches nothing. | Free, Maker and Pro | No credits: 300 messages a day |
+| [**Ask**](/docs/ai/chat/) | Ask about an error, a pin or a line of the sketch. It answers and explains, and does not change your circuit or your code. | Free, Maker and Pro | No credits: 300 messages a day |
 | [**Tutor**](/docs/ai/tutor-mode/) | Build it yourself, with a guide that gives you the next step and checks what you did. | Maker and Pro | Credits |
 
 The No AI plan has no assistant. How many credits each plan has, and how

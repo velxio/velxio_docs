@@ -1,6 +1,6 @@
 ---
 title: "Ask: answers about your project"
-description: A chat that knows your project. Ask about an error, a part, a pin or a line of code. It explains and touches nothing.
+description: A chat that knows your project. Ask about an error, a part, a pin or a line of code. It explains, and does not change your circuit or your code.
 sidebar:
   order: 4
 ---
@@ -8,7 +8,7 @@ sidebar:
 In **Ask** the assistant answers with your project in front of it: it sees
 the circuit on the canvas and the code in the editor, so you can ask
 questions the way you'd ask a colleague at the next bench. It explains and
-writes code in the chat, and it changes nothing in your project:
+writes code in the chat, and it does not change your circuit or your code:
 
 ![The AI panel in Ask](../../../assets/docs/ai/mode-ask.png)
 

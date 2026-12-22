@@ -37,8 +37,8 @@ El asistente tiene cuatro modos. Dos de ellos funcionan en Free.
 | Modo | Qué hace | Planes | Qué usa |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/es/ai/agent-mode/) | Conecta el circuito, escribe el código, lo ejecuta y lo corrige hasta que funciona. | Maker y Pro | Créditos |
-| [**Plan**](/docs/es/ai/plan-mode/) | Estudia el proyecto y propone los pasos. No toca nada; **Construir** le pasa el plan a Auto. | Free, Maker y Pro | Créditos en Maker y Pro, uno de los mensajes del día en Free |
-| [**Preguntar**](/docs/es/ai/chat/) (Ask) | Responde y explica con tu proyecto a la vista: "¿por qué no se enciende mi LED?", "¿qué significa este error del compilador?". No toca nada. | Free, Maker y Pro | Mensajes, sin créditos |
+| [**Plan**](/docs/es/ai/plan-mode/) | Estudia el proyecto y propone los pasos. No cambia tu circuito ni tu código; **Construir** le pasa el plan a Auto. | Free, Maker y Pro | Créditos en Maker y Pro, uno de los mensajes del día en Free |
+| [**Preguntar**](/docs/es/ai/chat/) (Ask) | Responde y explica con tu proyecto a la vista: "¿por qué no se enciende mi LED?", "¿qué significa este error del compilador?". No cambia tu circuito ni tu código. | Free, Maker y Pro | Mensajes, sin créditos |
 | [**Tutor**](/docs/es/ai/tutor-mode/) | Te guía mientras lo construyes tú: propone ejercicios, comprueba lo que has construido, explica la teoría. | Maker y Pro | Créditos |
 
 El plan No AI no tiene asistente, tampoco Preguntar, ni sugerencias de código en el editor.

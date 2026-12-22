@@ -50,8 +50,8 @@ The assistant has four modes. Two of them work on Free.
 | Mode | What it does | Plans | What it uses |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/ai/agent-mode/) | Wires the circuit, writes the code, runs it and corrects it until it works. | Maker and Pro | Credits |
-| [**Plan**](/docs/ai/plan-mode/) | Studies the project and proposes the steps. It touches nothing; **Build it** hands the plan to Auto. | Free, Maker and Pro | Credits on Maker and Pro, one of the day's messages on Free |
-| [**Ask**](/docs/ai/chat/) | Answers and explains with your project in view: "why doesn't my LED light up?", "what does this compiler error mean?" It touches nothing. | Free, Maker and Pro | Messages, no credits |
+| [**Plan**](/docs/ai/plan-mode/) | Studies the project and proposes the steps. It does not change your circuit or your code; **Build it** hands the plan to Auto. | Free, Maker and Pro | Credits on Maker and Pro, one of the day's messages on Free |
+| [**Ask**](/docs/ai/chat/) | Answers and explains with your project in view: "why doesn't my LED light up?", "what does this compiler error mean?" It does not change your circuit or your code. | Free, Maker and Pro | Messages, no credits |
 | [**Tutor**](/docs/ai/tutor-mode/) | Guides you while you build it yourself: proposes exercises, checks what you built, explains the theory. | Maker and Pro | Credits |
 
 The No AI plan has no assistant, Ask included, and no code suggestions in

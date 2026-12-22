@@ -14,7 +14,7 @@ ha quattro modalità:
 | --- | --- | --- | --- |
 | [**Auto**](/docs/it/ai/agent-mode/) | Chiedere qualcosa e averlo costruito: collega il circuito, scrive il codice, lo esegue e lo corregge finché funziona. | Maker e Pro | Crediti |
 | [**Piano**](/docs/it/ai/plan-mode/) (Plan) | Vedere i passi prima che si tocchi qualcosa, cambiarli e farli costruire quando lo dici tu. | Free, Maker e Pro | Crediti. Su Free, uno dei messaggi del giorno |
-| [**Chiedi**](/docs/it/ai/chat/) (Ask) | Chiedere di un errore, di un pin o di una riga dello sketch. Risponde e spiega, e non tocca niente. | Free, Maker e Pro | Nessun credito: 300 messaggi al giorno |
+| [**Chiedi**](/docs/it/ai/chat/) (Ask) | Chiedere di un errore, di un pin o di una riga dello sketch. Risponde e spiega, e non cambia né il tuo circuito né il tuo codice. | Free, Maker e Pro | Nessun credito: 300 messaggi al giorno |
 | [**Tutor**](/docs/it/ai/tutor-mode/) | Costruirlo tu, con una guida che ti dà il passo successivo e controlla quello che hai fatto. | Maker e Pro | Crediti |
 
 Il piano No AI non ha l'assistente. Quanti crediti ha ogni piano, e come si

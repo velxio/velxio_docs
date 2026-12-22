@@ -1,6 +1,6 @@
 ---
 title: "Perguntar: respostas sobre o seu projeto"
-description: Um chat que conhece o seu projeto. Pergunte sobre um erro, uma peça, um pino ou uma linha de código. Ele explica e não toca em nada.
+description: Um chat que conhece o seu projeto. Pergunte sobre um erro, uma peça, um pino ou uma linha de código. Ele explica, e não altera o seu circuito nem o seu código.
 sidebar:
   order: 4
 ---
@@ -8,7 +8,7 @@ sidebar:
 No **Perguntar** (Ask) o assistente responde com o seu projeto na frente:
 ele vê o circuito no canvas e o código no editor, então você pode perguntar
 como perguntaria a um colega na bancada ao lado. Ele explica e escreve
-código no chat, e não muda nada no seu projeto:
+código no chat, e não altera o seu circuito nem o seu código:
 
 ![O painel de IA no Perguntar](../../../../assets/docs/ai/mode-ask.png)
 
