@@ -1,0 +1,142 @@
+---
+title: Placas que se comunican entre sí
+description: Conecta dos o más placas mediante UART, I2C, SPI o una sola línea, y descubre qué placas pueden ser el esclavo.
+sidebar:
+  order: 6
+---
+
+Coloca una segunda placa en el lienzo y cablea ambas como lo harías en el banco de trabajo.
+Cada una tiene sus propios archivos, su propia pestaña de monitor serie y su propio Run y Stop:
+el selector de placa de la barra de herramientas elige cuál estás editando.
+
+Las placas no tienen por qué ser del mismo tipo. Un Arduino Uno se comunica con una Blue Pill,
+y una Raspberry Pi Pico con un ESP32, por los mismos cables que las reales.
+
+## Qué cablear
+
+Une primero las tierras: un pin `GND` de una placa a un pin `GND` de la otra.
+Después las señales:
+
+| Enlace           | Cables                                                                                           | Quién puede participar                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| **UART**         | TX de una a RX de la otra, en ambos sentidos                                                     | Todas las placas. En un Uno, los pines 0 y 1 son también los del monitor serie: usa `SoftwareSerial` en otros dos. |
+| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, y las placas STM32.                       |
+| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, y un pin del maestro al pin SS (NSS) del esclavo            | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, y las placas STM32.                       |
+| **Una línea simple** | Un pin a otro                                                                                | Todas las placas. Un nivel llega a la otra placa unos 20 ms después, y un pulso conserva su duración.   |
+
+Un ESP32, una Pico, una XIAO o una Raspberry Pi solo pueden ser el maestro de un bus I2C o
+SPI por ahora. Una placa de 5 V, como el Uno, pone 5 V en sus líneas: el verificador de
+circuitos nombra los pines de la otra placa que no los admiten.
+
+## I2C: un Uno pregunta a una Blue Pill
+
+Cablea `A4` (SDA) a `PB7`, `A5` (SCL) a `PB6`, y `GND` a `GND`.
+
+El Uno, el maestro:
+
+```cpp
+#include <Wire.h>
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();
+}
+
+void loop() {
+  Wire.requestFrom(8, 2);
+  int value = Wire.read() << 8;
+  value |= Wire.read();
+  Serial.println(value);
+  delay(500);
+}
+```
+
+La Blue Pill, el esclavo en la dirección 8:
+
+```cpp
+#include <Wire.h>
+
+volatile int value = 0;
+
+void answer() {  // the master is asking: runs as an interrupt
+  Wire.write(value >> 8);
+  Wire.write(value & 0xFF);
+}
+
+void setup() {
+  Wire.begin(8);
+  Wire.onRequest(answer);
+}
+
+void loop() {
+  value = analogRead(PA0);
+}
+```
+
+Pulsa Run en ambas. El monitor del Uno imprime lo que la Blue Pill lee en `PA0`,
+y -1 mientras la Blue Pill no está en ejecución. En el banco de trabajo las dos líneas también necesitan
+una resistencia de pull-up cada una, a menos que un módulo conectado a ellas traiga la suya.
+
+## SPI: la placa que es el esclavo
+
+El maestro es un sketch SPI normal: pone el pin de selección en LOW, envía sus
+bytes con `SPI.transfer()` y vuelve a poner el pin en HIGH.
+
+En un **Uno, Nano o Mega** el esclavo funciona con los registros propios del chip, ya que
+la biblioteca de Arduino no tiene modo esclavo. El pin de selección es el 10 (53 en el Mega):
+
+```cpp
+volatile byte last = 0;
+
+ISR(SPI_STC_vect) {
+  last = SPDR;      // the byte that came
+  SPDR = last + 1;  // the one that goes out with the next
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(MISO, OUTPUT);
+  SPCR |= _BV(SPE) | _BV(SPIE);
+}
+
+void loop() {
+  Serial.println(last);
+  delay(500);
+}
+```
+
+En un **STM32** el core tiene uno. El pin de selección es el pad NSS de la unidad,
+`PA4` para `SPI`:
+
+```cpp
+#include <SPI.h>
+
+void setup() {
+  Serial.begin(115200);
+  SPI.setSSEL(PA4);
+  SPI.begin(SPI_PERIPHERAL);
+}
+
+void loop() {
+  byte got = SPI.transfer(0x42);  // waits for a byte of the master
+  Serial.println(got);
+}
+```
+
+El maestro no espera al esclavo: un byte que llega mientras el esclavo está
+imprimiendo se pierde, aquí como en el banco de trabajo. Guarda un mensaje largo en un búfer e
+imprímelo cuando termine.
+
+## Cuando no llega nada
+
+- **Las tierras no están unidas**, o TX va a TX.
+- **La otra placa no está en ejecución.** Cada una tiene su propio botón Run.
+- **El esclavo no está seleccionado**: su pin SS no está cableado al maestro, o el
+  maestro nunca lo pone en LOW.
+- **Dos maestros**: dos placas que ambas llaman a `Wire.begin()` sin dirección no
+  se oyen entre sí. Una de ellas tiene que ser el esclavo.
+- **`Wire.endTransmission()` devuelve 2**: nadie responde en esa dirección. En un
+  STM32 devuelve 4 mientras SDA o SCL está en LOW: busca un cable en `GND`.
+
+El [osciloscopio](/docs/es/instruments/oscilloscope/) dibuja las líneas de ambas
+placas en una misma línea de tiempo.

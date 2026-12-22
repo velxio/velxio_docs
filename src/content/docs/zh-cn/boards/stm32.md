@@ -1,6 +1,6 @@
 ---
 title: STM32
-description: Blue Pill、Black Pill、Nucleo、F4 Discovery 等开发板：在浏览器中运行的 ARM Cortex-M 开发板。
+description: "Blue Pill、Black Pill、Nucleo、F4 Discovery 等：在浏览器中运行的 ARM Cortex-M 开发板。"
 sidebar:
   badge: PRO
   order: 6
@@ -29,54 +29,64 @@ sidebar:
 
 ![Velxio 画布上的 STM32 Blue Pill](../../../../assets/docs/boards/stm32-bluepill.png)
 
-## 运行方式
+## 运行位置
 
-开发板在浏览器标签页中运行，使用 Velxio 自有的 STM32 引擎，以芯片自身的速度运行：固件与真实开发板所接受的固件相同，使用真正的 `stm32` Arduino 核心（STM32duino 3.1.0）构建，因此寄存器级代码（`HAL_` 调用、直接访问外设）能够编译，并且行为与你在桌面上使用时一致。GPIO、中断、定时器和 PWM、`Servo`、`tone()`、ADC、所有 UART、I2C、SPI、RTC、`EEPROM`、看门狗、睡眠模式以及 FreeRTOS 均可工作，[3D World](/docs/zh-cn/worlds/overview/) 同样可用。STM32 开发板属于付费系列，免费账户可试用三次会话：参见[套餐](/docs/zh-cn/getting-started/plans/)。
+开发板在浏览器标签页中运行，使用 Velxio 自有的 STM32 引擎，并以芯片自身的速度运行：固件就是真实开发板所接受的固件，使用真正的 `stm32` Arduino 核心（STM32duino 3.1.0）构建，因此寄存器级代码（`HAL_` 调用、直接访问外设）能够编译，并且行为与你在桌面上一致。GPIO、中断、定时器与 PWM、`Servo`、`tone()`、ADC、所有 UART、I2C、SPI、CAN、RTC、`EEPROM`、看门狗、睡眠模式以及 FreeRTOS 均可工作，[3D World](/docs/zh-cn/worlds/overview/) 也是如此。STM32 开发板属于付费系列，免费账户可试用三次会话：参见[套餐](/docs/zh-cn/getting-started/plans/)。
 
-请选择你所拥有的确切型号：F103C8 与 F103CB、F401 与 F411、F407VE 与 F407VG 之间的闪存容量、引脚排列和时钟差异均已建模。Nucleo 按出厂状态绘制，包括焊桥在内；Nucleo-F103RB 运行在核心为它设定的 64 MHz，而不是 72 MHz。
+STM32 还可以通过 UART、I2C 和 SPI 与任何类型的其他开发板通信，并且可以作为从机：`Wire.begin(8)`，或 `SPI.setSSEL(PA4)` 和 `SPI.begin(SPI_PERIPHERAL)`。参见[相互通信的开发板](/docs/zh-cn/circuit-editor/boards-together/)。
 
-## 各开发板详情
+请选择你实际拥有的确切型号：F103C8 与 F103CB、F401 与 F411、F407VE 与 F407VG 之间的闪存大小、引脚排列和时钟差异均已建模。Nucleo 按出厂状态绘制，包括焊桥，并且 Nucleo-F103RB 以核心为其设置的 64 MHz 运行，而不是 72 MHz。
 
-| 开发板                        | 板载 LED                                               | 按钮                                                                                                                  | `Serial`                              | `Wire` SDA / SCL           |
-| ----------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | -------------------------- |
-| Blue Pill (F103C8, F103CB)    | `PC13`，低电平时点亮                                   | 仅复位                                                                                                                | `PA9` TX, `PA10` RX                   | `PB7` / `PB6`              |
-| Black Pill (F411, F401)       | `PC13`，低电平时点亮                                   | `PA0` 上的 KEY，按下时为低电平（`INPUT_PULLUP`）                                                                      | `PA9` TX, `PA10` RX                   | `PB7` / `PB6`              |
-| STM32F4 Discovery             | `PD12` 至 `PD15`，高电平时点亮                         | `PA0` 上的 B1，按下时为高电平                                                                                         | `PA2` TX, `PA3` RX                    | `PB7` / `PB8`              |
-| Olimex STM32-H405             | `PC12`，低电平时点亮                                   | `PA0` 上的 BUT，按下时为低电平                                                                                        | `PA0` TX, `PA1` RX                    | `PB7` / `PB6`              |
-| Netduino 2 / Plus 2           | `PA10`，高电平时点亮                                   | `PB11` 上的 SW1，按下时为高电平                                                                                       | `PA0` TX, `PA1` RX                    | `PB7` / `PB6`              |
-| Nucleo-F103RB, F401RE, F411RE | LD2 `PA5`（D13），高电平时点亮                         | `PC13` 上的 B1，按下时为低电平（板上有上拉）                                                                          | `PA2` TX, `PA3` RX，通往 ST-LINK      | `PB9` / `PB8`（D14 / D15） |
-| Black F407VE / F407VG         | `LED_D2` `PA6` 和 `LED_D3` `PA7`，低电平时点亮         | `PE4` 上的 K0 和 `PE3` 上的 K1，按下时为低电平（`INPUT_PULLUP`）；`PA0` 上的 K_UP，按下时为高电平（`INPUT_PULLDOWN`） | `PA9` TX, `PA10` RX                   | `PB9` / `PB8`              |
-| Maple Mini                    | `PB1`（引脚 33），高电平时点亮                         | `PB8`（引脚 32）上的 BUT，按下时为高电平                                                                              | `PA9` TX, `PA10` RX                   | `PB7` / `PB6`              |
-| Black Pill F103C8             | `PB12`，低电平时点亮                                   | 仅复位                                                                                                                | `PA9` TX, `PA10` RX                   | `PB7` / `PB6`              |
-| Feather STM32F405             | 红色 `PC1`（13），高电平时点亮；NeoPixel 在 `PC0`（8） | 仅复位                                                                                                                | `PB10` TX, `PB11` RX（TX 和 RX 焊盘） | `PB7` / `PB6`              |
+## 逐板说明
 
-SPI 位于 `PA5`（SCK）、`PA6`（MISO）和 `PA7`（MOSI），黑色 F407 和 Feather 除外：黑色 F407 用 NRF24L01 插座的 `PB3`、`PB4`、`PB5`，Feather 用 SPI2，位于 `PB13`、`PB14`、`PB15`，即它的 SCK、MI 和 MO 焊盘。在 Nucleo 上这三个引脚是 D13 到 D11，SCK 会让 LD2 闪烁。逻辑电平为 3.3 V。在调用 `analogReadResolution(12)` 之前，`analogRead()` 返回 0 到 1023。模拟引脚：药丸形开发板为 `PA0` 至 `PA7`、`PB0` 和 `PB1`；Nucleo、Discovery、黑色 F407、Olimex 和 Netduino 在此之外还有 `PC0` 至 `PC5`；Maple Mini 为 `PA0` 至 `PA7` 和 `PB0`（`PB1` 是它的 LED）；Feather 只有 A0 到 A5（`PA4` 至 `PA7`、`PC4`、`PC5`），这是它的核心接到 ADC 的仅有焊盘。A0 到 A5 在 Nucleo 上是 `PA0`、`PA1`、`PA4`、`PB0`、`PC1`、`PC0`。
+| 开发板                        | 板载 LED                                             | 按钮                                                                                                                | `Serial`                                  | `Wire` SDA / SCL          |
+| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------- |
+| Blue Pill (F103C8, F103CB)    | `PC13`，低电平时点亮                                 | 仅复位                                                                                                              | `PA9` TX，`PA10` RX                       | `PB7` / `PB6`             |
+| Black Pill (F411, F401)       | `PC13`，低电平时点亮                                 | `PA0` 上的 KEY，按下时为低电平（`INPUT_PULLUP`）                                                                     | `PA9` TX，`PA10` RX                       | `PB7` / `PB6`             |
+| STM32F4 Discovery             | `PD12` 至 `PD15`，高电平时点亮                        | `PA0` 上的 B1，按下时为高电平                                                                                        | `PA2` TX，`PA3` RX                        | `PB7` / `PB8`             |
+| Olimex STM32-H405             | `PC12`，低电平时点亮                                 | `PA0` 上的 BUT，按下时为低电平                                                                                       | `PA0` TX，`PA1` RX                        | `PB7` / `PB6`             |
+| Netduino 2 / Plus 2           | `PA10`，高电平时点亮                                 | `PB11` 上的 SW1，按下时为高电平                                                                                      | `PA0` TX，`PA1` RX                        | `PB7` / `PB6`             |
+| Nucleo-F103RB, F401RE, F411RE | LD2 `PA5` (D13)，高电平时点亮                         | `PC13` 上的 B1，按下时为低电平（板上有上拉）                                                                         | `PA2` TX，`PA3` RX，连接到 ST-LINK        | `PB9` / `PB8` (D14 / D15) |
+| Black F407VE / F407VG         | `LED_D2` `PA6` 和 `LED_D3` `PA7`，低电平时点亮        | `PE4` 上的 K0 和 `PE3` 上的 K1，按下时为低电平（`INPUT_PULLUP`）；`PA0` 上的 K_UP，按下时为高电平（`INPUT_PULLDOWN`） | `PA9` TX，`PA10` RX                       | `PB9` / `PB8`             |
+| Maple Mini                    | `PB1`（引脚 33），高电平时点亮                        | `PB8`（引脚 32）上的 BUT，按下时为高电平                                                                             | `PA9` TX，`PA10` RX                       | `PB7` / `PB6`             |
+| Black Pill F103C8             | `PB12`，低电平时点亮                                 | 仅复位                                                                                                              | `PA9` TX，`PA10` RX                       | `PB7` / `PB6`             |
+| Feather STM32F405             | 红色 `PC1` (13)，高电平时点亮；`PC0` (8) 上的 NeoPixel | 仅复位                                                                                                              | `PB10` TX，`PB11` RX（TX 和 RX 焊盘）     | `PB7` / `PB6`             |
 
-## 在此处（以及真实开发板上）会导致草图失败的情况
+SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407（`PB3`、`PB4`、`PB5`，即 NRF24L01 插座的引脚）和 Feather（SPI2 位于 `PB13`、`PB14`、`PB15`，即其 SCK、MI 和 MO 焊盘）除外。在 Nucleo 上，这三个引脚是 D13 到 D11，SCK 会使 LD2 闪烁。逻辑电平为 3.3 V，Discovery 上为 3.0 V，因为稳压器之后有一个二极管：其 HIGH 引脚、其 `3V3` 焊盘以及其 `analogRead()` 的满量程都是如此。`analogRead()` 在调用 `analogReadResolution(12)` 之前返回 0 到 1023。在 pill 系列上，模拟焊盘是 `PA0` 到 `PA7`、`PB0` 和 `PB1`；在 Nucleo、Discovery、黑色 F407、Olimex 和 Netduino 上，是同样的引脚再加上 `PC0` 到 `PC5`；在 Maple Mini 上是 `PA0` 到 `PA7` 和 `PB0`（`PB1` 是其 LED）；在 Feather 上只有 A0 到 A5（`PA4` 到 `PA7`、`PC4`、`PC5`），这是其核心映射到 ADC 的唯一焊盘。在 Nucleo 上，A0 到 A5 是 `PA0`、`PA1`、`PA4`、`PB0`、`PC1`、`PC0`。
 
-- **Adafruit TFT 库**（ILI9341、ST7735、ST7789）：将 CS 和 RST 放在核心按数字引脚编号的引脚上，例如 `PB12` 和 `PB10`（Feather 上用 11 和 12，即 `PC3` 和 `PC2`），绝不要放在核心按模拟引脚编号的引脚上。该库将 CS 和 RST 保存在最大只能到 127 的 8 位有符号数中，而核心把模拟引脚编号为 192 及以上，库便将其视为“无引脚”：CS 永远不会动作，屏幕保持黑屏。D/C 可以放在任意引脚。按模拟编号的引脚：药丸形开发板为 `PA0` 至 `PA7`、`PB0` 和 `PB1`，Maple Mini 为 `PA0` 至 `PA7` 和 `PB0`，Feather 为 A0 到 A5（`PA4` 至 `PA7`、`PC4`、`PC5`），其他开发板为 `PA0` 至 `PA7`、`PB0`、`PB1` 和 `PC0` 至 `PC5`（Nucleo-F103RB 把 `PA2` 和 `PA3` 编号为数字引脚 1 和 0）。
-- **`Keypad.h`** 在核心 3.x 下会漏键或重复按键：其行线没有上拉。在项目中添加文件 `hal_conf_extra.h`，内容为 `#define INPUT_PULLUP INPUT_PULLUP`。
-- **`pulseIn()`** 在核心 3.x 下对端口的 8 至 15 号引脚（`PB8`...`PB15`）返回 0。HC-SR04 的 ECHO 请使用端口的 0 至 7 号引脚，例如 `PB1` 或 `PA0`。
-- **`printf`** 不支持浮点数：请用 `Serial.print(x, 2)` 打印。
+## 开发板自身在引脚上连接的内容
+
+- **复位焊盘**（丝印上的 `NRST`、`RST` 或 `R`）有效：当电路将其保持为低电平时，芯片停留在复位状态，其引脚均不被驱动，松开后 sketch 重新开始。它自带一个上拉电阻，因此连接在它与 `GND` 之间的复位按钮无需电阻。
+- **焊接在板上的电阻**是电路的一部分：Blue Pill 上从 `PA12` 到 3.3 V 的 10 kohm，Discovery 的 `PB6` 和 `PB9` 上的 4.7 kohm，Feather 的 `PB6` 和 `PB7` 上的 10 kohm，其 I2C 无需更多电阻。
+- **Discovery 的加速度计**，即 LIS3DSH，在 `SPI`（`PA5`、`PA6`、`PA7`）上应答，CS 在 `PE3`，INT1 在 `PE0`，INT2 在 `PE1`。点击开发板下方的 **Sensors**（传感器）并拖动 Tilt 触控板来倾斜它。X 指向开发板的左边缘，Y 指向底边缘；平放时，Z 读数为 1 g。新样本通过 INT1 发出信号。其 FIFO 和状态机不存在，因此 INT2 永远不会变化。当其他器件使用 `SPI` 时，请将 `PE3` 保持为 HIGH。
+
+## 在这里（以及在真实开发板上）会导致 sketch 失败的情况
+
+- **Adafruit TFT 库**（ILI9341、ST7735、ST7789）：将 CS 和 RST 放在核心编号为数字引脚的引脚上，例如 `PB12` 和 `PB10`（在 Feather 上是 11 和 12，`PC3` 和 `PC2`），绝不要放在核心编号为模拟引脚的引脚上。该库将 CS 和 RST 保存在一个 8 位有符号数中，最大可容纳 127，而核心从 192 开始编号其模拟引脚，库会将其视为“无引脚”：CS 永不变化，屏幕保持黑屏。D/C 可以放在任何位置。编号为模拟引脚的引脚在 pill 系列上是 `PA0` 到 `PA7`、`PB0` 和 `PB1`，在 Maple Mini 上是 `PA0` 到 `PA7` 和 `PB0`，在 Feather 上是 A0 到 A5（`PA4` 到 `PA7`、`PC4`、`PC5`），在其他开发板上是 `PA0` 到 `PA7`、`PB0`、`PB1` 和 `PC0` 到 `PC5`（Nucleo-F103RB 将 `PA2` 和 `PA3` 编号为数字引脚 1 和 0）。
+- **`Keypad.h`** 在核心 3.x 下会漏键或重复按键：其行没有上拉。向项目中添加一个文件 `hal_conf_extra.h`，内容为 `#define INPUT_PULLUP INPUT_PULLUP`。
+- **`pulseIn()`** 在核心 3.x 下对端口的引脚 8 到 15（`PB8`...`PB15`）返回 0。对于 HC-SR04 的 ECHO，请使用端口上 0 到 7 的引脚，例如 `PB1` 或 `PA0`。
+- **`printf`** 不支持浮点数：请用 `Serial.print(x, 2)` 打印它们。
 - **FastLED** 在这些开发板上无法工作：请使用 **Adafruit NeoPixel**。
-- **在奇数地址将字节缓冲区读取为 `uint64_t`、`double` 或结构体**会使开发板停在 `HardFault_Handler`，此处与芯片上相同：请先用 `memcpy` 将字节复制出来。
-- 在 **Olimex STM32-H405** 上，按钮与 `Serial` 的 TX 共用 `PA0`：会打印输出的草图无法读取该按钮。Olimex 和 Netduino 上不存在 `LED_BUILTIN`：请使用引脚名称。
-- 在出厂状态的 **Nucleo** 上，Arduino 的 D0 和 D1 引脚没有连接（焊桥 SB62 和 SB63 断开）：`Serial` 通往 ST-LINK，接在 `D0` 或 `D1` 上的导线不通向任何地方。它的 A4 和 A5 是 `PC1` 和 `PC0`，不是 I2C。在 **Nucleo-F103RB** 上，对 LD2 使用 `analogWrite()` 只能开关它：F103RB 的 `PA5` 没有定时器；F401RE 和 F411RE 可以调节它的亮度。
-- 在**黑色 F407** 上，`D2` 和 `D3` 是核心给 Arduino 引脚 2 和 3 起的名字，所以 `const int D2 = PA6;` 无法编译：LED 叫 `LED_D2` 和 `LED_D3`，低电平（LOW）时点亮。
-- 在 **Black Pill F103C8** 上，LED 是 `PB12`，不是 `PC13`：让 `PC13` 闪烁的 Blue Pill 草图会让它保持熄灭，和真实开发板一样。
-- 在 **Feather STM32F405** 上，`Serial` 输出到 TX 和 RX 焊盘，而不是 USB-C 端口。
-- **Maple Mini** 没有 32.768 kHz 晶振：设置为使用 LSE 运行的 RTC 永远不会启动。
+- **I2C 线接在 `GND` 上**会使总线保持忙碌，`Wire.endTransmission()` 会返回 4，直到它被松开。请查找接错引脚的导线。
+- **在奇数地址将字节缓冲区读取为 `uint64_t`、`double` 或结构体**会使开发板停在 `HardFault_Handler`，这里与芯片上一样：请先用 `memcpy` 复制出字节。
+- 在 **Olimex STM32-H405** 上，按钮与 `Serial` 的 TX 共用 `PA0`：会打印的 sketch 无法读取它。Olimex 或 Netduino 上不存在 `LED_BUILTIN`：请使用引脚名称。
+- 在 **Nucleo** 上，Arduino D0 和 D1 引脚在出厂时未连接（焊桥 SB62 和 SB63 断开）：`Serial` 连接到 ST-LINK，接在 `D0` 或 `D1` 上的导线不会到达任何地方。其 A4 和 A5 是 `PC1` 和 `PC0`，不是 I2C。在 **Nucleo-F103RB** 上，对 LD2 调用 `analogWrite()` 只会开关它：`PA5` 在那里没有定时器；F401RE 和 F411RE 可以调暗它。
+- 在**黑色 F407** 上，`D2` 和 `D3` 是核心对 Arduino 引脚 2 和 3 的命名，因此 `const int D2 = PA6;` 无法编译：LED 是 `LED_D2` 和 `LED_D3`，它们在 LOW 时点亮。
+- 在 **Black Pill F103C8** 上，LED 是 `PB12`，不是 `PC13`：闪烁 `PC13` 的 Blue Pill sketch 会让它保持熄灭，与真实开发板一样。
+- 在 **Feather STM32F405** 上，`Serial` 在 TX 和 RX 焊盘上打印，而不是在 USB-C 端口上。
+- **Maple Mini** 没有 32.768 kHz 晶振：设置为从 LSE 运行的 RTC 永远不会启动。
 
 ## 仿真器不具备的功能
 
 - **USB**：通过 USB CDC 的 `Serial`、`Keyboard` 和 `Mouse`。`Serial` 位于 UART 上，如上表所示。
-- 将芯片作为另一块开发板的 **I2C 或 SPI 从设备**：请通过 UART 连接两块开发板。
-- Discovery 自带的加速度计、音频 DAC 和麦克风，以及黑色 F407 和 Feather 上的 microSD 卡槽和 SPI 闪存芯片。
-- 多 ADC 模式，以及 RTC 的防篡改和时间戳输入。
+- **I2S、SDIO、以太网、FSMC 和摄像头接口**，因此黑色 F407 和 Feather 的 microSD 插槽，以及 Discovery 的音频 DAC 和麦克风也不具备。接在 `SPI` 上的 microSD 模块可以工作。
+- 黑色 F407 和 Feather 的 SPI 闪存芯片。
+- UART 的 LIN、智能卡、IrDA 和时钟模式，以及 RTS / CTS。
+- 电源电压检测器 (PVD) 和时钟安全系统。
 
-## 开发板图示与引脚排列
+## 开发板图与引脚排列
 
-每块开发板的画布图示和完整引脚图，均由仿真器生成：
+每块开发板的画布图和完整引脚映射，由仿真器生成：
 
 [Blue Pill F103C8](/docs/zh-cn/boards/reference/stm32-bluepill/) ·
 [Blue Pill F103CB](/docs/zh-cn/boards/reference/stm32-bluepill-f103cb/) ·

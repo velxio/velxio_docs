@@ -1,0 +1,128 @@
+---
+title: 互いに通信するボード
+description: UART、I2C、SPI、または1本の線で2つ以上のボードを接続し、どのボードがスレーブになれるかを確認します。
+sidebar:
+  order: 6
+---
+
+キャンバスに2つ目のボードを置き、実機のベンチで配線するのと同じように2つを配線します。
+それぞれに独自のファイル、独自のシリアルモニタタブ、独自の Run と Stop があります。
+ツールバーのボードセレクタで、どちらを編集しているかを選びます。
+
+ボードは同じ種類である必要はありません。Arduino Uno が Blue Pill と、Raspberry Pi Pico が ESP32 と、実機と同じ配線で通信します。
+
+## 配線するもの
+
+まずグラウンドを接続します。一方のボードの `GND` ピンをもう一方のボードの `GND` ピンにつなぎます。
+次に信号線です。
+
+| リンク             | 配線                                                                                            | 参加できるボード                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| **UART**         | 一方の TX をもう一方の RX へ、双方向に                                                          | すべてのボード。Uno ではピン 0 と 1 がシリアルモニタと共用なので、別の2ピンで `SoftwareSerial` を使います。 |
+| **I2C**          | SDA を SDA へ、SCL を SCL へ                                                                     | マスター: すべてのボード。スレーブ: Arduino Uno、Nano、Mega、および STM32 ボード。                           |
+| **SPI**          | SCK を SCK へ、MOSI を MOSI へ、MISO を MISO へ、マスターのピンをスレーブの SS (NSS) ピンへ | マスター: すべてのボード。スレーブ: Arduino Uno、Nano、Mega、および STM32 ボード。                           |
+| **1本の線** | あるピンを別のピンへ                                                                               | すべてのボード。レベルは約 20 ms 後にもう一方のボードに届き、パルスはその長さを保ちます。           |
+
+ESP32、Pico、XIAO、Raspberry Pi は、現時点では I2C または SPI バスのマスターにしかなれません。Uno のような 5 V のボードはラインに 5 V を出力します。回路検証機能は、それを受け付けないもう一方のボードのピンを指摘します。
+
+## I2C: Uno が Blue Pill に問い合わせる
+
+`A4` (SDA) を `PB7` へ、`A5` (SCL) を `PB6` へ、`GND` を `GND` へ配線します。
+
+Uno（マスター）:
+
+```cpp
+#include <Wire.h>
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();
+}
+
+void loop() {
+  Wire.requestFrom(8, 2);
+  int value = Wire.read() << 8;
+  value |= Wire.read();
+  Serial.println(value);
+  delay(500);
+}
+```
+
+Blue Pill（アドレス 8 のスレーブ）:
+
+```cpp
+#include <Wire.h>
+
+volatile int value = 0;
+
+void answer() {  // the master is asking: runs as an interrupt
+  Wire.write(value >> 8);
+  Wire.write(value & 0xFF);
+}
+
+void setup() {
+  Wire.begin(8);
+  Wire.onRequest(answer);
+}
+
+void loop() {
+  value = analogRead(PA0);
+}
+```
+
+両方で Run を押します。Uno のモニタには、Blue Pill が `PA0` で読み取った値が表示され、Blue Pill が実行されていない間は -1 が表示されます。実機のベンチでは、モジュールが内蔵していない限り、2本のラインそれぞれにプルアップ抵抗も必要です。
+
+## SPI: スレーブになるボード
+
+マスターは通常の SPI スケッチです。セレクトピンを LOW にし、`SPI.transfer()` でバイトを送り、再びピンを HIGH にします。
+
+**Uno、Nano、Mega** では、Arduino ライブラリにスレーブモードがないため、スレーブはチップ自身のレジスタで動作します。セレクトピンは 10（Mega では 53）です。
+
+```cpp
+volatile byte last = 0;
+
+ISR(SPI_STC_vect) {
+  last = SPDR;      // the byte that came
+  SPDR = last + 1;  // the one that goes out with the next
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(MISO, OUTPUT);
+  SPCR |= _BV(SPE) | _BV(SPIE);
+}
+
+void loop() {
+  Serial.println(last);
+  delay(500);
+}
+```
+
+**STM32** ではコアにスレーブモードがあります。セレクトピンはユニットの NSS パッドで、`SPI` の場合は `PA4` です。
+
+```cpp
+#include <SPI.h>
+
+void setup() {
+  Serial.begin(115200);
+  SPI.setSSEL(PA4);
+  SPI.begin(SPI_PERIPHERAL);
+}
+
+void loop() {
+  byte got = SPI.transfer(0x42);  // waits for a byte of the master
+  Serial.println(got);
+}
+```
+
+マスターはスレーブを待ちません。スレーブが出力している間に届いたバイトは、実機のベンチと同様にここでも失われます。長いメッセージはバッファにため、終わってから出力してください。
+
+## 何も届かないとき
+
+- **グラウンドが接続されていない**、または TX が TX につながっている。
+- **もう一方のボードが実行されていない。** それぞれに独自の Run ボタンがあります。
+- **スレーブが選択されていない**: SS ピンがマスターに配線されていない、またはマスターが SS ピンを LOW にしない。
+- **マスターが2つある**: アドレスなしで `Wire.begin()` を呼ぶボードが2つあっても、互いに聞こえません。どちらかがスレーブになる必要があります。
+- **`Wire.endTransmission()` が 2 を返す**: そのアドレスに応答するものがありません。STM32 では SDA または SCL が LOW に保持されている間は 4 を返します。`GND` への配線を確認してください。
+
+[オシロスコープ](/docs/ja/instruments/oscilloscope/)は、両方のボードのラインを1つの時間軸に描画します。

@@ -37,7 +37,8 @@ also apply live.
 A project can hold **more than one board**, each with its own code, serial
 tab and Run state — the board selector in the toolbar chooses which one
 the code editor and transport buttons target. Boards can talk to each
-other through wired buses, which is how the multi-chip examples work.
+other over a UART, I2C, SPI or a plain line, whatever their kinds: see
+[Boards that talk to each other](/docs/circuit-editor/boards-together/).
 
 ## The analog engine
 
