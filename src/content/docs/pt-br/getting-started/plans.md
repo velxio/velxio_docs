@@ -7,7 +7,7 @@ sidebar:
 
 O Velxio é gratuito para usar, e o plano gratuito não é uma demonstração. O editor de circuitos, o editor de código, todos os componentes do catálogo exceto um, a galeria de exemplos, o WiFi com acesso à internet nas placas ESP32 e Pico W e projetos públicos ilimitados não custam nada, e toda placa pode ser posicionada, conectada e salva em todos os planos.
 
-Os planos pagos existem para o que custa dinheiro para manter e para o que as pessoas que usam o Velxio para trabalhar pedem: as placas STM32, Raspberry Pi e UNIHIKER M10 sem limite de teste, o agente de IA nos planos Maker e Pro (cada prompt é uma chamada ao modelo), projetos não listados e privados, exportações, integrações e minutos de CI.
+Os planos pagos existem para o que custa dinheiro para manter e para o que as pessoas que usam o Velxio para trabalhar pedem: as placas STM32, Raspberry Pi e UNIHIKER M10 sem limite de teste, um assistente de IA que constrói e ensina nos planos Maker e Pro (cada passo que ele dá é uma chamada ao modelo), projetos não listados e privados, exportações, integrações e minutos de CI.
 
 Há quatro planos. O **No AI** é a bancada do Maker sem nenhum recurso de IA, para quem não quer IA nas suas ferramentas, e custa menos que o Maker. Fora isso, os níveis são cumulativos: **o Pro inclui tudo do Maker, que inclui tudo do Free.**
 
@@ -17,9 +17,10 @@ Há quatro planos. O **No AI** é a bancada do Maker sem nenhum recurso de IA, p
 | --- | --- | --- | --- | --- |
 | Preço, pagamento mensal | $0 | $4 / mês | $7 / mês | $19 / mês |
 | Preço, pagamento anual | $0 | $36 / ano | $69 / ano | $189 / ano |
-| Chat de IA | Basic | Nenhum | Basic, Agent, Tutor | Basic, Agent, Tutor |
-| Créditos de IA por dia | 20 | Nenhum | 1.500 | 5.000 |
-| Teto de créditos de IA por mês | 600 | Nenhum | 15.000 | 60.000 |
+| Assistente de IA | Perguntar, Plano | Nenhum | Auto, Plano, Perguntar, Tutor | Auto, Plano, Perguntar, Tutor |
+| Mensagens de IA por dia | 300, no Perguntar e no Plano | Nenhuma | 300, no Perguntar | 300, no Perguntar |
+| Créditos de IA por dia, para Auto, Plano e Tutor | Nenhum | Nenhum | 1.500 | 5.000 |
+| Teto de créditos de IA por mês | Nenhum | Nenhum | 15.000 | 60.000 |
 | STM32, Raspberry Pi e UNIHIKER M10 | 3 sessões de teste por família | Sim | Sim | Sim |
 | Tempo de execução do ESP32 | 1 hora por execução em dez placas | Sem limite | Sem limite | Sem limite |
 | Compilações | 150 por dia | Ilimitadas | Ilimitadas | Ilimitadas |
@@ -31,33 +32,37 @@ Pagar anualmente custa menos que doze pagamentos mensais: $36 em vez de $48 no N
 
 ## O assistente de IA
 
-O assistente tem três modos, e eles não têm todos as mesmas restrições.
+O assistente tem quatro modos. Dois deles funcionam no Free.
 
-| Modo | O que faz | Planos |
-| --- | --- | --- |
-| **Basic** | Responde perguntas usando seu projeto como contexto: "por que meu LED não acende?", "o que significa este erro do compilador?" Ele lê a tela e o código, mas não os altera. | Free, Maker e Pro |
-| **Agent** | Age sobre o projeto: adiciona e conecta componentes, escreve e corrige código, executa a simulação para verificar o próprio trabalho. | Maker e Pro |
-| **Tutor** | Ensina passo a passo sobre o seu próprio circuito: propõe exercícios, verifica o que você montou, explica a teoria. | Maker e Pro |
+| Modo | O que faz | Planos | O que usa |
+| --- | --- | --- | --- |
+| [**Auto**](/docs/pt-br/ai/agent-mode/) | Conecta o circuito, escreve o código, executa e corrige até funcionar. | Maker e Pro | Créditos |
+| [**Plano**](/docs/pt-br/ai/plan-mode/) (Plan) | Estuda o projeto e propõe os passos. Não toca em nada; **Construir** passa o plano para o Auto. | Free, Maker e Pro | Créditos no Maker e no Pro, uma das mensagens do dia no Free |
+| [**Perguntar**](/docs/pt-br/ai/chat/) (Ask) | Responde e explica com o seu projeto à vista: "por que meu LED não acende?", "o que significa este erro do compilador?" Não toca em nada. | Free, Maker e Pro | Mensagens, sem créditos |
+| [**Tutor**](/docs/pt-br/ai/tutor-mode/) | Guia você enquanto você constrói: propõe exercícios, verifica o que você montou, explica a teoria. | Maker e Pro | Créditos |
 
-O plano No AI não tem chat nenhum, nem o Basic, e não tem sugestões de código no editor.
+O plano No AI não tem assistente, nem mesmo o Perguntar, e não tem sugestões de código no editor.
 
-O modo Basic tem a **sua própria cota de 50 mensagens por dia**, que não consome seus créditos de IA. A cota conta chamadas ao modelo, então uma resposta para a qual o assistente primeiro abre um arquivo ou lê o monitor serial conta uma vez para cada chamada. No Free, os 20 créditos por dia pagam o que o Basic faz além disso: olhar uma imagem que você anexa ao chat, ou um display na tela.
+### Como as mensagens são contadas
+
+O Perguntar tem **300 mensagens por dia** só dele, em todos os planos com IA, e não gasta créditos. No Free, um pedido no Plano é uma dessas 300. O que conta é a sua mensagem: não importa quantos arquivos o assistente abra nem quantas vezes leia o monitor serial antes de responder, é uma só. A contagem recomeça às 00:00 UTC.
 
 ### Como os créditos de IA são contados
 
-Os créditos medem o trabalho que o assistente faz fora da cota do Basic; nos modos Agent e Tutor, o contador na parte inferior do painel de chat os mostra:
+Auto e Tutor usam créditos, e o Plano também, no Maker e no Pro. A linha abaixo da caixa de mensagem do chat mostra quantos você já usou hoje:
 
 - Uma solicitação leva vários **passos**, uma chamada ao modelo cada. Um passo custa **1 crédito**; um passo que carrega mais de 30.000 tokens custa um crédito a cada 30.000, arredondado para cima, então uma conversa longa sobre um sketch grande gasta mais por passo.
 - A cota diária **é reiniciada às 00:00 UTC**. Créditos não usados não acumulam.
 - O teto mensal é um segundo limite além do diário, contado ao longo do mês civil em UTC.
-- Uma tarefa de Agent ou Tutor que já está em execução quando você atinge o número diário pode terminar, até 300 créditos além dele. Uma nova mensagem espera o reinício, e o teto mensal nunca é estendido.
+- Uma tarefa que já está em execução quando você atinge o número diário pode terminar, até 300 créditos além dele. A próxima espera o reinício, e o teto mensal nunca é estendido. Enquanto isso, o Perguntar continua funcionando.
+- Olhar uma imagem que você anexa, ou um display no canvas, custa 1 crédito por vez, também no Perguntar. O Free não tem créditos para tarefas, mas tem 20 dessas olhadas por dia.
 - As sugestões de código inline no editor (Maker e Pro) têm a sua própria cota de 500 por dia e nunca gastam créditos.
 
-Veja a [seção do assistente de IA](/docs/pt-br/ai/overview/) para saber o que cada modo pode realmente fazer.
+Veja a [seção do assistente de IA](/docs/pt-br/ai/overview/) para saber o que você pode fazer em cada modo.
 
 ## Placas e simulação
 
-**Toda placa do catálogo pode ser posicionada, conectada e salva em todos os planos**, e toda placa de microcontrolador, inclusive as STM32, roda no seu navegador por padrão: o emulador é um programa na aba. As placas Raspberry Pi e a UNIHIKER M10 também têm um motor Linux que roda nos servidores do Velxio.
+**Toda placa do catálogo pode ser posicionada, conectada e salva em todos os planos**, e toda placa de microcontrolador, inclusive as STM32, roda no seu navegador por padrão: o simulador é um programa na aba. As placas Raspberry Pi e a UNIHIKER M10 também têm um motor Linux que roda nos servidores do Velxio.
 
 | Placas | Onde rodam | Free | Planos pagos |
 | --- | --- | --- | --- |
@@ -75,9 +80,9 @@ As **placas pagas**, aquelas que uma conta gratuita só pode executar em sessõe
 
 Uma conta gratuita recebe **três sessões de 15 minutos** para cada família paga: STM32, Raspberry Pi e UNIHIKER são três orçamentos separados. Uma sessão é aberta quando você pressiona Run em uma placa dessa família enquanto nenhuma sessão dela está aberta, e durante os seus 15 minutos você pode parar e iniciar quantas vezes quiser. A contagem vale para toda a vida da conta e não é reiniciada, e uma sessão é gasta qualquer que seja o motor que executa a placa: uma STM32 no seu navegador, ou um script de Raspberry Pi executado pelo motor instantâneo, gasta uma assim como um boot Linux gasta. Quando a terceira sessão termina, você ainda pode editar o circuito e o código, mas o Run pede um plano. Sem uma conta, o Run pede que você faça login primeiro.
 
-Não há teste dos modos Agent e Tutor que você possa iniciar por conta própria. Um código promocional, quando você tiver um, é resgatado em **Have a code?** na [página de preços](https://velxio.dev/pricing).
+Não há teste do Auto e do Tutor que você possa iniciar por conta própria. Um código promocional, quando você tiver um, é resgatado em **Have a code?** na [página de preços](https://velxio.dev/pricing).
 
-O que a emulação de Raspberry Pi pode e não pode fazer hoje (dois motores, um guest Alpine em vez do Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, a UART do cabeçalho e fotos da câmera, e nenhuma entrada analógica em um GPIO, que um Pi real também não tem) está detalhado na [página do Raspberry Pi](/docs/pt-br/boards/raspberry-pi/); leia-a antes de gastar uma sessão de teste em um projeto com sensores.
+O que uma Raspberry Pi simulada pode e não pode fazer hoje (dois motores, um guest Alpine em vez do Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, a UART do cabeçalho e fotos da câmera, e nenhuma entrada analógica em um GPIO, que um Pi real também não tem) está detalhado na [página do Raspberry Pi](/docs/pt-br/boards/raspberry-pi/); leia-a antes de gastar uma sessão de teste em um projeto com sensores.
 
 ### Limites em todos os planos
 
@@ -176,6 +181,6 @@ O [Velxio para a sala de aula](https://velxio.dev/classroom/) dá a cada aluno d
 
 ## Auto-hospedagem
 
-O editor e o simulador principal são de código aberto sob a AGPLv3, e você pode executá-los por conta própria gratuitamente. A imagem auto-hospedada cobre as placas Arduino, Raspberry Pi Pico e ESP32 (clássico, S3 e C3); as placas STM32 e Raspberry Pi Linux, o micro:bit, o ESP32-C6, C5 e P4, a maioria das placas parceiras e o assistente de IA rodam apenas em velxio.dev. Os planos pagos financiam o serviço hospedado, seus emuladores e os provedores de IA por trás dele.
+O editor e o simulador principal são de código aberto sob a AGPLv3, e você pode executá-los por conta própria gratuitamente. A imagem auto-hospedada cobre as placas Arduino, Raspberry Pi Pico e ESP32 (clássico, S3 e C3); as placas STM32 e Raspberry Pi Linux, o micro:bit, o ESP32-C6, C5 e P4, a maioria das placas parceiras e o assistente de IA rodam apenas em velxio.dev. Os planos pagos financiam o serviço hospedado, seus motores de simulação e os provedores de IA por trás dele.
 
 Para preços atuais e checkout, veja a [página de preços](https://velxio.dev/pricing).

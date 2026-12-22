@@ -1,42 +1,54 @@
 ---
-title: "Modo agente: construye contigo"
-description: El asistente coloca componentes, los conecta, escribe el sketch, compila y ejecuta.
+title: "Auto: construye por ti"
+description: Di lo que quieres y el asistente coloca las piezas, las conecta, escribe el código, lo ejecuta y lo corrige hasta que funciona.
 sidebar:
-  order: 3
+  order: 2
 ---
 
-El modo **Agente** le da manos al asistente. Pide un circuito y este
-añadirá los componentes, los conectará, escribirá el código, compilará y
-ejecutará, directamente en tu lienzo, mientras lo observas:
+En **Auto** dices lo que quieres y el asistente lo construye en tu lienzo
+mientras miras. Coloca las piezas, las conecta, escribe el código, lo
+compila, lo ejecuta y corrige el circuito o el código hasta que funciona:
 
-![El panel de IA en modo Agente](../../../../assets/docs/ai/mode-agent.png)
+![El panel de IA en Auto](../../../../assets/docs/ai/mode-auto.png)
 
-Prueba indicaciones como:
+Prueba a pedirle:
 
 - _"Construye un semáforo con 3 LEDs."_
 - _"Añade una pantalla OLED a esta placa y muestra un contador en ella."_
-- _"Mis lecturas de botón rebotan: corrige el sketch."_
+- _"Mis lecturas de botón rebotan. Corrige el sketch."_
 - _"Convierte este proyecto a MicroPython."_
+
+Auto viene con los planes Maker y Pro. En Free puedes tener lo mismo
+planeado paso a paso en [Plan](/docs/es/ai/plan-mode/).
 
 ## Tú mantienes el control
 
-Cada acción se refleja en tu proyecto normal: las piezas aparecen en el
-lienzo, las ediciones se muestran en el editor de código y el historial
-de deshacer es tuyo. Inspecciona lo que hizo, ajústalo o pide el
-siguiente paso. Si una ejecución falla, el agente lee la salida del
-compilador y el monitor serie de la misma manera que lo harías tú, e
-itera.
+- Todo queda en tu proyecto normal: las piezas aparecen en el lienzo y los
+  cambios en el editor de código. Mira lo que hizo, cámbialo o pide el
+  siguiente paso.
+- **Detener** termina la tarea en el acto.
+- **Deshacer este turno**, debajo de la última respuesta, deja el proyecto
+  como estaba antes de esa respuesta.
+- Cuando una compilación o una ejecución falla, el asistente lee la salida
+  del compilador y el monitor serie, igual que lo harías tú, y vuelve a
+  intentarlo.
 
-## Trabajando bien con el agente
+## Trabajar bien con Auto
 
-- **Pasos pequeños superan a los ensayos** — "añade un DHT22 e imprime la
-  temperatura" da mejores resultados que un párrafo de requisitos.
-- **Déjalo terminar** — un turno del agente puede incluir varias acciones
-  (colocar, conectar, codificar, compilar, ejecutar); el panel narra
-  mientras avanza.
-- Adjunta una imagen del circuito que quieras reproducir: puede trabajar
-  a partir de una foto o un esquema.
+- **Pide pasos pequeños**: "añade un DHT22 e imprime la temperatura" da
+  mejores resultados que una página de requisitos.
+- **Para un proyecto grande, empieza en Plan**: lee los pasos, cambia lo
+  que no te guste y pulsa **Construir**.
+- **Déjalo terminar**: una tarea puede incluir muchas acciones (colocar,
+  conectar, programar, compilar, ejecutar), y el panel te dice qué está
+  haciendo.
+- **Adjunta una imagen** del circuito que quieres reproducir: puede
+  trabajar a partir de una foto o un esquema.
 
-Los turnos del agente cuestan más **ciclos** que las respuestas de chat;
-el contador de cuota en la parte inferior del panel rastrea lo que queda
-hoy. Consulta [planes](/docs/es/getting-started/plans/).
+## Qué usa
+
+Auto usa **créditos**: uno por cada paso de la tarea, y más por paso cuando
+la conversación es muy larga. Debajo de la última respuesta ves cuántos
+gastó, y debajo del cuadro de mensaje cuántos llevas hoy. Cuando se acaban
+los créditos del día, [Preguntar](/docs/es/ai/chat/) sigue funcionando.
+Consulta [planes](/docs/es/getting-started/plans/).

@@ -30,10 +30,11 @@ upgraden oder kündigen.
 
 ## Kontingente
 
-Der **cycles**-Zähler des KI-Assistenten (unten im Chat-Panel) zeigt
-Ihr verbleibendes Tages- und Monatskontingent sowie an, wann das Tageskontingent
-zurückgesetzt wird. Kompilieren und Simulation auf offenen Boards bleiben in jedem
-Tarif verfügbar; ein kostenloses Konto kompiliert bis zu 150 Mal pro Tag (UTC).
+Die Zeile unter dem Nachrichtenfeld des KI-Chats zeigt, wie viel des
+**Guthabens** des Tages Sie verbraucht haben. Es beginnt um 00:00 UTC von vorn,
+und Fragen zu stellen, in [Fragen](/docs/de/ai/chat/), verbraucht keines.
+Kompilieren und Simulation auf offenen Boards bleiben in jedem Tarif verfügbar;
+ein kostenloses Konto kompiliert bis zu 150 Mal pro Tag (UTC).
 
 ## Schulen und Teams
 

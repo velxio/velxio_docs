@@ -1,40 +1,55 @@
 ---
-title: Mode Agent — construit avec vous
-description: L'assistant place les composants, les câble, écrit le code, compile et exécute.
+title: "Auto : il construit pour vous"
+description: Dites ce que vous voulez et l'assistant place les composants, les câble, écrit le code, l'exécute et le corrige jusqu'à ce que ça marche.
 sidebar:
-  order: 3
+  order: 2
 ---
 
-Le mode **Agent** donne des mains à l'assistant. Demandez un circuit et il
-ajoutera les composants, les câblera, écrira le code, compilera et exécutera —
-directement sur votre canevas, pendant que vous regardez :
+En **Auto**, vous dites ce que vous voulez et l'assistant le construit sur
+votre canevas pendant que vous regardez. Il place les composants, les câble,
+écrit le code, le compile, l'exécute, et corrige le circuit ou le code
+jusqu'à ce que ça marche :
 
-![Le panneau IA en mode Agent](../../../../assets/docs/ai/mode-agent.png)
+![Le panneau IA en Auto](../../../../assets/docs/ai/mode-auto.png)
 
-Essayez des invites comme :
+Essayez de demander :
 
 - _"Construis un feu de signalisation avec 3 LED."_
 - _"Ajoute un écran OLED à cette carte et affiche un compteur dessus."_
-- _"Mes lectures de bouton rebondissent — corrige le code."_
+- _"Mes lectures de bouton rebondissent. Corrige le sketch."_
 - _"Convertis ce projet en MicroPython."_
+
+Auto est inclus dans les forfaits Maker et Pro. Sur Free, vous pouvez faire
+planifier la même demande étape par étape en [Plan](/docs/fr/ai/plan-mode/).
 
 ## Vous gardez le contrôle
 
-Chaque action aboutit dans votre projet normal : les pièces apparaissent sur le canevas,
-les modifications s'affichent dans l'éditeur de code, et l'historique d'annulation vous appartient. Inspectez
-ce qu'il a fait, ajustez-le, ou demandez l'étape suivante. Si une exécution échoue, l'agent
-lit la sortie du compilateur et le moniteur série de la même manière que vous
-le feriez, et itère.
+- Tout arrive dans votre projet normal : les composants apparaissent sur le
+  canevas et les modifications dans l'éditeur de code. Regardez ce qu'il a
+  fait, changez-le, ou demandez l'étape suivante.
+- **Arrêter** met fin à la tâche aussitôt.
+- **Annuler ce tour**, sous la dernière réponse, remet le projet comme il
+  était avant cette réponse.
+- Quand une compilation ou une exécution échoue, l'assistant lit la sortie du
+  compilateur et le moniteur série, comme vous le feriez, et réessaie.
 
-## Bien travailler avec l'agent
+## Bien travailler avec Auto
 
-- **De petites étapes valent mieux que de longs discours** — "ajoute un DHT22 et affiche la température"
-  donne de meilleurs résultats qu'un paragraphe d'exigences.
-- **Laissez-le terminer** — un tour de l'agent peut comporter plusieurs actions (placer, câbler,
-  coder, compiler, exécuter) ; le panneau raconte au fur et à mesure.
-- Joignez une image d'un circuit que vous souhaitez reproduire — il peut travailler à partir d'une
-  photo ou d'un schéma.
+- **Demandez de petites étapes** : "ajoute un DHT22 et affiche la
+  température" donne de meilleurs résultats qu'une page d'exigences.
+- **Pour un grand projet, commencez en Plan** : lisez les étapes, changez ce
+  qui ne vous plaît pas et appuyez sur **Construire**.
+- **Laissez-le terminer** : une tâche peut comporter beaucoup d'actions
+  (placer, câbler, coder, compiler, exécuter), et le panneau vous dit ce
+  qu'il est en train de faire.
+- **Joignez une image** du circuit que vous voulez reproduire : il peut
+  travailler à partir d'une photo ou d'un schéma.
 
-Les tours de l'agent coûtent plus de **cycles** que les réponses de discussion ; le compteur de quota en
-bas du panneau suit ce qui reste aujourd'hui. Voir
-[plans](/docs/fr/getting-started/plans/).
+## Ce qu'il utilise
+
+Auto utilise des **crédits** : un par étape de la tâche, et davantage par
+étape quand la conversation est très longue. Sous la dernière réponse, vous
+voyez combien elle en a pris, et sous la zone de message combien vous en avez
+utilisé aujourd'hui. Quand les crédits du jour sont épuisés,
+[Demander](/docs/fr/ai/chat/) fonctionne toujours. Voir
+[les forfaits](/docs/fr/getting-started/plans/).

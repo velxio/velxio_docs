@@ -40,8 +40,9 @@ Errors arrive exactly as the compiler emits them, with file and line:
 Fix, press **Run** again. Builds after the first are much faster thanks to
 caching.
 
-> **Tip:** paste a compile error into the [AI assistant](/docs/ai/overview/)
-> — explaining errors in context is what its Basic mode is best at.
+> **Tip:** paste a compile error into the assistant, in
+> [Ask](/docs/ai/chat/): it explains the error with your code in front of
+> it, on the free plan too.
 
 ## While it runs
 

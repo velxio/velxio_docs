@@ -38,8 +38,9 @@ Los errores llegan exactamente como los emite el compilador, con archivo y líne
 Corrige y pulsa **Run** de nuevo. Las compilaciones posteriores a la primera son mucho más rápidas gracias al
 almacenamiento en caché.
 
-> **Tip:** pega un error de compilación en el [asistente de IA](/docs/es/ai/overview/)
-> — explicar errores en contexto es lo que mejor hace su modo Basic.
+> **Tip:** pega un error de compilación en el asistente, en
+> [Preguntar](/docs/es/ai/chat/): explica el error con tu código delante,
+> también en el plan gratuito.
 
 ## Mientras se ejecuta
 

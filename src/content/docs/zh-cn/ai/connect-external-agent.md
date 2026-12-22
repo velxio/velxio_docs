@@ -2,20 +2,20 @@
 title: 连接 Claude Code 或 Codex
 description: 通过 MCP 从您自己的 AI 代理（Claude Code / Codex）驱动已保存的项目——它会在您的画布上实时构建电路并编写固件。
 sidebar:
-  order: 5
+  order: 6
   badge:
     text: Pro
     variant: tip
 ---
 
-Velxio 内置的 [Agent 模式](/docs/zh-cn/ai/agent-mode/) 在应用_内部_运行助手。**连接 AI 代理**则相反：它让您自己的代理——终端中的 **Claude Code** 或 **OpenAI Codex**——访问已保存的 Velxio 项目并为您构建。电路和代码会在几秒钟内出现在您的画布上，就像应用内代理完成的一样。
+Velxio 自己的助手在 [Auto](/docs/zh-cn/ai/agent-mode/) 模式下，在应用 _内部_ 替您搭建。**连接 AI 代理**则相反：它让您自己的代理——终端中的 **Claude Code** 或 **OpenAI Codex**——访问已保存的 Velxio 项目并为您构建。电路和代码会在几秒钟内出现在您的画布上，就像应用内代理完成的一样。
 
 它通过 [MCP](https://modelcontextprotocol.io)（模型上下文协议）工作：Velxio 将其电路和代码工具作为 MCP 服务器暴露，您使用每个项目的令牌将代理指向它。
 
 ![连接 AI 代理模态框，显示 Claude Code / Codex 选项卡、设置命令和活动连接](../../../../assets/docs/ai/connect-agent.png)
 
 :::note
-连接外部代理是一项 **Pro** 功能。免费版和 Maker 计划请改用应用内的 [Agent](/docs/zh-cn/ai/agent-mode/) 和 [Tutor](/docs/zh-cn/ai/tutor-mode/) 模式。请参阅 [计划](/docs/zh-cn/getting-started/plans/)。
+连接外部代理是一项 **Pro** 功能。在应用内，Maker 有负责搭建的助手（[Auto](/docs/zh-cn/ai/agent-mode/)）和负责教学的助手（[Tutor](/docs/zh-cn/ai/tutor-mode/)），Free 有[询问](/docs/zh-cn/ai/chat/)和[计划](/docs/zh-cn/ai/plan-mode/)两种模式。请参阅[套餐](/docs/zh-cn/getting-started/plans/)。
 :::
 
 ## 最快的方式：Claude Code 插件
@@ -38,7 +38,7 @@ export VELXIO_MCP_TOKEN="vlxmcp_...您的令牌..."
 ## 手动连接，分三步
 
 1. **先保存项目。** 代理连接到已保存的项目，所以如果还没有保存，请给它命名并保存。
-2. **打开连接器。** 在编辑器中，转到 **File → Connect AI agent (Claude/Codex)**（文件 → 连接 AI 代理），选择 **Claude Code** 或 **Codex CLI** 选项卡，然后点击 **Generate connection token**（生成连接令牌）。
+2. **打开连接器。** 点击聊天消息框里的 **Claude / Codex**，或在编辑器中转到 **File → Connect AI agent (Claude/Codex)**（文件 → 连接 AI 代理）。选择 **Claude Code** 或 **Codex CLI** 选项卡，然后点击 **Generate connection token**（生成连接令牌）。
 3. **在终端中运行**它显示的一行设置命令：
 
    **Claude Code**
@@ -66,7 +66,7 @@ export VELXIO_MCP_TOKEN="vlxmcp_...您的令牌..."
 
 您的代理获得与应用内代理相同的工具集：它可以读取项目、添加和连接组件、添加开发板、将部件放置在面包板上、编写和编辑草图，以及验证电路。它还拥有 Velxio 的每个组件**技能**——精确的引脚名称、接线配方和模拟器注意事项——因此它可以正确连接 SSD1306 或 DHT22，而不是猜测。
 
-它还可以**编译**：`compile_sketch` 在 Velxio 服务器上构建固件，并将编译器输出交给代理，这样它就可以修复自己的错误，而不是告诉您无法构建的代码。运行模拟和读取串行监视器仍然需要您标签页中的实时模拟器——当构建通过时，请在 Velxio 中按 **Run**（运行）。
+它还可以**编译**：`compile_sketch` 在 Velxio 服务器上构建固件，并将编译器输出交给代理，这样它就可以修复自己的错误，而不是告诉您无法构建的代码。运行仿真和读取串口监视器仍然在您的 Velxio 标签页中进行：当构建通过时，请在那里按 **Run**（运行）。
 
 ## 无需令牌登录
 

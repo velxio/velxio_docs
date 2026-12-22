@@ -66,9 +66,10 @@ badge reports the analog engine's state for the selected circuit.
 
 ## The AI panel (right)
 
-![The AI panel with the Basic, Agent and Tutor tabs and the credit counter](../../../assets/docs/getting-started/interface-ai-panel.png)
+![The AI panel: the chat, and the message box with the button that chooses the mode](../../../assets/docs/getting-started/interface-ai-panel.png)
 
-The assistant in its three modes — **Basic**, **Agent**, **Tutor** — with
-your remaining daily quota at the bottom. See
+The assistant. The button in its message box chooses what it does:
+**Auto** builds for you, **Plan** proposes the steps, **Ask** answers
+questions and **Tutor** guides you while you build. See
 [AI assistant](/docs/ai/overview/). Minimize it with the arrow button when
 you want the full canvas.

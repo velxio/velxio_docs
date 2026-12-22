@@ -40,7 +40,9 @@ Les raccourcis d'édition standard auxquels vous vous attendez (sélection, dupl
 
 ## Chat IA
 
-| Raccourci       | Action             |
-| --------------- | ------------------ |
-| **Enter**       | Envoyer le message |
-| **Shift+Enter** | Nouvelle ligne     |
+| Raccourci | Action |
+| --- | --- |
+| **Enter** | Envoyer le message |
+| **Shift+Enter** | Nouvelle ligne |
+| **Alt+P** (Option+P sur un Mac) | [Mode de l'assistant](/docs/fr/ai/overview/) suivant, parmi ceux de votre forfait |
+| `/auto`, `/plan`, `/ask` ou `/tutor`, au début du message | Envoyer ce message dans ce mode, et y rester |

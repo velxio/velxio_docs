@@ -2,13 +2,13 @@
 title: Connecter Claude Code ou Codex
 description: Pilotez un projet enregistré depuis votre propre agent IA (Claude Code / Codex) via MCP — il construit le circuit et écrit le firmware en direct sur votre canvas.
 sidebar:
-  order: 5
+  order: 6
   badge:
     text: Pro
     variant: tip
 ---
 
-Le [mode Agent](/docs/fr/ai/agent-mode/) intégré de Velxio exécute l'assistant
+L'assistant de Velxio, en [Auto](/docs/fr/ai/agent-mode/), construit pour vous
 _à l'intérieur_ de l'application. **Connect AI agent** fait l'inverse : il permet à votre
 propre agent — **Claude Code** ou **OpenAI Codex** dans votre terminal — d'accéder à un
 projet Velxio enregistré et de le construire pour vous. Le circuit et le code apparaissent sur
@@ -21,9 +21,10 @@ pointez votre agent vers celui-ci avec un jeton par projet.
 ![La fenêtre modale Connect AI agent, montrant les onglets Claude Code / Codex, la commande de configuration et la connexion active](../../../../assets/docs/ai/connect-agent.png)
 
 :::note
-La connexion d'un agent externe est une fonctionnalité **Pro**. Les formules Free et Maker utilisent
-les modes [Agent](/docs/fr/ai/agent-mode/) et [Tutor](/docs/fr/ai/tutor-mode/) intégrés
-à la place. Voir [plans](/docs/fr/getting-started/plans/).
+La connexion d'un agent externe est une fonctionnalité **Pro**. Dans l'application, Maker
+a l'assistant qui construit ([Auto](/docs/fr/ai/agent-mode/)) et celui qui enseigne
+([Tutor](/docs/fr/ai/tutor-mode/)), et Free a [Demander](/docs/fr/ai/chat/) et
+[Plan](/docs/fr/ai/plan-mode/). Voir [les forfaits](/docs/fr/getting-started/plans/).
 :::
 
 ## Le moyen le plus rapide : le plugin Claude Code
@@ -49,9 +50,9 @@ travail. `/velxio:check` valide et compile ce qui est déjà là.
 
 1. **Enregistrez d'abord le projet.** L'agent se connecte à un projet enregistré, alors
    donnez-lui un nom et enregistrez-le si ce n'est pas déjà fait.
-2. **Ouvrez le connecteur.** Dans l'éditeur, allez dans **File → Connect AI agent
-   (Claude/Codex)**, choisissez l'onglet **Claude Code** ou **Codex CLI**, et cliquez sur
-   **Generate connection token**.
+2. **Ouvrez le connecteur.** Appuyez sur **Claude / Codex** dans la zone de message du chat,
+   ou allez dans **File → Connect AI agent (Claude/Codex)** dans l'éditeur. Choisissez
+   l'onglet **Claude Code** ou **Codex CLI**, et cliquez sur **Generate connection token**.
 3. **Exécutez la commande en une ligne** qu'il vous montre, dans votre terminal :
 
    **Claude Code**
@@ -88,8 +89,8 @@ un SSD1306 ou un DHT22 correctement au lieu de deviner.
 Il peut aussi **compiler** : `compile_sketch` construit le firmware sur le serveur
 Velxio et transmet à l'agent la sortie du compilateur, afin qu'il puisse corriger ses propres erreurs
 au lieu de vous donner du code qui ne compile pas. L'exécution de la simulation et la
-lecture du moniteur série nécessitent toujours l'émulateur en direct dans votre onglet — lorsque la
-compilation est réussie, appuyez sur **Run** dans Velxio.
+lecture du moniteur série se font toujours dans votre onglet Velxio : lorsque la
+compilation est réussie, appuyez sur **Run** dans cet onglet.
 
 ## Connexion sans jeton
 

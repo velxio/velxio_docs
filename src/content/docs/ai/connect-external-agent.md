@@ -2,13 +2,13 @@
 title: Connect Claude Code or Codex
 description: Drive a saved project from your own AI agent (Claude Code / Codex) over MCP — it builds the circuit and writes the firmware live on your canvas.
 sidebar:
-  order: 5
+  order: 6
   badge:
     text: Pro
     variant: tip
 ---
 
-Velxio's built-in [Agent mode](/docs/ai/agent-mode/) runs the assistant
+Velxio's own assistant, in [Auto](/docs/ai/agent-mode/), builds for you
 _inside_ the app. **Connect AI agent** does the opposite: it lets your own
 agent — **Claude Code** or **OpenAI Codex** in your terminal — reach into a
 saved Velxio project and build it for you. The circuit and code appear on
@@ -21,9 +21,10 @@ point your agent at it with a per-project token.
 ![The Connect AI agent modal, showing the Claude Code / Codex tabs, the setup command and the active connection](../../../assets/docs/ai/connect-agent.png)
 
 :::note
-Connecting an external agent is a **Pro** feature. Free and Maker plans use the
-in-app [Agent](/docs/ai/agent-mode/) and [Tutor](/docs/ai/tutor-mode/) modes
-instead. See [plans](/docs/getting-started/plans/).
+Connecting an external agent is a **Pro** feature. Inside the app, Maker has
+the assistant that builds ([Auto](/docs/ai/agent-mode/)) and the one that
+teaches ([Tutor](/docs/ai/tutor-mode/)), and Free has [Ask](/docs/ai/chat/)
+and [Plan](/docs/ai/plan-mode/). See [plans](/docs/getting-started/plans/).
 :::
 
 ## The quickest way: the Claude Code plugin
@@ -49,9 +50,10 @@ job. `/velxio:check` validates and compiles what is already there.
 
 1. **Save the project first.** The agent connects to a saved project, so give
    it a name and save it if you haven't yet.
-2. **Open the connector.** In the editor, go to **File → Connect AI agent
-   (Claude/Codex)**, pick the **Claude Code** or **Codex CLI** tab, and click
-   **Generate connection token**.
+2. **Open the connector.** Press **Claude / Codex** in the message box of the
+   chat, or go to **File → Connect AI agent (Claude/Codex)** in the editor.
+   Pick the **Claude Code** or **Codex CLI** tab, and click **Generate
+   connection token**.
 3. **Run the one-line setup** it shows you, in your terminal:
 
    **Claude Code**
@@ -88,8 +90,8 @@ an SSD1306 or a DHT22 correctly instead of guessing.
 It can also **compile**: `compile_sketch` builds the firmware on the Velxio
 server and hands the agent the compiler output, so it can fix its own mistakes
 instead of telling you code that does not build. Running the simulation and
-reading the serial monitor still need the live emulator in your tab — when the
-build is green, press **Run** in Velxio.
+reading the serial monitor still happen in your Velxio tab: when the build is
+green, press **Run** there.
 
 ## Signing in without a token
 

@@ -1,13 +1,13 @@
 ---
 title: Kostenlose und kostenpflichtige Pläne
-description: "Was Free, No AI, Maker und Pro enthalten, mit Preisen, AI-Credits, Kompilier- und Laufzeitlimits, den kostenpflichtigen Boards, Freigabe, Bibliotheken, Integrationen, CI-Minuten und Abrechnung."
+description: "Was Free, No AI, Maker und Pro enthalten, mit Preisen, AI-Guthaben, Kompilier- und Laufzeitlimits, den kostenpflichtigen Boards, Freigabe, Bibliotheken, Integrationen, CI-Minuten und Abrechnung."
 sidebar:
   order: 8
 ---
 
 Velxio ist kostenlos nutzbar, und der kostenlose Plan ist keine Demo. Der Schaltungseditor, der Code-Editor, jedes Bauteil im Komponentenkatalog bis auf eines, die Beispielgalerie, WiFi mit Internetzugang auf ESP32- und Pico-W-Boards sowie unbegrenzt viele öffentliche Projekte kosten nichts, und jedes Board kann in jedem Plan platziert, verdrahtet und gespeichert werden.
 
-Kostenpflichtige Pläne gibt es für das, dessen Betrieb Geld kostet, und für das, was Menschen verlangen, die Velxio beruflich nutzen: die Boards STM32, Raspberry Pi und UNIHIKER M10 ohne Testlimit, den AI-Agenten in Maker und Pro (jeder Prompt ist ein Modellaufruf), nicht gelistete und private Projekte, Exporte, Integrationen und CI-Minuten.
+Kostenpflichtige Pläne gibt es für das, dessen Betrieb Geld kostet, und für das, was Menschen verlangen, die Velxio beruflich nutzen: die Boards STM32, Raspberry Pi und UNIHIKER M10 ohne Testlimit, einen AI-Assistenten, der in Maker und Pro baut und unterrichtet (jeder seiner Schritte ist ein Modellaufruf), nicht gelistete und private Projekte, Exporte, Integrationen und CI-Minuten.
 
 Es gibt vier Pläne. **No AI** ist die Maker-Werkbank ohne jede AI-Funktion, für Menschen, die keine AI in ihren Werkzeugen wollen, und kostet weniger als Maker. Abgesehen davon bauen die Stufen aufeinander auf: **Pro enthält alles aus Maker, und Maker enthält alles aus Free.**
 
@@ -17,9 +17,10 @@ Es gibt vier Pläne. **No AI** ist die Maker-Werkbank ohne jede AI-Funktion, fü
 | --- | --- | --- | --- | --- |
 | Preis, monatliche Zahlung | $0 | $4 / Monat | $7 / Monat | $19 / Monat |
 | Preis, jährliche Zahlung | $0 | $36 / Jahr | $69 / Jahr | $189 / Jahr |
-| AI-Chat | Basic | Keiner | Basic, Agent, Tutor | Basic, Agent, Tutor |
-| AI-Credits pro Tag | 20 | Keine | 1.500 | 5.000 |
-| AI-Credit-Obergrenze pro Monat | 600 | Keine | 15.000 | 60.000 |
+| AI-Assistent | Fragen, Plan | Keiner | Auto, Plan, Fragen, Tutor | Auto, Plan, Fragen, Tutor |
+| AI-Nachrichten pro Tag | 300, in Fragen und Plan | Keine | 300, in Fragen | 300, in Fragen |
+| AI-Guthaben (Credits) pro Tag, für Auto, Plan und Tutor | Keines | Keines | 1.500 | 5.000 |
+| AI-Guthaben pro Monat, höchstens | Keines | Keines | 15.000 | 60.000 |
 | STM32, Raspberry Pi und UNIHIKER M10 | 3 Testsitzungen pro Familie | Ja | Ja | Ja |
 | ESP32-Laufzeit | 1 Stunde pro Lauf auf zehn Boards | Kein Limit | Kein Limit | Kein Limit |
 | Kompilierungen | 150 pro Tag | Unbegrenzt | Unbegrenzt | Unbegrenzt |
@@ -31,33 +32,37 @@ Die jährliche Zahlung kostet weniger als zwölf Monatszahlungen: $36 statt $48 
 
 ## Der AI-Assistent
 
-Der Assistent hat drei Modi, und sie sind nicht alle gleich eingeschränkt.
+Der Assistent hat vier Modi. Zwei davon funktionieren in Free.
 
-| Modus | Was er tut | Pläne |
-| --- | --- | --- |
-| **Basic** | Beantwortet Fragen mit deinem Projekt als Kontext: "Warum leuchtet meine LED nicht?", "Was bedeutet dieser Compilerfehler?" Er liest die Zeichenfläche und den Code, ändert sie aber nicht. | Free, Maker und Pro |
-| **Agent** | Handelt am Projekt: fügt Bauteile hinzu und verdrahtet sie, schreibt und korrigiert Code, führt die Simulation aus, um seine eigene Arbeit zu prüfen. | Maker und Pro |
-| **Tutor** | Unterrichtet Schritt für Schritt an deiner eigenen Schaltung: schlägt Übungen vor, prüft, was du gebaut hast, erklärt die Theorie. | Maker und Pro |
+| Modus | Was er tut | Pläne | Was er verbraucht |
+| --- | --- | --- | --- |
+| [**Auto**](/docs/de/ai/agent-mode/) | Verdrahtet die Schaltung, schreibt den Code, führt ihn aus und korrigiert, bis es funktioniert. | Maker und Pro | Guthaben |
+| [**Plan**](/docs/de/ai/plan-mode/) | Sieht sich das Projekt an und schlägt die Schritte vor. Er fasst nichts an; **Bauen** übergibt den Plan an Auto. | Free, Maker und Pro | Guthaben in Maker und Pro, eine der Nachrichten des Tages in Free |
+| [**Fragen**](/docs/de/ai/chat/) (Ask) | Antwortet und erklärt mit deinem Projekt vor Augen: "Warum leuchtet meine LED nicht?", "Was bedeutet dieser Compilerfehler?" Er fasst nichts an. | Free, Maker und Pro | Nachrichten, kein Guthaben |
+| [**Tutor**](/docs/de/ai/tutor-mode/) | Begleitet dich, während du selbst baust: schlägt Übungen vor, prüft, was du gebaut hast, erklärt die Theorie. | Maker und Pro | Guthaben |
 
-Der Plan No AI hat gar keinen Chat, Basic eingeschlossen, und keine Codevorschläge im Editor.
+Der Plan No AI hat keinen Assistenten, Fragen eingeschlossen, und keine Codevorschläge im Editor.
 
-Der Basic-Modus hat seinen **eigenen Pool von 50 Nachrichten pro Tag**, der deine AI-Credits nicht antastet. Der Pool zählt Aufrufe des Modells, sodass eine Antwort, für die der Assistent zuerst eine Datei öffnet oder den Serial Monitor liest, für jeden Aufruf einmal zählt. In Free bezahlen die 20 Credits pro Tag, was Basic darüber hinaus tut: ein Bild anzusehen, das du an den Chat anhängst, oder ein Display auf der Zeichenfläche.
+### Wie Nachrichten gezählt werden
 
-### Wie AI-Credits gezählt werden
+Fragen hat eigene **300 Nachrichten pro Tag**, in jedem Plan mit AI, und verbraucht kein Guthaben. In Free ist eine Bitte in Plan eine dieser 300. Gezählt wird deine Nachricht: Egal wie viele Dateien der Assistent öffnet und wie oft er den Serial Monitor liest, bevor er antwortet, es ist eine. Die Zählung beginnt um 00:00 UTC von vorn.
 
-Credits messen die Arbeit, die der Assistent außerhalb von Basics Pool leistet; im Agent- und Tutor-Modus zeigt sie der Zähler unten im Chat-Panel an:
+### Wie AI-Guthaben gezählt wird
 
-- Eine Anfrage umfasst mehrere **Schritte**, jeweils ein Aufruf des Modells. Ein Schritt kostet **1 Credit**; ein Schritt mit mehr als 30.000 Tokens kostet einen Credit je 30.000, aufgerundet, sodass eine lange Unterhaltung über einen großen Sketch pro Schritt mehr verbraucht.
-- Das Tageskontingent **wird um 00:00 UTC zurückgesetzt**. Ungenutzte Credits verfallen.
+Auto und Tutor verbrauchen Guthaben, Plan in Maker und Pro ebenso. Die Zeile unter dem Nachrichtenfeld des Chats zeigt, wie viel du heute schon verbraucht hast:
+
+- Eine Anfrage umfasst mehrere **Schritte**, jeweils ein Aufruf des Modells. Ein Schritt kostet **1 Guthaben**; ein Schritt mit mehr als 30.000 Tokens kostet 1 Guthaben je 30.000, aufgerundet, sodass eine lange Unterhaltung über einen großen Sketch pro Schritt mehr verbraucht.
+- Das Tageskontingent **wird um 00:00 UTC zurückgesetzt**. Ungenutztes Guthaben verfällt.
 - Die Monatsobergrenze ist ein zweites Limit zusätzlich zum Tageslimit und wird über den Kalendermonat in UTC gezählt.
-- Eine Agent- oder Tutor-Aufgabe, die noch läuft, wenn du die Tageszahl erreichst, darf zu Ende laufen, bis zu 300 Credits darüber hinaus. Eine neue Nachricht wartet auf den Reset, und die Monatsobergrenze wird nie gestreckt.
-- Inline-Codevorschläge im Editor (Maker und Pro) haben ihren eigenen Pool von 500 pro Tag und verbrauchen nie Credits.
+- Eine Aufgabe, die noch läuft, wenn du die Tageszahl erreichst, darf zu Ende laufen, bis zu 300 Guthaben darüber hinaus. Die nächste wartet auf den Reset, und die Monatsobergrenze wird nie gestreckt. Fragen funktioniert in der Zwischenzeit weiter.
+- Ein Bild anzusehen, das du anhängst, oder ein Display auf der Zeichenfläche, kostet jedes Mal 1 Guthaben, auch in Fragen. Free hat kein Guthaben für Aufgaben, aber 20 solcher Blicke pro Tag.
+- Inline-Codevorschläge im Editor (Maker und Pro) haben ihren eigenen Pool von 500 pro Tag und verbrauchen nie Guthaben.
 
-Was jeder Modus tatsächlich kann, steht im [Abschnitt zum AI-Assistenten](/docs/de/ai/overview/).
+Was du in jedem Modus tun kannst, steht im [Abschnitt zum AI-Assistenten](/docs/de/ai/overview/).
 
 ## Boards und Simulation
 
-**Jedes Board im Katalog kann in jedem Plan platziert, verdrahtet und gespeichert werden**, und jedes Mikrocontroller-Board, STM32 eingeschlossen, läuft standardmäßig in deinem Browser: Der Emulator ist ein Programm im Tab. Die Raspberry-Pi-Boards und der UNIHIKER M10 haben außerdem eine Linux-Engine, die auf Velxios Servern läuft.
+**Jedes Board im Katalog kann in jedem Plan platziert, verdrahtet und gespeichert werden**, und jedes Mikrocontroller-Board, STM32 eingeschlossen, läuft standardmäßig in deinem Browser: Der Simulator ist ein Programm im Tab. Die Raspberry-Pi-Boards und der UNIHIKER M10 haben außerdem eine Linux-Engine, die auf Velxios Servern läuft.
 
 | Boards | Wo sie laufen | Free | Kostenpflichtige Pläne |
 | --- | --- | --- | --- |
@@ -75,9 +80,9 @@ Die **kostenpflichtigen Boards**, also die, die ein kostenloses Konto nur in Tes
 
 Ein kostenloses Konto erhält **drei Sitzungen von 15 Minuten** für jede kostenpflichtige Familie: STM32, Raspberry Pi und UNIHIKER sind drei getrennte Budgets. Eine Sitzung beginnt, wenn du auf einem Board dieser Familie Run drückst, während keine Sitzung dieser Familie offen ist, und während ihrer 15 Minuten kannst du so oft stoppen und starten, wie du willst. Die Zählung gilt für die gesamte Lebensdauer des Kontos und wird nicht zurückgesetzt, und eine Sitzung wird verbraucht, egal welche Engine das Board ausführt: ein STM32 in deinem Browser oder ein Raspberry-Pi-Skript in der Instant-Engine verbraucht eine, genau wie ein Linux-Boot. Wenn die dritte Sitzung endet, kannst du Schaltung und Code weiterhin bearbeiten, aber Run verlangt einen Plan. Ohne Konto verlangt Run zuerst eine Anmeldung.
 
-Es gibt keine Testphase für den Agent- und Tutor-Modus, die du selbst starten kannst. Ein Aktionscode, wenn du einen hast, wird unter **Have a code?** auf der [Preisseite](https://velxio.dev/pricing) eingelöst.
+Es gibt keine Testphase für Auto und Tutor, die du selbst starten kannst. Ein Aktionscode, wenn du einen hast, wird unter **Have a code?** auf der [Preisseite](https://velxio.dev/pricing) eingelöst.
 
-Was die Raspberry-Pi-Emulation heute kann und was nicht (zwei Engines, ein Alpine-Gast statt Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, der Header-UART und Kamerastandbilder, und kein Analogeingang an einem GPIO, den ein echter Pi auch nicht hat), ist auf der [Raspberry-Pi-Seite](/docs/de/boards/raspberry-pi/) ausgeführt; lies sie, bevor du eine Testsitzung für ein Sensorprojekt verbrauchst.
+Was ein simulierter Raspberry Pi heute kann und was nicht (zwei Engines, ein Alpine-Gast statt Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, der Header-UART und Kamerastandbilder, und kein Analogeingang an einem GPIO, den ein echter Pi auch nicht hat), ist auf der [Raspberry-Pi-Seite](/docs/de/boards/raspberry-pi/) ausgeführt; lies sie, bevor du eine Testsitzung für ein Sensorprojekt verbrauchst.
 
 ### Limits in jedem Plan
 
@@ -176,6 +181,6 @@ Schritt-für-Schritt-Anleitungen stehen unter [Abonnement und Abrechnung](/docs/
 
 ## Selbst-Hosting
 
-Der Editor und der Kern-Simulator sind Open Source unter der AGPLv3, und du kannst sie kostenlos selbst betreiben. Das selbst gehostete Image deckt die Boards Arduino, Raspberry Pi Pico und ESP32 (klassisch, S3 und C3) ab; die Linux-Boards STM32 und Raspberry Pi, der micro:bit, die ESP32-C6, C5 und P4, die meisten Partner-Boards und der AI-Assistent laufen nur auf velxio.dev. Die kostenpflichtigen Pläne finanzieren den gehosteten Dienst, seine Emulatoren und die AI-Anbieter dahinter.
+Der Editor und der Kern-Simulator sind Open Source unter der AGPLv3, und du kannst sie kostenlos selbst betreiben. Das selbst gehostete Image deckt die Boards Arduino, Raspberry Pi Pico und ESP32 (klassisch, S3 und C3) ab; die Linux-Boards STM32 und Raspberry Pi, der micro:bit, die ESP32-C6, C5 und P4, die meisten Partner-Boards und der AI-Assistent laufen nur auf velxio.dev. Die kostenpflichtigen Pläne finanzieren den gehosteten Dienst, seine Simulations-Engines und die AI-Anbieter dahinter.
 
 Aktuelle Preise und die Bezahlung findest du auf der [Preisseite](https://velxio.dev/pricing).

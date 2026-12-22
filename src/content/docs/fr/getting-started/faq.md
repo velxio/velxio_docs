@@ -15,7 +15,7 @@ Oui. Votre sketch est compilé avec les mêmes chaînes d'outils que celles util
 
 ### Velxio est-il gratuit ?
 
-Le simulateur de base est gratuit, y compris le catalogue de cartes ouvert et la galerie d'exemples. Les cartes Pro, l'assistant IA et les projets privés nécessitent un plan payant — voir [plans](/docs/fr/getting-started/plans/).
+Le simulateur de base est gratuit, y compris le catalogue de cartes ouvert et la galerie d'exemples, et il en va de même pour poser des questions à l'assistant IA et lui faire planifier un projet. Les cartes Pro, les modes de l'assistant qui construisent et enseignent et les projets privés nécessitent un forfait payant : voir [les forfaits](/docs/fr/getting-started/plans/).
 
 ### Puis-je importer mes projets Wokwi ?
 

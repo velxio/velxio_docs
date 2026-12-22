@@ -22,8 +22,10 @@ dos registradores: o que você vê é o que o silício faria.
 ### O Velxio é gratuito?
 
 O simulador principal é gratuito, incluindo o catálogo aberto de placas e a
-galeria de exemplos. Placas Pro, o assistente de IA e projetos privados exigem
-um plano pago — veja [planos](/docs/pt-br/getting-started/plans/).
+galeria de exemplos, e também é gratuito perguntar ao assistente de IA e pedir
+que ele planeje um projeto. Placas Pro, os modos do assistente que constroem e
+ensinam e projetos privados exigem um plano pago: veja
+[planos](/docs/pt-br/getting-started/plans/).
 
 ### Posso importar meus projetos do Wokwi?
 

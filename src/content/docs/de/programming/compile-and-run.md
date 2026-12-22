@@ -37,8 +37,9 @@ Fehler erscheinen genau so, wie der Compiler sie ausgibt, mit Datei und Zeile:
 Beheben Sie den Fehler und drücken Sie erneut **Run**. Builds nach dem ersten sind dank
 Caching viel schneller.
 
-> **Tipp:** Fügen Sie einen Compiler-Fehler in den [KI-Assistenten](/docs/de/ai/overview/) ein
-> — Fehler im Kontext zu erklären, ist das, was sein Basic-Modus am besten kann.
+> **Tipp:** Fügen Sie einen Compiler-Fehler beim Assistenten ein, in
+> [Fragen](/docs/de/ai/chat/): Er erklärt den Fehler mit Ihrem Code vor
+> Augen, auch im kostenlosen Tarif.
 
 ## Während der Ausführung
 
@@ -48,7 +49,3 @@ Caching viel schneller.
   siehe [Serieller Monitor](/docs/de/programming/serial-monitor/).
 - Interagieren Sie live mit der Schaltung: Drücken Sie Tasten, drehen Sie Potentiometer,
   ändern Sie Sensorwerte über deren Bedienfelder.
-
-```
-
-```

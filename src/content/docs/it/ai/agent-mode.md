@@ -1,40 +1,53 @@
 ---
-title: Modalità agente — costruisce insieme a te
-description: L'assistente posiziona i componenti, li collega, scrive lo sketch, compila ed esegue.
+title: "Auto: costruisce per te"
+description: Di' cosa vuoi e l'assistente posiziona i componenti, li collega, scrive il codice, lo esegue e lo corregge finché funziona.
 sidebar:
-  order: 3
+  order: 2
 ---
 
-La modalità **Agent** dà le mani all'assistente. Chiedi un circuito e lui
-aggiungerà i componenti, li collegherà, scriverà il codice, compilerà ed
-eseguirà — direttamente sulla tua tela, mentre guardi:
+In **Auto** dici cosa vuoi e l'assistente lo costruisce sulla tua tela
+mentre guardi. Posiziona i componenti, li collega, scrive il codice, lo
+compila, lo esegue e corregge il circuito o il codice finché funziona:
 
-![Il pannello AI in modalità Agent](../../../../assets/docs/ai/mode-agent.png)
+![Il pannello AI in Auto](../../../../assets/docs/ai/mode-auto.png)
 
-Prova prompt come:
+Prova a chiedere:
 
 - _"Costruisci un semaforo con 3 LED."_
 - _"Aggiungi un display OLED a questa scheda e mostra un contatore."_
-- _"Le letture del mio pulsante rimbalzano — correggi lo sketch."_
+- _"Le letture del mio pulsante rimbalzano. Correggi lo sketch."_
 - _"Converti questo progetto in MicroPython."_
+
+Auto fa parte dei piani Maker e Pro. Su Free puoi avere la stessa richiesta
+pianificata passo per passo in [Piano](/docs/it/ai/plan-mode/).
 
 ## Resti tu al controllo
 
-Ogni azione finisce nel tuo progetto normale: i componenti appaiono sulla
-tela, le modifiche si vedono nell'editor del codice e la cronologia di undo
-è tua. Ispeziona ciò che ha fatto, modificalo o chiedi il passo successivo.
-Se un'esecuzione fallisce, l'agente legge l'output del compilatore e il
-monitor seriale nello stesso modo in cui faresti tu, e itera.
+- Tutto finisce nel tuo progetto normale: i componenti appaiono sulla tela e
+  le modifiche nell'editor del codice. Guarda cosa ha fatto, cambialo o
+  chiedi il passo successivo.
+- **Ferma** termina subito l'attività.
+- **Annulla questo turno**, sotto l'ultima risposta, riporta il progetto a
+  com'era prima di quella risposta.
+- Quando una compilazione o un'esecuzione fallisce, l'assistente legge
+  l'output del compilatore e il monitor seriale, come faresti tu, e riprova.
 
-## Lavorare bene con l'agente
+## Lavorare bene con Auto
 
-- **Piccoli passi battono i saggi** — "aggiungi un DHT22 e stampa la temperatura"
-  dà risultati migliori di un paragrafo di requisiti.
-- **Lascialo finire** — un turno dell'agente può comprendere più azioni (posiziona, collega,
-  codice, compila, esegui); il pannello racconta mentre procede.
-- Allega un'immagine del circuito che vuoi riprodotto — può lavorare da una
-  foto o da uno schema.
+- **Chiedi passi piccoli**: "aggiungi un DHT22 e stampa la temperatura" dà
+  risultati migliori di una pagina di requisiti.
+- **Per un progetto grande, parti da Piano**: leggi i passi, cambia quello
+  che non ti piace e premi **Costruisci**.
+- **Lascialo finire**: un'attività può comprendere molte azioni (posizionare,
+  collegare, scrivere codice, compilare, eseguire), e il pannello ti dice
+  cosa sta facendo.
+- **Allega un'immagine** del circuito che vuoi riprodurre: può lavorare da
+  una foto o da uno schema.
 
-I turni dell'agente costano più **cicli** delle risposte in chat; il contatore della quota in
-basso nel pannello tiene traccia di quanto resta oggi. Vedi
-[piani](/docs/it/getting-started/plans/).
+## Cosa usa
+
+Auto usa **crediti**: uno per ogni passo dell'attività, e di più per passo
+quando la conversazione è molto lunga. Sotto l'ultima risposta vedi quanti
+ne ha usati, e sotto la casella del messaggio quanti ne hai usati oggi.
+Quando i crediti del giorno finiscono, [Chiedi](/docs/it/ai/chat/) continua
+a funzionare. Vedi [piani](/docs/it/getting-started/plans/).

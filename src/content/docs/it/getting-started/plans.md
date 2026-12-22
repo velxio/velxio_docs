@@ -13,9 +13,10 @@ posizionata, collegata e salvata su tutti i piani.
 
 I piani a pagamento esistono per ciò che costa denaro far funzionare e per
 ciò che chiedono le persone che usano Velxio per lavoro: le schede STM32,
-Raspberry Pi e UNIHIKER M10 senza limite di prova, l'agente AI su Maker e
-Pro (ogni prompt è una chiamata a un modello), progetti non elencati e
-privati, esportazioni, integrazioni e minuti CI.
+Raspberry Pi e UNIHIKER M10 senza limite di prova, un assistente AI che
+costruisce e insegna su Maker e Pro (ogni passo che fa è una chiamata a un
+modello), progetti non elencati e privati, esportazioni, integrazioni e
+minuti CI.
 
 Ci sono quattro piani. **No AI** è la postazione di lavoro Maker senza
 nessuna funzione AI, per chi non vuole AI nei propri strumenti, e costa meno
@@ -28,9 +29,10 @@ che è in Maker, che include tutto ciò che è in Free.**
 | --- | --- | --- | --- | --- |
 | Prezzo, pagamento mensile | $0 | $4 / mese | $7 / mese | $19 / mese |
 | Prezzo, pagamento annuale | $0 | $36 / anno | $69 / anno | $189 / anno |
-| Chat AI | Base | Nessuna | Base, Agente, Tutor | Base, Agente, Tutor |
-| Crediti AI al giorno | 20 | Nessuno | 1.500 | 5.000 |
-| Tetto mensile di crediti AI | 600 | Nessuno | 15.000 | 60.000 |
+| Assistente AI | Chiedi, Piano | Nessuno | Auto, Piano, Chiedi, Tutor | Auto, Piano, Chiedi, Tutor |
+| Messaggi AI al giorno | 300, in Chiedi e Piano | Nessuno | 300, in Chiedi | 300, in Chiedi |
+| Crediti AI al giorno, per Auto, Piano e Tutor | Nessuno | Nessuno | 1.500 | 5.000 |
+| Tetto mensile di crediti AI | Nessuno | Nessuno | 15.000 | 60.000 |
 | STM32, Raspberry Pi e UNIHIKER M10 | 3 sessioni di prova per famiglia | Sì | Sì | Sì |
 | Tempo di esecuzione ESP32 | 1 ora per esecuzione su dieci schede | Nessun limite | Nessun limite | Nessun limite |
 | Compilazioni | 150 al giorno | Illimitate | Illimitate | Illimitate |
@@ -44,29 +46,30 @@ pagamento accetta carta (Stripe) o PayPal, mensile o annuale.
 
 ## L'assistente AI
 
-L'assistente ha tre modalità, e non sono tutte soggette agli stessi limiti.
+L'assistente ha quattro modalità. Due di esse funzionano su Free.
 
-| Modalità | Cosa fa | Piani |
-| --- | --- | --- |
-| **Base** | Risponde alle domande usando il tuo progetto come contesto: "perché il mio LED non si accende?", "cosa significa questo errore di compilazione?". Legge la tela e il codice ma non li modifica. | Free, Maker e Pro |
-| **Agente** | Agisce sul progetto: aggiunge e collega componenti, scrive e corregge codice, esegue la simulazione per verificare il proprio lavoro. | Maker e Pro |
-| **Tutor** | Insegna passo dopo passo sul tuo circuito: propone esercizi, verifica ciò che hai costruito, spiega la teoria. | Maker e Pro |
+| Modalità | Cosa fa | Piani | Cosa usa |
+| --- | --- | --- | --- |
+| [**Auto**](/docs/it/ai/agent-mode/) | Collega il circuito, scrive il codice, lo esegue e lo corregge finché funziona. | Maker e Pro | Crediti |
+| [**Piano**](/docs/it/ai/plan-mode/) (Plan) | Studia il progetto e propone i passi. Non tocca niente; **Costruisci** passa il piano ad Auto. | Free, Maker e Pro | Crediti su Maker e Pro, uno dei messaggi del giorno su Free |
+| [**Chiedi**](/docs/it/ai/chat/) (Ask) | Risponde e spiega con il tuo progetto davanti: "perché il mio LED non si accende?", "cosa significa questo errore di compilazione?". Non tocca niente. | Free, Maker e Pro | Messaggi, nessun credito |
+| [**Tutor**](/docs/it/ai/tutor-mode/) | Ti guida mentre costruisci tu: propone esercizi, verifica ciò che hai costruito, spiega la teoria. | Maker e Pro | Crediti |
 
-Il piano No AI non ha alcuna chat, nemmeno la modalità Base, e nessun
-suggerimento di codice nell'editor.
+Il piano No AI non ha l'assistente, nemmeno Chiedi, e nessun suggerimento di
+codice nell'editor.
 
-La modalità Base ha il **proprio pool di 50 messaggi al giorno** che non
-intacca i tuoi crediti AI. Il pool conta le chiamate al modello, quindi una
-risposta per cui l'assistente prima apre un file o legge il monitor seriale
-conta una volta per ogni chiamata. Su Free, i 20 crediti al giorno pagano
-ciò che la modalità Base fa oltre a questo: guardare un'immagine che alleghi
-alla chat, o un display sulla tela.
+### Come vengono conteggiati i messaggi
+
+Chiedi ha **300 messaggi al giorno** tutti suoi, su ogni piano con AI, e non
+spende crediti. Su Free, una richiesta in Piano è uno di quei 300. Quello che
+conta è il tuo messaggio: per quanti file l'assistente apra e per quante
+volte legga il monitor seriale prima di rispondere, è uno solo. Il conto
+riparte alle 00:00 UTC.
 
 ### Come vengono conteggiati i crediti AI
 
-I crediti misurano il lavoro che l'assistente svolge fuori dal pool della
-modalità Base; in modalità Agente e Tutor il contatore in fondo al pannello
-della chat li mostra:
+Auto e Tutor usano crediti, e anche Piano su Maker e Pro. La riga sotto la
+casella del messaggio della chat mostra quanti ne hai usati oggi:
 
 - Una richiesta richiede diversi **passi**, una chiamata al modello ciascuno.
   Un passo costa **1 credito**; un passo che porta più di 30.000 token costa
@@ -76,20 +79,24 @@ della chat li mostra:
   utilizzati non si accumulano.
 - Il tetto mensile è un secondo limite oltre a quello giornaliero, contato
   sul mese di calendario in UTC.
-- Un'attività Agente o Tutor già in corso quando raggiungi il numero
-  giornaliero può terminare, fino a 300 crediti oltre. Un nuovo messaggio
-  attende l'azzeramento, e il tetto mensile non si estende mai.
+- Un'attività già in corso quando raggiungi il numero giornaliero può
+  terminare, fino a 300 crediti oltre. La successiva attende l'azzeramento, e
+  il tetto mensile non si estende mai. Nel frattempo Chiedi continua a
+  funzionare.
+- Guardare un'immagine che alleghi, o un display sulla tela, costa 1 credito
+  ogni volta, anche in Chiedi. Free non ha crediti per le attività, ma ha 20
+  di questi sguardi al giorno.
 - I suggerimenti di codice inline nell'editor (Maker e Pro) hanno il proprio
   pool di 500 al giorno e non spendono mai crediti.
 
-Vedi la [sezione sull'assistente AI](/docs/it/ai/overview/) per ciò che ogni
-modalità può effettivamente fare.
+Vedi la [sezione sull'assistente AI](/docs/it/ai/overview/) per ciò che puoi
+fare in ogni modalità.
 
 ## Schede e simulazione
 
 **Ogni scheda del catalogo può essere posizionata, collegata e salvata su
 tutti i piani**, e ogni scheda a microcontrollore, STM32 inclusa, gira nel
-tuo browser per impostazione predefinita: l'emulatore è un programma nella
+tuo browser per impostazione predefinita: il simulatore è un programma nella
 scheda. Le schede Raspberry Pi e la UNIHIKER M10 hanno anche un motore Linux
 che gira sui server di Velxio.
 
@@ -127,11 +134,11 @@ Linux. Quando la terza sessione finisce puoi ancora modificare il circuito e
 il codice, ma **Run** chiede un piano. Senza un account, **Run** ti chiede
 prima di accedere.
 
-Non c'è una prova delle modalità Agente e Tutor che puoi avviare da solo. Un
+Non c'è una prova di Auto e Tutor che puoi avviare da solo. Un
 codice promozionale, quando ne hai uno, si riscatta sotto **Have a code?**
 nella [pagina dei prezzi](https://velxio.dev/pricing).
 
-Cosa l'emulazione Raspberry Pi può e non può fare oggi (due motori, un guest
+Cosa un Raspberry Pi simulato può e non può fare oggi (due motori, un guest
 Alpine invece di Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, la UART
 dell'header e gli scatti della fotocamera, e nessun ingresso analogico su un
 GPIO, che nemmeno un Pi reale ha) è spiegato nella
@@ -286,8 +293,8 @@ eseguirli tu stesso gratuitamente. L'immagine self-hosted copre le schede
 Arduino, Raspberry Pi Pico ed ESP32 (classica, S3 e C3); le schede Linux
 STM32 e Raspberry Pi, il micro:bit, le ESP32-C6, C5 e P4, la maggior parte
 delle schede partner e l'assistente AI girano solo su velxio.dev. I piani a
-pagamento finanziano il servizio ospitato, i suoi emulatori e i provider AI
-che stanno dietro.
+pagamento finanziano il servizio ospitato, i suoi motori di simulazione e i
+provider AI che stanno dietro.
 
 Per i prezzi attuali e il pagamento, vedi la
 [pagina dei prezzi](https://velxio.dev/pricing).

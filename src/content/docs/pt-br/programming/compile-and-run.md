@@ -38,8 +38,9 @@ Os erros chegam exatamente como o compilador os emite, com arquivo e linha:
 Corrija e pressione **Run** novamente. Compilações após a primeira são muito mais rápidas graças ao
 cache.
 
-> **Tip:** cole um erro de compilação no [assistente de IA](/docs/pt-br/ai/overview/)
-> — explicar erros em contexto é o que o modo Basic dele faz de melhor.
+> **Tip:** cole um erro de compilação no assistente, no
+> [Perguntar](/docs/pt-br/ai/chat/): ele explica o erro com o seu código na
+> frente, também no plano gratuito.
 
 ## Enquanto está em execução
 
@@ -49,4 +50,3 @@ cache.
   veja [Serial monitor](/docs/pt-br/programming/serial-monitor/).
 - Interaja com o circuito ao vivo: pressione botões, gire potenciômetros,
   altere valores de sensores a partir de seus painéis de controle.
-  ----- END PAGE -----

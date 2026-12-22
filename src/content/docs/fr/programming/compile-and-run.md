@@ -38,8 +38,9 @@ Les erreurs arrivent exactement comme le compilateur les émet, avec le fichier 
 Corrigez, appuyez à nouveau sur **Run**. Les compilations après la première sont beaucoup plus rapides grâce à la
 mise en cache.
 
-> **Astuce :** collez une erreur de compilation dans l'[assistant IA](/docs/fr/ai/overview/)
-> — expliquer les erreurs en contexte est ce que son mode Basic fait de mieux.
+> **Astuce :** collez une erreur de compilation dans l'assistant, en
+> [Demander](/docs/fr/ai/chat/) : il explique l'erreur avec votre code sous les
+> yeux, sur le forfait gratuit aussi.
 
 ## Pendant l'exécution
 

@@ -37,8 +37,9 @@ Gli errori arrivano esattamente come li emette il compilatore, con file e riga:
 Correggi, premi di nuovo **Run**. Le build successive alla prima sono molto più
 veloci grazie alla cache.
 
-> **Suggerimento:** incolla un errore di compilazione nell'[assistente AI](/docs/it/ai/overview/)
-> — spiegare gli errori nel contesto è ciò che la sua modalità Basic sa fare meglio.
+> **Suggerimento:** incolla un errore di compilazione nell'assistente, in
+> [Chiedi](/docs/it/ai/chat/): spiega l'errore con il tuo codice davanti,
+> anche sul piano gratuito.
 
 ## Mentre è in esecuzione
 
@@ -48,7 +49,3 @@ veloci grazie alla cache.
   vedi [Monitor seriale](/docs/it/programming/serial-monitor/).
 - Interagisci con il circuito dal vivo: premi pulsanti, ruota i potenziometri,
   modifica i valori dei sensori dai loro pannelli di controllo.
-
-```
-
-```

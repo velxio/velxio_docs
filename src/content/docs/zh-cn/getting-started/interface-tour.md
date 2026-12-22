@@ -23,14 +23,14 @@ sidebar:
 
 | 控件              | 功能                                                                                               |
 | -------------------- | ---------------------------------------------------------------------------------------------------------- |
-| 布局切换       | 显示**Code（代码）**编辑器、**Circuit（电路）**画布，或**Both（两者）**并排显示                                 |
+| 布局切换       | 显示 **Code（代码）** 编辑器、 **Circuit（电路）** 画布，或 **Both（两者）** 并排显示                                 |
 | 语言选择器    | **Arduino C++**、**MicroPython**或**ESP-IDF** — 按开发板选择，参见[语言](/docs/zh-cn/programming/languages/) |
 | **Compile（编译）** (Ctrl+B) | 构建但不运行                                                                                      |
 | **Run（运行）**              | 如需则先编译，然后启动仿真                                                               |
 | **Stop（停止）** / **Reset（重置）** | 停止仿真 / 从头重新启动固件                                                    |
 | **Libraries（库）**        | 搜索并安装Arduino库                                                                       |
 | 输出切换        | 显示/隐藏编译器输出控制台                                                                      |
-| 开发板选择器       | 代码编辑器和**Run（运行）**所应用的开发板（项目可以有多个）                                   |
+| 开发板选择器       | 代码编辑器和 **Run（运行）** 所应用的开发板（项目可以有多个）                                   |
 | **Serial（串口）**           | 切换[串口监视器](/docs/zh-cn/programming/serial-monitor/)                                             |
 | **Scope（示波器）**            | 切换[示波器/逻辑分析仪](/docs/zh-cn/instruments/oscilloscope/)                                |
 | **Add（添加）**              | 打开[元件选择器](/docs/zh-cn/circuit-editor/placing-components/)                                      |
@@ -57,6 +57,6 @@ sidebar:
 
 ## AI面板（右侧）
 
-![带有Basic、Agent和Tutor标签页以及额度计数器的AI面板](../../../../assets/docs/getting-started/interface-ai-panel.png)
+![AI 面板：聊天，以及带有模式选择按钮的消息框](../../../../assets/docs/getting-started/interface-ai-panel.png)
 
-助手有三种模式 — **Basic（基础）**、**Agent（代理）**、**Tutor（导师）** — 底部显示您剩余的每日额度。参见[AI助手](/docs/zh-cn/ai/overview/)。当您需要完整画布时，可使用箭头按钮将其最小化。
+这是助手。消息框里的按钮决定它做什么：**Auto** 替您搭建，**计划**（Plan）给出步骤，**询问**（Ask）回答问题，**Tutor** 在您搭建时引导您。参见[AI助手](/docs/zh-cn/ai/overview/)。当您需要完整画布时，可使用箭头按钮将其最小化。

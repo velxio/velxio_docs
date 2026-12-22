@@ -22,8 +22,10 @@ comportamento dei registri: ciò che vedi è ciò che il silicio farebbe.
 ### Velxio è gratuito?
 
 Il simulatore principale è gratuito, inclusi il catalogo aperto delle schede e
-la galleria di esempi. Le schede Pro, l'assistente AI e i progetti privati
-richiedono un piano a pagamento — vedi [piani](/docs/it/getting-started/plans/).
+la galleria di esempi, e lo sono anche fare domande all'assistente AI e fargli
+pianificare un progetto. Le schede Pro, le modalità dell'assistente che
+costruiscono e insegnano e i progetti privati richiedono un piano a pagamento:
+vedi [piani](/docs/it/getting-started/plans/).
 
 ### Posso importare i miei progetti Wokwi?
 

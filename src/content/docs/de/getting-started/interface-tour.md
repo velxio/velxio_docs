@@ -66,9 +66,10 @@ Abzeichen meldet den Status der analogen Engine für die ausgewählte Schaltung.
 
 ## Das KI-Panel (rechts)
 
-![Das KI-Panel mit den Registerkarten Basis, Agent und Tutor sowie dem Guthabenzähler](../../../../assets/docs/getting-started/interface-ai-panel.png)
+![Das KI-Panel: der Chat und das Nachrichtenfeld mit der Schaltfläche, die den Modus wählt](../../../../assets/docs/getting-started/interface-ai-panel.png)
 
-Der Assistent in seinen drei Modi – **Basis**, **Agent**, **Tutor** – mit
-Ihrem verbleibenden Tageskontingent unten. Siehe
+Der Assistent. Die Schaltfläche in seinem Nachrichtenfeld wählt, was er tut:
+**Auto** baut für Sie, **Plan** schlägt die Schritte vor, **Fragen** (Ask)
+beantwortet Fragen und **Tutor** begleitet Sie beim Bauen. Siehe
 [KI-Assistent](/docs/de/ai/overview/). Minimieren Sie es mit dem Pfeil-Button, wenn
 Sie die volle Leinwand möchten.

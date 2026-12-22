@@ -31,11 +31,11 @@ passer à une offre supérieure ou résilier.
 
 ## Quotas
 
-Le compteur de **cycles** de l'assistant IA (en bas du panneau de chat)
-indique votre quota restant quotidien et mensuel ainsi que le moment où le
-quota quotidien est réinitialisé. La compilation et la simulation sur les
-cartes ouvertes restent disponibles sur toutes les offres ; un compte gratuit
-compile jusqu'à 150 fois par jour (UTC).
+La ligne sous la zone de message du chat IA montre combien des **crédits** du
+jour vous avez utilisés. Ils repartent à 00:00 UTC, et poser des questions en
+[Demander](/docs/fr/ai/chat/) n'en utilise aucun. La compilation et la
+simulation sur les cartes ouvertes restent disponibles sur toutes les offres ;
+un compte gratuit compile jusqu'à 150 fois par jour (UTC).
 
 ## Écoles et équipes
 

@@ -22,8 +22,10 @@ lo que haría el silicio.
 ### ¿Es Velxio gratuito?
 
 El simulador principal es gratuito, incluido el catálogo de placas abierto y la
-galería de ejemplos. Las placas Pro, el asistente de IA y los proyectos privados requieren un
-plan de pago — consulte [planes](/docs/es/getting-started/plans/).
+galería de ejemplos, y también lo es preguntarle al asistente de IA y pedirle que
+planee un proyecto. Las placas Pro, los modos del asistente que construyen y enseñan
+y los proyectos privados requieren un plan de pago: consulta
+[planes](/docs/es/getting-started/plans/).
 
 ### ¿Puedo importar mis proyectos de Wokwi?
 
@@ -54,5 +56,3 @@ placa real a través de USB, directamente desde el navegador. Consulte
 A través del menú **Help** (Ayuda) en el editor, la comunidad de Velxio en
 [Discord](https://velxio.dev), o la organización de GitHub —
 lo que prefiera.
-
------ END PAGE -----

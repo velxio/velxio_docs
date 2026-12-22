@@ -66,9 +66,10 @@ informa del estado del motor analógico para el circuito seleccionado.
 
 ## El panel de IA (derecha)
 
-![El panel de IA con las pestañas Basic, Agent y Tutor y el contador de créditos](../../../../assets/docs/getting-started/interface-ai-panel.png)
+![El panel de IA: el chat, y el cuadro de mensaje con el botón que elige el modo](../../../../assets/docs/getting-started/interface-ai-panel.png)
 
-El asistente en sus tres modos — **Basic**, **Agent**, **Tutor** — con
-tu cuota diaria restante en la parte inferior. Consulta
+El asistente. El botón de su cuadro de mensaje elige qué hace: **Auto**
+construye por ti, **Plan** propone los pasos, **Preguntar** (Ask) responde
+preguntas y **Tutor** te guía mientras construyes. Consulta
 [Asistente de IA](/docs/es/ai/overview/). Minimízalo con el botón de flecha cuando
 quieras ver el lienzo completo.

@@ -29,10 +29,10 @@ assinatura: alterar a forma de pagamento, baixar faturas, fazer upgrade ou cance
 
 ## Cotas
 
-O contador de **cycles** (ciclos) do assistente de IA (na parte inferior do painel de chat) mostra
-sua cota diária e mensal restante e quando a cota diária
-é redefinida. Compilações e simulação em placas abertas continuam disponíveis em todos os
-níveis; uma conta gratuita compila até 150 vezes por dia (UTC).
+A linha abaixo da caixa de mensagem do chat de IA mostra quantos **créditos** do dia você
+já usou. Eles recomeçam às 00:00 UTC, e fazer perguntas no
+[Perguntar](/docs/pt-br/ai/chat/) não usa nenhum. Compilações e simulação em placas abertas
+continuam disponíveis em todos os níveis; uma conta gratuita compila até 150 vezes por dia (UTC).
 
 ## Escolas e equipes
 
