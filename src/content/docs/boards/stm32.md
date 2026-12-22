@@ -35,11 +35,17 @@ The board runs in your browser tab, on Velxio's own STM32 engine, at the
 chip's own speed: the firmware is the one a real board takes, built with the
 real `stm32` Arduino core (STM32duino 3.1.0), so register-level code (`HAL_`
 calls, direct peripheral access) builds and behaves as on your desk. GPIO,
-interrupts, timers and PWM, `Servo`, `tone()`, the ADC, every UART, I2C,
-SPI, the RTC, `EEPROM`, the watchdogs, the sleep modes and FreeRTOS work, and
-so does a [3D World](/docs/worlds/overview/). STM32 boards are a paid family
+interrupts, timers and PWM, `Servo`, `tone()`, the ADC, every UART (with RTS and
+CTS, LIN breaks and the synchronous clock), I2C with SMBus, SPI, CAN, the RTC,
+`EEPROM`, the watchdogs, the sleep modes, the memory protection unit and FreeRTOS
+work, and so does a [3D World](/docs/worlds/overview/). STM32 boards are a paid family
 with three trial sessions on a free account: see
 [plans](/docs/getting-started/plans/).
+
+An STM32 also talks to other boards, of any kind, over UART, I2C and SPI, and
+it can be the slave: `Wire.begin(8)`, or `SPI.setSSEL(PA4)` and
+`SPI.begin(SPI_PERIPHERAL)`. See
+[Boards that talk to each other](/docs/circuit-editor/boards-together/).
 
 Pick the exact variant you own: flash size, pinout and clock differences
 between the F103C8 and F103CB, the F401 and F411, or the F407VE and F407VG,
@@ -65,13 +71,31 @@ not 72.
 SPI is on `PA5` (SCK), `PA6` (MISO) and `PA7` (MOSI), except on the black
 F407 (`PB3`, `PB4`, `PB5`, the NRF24L01 socket's) and the Feather (SPI2 on
 `PB13`, `PB14`, `PB15`, its SCK, MI and MO pads). On a Nucleo those three are
-D13 to D11, and SCK flickers LD2. Logic is 3.3 V. `analogRead()` gives 0 to 1023
+D13 to D11, and SCK flickers LD2. Logic is 3.3 V, and 3.0 V on the Discovery,
+where a diode follows the regulator: its HIGH pins, its `3V3` pads and the full
+scale of its `analogRead()`. `analogRead()` gives 0 to 1023
 until `analogReadResolution(12)`. The analog pads are `PA0` to `PA7`, `PB0` and
 `PB1` on the pills; the same and `PC0` to `PC5` on the Nucleos, the Discovery, the
 black F407, the Olimex and the Netduinos; `PA0` to `PA7` and `PB0` on the Maple
 Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`,
 `PC5`), the only pads its core maps to the ADC. A0 to A5 are `PA0`, `PA1`, `PA4`,
 `PB0`, `PC1`, `PC0` on a Nucleo.
+
+## What the board itself puts on its pins
+
+- **The reset pad** (`NRST`, `RST` or `R` on the silkscreen) works: the chip
+  stays in reset while the circuit holds it LOW, with none of its pins driven,
+  and the sketch starts over when it is let go. It has its own pull-up, so a
+  reset button between it and `GND` needs no resistor.
+- **The resistors soldered on the board** are part of the circuit: 10 kohm from
+  `PA12` to 3.3 V on the Blue Pills, 4.7 kohm on `PB6` and `PB9` of the Discovery,
+  10 kohm on `PB6` and `PB7` of the Feather, whose I2C needs no more.
+- **The Discovery's accelerometer**, a LIS3DSH, answers on `SPI` (`PA5`, `PA6`,
+  `PA7`) with CS on `PE3`, INT1 on `PE0` and INT2 on `PE1`. Press **Sensors**
+  under the board and drag the Tilt pad to tilt it. X points to the left
+  edge of the board and Y to the bottom one; lying flat, Z reads 1 g. A new
+  sample is signalled on INT1. Its FIFO and its state machines are not there, so
+  INT2 never moves. Keep `PE3` HIGH while another part uses `SPI`.
 
 ## What breaks a sketch here, and on the real board too
 
@@ -93,6 +117,19 @@ Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`
   HC-SR04's ECHO.
 - **`printf`** has no floats: print them with `Serial.print(x, 2)`.
 - **FastLED** does not work on these boards: use **Adafruit NeoPixel**.
+- **An I2C line on `GND`** keeps the bus busy, and `Wire.endTransmission()`
+  returns 4 until it is let go. Look for a wire on the wrong pin.
+- **`Wire` and an SPI on `PB3`, `PB4`, `PB5`** do not work together on an
+  STM32F103 (the Blue Pills, the Black Pill F103C8, the Maple Mini and the
+  Nucleo-F103RB). While I2C1 is on, its alert signal has `PB5`: the SPI sends
+  nothing but ones, and a PWM on `PB5` stays HIGH. ST says so in the chip's errata
+  sheet (ES096, 2.3.7), and the serial monitor in a line that begins with
+  `[Velxio]`. Leave the SPI on `PA5`, `PA6`, `PA7`, or put `Wire` on I2C2 with
+  `Wire.setSDA(PB11)` and `Wire.setSCL(PB10)` ahead of `Wire.begin()`.
+- **A variable that is never set** has any value. The memory of a chip that has
+  just been switched on holds noise, here too, and another noise at each Run: a
+  local variable or a `malloc()` that the sketch reads before it writes gives
+  something else each time. Global variables start at 0.
 - **A byte buffer read as a `uint64_t`, a `double` or a struct at an odd
   address** stops the board in `HardFault_Handler`, here as on the chip: copy
   the bytes out with `memcpy` first.
@@ -118,10 +155,13 @@ Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`
 
 - **USB**: `Serial` over USB CDC, `Keyboard` and `Mouse`. `Serial` is on a
   UART, as in the table above.
-- The chip as an **I2C or SPI slave** of another board: link two boards by UART.
-- The Discovery's own accelerometer, audio DAC and microphone, and the
-  microSD slots and SPI flash chips of the black F407 and the Feather.
-- The multi-ADC modes, and the RTC's tamper and time-stamp inputs.
+- **I2S, SDIO, Ethernet, FSMC and the camera interface**, and so the microSD
+  slots of the black F407 and the Feather, and the Discovery's audio DAC and
+  microphone. A microSD module on `SPI` works.
+- The SPI flash chips of the black F407 and the Feather.
+- The smartcard and IrDA modes of the UARTs.
+- A supply or a crystal that fails: the voltage detector (PVD) reads the board's
+  supply, which never moves, and the clock security system has nothing to report.
 
 ## Board art and pinouts
 

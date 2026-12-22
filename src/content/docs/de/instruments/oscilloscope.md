@@ -1,39 +1,45 @@
 ---
 title: Oszilloskop
-description: Beobachten Sie die Wellenform eines beliebigen Pins live — Kanäle, Zeitbasis und Triggerung.
+description: "Beobachte die Wellenform eines beliebigen Pins live: Kanäle, Zeitbasis und Triggerung."
 sidebar:
   order: 2
 ---
 
-Schalten Sie das Oszilloskop mit der Schaltfläche **Scope** (Oszilloskop) in der Symbolleiste um. Es öffnet sich als unteres Bedienfeld neben dem seriellen Monitor.
+Schalte das Oszilloskop mit der Schaltfläche **Scope** in der Werkzeugleiste ein. Es öffnet sich als unteres Panel neben dem seriellen Monitor.
 
-## Hinzufügen eines Kanals
+## Einen Kanal hinzufügen
 
-Klicken Sie auf **+ Add Channel** (Kanal hinzufügen) und wählen Sie den zu überwachenden Board-Pin aus:
+Klicke auf **+ Add Channel** und wähle den Board-Pin aus, der überwacht werden soll:
 
-![Hinzufügen eines Oszilloskop-Kanals](../../../../assets/docs/instruments/oscilloscope-add-channel.png)
+![Einen Oszilloskop-Kanal hinzufügen](../../../../assets/docs/instruments/oscilloscope-add-channel.png)
 
-Jeder Kanal erhält eine Farbe und ein Label (Board + Pin). Entfernen Sie einen Kanal mit dem kleinen **x** unter seinem Label.
+Jeder Kanal erhält eine Farbe und eine Beschriftung (Board + Pin). Entferne einen Kanal mit dem kleinen **x** unter seiner Beschriftung.
 
-## Lesen der Spur
+Um eine Spannung statt des Pegels eines Pins zu sehen, klicke mit der rechten Maustaste auf einen Draht und wähle **Add to scope**. Wenn sich kein Board auf der Arbeitsfläche befindet, listet das Menü von **+ Add Channel** die Netze der Schaltung auf.
 
-Hier beobachtet das Oszilloskop **GPIO2** — den Pin der blinkenden LED des [ersten Projekts](/docs/de/getting-started/first-project/):
+## Die Kurve lesen
+
+Hier überwacht das Oszilloskop **GPIO2**, den blinkenden LED-Pin des
+[ersten Projekts](/docs/de/getting-started/first-project/):
 
 ![Eine Rechteckwelle auf dem Oszilloskop](../../../../assets/docs/instruments/oscilloscope.png)
 
+Die Zeit ist die des Boards, nicht die des Computers: Ein Puls von 1 ms ist auch auf einem langsamen Computer 1 ms breit. Die Kanäle zweier Boards teilen sich eine Zeitachse, und ein neuer Run beginnt mit einer sauberen Kurve.
+
+**Die Leitungen eines Busses** zeigen jedes Bit. Die eines UART tun dies auf jedem Board, und die des Hardware-SPI und -I2C auf den Arduino-Boards, dem Pico und den STM32-Boards. Wo sie nicht gezeichnet werden, wie auf einem ESP32, sagt eine Beschriftung wie **I2C SDA** neben dem Kanal dies an: Diese flache Linie ist kein ruhender Bus. Ein Bus, den der Sketch von Hand Pin für Pin erzeugt, wird überall angezeigt.
+
 ## Bedienelemente
 
-| Bedienelement      | Funktion                                                                                                                                                                                 |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Time/div**       | Horizontale Skalierung, von 0,1 ms bis 500 ms pro Teilung. Passen Sie sie an Ihr Signal an: Ein 1-s-Blinken liest sich am besten bei etwa 100 ms/div; ein 1-kHz-PWM bei etwa 0,5 ms/div. |
-| **Trigger**        | **Auto** (frei laufend), **Normal** (nur bei Trigger zeichnen) oder **Single** (eine Erfassung). Wählen Sie den Triggerkanal und die Flanke — steigend, fallend oder beide.              |
-| **Pause / Resume** | Friert die Anzeige ein, um eine Wellenform zu untersuchen.                                                                                                                               |
-| **Clear**          | Löscht die Spuren.                                                                                                                                                                       |
+| Bedienelement                      | Was es bewirkt                                                                                                                                                                                   |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Time/div**                       | Horizontale Skalierung, von 0,1 ms bis 5 s pro Teilung. Passe sie an dein Signal an: Ein 1-s-Blinken liest sich am besten bei etwa 100 ms/div, ein 1-kHz-PWM bei etwa 0,5 ms/div.           |
+| **V/div**, **Offset**, **DC / AC** | Vertikale Skalierung eines Spannungskanals. **Auto** passt jede Aufnahme an; **AC** zieht den Mittelwert ab, um eine kleine Welligkeit zu sehen.                                            |
+| **Trigger**                        | **Auto** (freilaufend), **Normal** (zeichnet nur bei Trigger) oder **Single** (eine Aufnahme). Wähle den Triggerkanal und die Flanke: steigend, fallend oder beide. Ein Spannungskanal hat außerdem einen **Level**. |
+| **Pause / Run**                    | Friert die Anzeige ein, um eine Wellenform zu untersuchen.                                                                                                                                     |
+| **Clear**                          | Löscht die Kurven.                                                                                                                                                                             |
 
-## Was Sie ausprobieren können
+## Zum Ausprobieren
 
-- **Ein PWM-Tastverhältnis messen**: Führen Sie einen `analogWrite()`-Sketch aus, beobachten Sie den Pin bei 0,5 ms/div und vergleichen Sie die High- und Low-Zeiten.
-- **Ein einmaliges Ereignis erfassen**: Stellen Sie den Trigger auf **Single**, steigende Flanke, und drücken Sie dann einen Taster in Ihrer Schaltung.
-- **Zwei Signale vergleichen**: Fügen Sie zwei Kanäle hinzu — z. B. die A- und B-Ausgänge eines Encoders — und beobachten Sie deren Phasenbeziehung.
-
------ END PAGE -----
+- **Ein PWM-Tastverhältnis messen**: Führe einen `analogWrite()`-Sketch aus, beobachte den Pin bei 0,5 ms/div und vergleiche die High- und Low-Zeit.
+- **Ein einmaliges Ereignis abfangen**: Stelle den Trigger auf **Single**, steigende Flanke, und drücke dann eine Taste in deiner Schaltung.
+- **Zwei Signale vergleichen**: Füge zwei Kanäle hinzu, z. B. die A- und B-Ausgänge eines Encoders, und beobachte ihre Phasenbeziehung.

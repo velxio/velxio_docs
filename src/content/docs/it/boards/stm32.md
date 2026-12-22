@@ -1,6 +1,6 @@
 ---
 title: STM32
-description: "Blue Pill, Black Pill, Nucleo, F4 Discovery e simili: schede ARM Cortex-M che girano nel tuo browser."
+description: "Blue Pill, Black Pill, Nucleo, F4 Discovery e affini: schede ARM Cortex-M che girano nel tuo browser."
 sidebar:
   badge: PRO
   order: 6
@@ -31,101 +31,146 @@ Le classiche schede STM32, con chip e scheda emulati, nel tuo browser:
 
 ## Dove gira
 
-La scheda gira nella scheda del tuo browser, sul motore STM32 proprietario di Velxio, alla
-velocità del chip stesso: il firmware è quello che accetta una scheda reale, compilato con il
-vero core Arduino `stm32` (STM32duino 3.1.0), quindi il codice a livello di registro (chiamate
-`HAL_`, accesso diretto ai periferici) viene compilato e si comporta come sulla tua scrivania. GPIO,
-interrupt, timer e PWM, `Servo`, `tone()`, l'ADC, ogni UART, I2C,
-SPI, l'RTC, `EEPROM`, i watchdog, le modalità di sleep e FreeRTOS funzionano, e
-così anche un [3D World](/docs/it/worlds/overview/). Le schede STM32 sono una famiglia a pagamento
+La scheda gira nella scheda del tuo browser, sul motore STM32 di Velxio, alla
+velocità del chip stesso: il firmware è quello che accetta una scheda reale,
+compilato con il vero core Arduino `stm32` (STM32duino 3.1.0), quindi il codice
+a livello di registro (chiamate `HAL_`, accesso diretto ai periferici) si compila
+e si comporta come sulla tua scrivania. GPIO, interrupt, timer e PWM, `Servo`,
+`tone()`, l'ADC, ogni UART (con RTS e CTS, LIN break e clock sincrono), I2C con
+SMBus, SPI, CAN, l'RTC, `EEPROM`, i watchdog, le modalità di sleep, la memory
+protection unit e FreeRTOS funzionano, e funziona anche un
+[3D World](/docs/it/worlds/overview/). Le schede STM32 sono una famiglia a pagamento
 con tre sessioni di prova su un account gratuito: vedi
-[i piani](/docs/it/getting-started/plans/).
+[piani](/docs/it/getting-started/plans/).
 
-Scegli la variante esatta che possiedi: dimensione della flash, pinout e differenze di clock
-tra F103C8 e F103CB, tra F401 e F411, o tra F407VE e F407VG, sono modellati. Le Nucleo
-sono disegnate come escono dalla fabbrica, ponticelli a saldare compresi, e la
-Nucleo-F103RB gira ai 64 MHz che il core imposta per lei, non a 72.
+Un STM32 parla anche con altre schede, di qualsiasi tipo, via UART, I2C e SPI, e
+può essere lo slave: `Wire.begin(8)`, oppure `SPI.setSSEL(PA4)` e
+`SPI.begin(SPI_PERIPHERAL)`. Vedi
+[Schede che parlano tra loro](/docs/it/circuit-editor/boards-together/).
+
+Scegli la variante esatta che possiedi: dimensione della flash, pinout e
+differenze di clock tra F103C8 e F103CB, tra F401 e F411, o tra F407VE e F407VG,
+sono modellati. Le Nucleo sono disegnate come escono dalla fabbrica, ponticelli
+di saldatura inclusi, e la Nucleo-F103RB gira ai 64 MHz che il core imposta per
+lei, non a 72.
 
 ## Scheda per scheda
 
-| Scheda                        | LED sulla scheda                                               | Pulsante                                                                                                                | `Serial`                             | `Wire` SDA / SCL          |
-| ----------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------- |
-| Blue Pill (F103C8, F103CB)    | `PC13`, acceso quando basso                                    | solo reset                                                                                                              | `PA9` TX, `PA10` RX                  | `PB7` / `PB6`             |
-| Black Pill (F411, F401)       | `PC13`, acceso quando basso                                    | KEY su `PA0`, basso quando premuto (`INPUT_PULLUP`)                                                                     | `PA9` TX, `PA10` RX                  | `PB7` / `PB6`             |
-| STM32F4 Discovery             | `PD12` a `PD15`, acceso quando alto                            | B1 su `PA0`, alto quando premuto                                                                                        | `PA2` TX, `PA3` RX                   | `PB7` / `PB8`             |
-| Olimex STM32-H405             | `PC12`, acceso quando basso                                    | BUT su `PA0`, basso quando premuto                                                                                      | `PA0` TX, `PA1` RX                   | `PB7` / `PB6`             |
-| Netduino 2 / Plus 2           | `PA10`, acceso quando alto                                     | SW1 su `PB11`, alto quando premuto                                                                                      | `PA0` TX, `PA1` RX                   | `PB7` / `PB6`             |
-| Nucleo-F103RB, F401RE, F411RE | LD2 `PA5` (D13), acceso quando alto                            | B1 su `PC13`, basso quando premuto (pull-up sulla scheda)                                                               | `PA2` TX, `PA3` RX, verso l'ST-LINK  | `PB9` / `PB8` (D14 / D15) |
-| Black F407VE / F407VG         | `LED_D2` `PA6` e `LED_D3` `PA7`, accesi quando bassi           | K0 su `PE4` e K1 su `PE3`, bassi quando premuti (`INPUT_PULLUP`); K_UP su `PA0`, alto quando premuto (`INPUT_PULLDOWN`) | `PA9` TX, `PA10` RX                  | `PB9` / `PB8`             |
-| Maple Mini                    | `PB1` (pin 33), acceso quando alto                             | BUT su `PB8` (pin 32), alto quando premuto                                                                              | `PA9` TX, `PA10` RX                  | `PB7` / `PB6`             |
-| Black Pill F103C8             | `PB12`, acceso quando basso                                    | solo reset                                                                                                              | `PA9` TX, `PA10` RX                  | `PB7` / `PB6`             |
-| Feather STM32F405             | rosso su `PC1` (13), acceso quando alto; NeoPixel su `PC0` (8) | solo reset                                                                                                              | `PB10` TX, `PB11` RX (i pad TX e RX) | `PB7` / `PB6`             |
+| Scheda                        | LED sulla scheda                                     | Pulsante                                                                                                            | `Serial`                                  | `Wire` SDA / SCL          |
+| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------- |
+| Blue Pill (F103C8, F103CB)    | `PC13`, acceso quando è basso                        | solo reset                                                                                                          | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
+| Black Pill (F411, F401)       | `PC13`, acceso quando è basso                        | KEY su `PA0`, basso quando premuto (`INPUT_PULLUP`)                                                                 | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
+| STM32F4 Discovery             | `PD12` a `PD15`, accesi quando sono alti             | B1 su `PA0`, alto quando premuto                                                                                    | `PA2` TX, `PA3` RX                        | `PB7` / `PB8`             |
+| Olimex STM32-H405             | `PC12`, acceso quando è basso                        | BUT su `PA0`, basso quando premuto                                                                                  | `PA0` TX, `PA1` RX                        | `PB7` / `PB6`             |
+| Netduino 2 / Plus 2           | `PA10`, acceso quando è alto                         | SW1 su `PB11`, alto quando premuto                                                                                  | `PA0` TX, `PA1` RX                        | `PB7` / `PB6`             |
+| Nucleo-F103RB, F401RE, F411RE | LD2 `PA5` (D13), acceso quando è alto                | B1 su `PC13`, basso quando premuto (pull-up sulla scheda)                                                           | `PA2` TX, `PA3` RX, verso l'ST-LINK       | `PB9` / `PB8` (D14 / D15) |
+| Black F407VE / F407VG         | `LED_D2` `PA6` e `LED_D3` `PA7`, accesi quando bassi | K0 su `PE4` e K1 su `PE3`, bassi quando premuti (`INPUT_PULLUP`); K_UP su `PA0`, alto quando premuto (`INPUT_PULLDOWN`) | `PA9` TX, `PA10` RX                       | `PB9` / `PB8`             |
+| Maple Mini                    | `PB1` (pin 33), acceso quando è alto                 | BUT su `PB8` (pin 32), alto quando premuto                                                                          | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
+| Black Pill F103C8             | `PB12`, acceso quando è basso                        | solo reset                                                                                                          | `PA9` TX, `PA10` RX                       | `PB7` / `PB6`             |
+| Feather STM32F405             | rosso `PC1` (13), acceso quando è alto; NeoPixel su `PC0` (8) | solo reset                                                                                                          | `PB10` TX, `PB11` RX (i pad TX e RX)      | `PB7` / `PB6`             |
 
-Lo SPI è su `PA5` (SCK), `PA6` (MISO) e `PA7` (MOSI), tranne sulla F407 nera (`PB3`,
-`PB4`, `PB5`, quelli dello zoccolo dell'NRF24L01) e sulla Feather (SPI2 su `PB13`,
-`PB14`, `PB15`, i suoi pad SCK, MI e MO). Su una Nucleo quei tre sono D13, D12 e D11,
-e SCK fa tremolare LD2. La logica è 3.3 V. `analogRead()` restituisce da 0 a 1023
-finché non si usa `analogReadResolution(12)`. I pad analogici sono `PA0` a `PA7`,
-`PB0` e `PB1` sulle schede in formato pill; gli stessi più `PC0` a `PC5` sulle
-Nucleo, sulla Discovery, sulla F407 nera, sulla Olimex e sulle Netduino; `PA0` a
-`PA7` e `PB0` sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo A0 ad A5
-(`PA4` a `PA7`, `PC4`, `PC5`), gli unici pad che il suo core collega all'ADC. I
-pin da A0 ad A5 sono `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` su una Nucleo.
+Lo SPI è su `PA5` (SCK), `PA6` (MISO) e `PA7` (MOSI), tranne sulla black F407
+(`PB3`, `PB4`, `PB5`, quelli dello zoccolo NRF24L01) e sulla Feather (SPI2 su
+`PB13`, `PB14`, `PB15`, i suoi pad SCK, MI e MO). Su una Nucleo quei tre sono
+da D13 a D11, e SCK fa lampeggiare LD2. La logica è a 3.3 V, e a 3.0 V sulla
+Discovery, dove un diodo segue il regolatore: i suoi pin HIGH, i suoi pad `3V3`
+e la scala piena del suo `analogRead()`. `analogRead()` restituisce da 0 a 1023
+finché non si chiama `analogReadResolution(12)`. I pad analogici sono `PA0` a
+`PA7`, `PB0` e `PB1` sulle pill; gli stessi più `PC0` a `PC5` sulle Nucleo, sulla
+Discovery, sulla black F407, sull'Olimex e sulle Netduino; `PA0` a `PA7` e `PB0`
+sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo da A0 ad A5 (`PA4` a
+`PA7`, `PC4`, `PC5`), gli unici pad che il suo core mappa all'ADC. A0 ad A5 sono
+`PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` su una Nucleo.
+
+## Cosa la scheda stessa mette sui suoi pin
+
+- **Il pad di reset** (`NRST`, `RST` o `R` sulla serigrafia) funziona: il chip
+  resta in reset finché il circuito lo tiene LOW, senza nessuno dei suoi pin
+  pilotato, e lo sketch riparte quando viene rilasciato. Ha il proprio pull-up,
+  quindi un pulsante di reset tra esso e `GND` non richiede resistenze.
+- **Le resistenze saldate sulla scheda** fanno parte del circuito: 10 kohm da
+  `PA12` a 3.3 V sulle Blue Pill, 4.7 kohm su `PB6` e `PB9` della Discovery,
+  10 kohm su `PB6` e `PB7` della Feather, il cui I2C non ne richiede altre.
+- **L'accelerometro della Discovery**, un LIS3DSH, risponde su `SPI` (`PA5`,
+  `PA6`, `PA7`) con CS su `PE3`, INT1 su `PE0` e INT2 su `PE1`. Premi **Sensors**
+  sotto la scheda e trascina il pad Tilt per inclinarla. X punta al bordo
+  sinistro della scheda e Y a quello inferiore; da piatta, Z legge 1 g. Un nuovo
+  campione viene segnalato su INT1. La sua FIFO e le sue state machine non ci
+  sono, quindi INT2 non si muove mai. Tieni `PE3` HIGH mentre un altro
+  componente usa `SPI`.
 
 ## Cosa rompe uno sketch qui, e anche sulla scheda reale
 
-- **Le librerie Adafruit TFT** (ILI9341, ST7735, ST7789): metti CS e RST su un pin
-  che il core numera come digitale, come `PB12` e `PB10` (11 e 12, `PC3` e `PC2`,
-  sulla Feather), mai su uno che numera come analogico. La libreria tiene CS e RST
-  in un numero con segno a 8 bit, che arriva a 127, il core numera i suoi pin
-  analogici da 192 in su, e la libreria li interpreta come "nessun pin": CS non si
-  muove mai e lo schermo resta nero. D/C può andare ovunque. I pin numerati come
-  analogici sono `PA0` a `PA7`, `PB0` e `PB1` sulle schede in formato pill, `PA0`
-  a `PA7` e `PB0` sulla Maple Mini, A0 ad A5 (`PA4` a `PA7`, `PC4`, `PC5`) sulla
-  Feather, e `PA0` a `PA7`, `PB0`, `PB1` e `PC0` a `PC5` sulle altre schede (la
-  Nucleo-F103RB numera `PA2` e `PA3` come pin digitali 1 e 0).
+- **Le librerie Adafruit TFT** (ILI9341, ST7735, ST7789): metti CS e RST su un
+  pin che il core numera come pin digitale, come `PB12` e `PB10` (11 e 12, `PC3`
+  e `PC2`, sulla Feather), mai su uno che numera come pin analogico. La libreria
+  tiene CS e RST in un numero con segno a 8 bit, che arriva fino a 127, il core
+  numera i suoi pin analogici da 192 in su, e la libreria li prende per "nessun
+  pin": CS non si muove mai e lo schermo resta nero. D/C può andare ovunque. I
+  pin numerati come analogici sono `PA0` a `PA7`, `PB0` e `PB1` sulle pill,
+  `PA0` a `PA7` e `PB0` sulla Maple Mini, A0 ad A5 (`PA4` a `PA7`, `PC4`, `PC5`)
+  sulla Feather, e `PA0` a `PA7`, `PB0`, `PB1` e `PC0` a `PC5` sulle altre schede
+  (la Nucleo-F103RB numera `PA2` e `PA3` come pin digitali 1 e 0).
 - **`Keypad.h`** salta o ripete tasti con il core 3.x: le sue righe non hanno
-  pull-up. Aggiungi un file `hal_conf_extra.h` al progetto con
+  pull-up. Aggiungi al progetto un file `hal_conf_extra.h` con
   `#define INPUT_PULLUP INPUT_PULLUP`.
-- **`pulseIn()`** restituisce 0 sui pin da 8 a 15 di una porta (`PB8`...`PB15`) con il
-  core 3.x. Per l'ECHO di un HC-SR04 usa un pin da 0 a 7 di una porta, come `PB1` o
-  `PA0`.
+- **`pulseIn()`** restituisce 0 sui pin da 8 a 15 di una porta (`PB8`...`PB15`)
+  con il core 3.x. Usa un pin da 0 a 7 di una porta, come `PB1` o `PA0`, per
+  l'ECHO di un HC-SR04.
 - **`printf`** non gestisce i float: stampali con `Serial.print(x, 2)`.
 - **FastLED** non funziona su queste schede: usa **Adafruit NeoPixel**.
+- **Una linea I2C su `GND`** tiene occupato il bus, e `Wire.endTransmission()`
+  restituisce 4 finché non viene rilasciata. Cerca un filo sul pin sbagliato.
+- **`Wire` e uno SPI su `PB3`, `PB4`, `PB5`** non funzionano insieme su un
+  STM32F103 (le Blue Pill, la Black Pill F103C8, la Maple Mini e la
+  Nucleo-F103RB). Mentre I2C1 è attivo, il suo segnale di alert occupa `PB5`:
+  lo SPI non invia altro che uno, e un PWM su `PB5` resta HIGH. ST lo dice
+  nell'errata sheet del chip (ES096, 2.3.7), e il monitor seriale in una riga
+  che inizia con `[Velxio]`. Lascia lo SPI su `PA5`, `PA6`, `PA7`, oppure metti
+  `Wire` su I2C2 con `Wire.setSDA(PB11)` e `Wire.setSCL(PB10)` prima di
+  `Wire.begin()`.
+- **Una variabile mai impostata** ha un valore qualsiasi. La memoria di un chip
+  appena acceso contiene rumore, anche qui, e un altro rumore a ogni Run: una
+  variabile locale o una `malloc()` che lo sketch legge prima di scriverla dà
+  qualcosa di diverso ogni volta. Le variabili globali partono da 0.
 - **Un buffer di byte letto come `uint64_t`, `double` o struct a un indirizzo
-  dispari** blocca la scheda in `HardFault_Handler`, qui come sul chip: copia
+  dispari** ferma la scheda in `HardFault_Handler`, qui come sul chip: copia
   prima i byte con `memcpy`.
-- Sull'**Olimex STM32-H405** il pulsante condivide `PA0` con il TX di `Serial`: uno
-  sketch che stampa non può leggerlo. `LED_BUILTIN` non esiste sull'Olimex
-  né sui Netduino: usa il nome del pin.
-- Su una **Nucleo** così come esce dalla fabbrica, i pin D0 e D1 di Arduino non sono
-  collegati (ponticelli a saldare SB62 e SB63 aperti): `Serial` va all'ST-LINK,
-  e un filo su `D0` o `D1` non arriva da nessuna parte. I suoi A4 e A5 sono `PC1` e
-  `PC0`, non I2C. Sulla **Nucleo-F103RB** `analogWrite()` su LD2 lo accende e lo
-  spegne soltanto: lì `PA5` non ha un timer; la F401RE e la F411RE ne regolano la
-  luminosità.
-- Sulla **F407 nera**, `D2` e `D3` sono i nomi che il core dà ai pin 2 e 3 di
-  Arduino, quindi `const int D2 = PA6;` non compila: i LED sono `LED_D2` e `LED_D3`,
-  e si accendono con LOW.
-- Sulla **Black Pill F103C8** il LED è `PB12`, non `PC13`: uno sketch per Blue Pill
-  che fa lampeggiare `PC13` lo lascia spento, come sulla scheda reale.
-- Sulla **Feather STM32F405**, `Serial` stampa sui pad TX e RX, non sulla porta
-  USB-C.
-- La **Maple Mini** non ha un quarzo a 32,768 kHz: un RTC impostato per funzionare
-  con l'LSE non parte mai.
+- Sull'**Olimex STM32-H405** il pulsante condivide `PA0` con il TX di `Serial`:
+  uno sketch che stampa non può leggerlo. `LED_BUILTIN` non esiste sull'Olimex
+  né sulle Netduino: usa il nome del pin.
+- Su una **Nucleo** i pin Arduino D0 e D1 non sono collegati come esce la scheda
+  (ponticelli di saldatura SB62 e SB63 aperti): `Serial` va all'ST-LINK, e un
+  filo su `D0` o `D1` non raggiunge nulla. I suoi A4 e A5 sono `PC1` e `PC0`,
+  non I2C. Sulla **Nucleo-F103RB** `analogWrite()` su LD2 lo accende e basta:
+  `PA5` non ha un timer lì; la F401RE e la F411RE lo regolano in intensità.
+- Sulla **black F407**, `D2` e `D3` sono i nomi del core per i pin Arduino 2
+  e 3, quindi `const int D2 = PA6;` non compila: i LED sono `LED_D2` e
+  `LED_D3`, e si accendono su LOW.
+- Sulla **Black Pill F103C8** il LED è `PB12`, non `PC13`: uno sketch da Blue
+  Pill che fa lampeggiare `PC13` lo lascia spento, come sulla scheda reale.
+- Sulla **Feather STM32F405**, `Serial` stampa sui pad TX e RX, non sulla
+  porta USB-C.
+- La **Maple Mini** non ha un cristallo da 32.768 kHz: un RTC impostato per
+  funzionare dall'LSE non parte mai.
 
-## Cosa non ha il simulatore
+## Cosa il simulatore non ha
 
-- **USB**: `Serial` su USB CDC, `Keyboard` e `Mouse`. `Serial` è su una
-  UART, come nella tabella sopra.
-- Il chip come **slave I2C o SPI** di un'altra scheda: collega due schede via UART.
-- L'accelerometro, il DAC audio e il microfono della Discovery, e gli slot microSD
-  e i chip di flash SPI della F407 nera e della Feather.
-- Le modalità multi-ADC e gli ingressi tamper e time-stamp dell'RTC.
+- **USB**: `Serial` su USB CDC, `Keyboard` e `Mouse`. `Serial` è su una UART,
+  come nella tabella sopra.
+- **I2S, SDIO, Ethernet, FSMC e l'interfaccia fotocamera**, e quindi gli slot
+  microSD della black F407 e della Feather, e il DAC audio e il microfono della
+  Discovery. Un modulo microSD su `SPI` funziona.
+- I chip di flash SPI della black F407 e della Feather.
+- Le modalità smartcard e IrDA delle UART.
+- Un'alimentazione o un cristallo che falliscono: il voltage detector (PVD)
+  legge l'alimentazione della scheda, che non si muove mai, e il clock security
+  system non ha nulla da segnalare.
 
 ## Grafica delle schede e pinout
 
-La grafica sulla tela e la mappa completa dei pin di ogni scheda, generate dal simulatore:
+La grafica sulla tela e la mappa completa dei pin di ogni scheda, generate dal
+simulatore:
 
 [Blue Pill F103C8](/docs/it/boards/reference/stm32-bluepill/) ·
 [Blue Pill F103CB](/docs/it/boards/reference/stm32-bluepill-f103cb/) ·
