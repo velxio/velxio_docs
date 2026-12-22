@@ -24,12 +24,12 @@ Demander fonctionne sur Free, Maker et Pro.
 
 ## Quand vous voulez que ce soit fait
 
-Si ce que vous demandez doit être construit, l'assistant propose de le faire.
-Sur Maker et Pro, **Le faire avec Auto** envoie votre demande à
-[Auto](/docs/fr/ai/agent-mode/), et avec **Rester dans Demander** rien n'est
-touché. Sur Free, la proposition porte le nom du forfait qui inclut Auto.
-Pour voir d'abord les étapes, sur n'importe lequel des trois forfaits,
-utilisez [Plan](/docs/fr/ai/plan-mode/).
+Si ce que vous demandez doit être construit, l'assistant propose de le
+faire. Sur Maker et Pro, **Le faire avec Auto** envoie votre demande à
+[Auto](/docs/fr/ai/agent-mode/), et avec **Rester dans Demander** votre
+circuit et votre code restent tels quels. Sur Free, la proposition porte le
+nom du forfait qui inclut Auto. Pour voir d'abord les étapes, sur n'importe
+lequel des trois forfaits, utilisez [Plan](/docs/fr/ai/plan-mode/).
 
 ## Utiliser le chat
 

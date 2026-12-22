@@ -13,7 +13,7 @@ message du chat propose quatre modes :
 | Mode | Ce que vous pouvez en faire | Forfaits | Ce qu'il utilise |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/fr/ai/agent-mode/) | Demander quelque chose et l'obtenir construit : il câble le circuit, écrit le code, l'exécute et le corrige jusqu'à ce que ça marche. | Maker et Pro | Crédits |
-| [**Plan**](/docs/fr/ai/plan-mode/) | Voir les étapes avant que quoi que ce soit ne soit touché, les changer, et les faire construire quand vous le dites. | Free, Maker et Pro | Crédits. Sur Free, un des messages du jour |
+| [**Plan**](/docs/fr/ai/plan-mode/) | Voir les étapes avant que quoi que ce soit ne soit construit, les changer, et les faire construire quand vous le dites. | Free, Maker et Pro | Crédits. Sur Free, un des messages du jour |
 | [**Demander**](/docs/fr/ai/chat/) (Ask) | Poser une question sur une erreur, une broche ou une ligne du sketch. Il répond et explique, et ne modifie ni votre circuit ni votre code. | Free, Maker et Pro | Aucun crédit : 300 messages par jour |
 | [**Tutor**](/docs/fr/ai/tutor-mode/) | Construire vous-même, avec un guide qui donne l'étape suivante et vérifie ce que vous avez fait. | Maker et Pro | Crédits |
 

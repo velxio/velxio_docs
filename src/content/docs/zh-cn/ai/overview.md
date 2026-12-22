@@ -10,7 +10,7 @@ Velxio 有一个直接在您的项目上工作的 AI 助手：它能看到画布
 | 模式 | 您可以用它做什么 | 可用套餐 | 消耗什么 |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/zh-cn/ai/agent-mode/) | 提出需求，让它搭好：它连接电路、编写代码、运行并修正，直到能正常工作。 | Maker 和 Pro | 积分 |
-| [**计划**](/docs/zh-cn/ai/plan-mode/)（Plan） | 在任何内容被改动之前先看步骤，修改它们，等您决定后再让它搭建。 | Free、Maker 和 Pro | 积分。在 Free 上算作当天的一条消息 |
+| [**计划**](/docs/zh-cn/ai/plan-mode/)（Plan） | 在开始搭建之前先看步骤，修改它们，等您决定后再让它搭建。 | Free、Maker 和 Pro | 积分。在 Free 上算作当天的一条消息 |
 | [**询问**](/docs/zh-cn/ai/chat/)（Ask） | 询问一个错误、一个引脚或草图中的一行代码。它回答并讲解，不改动您的电路和代码。 | Free、Maker 和 Pro | 不消耗积分：每天 300 条消息 |
 | [**Tutor**](/docs/zh-cn/ai/tutor-mode/) | 自己动手搭建，由它给出下一步并检查您做的内容。 | Maker 和 Pro | 积分 |
 

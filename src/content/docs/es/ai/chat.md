@@ -26,9 +26,10 @@ Preguntar funciona en Free, Maker y Pro.
 
 Si lo que pides hay que construirlo, el asistente se ofrece a hacerlo. En
 Maker y Pro, **Pasar a Auto y hacerlo** envía tu petición a
-[Auto](/docs/es/ai/agent-mode/), y con **Seguir en Preguntar** no se toca
-nada. En Free la oferta nombra el plan que incluye Auto. Para ver antes los
-pasos, en cualquiera de los tres planes, usa [Plan](/docs/es/ai/plan-mode/).
+[Auto](/docs/es/ai/agent-mode/), y con **Seguir en Preguntar** tu circuito y
+tu código se quedan como están. En Free la oferta nombra el plan que incluye
+Auto. Para ver antes los pasos, en cualquiera de los tres planes, usa
+[Plan](/docs/es/ai/plan-mode/).
 
 ## Usar el chat
 

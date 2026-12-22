@@ -13,7 +13,7 @@ chat tiene cuatro modos:
 | Modo | Qué puedes hacer con él | Planes | Qué usa |
 | --- | --- | --- | --- |
 | [**Auto**](/docs/es/ai/agent-mode/) | Pedir algo y que lo construya: conecta el circuito, escribe el código, lo ejecuta y lo corrige hasta que funciona. | Maker y Pro | Créditos |
-| [**Plan**](/docs/es/ai/plan-mode/) | Ver los pasos antes de que se toque nada, cambiarlos y mandarlos construir cuando tú digas. | Free, Maker y Pro | Créditos. En Free, uno de los mensajes del día |
+| [**Plan**](/docs/es/ai/plan-mode/) | Ver los pasos antes de que se construya nada, cambiarlos y mandarlos construir cuando tú digas. | Free, Maker y Pro | Créditos. En Free, uno de los mensajes del día |
 | [**Preguntar**](/docs/es/ai/chat/) (Ask) | Preguntar por un error, un pin o una línea del sketch. Responde y explica, y no cambia tu circuito ni tu código. | Free, Maker y Pro | Sin créditos: 300 mensajes al día |
 | [**Tutor**](/docs/es/ai/tutor-mode/) | Construirlo tú, con una guía que te da el siguiente paso y comprueba lo que hiciste. | Maker y Pro | Créditos |
 

@@ -20,7 +20,7 @@ sidebar:
 
 ## 需要它动手时
 
-如果您的要求需要搭建，助手会主动提出来做。在 Maker 和 Pro 上，**切换到 Auto 并完成**会把您的要求交给 [Auto](/docs/zh-cn/ai/agent-mode/)，选择**留在“询问”** 则不会改动任何内容。在 Free 上，提示中会写明包含 Auto 的套餐。如果想先看步骤，这三种套餐都可以使用[计划](/docs/zh-cn/ai/plan-mode/)模式。
+如果您的要求需要搭建，助手会主动提出来做。在 Maker 和 Pro 上，**切换到 Auto 并完成**会把您的要求交给 [Auto](/docs/zh-cn/ai/agent-mode/)，选择**留在“询问”** 则您的电路和代码保持不变。在 Free 上，提示中会写明包含 Auto 的套餐。如果想先看步骤，这三种套餐都可以使用[计划](/docs/zh-cn/ai/plan-mode/)模式。
 
 ## 使用聊天
 
