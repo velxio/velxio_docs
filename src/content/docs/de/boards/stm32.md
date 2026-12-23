@@ -101,6 +101,15 @@ die sein Core dem ADC zuordnet. A0 bis A5 sind `PA0`, `PA1`, `PA4`, `PB0`,
   liest Z 1 g. Ein neuer Messwert wird auf INT1 signalisiert. Sein FIFO und
   seine Zustandsmaschinen fehlen, daher bewegt sich INT2 nie. Halten Sie `PE3`
   HIGH, während ein anderes Bauteil `SPI` nutzt.
+- **Der microSD-Steckplatz** des schwarzen F407 und des Feather hat eine Karte, am
+  SDIO des Chips: Takt auf `PC12`, Kommando auf `PD2`, Daten auf `PC8` bis `PC11`.
+  Es gibt nichts zu platzieren und nichts zu verdrahten. Installieren Sie die
+  Bibliothek **STM32duino STM32SD**, die FatFs mitbringt, und rufen Sie
+  `SD.begin()` ohne Pin auf; die Bibliothek `SD` ist für ein microSD-Modul auf
+  `SPI`. Auf der Karte liegen die Datendateien des Projekts. Die Schaltfläche
+  **Dateien auf der SD-Karte** unter dem Board fügt eigene hinzu und listet auf,
+  was der Sketch geschrieben hat. Beispiel:
+  [Ein Protokoll auf der microSD-Karte](https://velxio.dev/example/stm32-black-f407ve-microsd).
 
 ## Was hier einen Sketch bricht, und auf dem echten Board ebenso
 
@@ -142,6 +151,14 @@ die sein Core dem ADC zuordnet. A0 bis A5 sind `PA0`, `PA1`, `PA4`, `PB0`,
   jedem Run ein anderes Rauschen: Eine lokale Variable oder ein `malloc()`, das
   der Sketch liest, bevor er es schreibt, liefert jedes Mal etwas anderes.
   Globale Variablen beginnen bei 0.
+- **Ein Schreibvorgang auf den microSD-Steckplatz** des schwarzen F407 oder des
+  Feather kann hin und wieder fehlschlagen, ein Block von 512 Byte unter
+  Tausenden. STM32SD übergibt dem Chip jeden Block Wort für Wort, und wenn der
+  1-ms-Interrupt des Cores auf die ersten Wörter fällt, hat der Chip nicht
+  rechtzeitig etwas zu senden und verwirft den Block. `print()` und `write()`
+  geben dann weniger zurück, als sie bekommen haben, und von da an 0, bis die
+  Datei neu geöffnet wird: Prüfen Sie, was sie zurückgeben, wie es das Beispiel
+  oben tut.
 - **Ein Byte-Puffer, der als `uint64_t`, `double` oder Struct an einer
   ungeraden Adresse gelesen wird**, stoppt das Board in `HardFault_Handler`,
   hier wie auf dem Chip: Kopieren Sie die Bytes zuerst mit `memcpy` heraus.
@@ -169,10 +186,11 @@ die sein Core dem ADC zuordnet. A0 bis A5 sind `PA0`, `PA1`, `PA4`, `PB0`,
 
 - **USB**: `Serial` über USB-CDC, `Keyboard` und `Mouse`. `Serial` liegt auf
   einem UART, wie in der Tabelle oben.
-- **I2S, SDIO, Ethernet, FSMC und die Kamera-Schnittstelle**, und damit die
-  microSD-Steckplätze des schwarzen F407 und des Feather sowie der Audio-DAC
-  und das Mikrofon des Discovery. Ein microSD-Modul auf `SPI` funktioniert.
-- Die SPI-Flash-Chips des schwarzen F407 und des Feather.
+- **I2S, Ethernet, FSMC und die Kamera-Schnittstelle**, und damit der Audio-DAC
+  und das Mikrofon des Discovery.
+- Die SPI-Flash-Chips des schwarzen F407 und des Feather und der
+  microSD-Steckplatz des Netduino Plus 2. Ein microSD-Modul auf `SPI` funktioniert
+  auf jedem Board.
 - Die Smartcard- und IrDA-Modi der UARTs.
 - Eine Versorgung oder einen Quarz, der ausfällt: Der Spannungsdetektor (PVD)
   liest die Versorgung des Boards, die sich nie bewegt, und das

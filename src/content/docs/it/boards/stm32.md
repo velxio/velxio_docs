@@ -98,6 +98,14 @@ sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo da A0 ad A5 (`PA4` 
   campione viene segnalato su INT1. La sua FIFO e le sue state machine non ci
   sono, quindi INT2 non si muove mai. Tieni `PE3` HIGH mentre un altro
   componente usa `SPI`.
+- **Lo slot microSD** della black F407 e della Feather ha una microSD inserita,
+  sull'SDIO del chip: clock su `PC12`, comando su `PD2`, dati da `PC8` a `PC11`.
+  Non c'è niente da posizionare né da cablare. Installa la libreria **STM32duino
+  STM32SD**, che porta con sé FatFs, e chiama `SD.begin()` senza pin; la libreria
+  `SD` è per un modulo microSD su `SPI`. Sulla microSD ci sono i file di dati del
+  progetto. Il pulsante **File della scheda SD** sotto la scheda aggiunge i tuoi
+  ed elenca ciò che lo sketch ha scritto. Esempio:
+  [Un registro sulla scheda microSD](https://velxio.dev/example/stm32-black-f407ve-microsd).
 
 ## Cosa rompe uno sketch qui, e anche sulla scheda reale
 
@@ -133,6 +141,13 @@ sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo da A0 ad A5 (`PA4` 
   appena acceso contiene rumore, anche qui, e un altro rumore a ogni Run: una
   variabile locale o una `malloc()` che lo sketch legge prima di scriverla dà
   qualcosa di diverso ogni volta. Le variabili globali partono da 0.
+- **Una scrittura nello slot microSD** della black F407 o della Feather può
+  fallire ogni tanto, un blocco da 512 byte su migliaia. STM32SD passa ogni blocco
+  al chip parola per parola e, quando l'interrupt da 1 ms del core cade sulle
+  prime, il chip non ha in tempo nulla da inviare e scarta il blocco. `print()` e
+  `write()` restituiscono allora meno di quanto hanno ricevuto, e 0 da lì in poi,
+  finché il file non viene riaperto: guarda cosa restituiscono, come fa l'esempio
+  qui sopra.
 - **Un buffer di byte letto come `uint64_t`, `double` o struct a un indirizzo
   dispari** ferma la scheda in `HardFault_Handler`, qui come sul chip: copia
   prima i byte con `memcpy`.
@@ -158,10 +173,10 @@ sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo da A0 ad A5 (`PA4` 
 
 - **USB**: `Serial` su USB CDC, `Keyboard` e `Mouse`. `Serial` è su una UART,
   come nella tabella sopra.
-- **I2S, SDIO, Ethernet, FSMC e l'interfaccia fotocamera**, e quindi gli slot
-  microSD della black F407 e della Feather, e il DAC audio e il microfono della
-  Discovery. Un modulo microSD su `SPI` funziona.
-- I chip di flash SPI della black F407 e della Feather.
+- **I2S, Ethernet, FSMC e l'interfaccia fotocamera**, e quindi il DAC audio e il
+  microfono della Discovery.
+- I chip di flash SPI della black F407 e della Feather, e lo slot microSD della
+  Netduino Plus 2. Un modulo microSD su `SPI` funziona su tutte le schede.
 - Le modalità smartcard e IrDA delle UART.
 - Un'alimentazione o un cristallo che falliscono: il voltage detector (PVD)
   legge l'alimentazione della scheda, che non si muove mai, e il clock security
