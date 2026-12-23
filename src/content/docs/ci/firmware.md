@@ -29,6 +29,9 @@ Two things to know first:
 | | ESP-IDF | `flasher_args = "build/flasher_args.json"` |
 | Raspberry Pi Pico and the RP2040, RP2350 boards | arduino-pico, Pico SDK, PlatformIO | the `.uf2`, the `.bin` or the `.elf` |
 | XIAO nRF52840, SAMD21, RA4M1, MG24, nRF54L15 | arduino-cli, Arduino IDE | `build/<sketch>.ino.hex` |
+| STM32: Blue Pill, Black Pill, Nucleo-64, Discovery and the other F1, F2 and F4 boards | arduino-cli, Arduino IDE | `build/<sketch>.ino.bin` or `build/<sketch>.ino.hex` |
+| | PlatformIO | `.pio/build/<env>/firmware.bin` |
+| | STM32CubeIDE | the `.bin` or the `.hex`, once the project writes one |
 | BBC micro:bit V2 | python.microbit.org | the `.hex` it saves |
 
 ## Arduino AVR
@@ -185,6 +188,56 @@ These boards take the Intel HEX. The `.elf` works too: the CLI converts it
 to Intel HEX. A raw `.bin` is refused, and a `.uf2` is accepted for the
 nRF52840 only.
 
+## STM32 boards
+
+```bash
+arduino-cli core install STMicroelectronics:stm32 \
+  --additional-urls https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+arduino-cli compile -b STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8 --output-dir build sketch
+```
+
+```toml
+[velxio]
+version = 1
+board = "stm32-bluepill"
+firmware = "build/sketch.ino.bin"
+```
+
+These boards take the `.bin`, which is what the flash holds from `0x08000000`
+on, or the `.hex`. An `.elf` is refused for now: make the `.bin` of it with
+`arm-none-eabi-objcopy -O binary firmware.elf firmware.bin`. In STM32CubeIDE,
+**Project, Properties, C/C++ Build, Settings, MCU Post build outputs** has the
+two boxes that write a `.bin` and a `.hex` with every build.
+
+**The program has to start at `0x08000000`.** One that was linked to run
+behind a bootloader is refused before the run starts, with
+`firmware_format_mismatch`: build it without the bootloader's offset. So is
+one built for a chip with more RAM than the board's, because its stack starts
+where this chip has none, and a `.hex` that also writes the option bytes: CI
+writes the flash only.
+
+**CI reads the UART that `Serial` is on.** Which one that is depends on the
+board:
+
+| Boards | `Serial` |
+| ------ | -------- |
+| Blue Pill, Black Pill, Maple Mini, black F407VE and F407VG | USART1 |
+| Nucleo-64, STM32F4 Discovery | USART2 |
+| Feather STM32F405 | USART3 |
+| Olimex H405, Netduino 2, Netduino Plus 2 | UART4 |
+
+A program that opens USART1 and not the board's own is read on USART1. The
+USB port has nothing plugged into it: a build with **USB support: CDC**
+(`usb=CDCgen`) runs, and what it prints on `Serial` goes nowhere. Leave USB
+support at None, the default.
+
+**A fault ends the run.** When the program faults, the log names the cause and
+the address at once. The run ends as
+[`guest_crash`](/docs/ci/troubleshooting/#guest_crash) if the firmware has not
+come out of the fault two simulated seconds later: a handler that prints a
+report and resets the chip has that time, and a watchdog that is running is
+left to do its work.
+
 ## BBC micro:bit V2
 
 The firmware is a **MicroPython `.hex`**, the file
@@ -225,6 +278,7 @@ of these. None of them is a fault of the firmware on real hardware.
 | The image is built for a newer chip revision | ESP32-P4 | The simulated P4 is revision 0: build with `CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y`. |
 | The firmware waits for the network before its first print | every board with a radio | CI has no network: a connection may never complete, and a request never gets an answer. Print first, or skip the network in the CI build. |
 | The first line comes later than the budget | ESP32 | An ESP32 spends its first simulated second in the bootloader, and several with a large application. Give `--timeout` a few seconds of room. |
+| `Serial` is the USB port ("USB support: CDC" in Arduino, `usb=CDCgen`) | STM32 boards | Build with USB support set to None: `Serial` is then the board's UART. |
 | The board has no serial port | ATtiny85 | Check pins with `expect-pin`. |
 
 The baud rate is not on this list: CI reads the bytes the firmware writes,
@@ -242,7 +296,7 @@ families that build differs from what your own toolchain produces:
 | ESP32-S3 | flash declared as 8 MB | the board definition's size, 16 MB on several |
 | ESP32-P4 | built for chip revision 0 | the SDK default |
 
-On AVR boards the two are the same program. So "it runs in the editor" tells
+On AVR and STM32 boards the two are the same program. So "it runs in the editor" tells
 you the circuit and the code are right; it does not tell you that the file
 you built at home prints on the port CI reads. The table above is the list
 of differences to check.
@@ -291,10 +345,10 @@ The firmware in the archive is the build the editor's simulator ran, not a
 file to flash onto hardware. Export again after you change the sketch.
 
 Export works for a project with **one board** that CI runs. A project with
-two or more boards, a Raspberry Pi or UNIHIKER project, an STM32 board and a
-MicroPython project on a board other than the micro:bit are refused by the
-dialog, with the reason. Every signed-in account can export; running the
-archive needs a plan with CI minutes (No AI, Maker or Pro).
+two or more boards, a Raspberry Pi or UNIHIKER project and a MicroPython
+project on a board other than the micro:bit are refused by the dialog, with
+the reason. Every signed-in account can export; running the archive needs a
+plan with CI minutes (No AI, Maker or Pro).
 
 ### By hand
 
@@ -323,6 +377,5 @@ No network, no Bluetooth, no SD card, no sound, no camera picture, no 3D
 World and no custom chips. The list, with what each means for a test, is in
 [How long a run takes](/docs/ci/speed/#what-a-ci-run-does-not-have).
 
-The STM32 boards and the Raspberry Pi and UNIHIKER boards run in the editor
-but not in CI yet: a run on one is refused before it starts, with what the
-board waits for.
+The Raspberry Pi and UNIHIKER boards run in the editor but not in CI yet: a
+run on one is refused before it starts, with what the board waits for.

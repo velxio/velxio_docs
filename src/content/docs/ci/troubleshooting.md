@@ -92,6 +92,12 @@ this reason today: a `compare-with` saves the picture and warns.
 Failed, exit 1. The firmware crashed and the simulator reported it. Read the
 crash message in the serial output; the same build crashes the same way.
 
+On an STM32 it is a HardFault, or another fault, that the firmware did not come
+out of. The log has a line with the cause and the address of the instruction
+from the moment it happened; the run ends two simulated seconds later, or at
+once when the core locks up. `arm-none-eabi-addr2line -e firmware.elf <address>`
+names the line of your code.
+
 ### budget_reached
 
 Timeout, exit 42 (or your `--timeout-exit-code`). The run used its whole
@@ -275,7 +281,8 @@ Remove or replace them.
 
 The firmware file is not in the format this board takes: an Intel HEX for an
 ESP32, an ESP32-C3 image on an `esp32-s3` board, an application `.bin`
-without its bootloader, an empty file. The message names what the board
+without its bootloader, an STM32 program linked to run behind a bootloader or
+built for a larger chip, an empty file. The message names what the board
 takes. Which file each toolchain leaves, and which one to give:
 [Which file do I give CI](/docs/ci/firmware/).
 
@@ -284,8 +291,8 @@ takes. Which file each toolchain leaves, and which one to give:
 The firmware is over 16 MiB, or longer than the flash CI simulates on that
 board (the message names the board and its size; the
 [board list](/docs/ci/boards/) gives each one). Check that the path names the
-firmware image and not another build output, and build an ESP32 image for the
-board's flash size.
+firmware image and not another build output, and build it for the board's chip
+and flash size.
 
 ### bundle_too_large
 

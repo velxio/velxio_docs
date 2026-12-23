@@ -95,19 +95,13 @@ Wokwi 的部件类型映射到 Velxio 的种类。以下这些目前可以运行
 | `board-aitewinrobot-esp32c3-supermini` | `aitewinrobot-esp32c3-supermini` |
 | `board-xiao-esp32-c6` | `xiao-esp32c6` |
 | `board-esp32-p4-function-ev` | `esp32-p4` |
+| `board-stm32-bluepill` | `stm32-bluepill` |
+| `board-stm32-blackpill` | `stm32-blackpill` |
 | `board-velxio-<kind>` | CI 可运行的任何开发板，以 Velxio 方式书写 |
 
-Velxio 在 CI 中运行三十六种开发板，其中大多数是 Wokwi 没有对应类型的
-开发板：RP2350 系列、XIAO ARM 开发板、M5Stack 和 Seeed 套件。将这些
-写为 `board-velxio-<kind>`；完整列表见
-[开发板表](/docs/zh-cn/ci/velxio-toml/)。
+Velxio 在 CI 中运行的开发板大多是 Wokwi 没有对应类型的开发板：RP2350 系列、XIAO ARM 开发板、BBC micro:bit、Nucleo-64 和 STM32F407 开发板、M5Stack 和 Seeed 套件。将这些写为 `board-velxio-<kind>`；完整列表见[开发板表](/docs/zh-cn/ci/boards/)。
 
-其他所有 Wokwi 开发板会在运行开始前失败，报错为
-`board_not_supported_in_ci` 或 `unknown_board_type`，并会指明类型以及
-计划中的阶段。这包括 `board-pi-pico-2` 和 `-2w`、STM32 开发板、
-Nucleo、ESP32-S2/H2/C61 开发板、ESP32-P4 预览开发套件和显示套件。
-只有在某个相近的 Velxio 开发板目前可以运行时才会被建议，并且绝不会
-自动替换。被拒绝的运行不计费。
+其他所有 Wokwi 开发板会在运行开始前失败，报错为 `board_not_supported_in_ci` 或 `unknown_board_type`，并会指明类型以及该开发板在等待什么。这包括 `board-pi-pico-2` 和 `-2w`、Wokwi 自己的 Nucleo、ESP32-S2/H2/C61 开发板、ESP32-P4 预览开发套件和显示套件。只有在某个相近的 Velxio 开发板目前可以运行时才会被建议，并且绝不会自动替换。被拒绝的运行不计费。
 
 `velxio-cli boards` 会打印实时列表以及每个开发板的状态。
 
@@ -140,6 +134,7 @@ CLI 会将你的工具链生成的产物转换为开发板引擎所加载的内�
   `esptool.py merge_bin` 提示。
 - Pico 的 `.uf2` 和 `.elf` 会被展平为 flash 镜像；AVR 的 `.elf`
   会转换为 Intel HEX。
+- STM32 直接接受 `.bin` 或 `.hex`。它的 `.elf` 目前会被拒绝：用 `arm-none-eabi-objcopy -O binary firmware.elf firmware.bin` 生成 `.bin`。
 - 引导加载程序的芯片 id 必须与开发板匹配：在 `esp32-s3` 开发板上使用
   ESP32-C3 镜像会报 `firmware_format_mismatch`，退出码 2。
 

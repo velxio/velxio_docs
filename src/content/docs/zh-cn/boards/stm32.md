@@ -82,7 +82,7 @@ SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407 例外�
 
 ## 仿真器不具备的功能
 
-- **USB**：通过 USB CDC 的 `Serial`、`Keyboard` 和 `Mouse`。`Serial` 位于 UART 上，如上表所示。
+- **USB 口里的线缆**。使用该端口的程序会像在一块由引脚供电的板子上那样运行：它通过 USB CDC 在 `Serial` 上打印的内容不会送到任何地方，`Keyboard` 和 `Mouse` 也到不了任何电脑。`Serial` 位于 UART 上，如上表所示。
 - **I2S、以太网、FSMC 和摄像头接口**，因此 Discovery 的音频 DAC 和麦克风也不具备。
 - 黑色 F407 和 Feather 的 SPI 闪存芯片，以及 Netduino Plus 2 的 microSD 插槽。接在 `SPI` 上的 microSD 模块在所有开发板上都可以工作。
 - UART 的智能卡和 IrDA 模式。

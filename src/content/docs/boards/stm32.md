@@ -167,8 +167,10 @@ Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`
 
 ## What the simulator does not have
 
-- **USB**: `Serial` over USB CDC, `Keyboard` and `Mouse`. `Serial` is on a
-  UART, as in the table above.
+- **A cable in the USB port**. A program that uses the port runs as on a board
+  fed from its pins: what it prints on `Serial` over USB CDC goes nowhere, and
+  `Keyboard` and `Mouse` reach no computer. `Serial` is on a UART, as in the
+  table above.
 - **I2S, Ethernet, FSMC and the camera interface**, and so the Discovery's audio
   DAC and microphone.
 - The SPI flash chips of the black F407 and the Feather, and the microSD slot of

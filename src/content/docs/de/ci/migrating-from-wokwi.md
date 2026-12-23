@@ -95,20 +95,23 @@ Wokwi-Part-Typen werden auf Velxio-Kinds abgebildet. Diese laufen heute:
 | `board-aitewinrobot-esp32c3-supermini` | `aitewinrobot-esp32c3-supermini` |
 | `board-xiao-esp32-c6` | `xiao-esp32c6` |
 | `board-esp32-p4-function-ev` | `esp32-p4` |
+| `board-stm32-bluepill` | `stm32-bluepill` |
+| `board-stm32-blackpill` | `stm32-blackpill` |
 | `board-velxio-<kind>` | jedes Board, das CI ausführt, auf die Velxio-Art geschrieben |
 
-Velxio führt sechsunddreißig Boards in CI aus, und die meisten davon sind Boards, für die Wokwi keinen
-Typ hat: die RP2350-Familie, die XIAO-ARM-Boards, die M5Stack- und Seeed-
-Kits. Schreibe diese als `board-velxio-<kind>`; die vollständige Liste findest du in der
-[Board-Tabelle](/docs/de/ci/velxio-toml/).
+Die meisten Boards, die Velxio in CI ausführt, sind Boards, für die Wokwi
+keinen Typ hat: die RP2350-Familie, die XIAO-ARM-Boards, das BBC micro:bit, die
+Nucleo-64- und STM32F407-Boards, die Kits von M5Stack und Seeed. Schreibe diese
+als `board-velxio-<kind>`; die vollständige Liste findest du in der
+[Board-Tabelle](/docs/de/ci/boards/).
 
 Jedes andere Wokwi-Board schlägt fehl, bevor der Lauf beginnt, mit
-`board_not_supported_in_ci` oder `unknown_board_type`, dem genannten Typ und der
-Phase, in der es geplant ist. Das umfasst `board-pi-pico-2` und `-2w`, die
-STM32-Boards, die Nucleos, die ESP32-S2/H2/C61-Boards, das ESP32-P4-Preview-
-Devkit und die Display-Kits. Ein nahegelegenes Velxio-Board wird nur vorgeschlagen, wenn es
-heute läuft, und es wird niemals für dich ersetzt. Für eine
-Ablehnung wird nichts berechnet.
+`board_not_supported_in_ci` oder `unknown_board_type`, dem genannten Typ und
+dem, worauf das Board wartet. Das umfasst `board-pi-pico-2` und `-2w`, Wokwis
+eigene Nucleos, die ESP32-S2/H2/C61-Boards, das ESP32-P4-Preview-Devkit und die
+Display-Kits. Ein nahegelegenes Velxio-Board wird nur vorgeschlagen, wenn es
+heute läuft, und es wird niemals für dich ersetzt. Für eine Ablehnung wird
+nichts berechnet.
 
 `velxio-cli boards` gibt die aktuelle Liste mit dem Status jedes Boards aus.
 
@@ -141,6 +144,10 @@ lädt:
   Hinweis auf `esptool.py merge_bin`.
 - Pico `.uf2` und `.elf` werden zu einem Flash-Image abgeflacht; ein AVR-`.elf`
   wird zu Intel HEX.
+- Ein STM32 nimmt die `.bin` oder die `.hex`, wie sie ist. Seine `.elf` wird
+  vorerst abgelehnt:
+  `arm-none-eabi-objcopy -O binary firmware.elf firmware.bin` erzeugt die
+  `.bin`.
 - Die Chip-ID des Bootloaders muss zum Board passen: Ein ESP32-C3-Image auf einem
   `esp32-s3`-Board ist `firmware_format_mismatch`, Exit 2.
 

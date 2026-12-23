@@ -184,8 +184,11 @@ die sein Core dem ADC zuordnet. A0 bis A5 sind `PA0`, `PA1`, `PA4`, `PB0`,
 
 ## Was der Simulator nicht hat
 
-- **USB**: `Serial` über USB-CDC, `Keyboard` und `Mouse`. `Serial` liegt auf
-  einem UART, wie in der Tabelle oben.
+- **Ein Kabel im USB-Anschluss**. Ein Programm, das den Anschluss benutzt,
+  läuft wie auf einem Board, das über seine Pins versorgt wird: Was es auf
+  `Serial` über USB-CDC ausgibt, kommt nirgends an, und `Keyboard` und `Mouse`
+  erreichen keinen Computer. `Serial` liegt auf einem UART, wie in der Tabelle
+  oben.
 - **I2S, Ethernet, FSMC und die Kamera-Schnittstelle**, und damit der Audio-DAC
   und das Mikrofon des Discovery.
 - Die SPI-Flash-Chips des schwarzen F407 und des Feather und der

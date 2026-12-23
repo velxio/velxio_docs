@@ -82,7 +82,7 @@ SPI は `PA5` (SCK)、`PA6` (MISO)、`PA7` (MOSI) にありますが、black F40
 
 ## シミュレータにないもの
 
-- **USB**：USB CDC 経由の `Serial`、`Keyboard`、`Mouse`。`Serial` は上の表のように UART 上にあります。
+- **USB ポートに挿したケーブル**。このポートを使うプログラムは、ピンから給電したボードと同じように動きます。USB CDC 経由で `Serial` に出力した内容はどこにも届かず、`Keyboard` と `Mouse` もどのコンピューターにも届きません。`Serial` は上の表のように UART 上にあります。
 - **I2S、Ethernet、FSMC、カメラインターフェース**、したがって Discovery のオーディオ DAC とマイクもありません。
 - black F407 と Feather の SPI フラッシュチップと、Netduino Plus 2 の microSD スロット。`SPI` 上の microSD モジュールはどのボードでも動作します。
 - UART のスマートカードモードと IrDA モード。

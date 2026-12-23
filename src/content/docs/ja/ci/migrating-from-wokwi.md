@@ -95,19 +95,13 @@ Wokwi のパーツタイプは Velxio の種類に対応します。現在動作
 | `board-aitewinrobot-esp32c3-supermini` | `aitewinrobot-esp32c3-supermini` |
 | `board-xiao-esp32-c6` | `xiao-esp32c6` |
 | `board-esp32-p4-function-ev` | `esp32-p4` |
+| `board-stm32-bluepill` | `stm32-bluepill` |
+| `board-stm32-blackpill` | `stm32-blackpill` |
 | `board-velxio-<kind>` | CI で動作する任意のボードを Velxio の書き方で記述 |
 
-Velxio は CI で 36 種類のボードを実行し、そのほとんどは Wokwi に対応するタイプが存在しない
-ボードです: RP2350 ファミリー、XIAO ARM ボード、M5Stack や Seeed のキットなどです。これらは
-`board-velxio-<kind>` として記述します。完全なリストは
-[ボード表](/docs/ja/ci/velxio-toml/) にあります。
+Velxio が CI で実行するボードの多くは、Wokwi に対応するタイプが存在しないボードです: RP2350 ファミリー、XIAO ARM ボード、BBC micro:bit、Nucleo-64 と STM32F407 のボード、M5Stack や Seeed のキットなどです。これらは `board-velxio-<kind>` として記述します。完全なリストは [ボード表](/docs/ja/ci/boards/) にあります。
 
-その他のすべての Wokwi ボードは実行開始前に失敗し、
-`board_not_supported_in_ci` または `unknown_board_type` と、そのタイプ名、および計画された
-フェーズが表示されます。これには `board-pi-pico-2` と `-2w`、STM32 ボード、Nucleo、
-ESP32-S2/H2/C61 ボード、ESP32-P4 プレビュー devkit、ディスプレイキットが含まれます。
-近い Velxio ボードが提案されるのは、それが現在動作する場合のみであり、自動的に置き換えられる
-ことはありません。拒否された分は課金されません。
+その他のすべての Wokwi ボードは実行開始前に失敗し、`board_not_supported_in_ci` または `unknown_board_type` と、そのタイプ名、およびそのボードが何を待っているかが表示されます。これには `board-pi-pico-2` と `-2w`、Wokwi 独自の Nucleo、ESP32-S2/H2/C61 ボード、ESP32-P4 プレビュー devkit、ディスプレイキットが含まれます。近い Velxio ボードが提案されるのは、それが現在動作する場合のみであり、自動的に置き換えられることはありません。拒否された分は課金されません。
 
 `velxio-cli boards` は、各ボードのステータスとともに最新のリストを表示します。
 
@@ -139,6 +133,7 @@ CLI は、ツールチェーンが生成したものをボードのエンジン�
   `esptool.py merge_bin` のヒントが表示されます。
 - Pico の `.uf2` と `.elf` はフラッシュイメージにフラット化され、AVR の `.elf`
   は Intel HEX になります。
+- STM32 は `.bin` または `.hex` をそのまま受け付けます。`.elf` は今のところ拒否されます: `arm-none-eabi-objcopy -O binary firmware.elf firmware.bin` で `.bin` を作れます。
 - ブートローダーのチップ ID はボードと一致している必要があります: `esp32-s3` ボード上の
   ESP32-C3 イメージは `firmware_format_mismatch`、終了コード 2 となります。
 

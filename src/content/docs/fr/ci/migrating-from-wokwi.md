@@ -99,21 +99,23 @@ fonctionnent aujourd'hui :
 | `board-aitewinrobot-esp32c3-supermini` | `aitewinrobot-esp32c3-supermini` |
 | `board-xiao-esp32-c6` | `xiao-esp32c6` |
 | `board-esp32-p4-function-ev` | `esp32-p4` |
+| `board-stm32-bluepill` | `stm32-bluepill` |
+| `board-stm32-blackpill` | `stm32-blackpill` |
 | `board-velxio-<kind>` | toute carte exécutée en CI, écrite à la manière Velxio |
 
-Velxio exécute trente-six cartes en CI, et la plupart sont des cartes pour
-lesquelles Wokwi n'a pas de type : la famille RP2350, les cartes XIAO ARM, les
-kits M5Stack et Seeed. Écrivez celles-ci sous la forme `board-velxio-<kind>` ;
-la liste complète se trouve dans le
-[tableau des cartes](/docs/fr/ci/velxio-toml/).
+La plupart des cartes que Velxio exécute en CI sont des cartes pour lesquelles
+Wokwi n'a pas de type : la famille RP2350, les cartes XIAO ARM, la BBC
+micro:bit, les cartes Nucleo-64 et STM32F407, les kits M5Stack et Seeed.
+Écrivez celles-ci sous la forme `board-velxio-<kind>` ; la liste complète se
+trouve dans le [tableau des cartes](/docs/fr/ci/boards/).
 
 Toute autre carte Wokwi échoue avant le début de l'exécution, avec
-`board_not_supported_in_ci` ou `unknown_board_type`, le type nommé, et la
-phase où cela est prévu. Cela inclut `board-pi-pico-2` et `-2w`, les cartes
-STM32, les Nucleos, les cartes ESP32-S2/H2/C61, le kit de développement
-ESP32-P4 preview et les kits à écran. Une carte Velxio proche n'est suggérée
-que lorsqu'elle fonctionne aujourd'hui, et elle n'est jamais substituée à
-votre place. Rien n'est facturé pour un refus.
+`board_not_supported_in_ci` ou `unknown_board_type`, le type nommé, et ce que
+la carte attend. Cela inclut `board-pi-pico-2` et `-2w`, les Nucleo propres à
+Wokwi, les cartes ESP32-S2/H2/C61, le kit de développement ESP32-P4 preview et
+les kits à écran. Une carte Velxio proche n'est suggérée que lorsqu'elle
+fonctionne aujourd'hui, et elle n'est jamais substituée à votre place. Rien
+n'est facturé pour un refus.
 
 `velxio-cli boards` affiche la liste à jour avec le statut de chaque carte.
 
@@ -148,6 +150,9 @@ de la carte charge :
   l'indication `esptool.py merge_bin`.
 - Les `.uf2` et `.elf` Pico sont aplatis en une image flash ; un `.elf` AVR
   devient de l'Intel HEX.
+- Un STM32 prend le `.bin` ou le `.hex` tel quel. Son `.elf` est refusé pour
+  l'instant : `arm-none-eabi-objcopy -O binary firmware.elf firmware.bin` crée
+  le `.bin`.
 - L'identifiant de puce du bootloader doit correspondre à la carte : une
   image ESP32-C3 sur une carte `esp32-s3` donne
   `firmware_format_mismatch`, code de sortie 2.
