@@ -3,7 +3,7 @@
 
     python3 prepare-agent-loop.py <take dir> [--name agent-loop] [--target 18] [--tail 5]
         [--circuit x,y,w,h] [--display x,y,w,h] [--tail-at <take s>] [--tail-end <take s>]
-        [--tail-spans a:b:sec,...] [--active 3] [--type 4] [--idle-max 80]
+        [--tail-spans a:b:sec,...] [--active 3] [--type 4] [--idle-max 80] [--shift -2]
 
 The take is what velxio-prod's agent recorder writes (agent-raw.webm, a 2x
 screen take, and agent-promo.json with what changed every 400 ms). Around
@@ -44,6 +44,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 j = json.load(open(f'{take}/agent-promo.json'))
 marks = j['marks']
+# The recorder's clock starts before the video's, by up to 2 s and not by the
+# same in every take: what the video lacks at its end is what the marks are late.
+def video_seconds(f):
+    return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
+SHIFT = opt('--shift', min(0.0, video_seconds(f'{take}/agent-raw.webm') - j.get('tClose', 0.0)) if j.get('tClose') else 0.0)
+for x in marks:
+    x['t'] = round(x['t'] + SHIFT, 2)
+print(f'marks moved {SHIFT:+.2f}s')
 first = {}
 for x in marks:
     first.setdefault(x['label'], x['t'])
