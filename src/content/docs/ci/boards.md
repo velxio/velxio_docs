@@ -13,8 +13,8 @@ The server decides which boards CI runs, not the CLI. This page is generated fro
 server's own table, the one `velxio-cli boards` prints and
 [the capabilities document](https://velxio.dev/api/pro/ci/capabilities) publishes.
 
-Today 64 kinds are `ready`: a real firmware has run on each one through CI.
-29 more are `planned`: a run on one is refused before it starts, with
+Today 80 kinds are `ready`: a real firmware has run on each one through CI.
+13 more are `planned`: a run on one is refused before it starts, with
 `board_not_supported_in_ci` and what the board waits for. Nothing is billed for a refusal,
 and no nearby board is ever substituted.
 
@@ -119,6 +119,27 @@ the types listed, and every kind can also be written `board-velxio-<kind>`.
 | `dfrobot-unihiker-k10`           | DFRobot UNIHIKER K10          | ready  | `esp32s3` | `board-velxio-dfrobot-unihiker-k10`              | merged ESP32 image | Arduino, ESP-IDF |
 | `dfrobot-firebeetle2-esp32c6`    | DFRobot FireBeetle 2 ESP32-C6 | ready  | `esp32c6` | `board-velxio-dfrobot-firebeetle2-esp32c6`       | merged ESP32 image | Arduino, ESP-IDF |
 | `dfrobot-beetle-esp32c6`         | DFRobot Beetle ESP32-C6       | ready  | `esp32c6` | `board-velxio-dfrobot-beetle-esp32c6`            | merged ESP32 image | Arduino, ESP-IDF |
+
+### STM32
+
+| kind                     | board                      | status | chip          | `diagram.json` type                   | firmware               | built with |
+| ------------------------ | -------------------------- | ------ | ------------- | ------------------------------------- | ---------------------- | ---------- |
+| `stm32-bluepill`         | STM32 Blue Pill            | ready  | `stm32f103c8` | `board-stm32-bluepill`                | flash image, Intel HEX | Arduino    |
+| `stm32-blackpill`        | STM32 Black Pill           | ready  | `stm32f411ce` | `board-stm32-blackpill`               | flash image, Intel HEX | Arduino    |
+| `stm32-bluepill-f103cb`  | STM32 Blue Pill (F103CB)   | ready  | `stm32f103cb` | `board-velxio-stm32-bluepill-f103cb`  | flash image, Intel HEX | Arduino    |
+| `stm32-blackpill-f401`   | STM32 Black Pill (F401)    | ready  | `stm32f401ce` | `board-velxio-stm32-blackpill-f401`   | flash image, Intel HEX | Arduino    |
+| `stm32-blackpill-f103c8` | STM32 Black Pill (F103C8)  | ready  | `stm32f103c8` | `board-velxio-stm32-blackpill-f103c8` | flash image, Intel HEX | Arduino    |
+| `stm32-f4-discovery`     | STM32F4 Discovery          | ready  | `stm32f407vg` | `board-velxio-stm32-f4-discovery`     | flash image, Intel HEX | Arduino    |
+| `stm32-nucleo-f103rb`    | STM32 Nucleo-F103RB        | ready  | `stm32f103rb` | `board-velxio-stm32-nucleo-f103rb`    | flash image, Intel HEX | Arduino    |
+| `stm32-nucleo-f401re`    | STM32 Nucleo-F401RE        | ready  | `stm32f401re` | `board-velxio-stm32-nucleo-f401re`    | flash image, Intel HEX | Arduino    |
+| `stm32-nucleo-f411re`    | STM32 Nucleo-F411RE        | ready  | `stm32f411re` | `board-velxio-stm32-nucleo-f411re`    | flash image, Intel HEX | Arduino    |
+| `stm32-black-f407ve`     | STM32 Black F407VE         | ready  | `stm32f407ve` | `board-velxio-stm32-black-f407ve`     | flash image, Intel HEX | Arduino    |
+| `stm32-black-f407vg`     | STM32 Black F407VG         | ready  | `stm32f407vg` | `board-velxio-stm32-black-f407vg`     | flash image, Intel HEX | Arduino    |
+| `stm32-maple-mini`       | Maple Mini                 | ready  | `stm32f103cb` | `board-velxio-stm32-maple-mini`       | flash image, Intel HEX | Arduino    |
+| `stm32-feather-f405`     | Adafruit Feather STM32F405 | ready  | `stm32f405rg` | `board-velxio-stm32-feather-f405`     | flash image, Intel HEX | Arduino    |
+| `stm32-olimex-h405`      | Olimex STM32-H405          | ready  | `stm32f405rg` | `board-velxio-stm32-olimex-h405`      | flash image, Intel HEX | Arduino    |
+| `stm32-netduino-plus2`   | Netduino Plus 2            | ready  | `stm32f405rg` | `board-velxio-stm32-netduino-plus2`   | flash image, Intel HEX | Arduino    |
+| `stm32-netduino2`        | Netduino 2                 | ready  | `stm32f205rf` | `board-velxio-stm32-netduino2`        | flash image, Intel HEX | Arduino    |
 
 The firmware column is what the server takes. The CLI converts what your toolchain
 leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
@@ -238,6 +259,32 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 - `esp-sensairshuttle`: CI reads UART0 on this board: a build with the console on USB-Serial-JTAG shows nothing. Keep the console on UART0.
 - `dfrobot-unihiker-k10`: A build made with DFRobot's own board package has not run in CI yet; CI reads UART0 and the USB-Serial-JTAG port.
 
+### STM32: console and limits
+
+| kind                     | CI reads       | a stock build    | flash  | limits      | warnings |
+| ------------------------ | -------------- | ---------------- | ------ | ----------- | -------- |
+| `stm32-bluepill`         | USART1         | shown by default | 128 KB | `usb-stm32` | -        |
+| `stm32-blackpill`        | USART1         | shown by default | 512 KB | `usb-stm32` | -        |
+| `stm32-bluepill-f103cb`  | USART1         | shown by default | 128 KB | `usb-stm32` | -        |
+| `stm32-blackpill-f401`   | USART1         | shown by default | 512 KB | `usb-stm32` | -        |
+| `stm32-blackpill-f103c8` | USART1         | shown by default | 128 KB | `usb-stm32` | -        |
+| `stm32-f4-discovery`     | USART2, USART1 | shown by default | 1 MB   | `usb-stm32` | -        |
+| `stm32-nucleo-f103rb`    | USART2, USART1 | shown by default | 128 KB | `usb-stm32` | -        |
+| `stm32-nucleo-f401re`    | USART2, USART1 | shown by default | 512 KB | `usb-stm32` | -        |
+| `stm32-nucleo-f411re`    | USART2, USART1 | shown by default | 512 KB | `usb-stm32` | -        |
+| `stm32-black-f407ve`     | USART1         | shown by default | 1 MB   | `usb-stm32` | -        |
+| `stm32-black-f407vg`     | USART1         | shown by default | 1 MB   | `usb-stm32` | -        |
+| `stm32-maple-mini`       | USART1         | shown by default | 128 KB | `usb-stm32` | -        |
+| `stm32-feather-f405`     | USART3, USART1 | shown by default | 1 MB   | `usb-stm32` | -        |
+| `stm32-olimex-h405`      | UART4, USART1  | shown by default | 1 MB   | `usb-stm32` | -        |
+| `stm32-netduino-plus2`   | UART4, USART1  | shown by default | 1 MB   | `usb-stm32` | -        |
+| `stm32-netduino2`        | UART4, USART1  | shown by default | 1 MB   | `usb-stm32` | -        |
+
+- `stm32-bluepill`, `stm32-blackpill`, `stm32-bluepill-f103cb`, `stm32-blackpill-f401`, `stm32-blackpill-f103c8`, `stm32-black-f407ve`, `stm32-black-f407vg`, `stm32-maple-mini`: CI reads USART1 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing. Build with USB support set to None.
+- `stm32-f4-discovery`, `stm32-nucleo-f103rb`, `stm32-nucleo-f401re`, `stm32-nucleo-f411re`: CI reads USART2 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing. Build with USB support set to None.
+- `stm32-feather-f405`: CI reads USART3 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing. Build with USB support set to None.
+- `stm32-olimex-h405`, `stm32-netduino-plus2`, `stm32-netduino2`: CI reads UART4 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing. Build with USB support set to None.
+
 ## Limit codes
 
 | code         | what it means                                                                                                                                                                                        |
@@ -253,43 +300,28 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 | `usb-in`     | Text sent with `write-serial` reaches UART0. A sketch that reads its input from USB `Serial` does not see it.                                                                                        |
 | `early-lost` | On the USB console the first half second of output can be lost, as on the real board without `while (!Serial)`.                                                                                      |
 | `makecode`   | The firmware is a MicroPython `.hex`. A MakeCode or CODAL `.hex` is not supported.                                                                                                                   |
+| `usb-stm32`  | Nothing is plugged into the USB port of the STM32. A build whose `Serial` is that port (USB support: CDC) runs and shows nothing.                                                                    |
 
 ## Planned boards
 
 These run in the Velxio editor and not in CI yet. Each is refused before the run starts,
 and the message names what the board waits for.
 
-| kind                          | board                         | status  | waits for                      |
-| ----------------------------- | ----------------------------- | ------- | ------------------------------ |
-| `esp32-p4-preview`            | ESP32-P4 (preview)            | planned | verification in CI             |
-| `abrobot-esp32c3-oled`        | ESP32-C3 0.42" OLED           | planned | verification in CI             |
-| `dfrobot-romeo-esp32s3`       | DFRobot Romeo ESP32-S3        | planned | 16 MB flash images in CI       |
-| `dfrobot-firebeetle2-esp32c5` | DFRobot FireBeetle 2 ESP32-C5 | planned | verification in CI             |
-| `dfrobot-firebeetle2-esp32p4` | DFRobot FireBeetle 2 ESP32-P4 | planned | verification in CI             |
-| `dfrobot-beetle-rp2040`       | DFRobot Beetle RP2040         | planned | verification in CI             |
-| `raspberry-pi-zero`           | Raspberry Pi Zero             | planned | Python projects in CI          |
-| `raspberry-pi-1`              | Raspberry Pi 1B+              | planned | Python projects in CI          |
-| `raspberry-pi-2`              | Raspberry Pi 2B               | planned | Python projects in CI          |
-| `raspberry-pi-3`              | Raspberry Pi 3B               | planned | Python projects in CI          |
-| `raspberry-pi-4`              | Raspberry Pi 4B               | planned | Python projects in CI          |
-| `raspberry-pi-5`              | Raspberry Pi 5                | planned | Python projects in CI          |
-| `unihiker-m10`                | UNIHIKER M10                  | planned | Python projects in CI          |
-| `stm32-bluepill`              | STM32 Blue Pill               | planned | the STM32 engine in CI         |
-| `stm32-blackpill`             | STM32 Black Pill              | planned | the STM32 engine in CI         |
-| `stm32-bluepill-f103cb`       | STM32 Blue Pill (F103CB)      | planned | a later release, not scheduled |
-| `stm32-blackpill-f401`        | STM32 Black Pill (F401)       | planned | a later release, not scheduled |
-| `stm32-f4-discovery`          | STM32F4 Discovery             | planned | a later release, not scheduled |
-| `stm32-olimex-h405`           | Olimex STM32-H405             | planned | a later release, not scheduled |
-| `stm32-netduino-plus2`        | Netduino Plus 2               | planned | a later release, not scheduled |
-| `stm32-netduino2`             | Netduino 2                    | planned | a later release, not scheduled |
-| `stm32-nucleo-f103rb`         | STM32 Nucleo-F103RB           | planned | a later release, not scheduled |
-| `stm32-nucleo-f401re`         | STM32 Nucleo-F401RE           | planned | a later release, not scheduled |
-| `stm32-nucleo-f411re`         | STM32 Nucleo-F411RE           | planned | a later release, not scheduled |
-| `stm32-black-f407ve`          | STM32 Black F407VE            | planned | a later release, not scheduled |
-| `stm32-black-f407vg`          | STM32 Black F407VG            | planned | a later release, not scheduled |
-| `stm32-maple-mini`            | Maple Mini                    | planned | a later release, not scheduled |
-| `stm32-blackpill-f103c8`      | STM32 Black Pill (F103C8)     | planned | a later release, not scheduled |
-| `stm32-feather-f405`          | Adafruit Feather STM32F405    | planned | a later release, not scheduled |
+| kind                          | board                         | status  | waits for                |
+| ----------------------------- | ----------------------------- | ------- | ------------------------ |
+| `esp32-p4-preview`            | ESP32-P4 (preview)            | planned | verification in CI       |
+| `abrobot-esp32c3-oled`        | ESP32-C3 0.42" OLED           | planned | verification in CI       |
+| `dfrobot-romeo-esp32s3`       | DFRobot Romeo ESP32-S3        | planned | 16 MB flash images in CI |
+| `dfrobot-firebeetle2-esp32c5` | DFRobot FireBeetle 2 ESP32-C5 | planned | verification in CI       |
+| `dfrobot-firebeetle2-esp32p4` | DFRobot FireBeetle 2 ESP32-P4 | planned | verification in CI       |
+| `dfrobot-beetle-rp2040`       | DFRobot Beetle RP2040         | planned | verification in CI       |
+| `raspberry-pi-zero`           | Raspberry Pi Zero             | planned | Python projects in CI    |
+| `raspberry-pi-1`              | Raspberry Pi 1B+              | planned | Python projects in CI    |
+| `raspberry-pi-2`              | Raspberry Pi 2B               | planned | Python projects in CI    |
+| `raspberry-pi-3`              | Raspberry Pi 3B               | planned | Python projects in CI    |
+| `raspberry-pi-4`              | Raspberry Pi 4B               | planned | Python projects in CI    |
+| `raspberry-pi-5`              | Raspberry Pi 5                | planned | Python projects in CI    |
+| `unihiker-m10`                | UNIHIKER M10                  | planned | Python projects in CI    |
 
 ## A board that is not here
 
