@@ -63,9 +63,9 @@ SPI は `PA5` (SCK)、`PA6` (MISO)、`PA7` (MOSI) にありますが、black F40
 
 ## I2S でのサウンド
 
-F2 と F4 のボードは I2S2 または I2S3 で **MAX98357A** や **PCM5102A** に音を送れます（F411 には I2S が 5 つあります）。Arduino コアにはそのためのライブラリがなく、ST の HAL のその部分も無効になっています：プロジェクトに `#define HAL_I2S_MODULE_ENABLED` と書いた `hal_conf_extra.h` ファイルを追加し、HAL の関数を呼び出してください。例：[Black Pill とアンプで曲を鳴らす](https://velxio.dev/example/stm32-blackpill-i2s-amplifier)。
+F2 と F4 のボードは I2S2 または I2S3 で **MAX98357A** や **PCM5102A** に音を送れます（F411 には I2S が 5 つあります）。Arduino コアにはそのためのライブラリがありませんが、ST の HAL はすでに組み込まれています：`HAL_I2S_Init()` と `HAL_I2S_Transmit_DMA()` を呼び出してください。例：[Black Pill とアンプで曲を鳴らす](https://velxio.dev/example/stm32-blackpill-i2s-amplifier)。
 
-**Discovery** にはオーディオジャックにつながる専用の DAC、CS43L22 があります。音は I2S3（MCK `PC7`、CK `PC10`、WS `PA4`、SD `PC12`）から届き、スケッチが I2C のアドレス 0x4A（SCL `PB6`、SDA `PB9`）で設定します。`PD4` はそのリセットで、スケッチが HIGH にするまで LOW です。ジャックの音はお使いのコンピューターから聞こえ、DAC が無音のままのときはシリアルモニターがその理由を伝えます。例：[オーディオジャックで曲を鳴らす](https://velxio.dev/example/stm32-f4-discovery-audio)。
+**Discovery** にはオーディオジャックにつながる専用の DAC、CS43L22 があります。音は I2S3（MCK `PC7`、CK `PC10`、WS `PA4`、SD `PC12`）から届き、スケッチが I2C のアドレス 0x4A（SCL `PB6`、SDA `PB9`）で設定します。`PD4` はそのリセットで、スケッチが HIGH にするまで LOW です。ジャックの音はお使いのコンピューターから聞こえます。DAC がリセットのまま、マスタークロックがない、電源が切れている、またはヘッドホン出力がオフのときは音が出ず、シリアルモニターがそのどれなのかを伝えます。MB997-E01 までのボードには CS43L22 が、新しい MB997-G01 にはアドレス 0x1A の WM8904 が載っていて、この例は後者を設定しません。例：[オーディオジャックで曲を鳴らす](https://velxio.dev/example/stm32-f4-discovery-audio)。
 
 ## ここでスケッチが壊れる原因（実機でも同じ）
 

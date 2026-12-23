@@ -109,16 +109,18 @@ para o ADC. A0 a A5 são `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` em uma Nucleo.
 ## Som por I2S
 
 As placas F2 e F4 enviam som a um **MAX98357A** ou a um **PCM5102A** por I2S2 ou I2S3
-(a F411 tem cinco I2S). O core do Arduino não traz nenhuma biblioteca para isso e
-deixa de fora essa parte da HAL da ST: adicione ao projeto um arquivo
-`hal_conf_extra.h` com a linha `#define HAL_I2S_MODULE_ENABLED` e chame as funções da
-HAL. Exemplo: [Uma melodia com uma Black Pill e um amplificador](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
+(a F411 tem cinco I2S). O core do Arduino não traz nenhuma biblioteca para isso, mas a
+HAL da ST já vem compilada: chame `HAL_I2S_Init()` e `HAL_I2S_Transmit_DMA()`. Exemplo:
+[Uma melodia com uma Black Pill e um amplificador](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
 
 A **Discovery** tem um DAC próprio atrás do conector de áudio, um CS43L22. O som chega
 a ele por I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`) e o sketch o configura por
 I2C no endereço 0x4A (SCL `PB6`, SDA `PB9`). `PD4` é o seu reset: fica em LOW até o
-sketch colocá-lo em HIGH. O que toca no conector sai pelo som do seu computador, e se
-o DAC fica em silêncio o monitor serial diz por quê. Exemplo:
+sketch colocá-lo em HIGH. O que toca no conector sai pelo som do seu computador. Um DAC
+mantido em reset, sem clock mestre, desligado ou com as saídas de fone desativadas fica
+em silêncio, e o monitor serial diz qual é o caso. As placas até a MB997-E01 têm o
+CS43L22; a mais nova, a MB997-G01, tem um WM8904 em 0x1A, que este exemplo não
+configura. Exemplo:
 [Uma melodia pelo conector de áudio](https://velxio.dev/example/stm32-f4-discovery-audio).
 
 ## O que quebra um sketch aqui, e na placa real também

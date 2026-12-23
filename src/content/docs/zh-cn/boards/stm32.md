@@ -63,9 +63,9 @@ SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407 例外�
 
 ## 通过 I2S 播放声音
 
-F2 和 F4 开发板通过 I2S2 或 I2S3 把声音送到 **MAX98357A** 或 **PCM5102A**（F411 有五个 I2S）。Arduino 核心没有相应的库，并且没有启用 ST 的 HAL 的这一部分：请在项目中添加一个 `hal_conf_extra.h` 文件，写入一行 `#define HAL_I2S_MODULE_ENABLED`，然后调用 HAL 的函数。示例：[用 Black Pill 和功放播放一段旋律](https://velxio.dev/example/stm32-blackpill-i2s-amplifier)。
+F2 和 F4 开发板通过 I2S2 或 I2S3 把声音送到 **MAX98357A** 或 **PCM5102A**（F411 有五个 I2S）。Arduino 核心没有相应的库，但 ST 的 HAL 已经编译在内：直接调用 `HAL_I2S_Init()` 和 `HAL_I2S_Transmit_DMA()`。示例：[用 Black Pill 和功放播放一段旋律](https://velxio.dev/example/stm32-blackpill-i2s-amplifier)。
 
-**Discovery** 的音频插孔后面有自己的 DAC，即 CS43L22。声音来自 I2S3（MCK `PC7`、CK `PC10`、WS `PA4`、SD `PC12`），草图通过 I2C 在地址 0x4A（SCL `PB6`、SDA `PB9`）对它进行设置。`PD4` 是它的复位引脚：在草图将其驱动为 HIGH 之前一直为 LOW。插孔播放的声音从你的电脑发出；如果 DAC 没有声音，串口监视器会说明原因。示例：[通过音频插孔播放一段旋律](https://velxio.dev/example/stm32-f4-discovery-audio)。
+**Discovery** 的音频插孔后面有自己的 DAC，即 CS43L22。声音来自 I2S3（MCK `PC7`、CK `PC10`、WS `PA4`、SD `PC12`），草图通过 I2C 在地址 0x4A（SCL `PB6`、SDA `PB9`）对它进行设置。`PD4` 是它的复位引脚：在草图将其驱动为 HIGH 之前一直为 LOW。插孔播放的声音从你的电脑发出。如果 DAC 被保持在复位状态、没有主时钟、处于掉电状态或耳机输出被关闭，它就没有声音，串口监视器会指出是哪一种情况。MB997-E01 及更早的开发板装的是 CS43L22；较新的 MB997-G01 装的是地址为 0x1A 的 WM8904，本示例不对它进行设置。示例：[通过音频插孔播放一段旋律](https://velxio.dev/example/stm32-f4-discovery-audio)。
 
 ## 在这里（以及在真实开发板上）会破坏草图的情况
 

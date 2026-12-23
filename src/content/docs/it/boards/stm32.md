@@ -110,16 +110,18 @@ sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo da A0 ad A5 (`PA4` 
 ## Audio via I2S
 
 Le schede F2 e F4 mandano l'audio a un **MAX98357A** o a un **PCM5102A** su I2S2 o
-I2S3 (la F411 ha cinque I2S). Il core Arduino non ha una libreria per farlo e lascia
-fuori quella parte della HAL di ST: aggiungi al progetto un file `hal_conf_extra.h`
-con la riga `#define HAL_I2S_MODULE_ENABLED` e chiama le funzioni della HAL. Esempio:
+I2S3 (la F411 ha cinque I2S). Il core Arduino non ha una libreria per farlo, ma la HAL
+di ST è già compilata: chiama `HAL_I2S_Init()` e `HAL_I2S_Transmit_DMA()`. Esempio:
 [Una melodia con una Black Pill e un amplificatore](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
 
 La **Discovery** ha un DAC tutto suo dietro il jack audio, un CS43L22. L'audio gli
 arriva da I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`) e lo sketch lo configura via
 I2C all'indirizzo 0x4A (SCL `PB6`, SDA `PB9`). `PD4` è il suo reset: resta LOW finché lo
-sketch non lo porta HIGH. Quello che esce dal jack lo senti dal tuo computer, e se il
-DAC resta muto il monitor seriale dice perché. Esempio:
+sketch non lo porta HIGH. Quello che esce dal jack lo senti dal tuo computer. Un DAC
+tenuto in reset, senza clock master, spento o con le uscite cuffie disattivate resta
+muto, e il monitor seriale dice quale di queste è la causa. Le schede fino alla
+MB997-E01 hanno il CS43L22; la più recente, la MB997-G01, ha un WM8904 a 0x1A, che
+questo esempio non configura. Esempio:
 [Una melodia dal jack audio](https://velxio.dev/example/stm32-f4-discovery-audio).
 
 ## Cosa rompe uno sketch qui, e anche sulla scheda reale

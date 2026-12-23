@@ -108,17 +108,19 @@ Mini (`PB1` es su LED); y en la Feather solo A0 a A5 (`PA4` a `PA7`, `PC4`,
 
 Las placas F2 y F4 mandan sonido a un **MAX98357A** o a un **PCM5102A** por I2S2 o
 I2S3 (la F411 tiene cinco I2S). El core de Arduino no trae ninguna biblioteca para
-ello y deja fuera esa parte de la HAL de ST: añade al proyecto un archivo
-`hal_conf_extra.h` con la línea `#define HAL_I2S_MODULE_ENABLED` y llama a las
-funciones de la HAL. Ejemplo:
+ello, pero la HAL de ST ya está compilada: llama a `HAL_I2S_Init()` y a
+`HAL_I2S_Transmit_DMA()`. Ejemplo:
 [Una melodía con una Black Pill y un amplificador](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
 
 La **Discovery** tiene un DAC propio tras el conector de audio, un CS43L22. El sonido
 le llega por I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`) y el sketch lo configura
 por I2C en la dirección 0x4A (SCL `PB6`, SDA `PB9`). `PD4` es su reset: está en LOW
 hasta que el sketch lo pone en HIGH. Lo que suena en el conector sale por el sonido
-de tu ordenador, y si el DAC se queda en silencio el monitor serie dice por qué.
-Ejemplo: [Una melodía por el conector de audio](https://velxio.dev/example/stm32-f4-discovery-audio).
+de tu ordenador. Un DAC retenido en reset, sin reloj maestro, apagado o con las
+salidas de auriculares desactivadas no suena, y el monitor serie dice cuál de esas
+cosas es. Las placas hasta la MB997-E01 llevan el CS43L22; la más nueva, la MB997-G01,
+lleva un WM8904 en 0x1A, que este ejemplo no configura. Ejemplo:
+[Una melodía por el conector de audio](https://velxio.dev/example/stm32-f4-discovery-audio).
 
 ## Lo que rompe un sketch aquí, y también en la placa real
 
