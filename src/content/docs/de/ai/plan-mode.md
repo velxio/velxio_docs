@@ -9,7 +9,7 @@ In **Plan** sieht sich der Assistent Ihr Projekt an und schlägt Schritt für
 Schritt vor, wie sich Ihre Bitte umsetzen lässt. Er ändert weder Ihre
 Schaltung noch Ihren Code, und er kompiliert nicht und führt nichts aus.
 
-<!-- ![Ein Plan im KI-Panel mit seinen Schritten und seinen drei Schaltflächen](../../../../assets/docs/ai/mode-plan.png) -->
+![Ein Plan im KI-Panel mit seinen Schritten und seinen drei Schaltflächen](../../../../assets/docs/ai/mode-plan.png)
 
 Bitten Sie zum Beispiel um:
 

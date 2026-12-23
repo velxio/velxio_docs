@@ -9,7 +9,7 @@ In **Piano** (Plan) l'assistente studia il tuo progetto e propone come fare
 quello che chiedi, passo per passo. Non cambia né il tuo circuito né il tuo
 codice, e non compila e non esegue.
 
-<!-- ![Un piano nel pannello AI, con i suoi passi e i suoi tre pulsanti](../../../../assets/docs/ai/mode-plan.png) -->
+![Un piano nel pannello AI, con i suoi passi e i suoi tre pulsanti](../../../../assets/docs/ai/mode-plan.png)
 
 Prova a chiedere:
 

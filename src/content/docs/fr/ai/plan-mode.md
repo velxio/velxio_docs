@@ -9,7 +9,7 @@ En **Plan**, l'assistant étudie votre projet et propose comment faire ce que
 vous demandez, étape par étape. Il ne modifie ni votre circuit ni votre code,
 et il ne compile pas et n'exécute rien.
 
-<!-- ![Un plan dans le panneau IA, avec ses étapes et ses trois boutons](../../../../assets/docs/ai/mode-plan.png) -->
+![Un plan dans le panneau IA, avec ses étapes et ses trois boutons](../../../../assets/docs/ai/mode-plan.png)
 
 Essayez de demander :
 

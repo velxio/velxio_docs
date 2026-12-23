@@ -9,7 +9,7 @@ In **Plan** the assistant studies your project and proposes how to do what
 you ask, step by step. It does not change your circuit or your code, and it
 does not compile or run.
 
-<!-- ![A plan in the AI panel, with its steps and its three buttons](../../../assets/docs/ai/mode-plan.png) -->
+![A plan in the AI panel, with its steps and its three buttons](../../../assets/docs/ai/mode-plan.png)
 
 Try asking for:
 
