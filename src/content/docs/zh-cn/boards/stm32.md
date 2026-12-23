@@ -59,6 +59,7 @@ SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407 例外�
 - **复位焊盘**（丝印上的 `NRST`、`RST` 或 `R`）有效：当电路将其保持为 LOW 时，芯片停留在复位状态，其引脚均不被驱动，松开后草图重新开始。它自带一个上拉电阻，因此在其与 `GND` 之间接一个复位按钮无需电阻。
 - **板上焊接的电阻**是电路的一部分：Blue Pill 上从 `PA12` 到 3.3 V 的 10 kohm，Discovery 上 `PB6` 和 `PB9` 上的 4.7 kohm，Feather 上 `PB6` 和 `PB7` 上的 10 kohm，其 I2C 无需更多。
 - **Discovery 的加速度计**，即 LIS3DSH，在 `SPI`（`PA5`、`PA6`、`PA7`）上应答，CS 在 `PE3`，INT1 在 `PE0`，INT2 在 `PE1`。在开发板下方按 **Sensors**（传感器）并拖动 Tilt 焊盘来倾斜它。X 指向开发板的左边缘，Y 指向底边缘；平放时，Z 读数为 1 g。新样本通过 INT1 发出信号。它没有 FIFO 和状态机，因此 INT2 永远不会变化。当其他器件使用 `SPI` 时，请保持 `PE3` 为 HIGH。
+- **黑色 F407 和 Feather 的 microSD 插槽**里已经插着一张卡，接在芯片的 SDIO 上：时钟在 `PC12`，命令在 `PD2`，数据在 `PC8` 到 `PC11`。不需要放置器件，也不需要接线。请安装 **STM32duino STM32SD** 库，它会带上 FatFs，并调用不带引脚的 `SD.begin()`；`SD` 库用于接在 `SPI` 上的 microSD 模块。卡上有项目的数据文件。开发板下方的 **SD 卡文件** 按钮可以添加你自己的文件，并列出草图写入的内容。示例：[记录到 microSD 卡](https://velxio.dev/example/stm32-black-f407ve-microsd)。
 
 ## 在这里（以及在真实开发板上）会破坏草图的情况
 
@@ -70,6 +71,7 @@ SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407 例外�
 - **I2C 线路接到 `GND`** 会使总线保持忙碌，`Wire.endTransmission()` 会返回 4，直到它被松开。请查找接错引脚的导线。
 - **`Wire` 与位于 `PB3`、`PB4`、`PB5` 的 SPI** 在 STM32F103（Blue Pill、Black Pill F103C8、Maple Mini 和 Nucleo-F103RB）上无法同时工作。当 I2C1 开启时，其警报信号占用 `PB5`：SPI 只发送 1，而 `PB5` 上的 PWM 保持 HIGH。ST 在芯片的勘误表（ES096，2.3.7）中说明了这一点，串口监视器中也会以一行以 `[Velxio]` 开头的消息提示。请将 SPI 留在 `PA5`、`PA6`、`PA7`，或在 `Wire.begin()` 之前用 `Wire.setSDA(PB11)` 和 `Wire.setSCL(PB10)` 将 `Wire` 放到 I2C2 上。
 - **从未赋值的变量**具有任意值。刚上电的芯片内存中充满噪声，这里也是如此，并且每次 Run 时都是另一种噪声：草图在写入之前读取的局部变量或 `malloc()` 每次都会给出不同的结果。全局变量从 0 开始。
+- **写入黑色 F407 或 Feather 的 microSD 插槽**偶尔会失败，几千个 512 字节的块中大约有一个。STM32SD 把每个块逐字交给芯片，如果核心的 1 ms 中断正好落在最前面的几个字上，芯片就来不及得到要发送的数据，会丢弃这个块。这时 `print()` 和 `write()` 的返回值小于交给它们的数量，此后一直返回 0，直到重新打开文件：请检查它们的返回值，就像上面的示例那样。
 - **在奇数地址将字节缓冲区读取为 `uint64_t`、`double` 或结构体**会使开发板停在 `HardFault_Handler`，这里与芯片上一样：请先用 `memcpy` 将字节复制出来。
 - 在 **Olimex STM32-H405** 上，按钮与 `Serial` 的 TX 共用 `PA0`：会打印的草图无法读取它。Olimex 或 Netduino 上不存在 `LED_BUILTIN`：请使用引脚名称。
 - 在 **Nucleo** 上，Arduino D0 和 D1 引脚在出厂时未连接（焊桥 SB62 和 SB63 断开）：`Serial` 连接到 ST-LINK，接在 `D0` 或 `D1` 上的导线什么也连不到。其 A4 和 A5 是 `PC1` 和 `PC0`，不是 I2C。在 **Nucleo-F103RB** 上，对 LD2 调用 `analogWrite()` 只会开关它：`PA5` 在那里没有定时器；F401RE 和 F411RE 可以调光。
@@ -81,8 +83,8 @@ SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407 例外�
 ## 仿真器不具备的功能
 
 - **USB**：通过 USB CDC 的 `Serial`、`Keyboard` 和 `Mouse`。`Serial` 位于 UART 上，如上表所示。
-- **I2S、SDIO、以太网、FSMC 和摄像头接口**，因此黑色 F407 和 Feather 的 microSD 插槽，以及 Discovery 的音频 DAC 和麦克风也不具备。接在 `SPI` 上的 microSD 模块可以工作。
-- 黑色 F407 和 Feather 的 SPI 闪存芯片。
+- **I2S、以太网、FSMC 和摄像头接口**，因此 Discovery 的音频 DAC 和麦克风也不具备。
+- 黑色 F407 和 Feather 的 SPI 闪存芯片，以及 Netduino Plus 2 的 microSD 插槽。接在 `SPI` 上的 microSD 模块在所有开发板上都可以工作。
 - UART 的智能卡和 IrDA 模式。
 - 会失效的电源或晶振：电压检测器（PVD）读取开发板的电源，而它从不变化，时钟安全系统也没有可报告的内容。
 

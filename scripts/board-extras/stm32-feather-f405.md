@@ -4,10 +4,10 @@ Adafruit's Feather STM32F405 Express: an STM32F405RG (Cortex-M4 with FPU) at
 168 MHz from a 12 MHz crystal, with 1 MB of flash and 192 KB of RAM, a red
 LED, a NeoPixel and a STEMMA QT connector in the Feather shape. Velxio builds
 it with the core's `FEATHER_F405` variant, so the pin numbers are the ones on
-the silkscreen. The USB-C port, the microSD slot, the 2 MB SPI flash and the
-LiPo charger are not simulated, and the board runs Arduino C++ here, not
-CircuitPython. The charger's CHG LED is drawn dark: on the real board it
-lights while a battery charges, and may flicker with no battery connected.
+the silkscreen. The USB-C port, the 2 MB SPI flash and the LiPo charger are
+not simulated, and the board runs Arduino C++ here, not CircuitPython. The
+charger's CHG LED is drawn dark: on the real board it lights while a battery
+charges, and may flicker with no battery connected.
 
 | On the board   | Pin                                      | Notes                                     |
 | -------------- | ---------------------------------------- | ----------------------------------------- |
@@ -18,7 +18,17 @@ lights while a battery charges, and may flicker with no battery connected.
 | `Serial`       | `PB10` TX, `PB11` RX                     | USART3, the TX and RX pads                |
 | `Wire`         | `PB7` SDA, `PB6` SCL                     | 10 kohm pull-ups on the board (STEMMA QT) |
 | `SPI`          | `PB13` SCK, `PB14` MISO, `PB15` MOSI     | SPI2, the SCK, MI and MO pads             |
+| microSD slot   | `PC12`, `PD2`, `PC8` to `PC11`           | The chip's SDIO, on no header             |
 | A0 to A5       | `PA4`, `PA5`, `PA6`, `PA7`, `PC4`, `PC5` | A0 and A1 are also the chip's DAC outputs |
+
+## The microSD card
+
+The slot has a card in it, with the data files of the project. The **SD card
+files** button under the board adds your own and lists what the sketch wrote.
+Install the library **STM32duino STM32SD**, which brings FatFs, and call
+`SD.begin()` with no pin.
+[Log to the microSD card](https://velxio.dev/example/stm32-black-f407ve-microsd),
+made for the black F407, runs here once its LED and its key are taken out.
 
 ## What breaks a sketch on this board
 

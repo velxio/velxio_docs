@@ -23,8 +23,8 @@ here with an **STM32F407VET6**: a Cortex-M4 with FPU at 168 MHz, 512 KB of
 flash and 192 KB of RAM, an 8 MHz and a 32.768 kHz crystal, and most of the
 100-pin chip on two long headers. The same board with the 1 MB chip is the
 [Black F407VG](/docs/boards/reference/stm32-black-f407vg/). Velxio builds it
-with the core's `BLACK_F407VE` variant. The microSD slot, the W25Q16 SPI
-flash and the USB port are not simulated.
+with the core's `BLACK_F407VE` variant. The W25Q16 SPI flash and the USB port
+are not simulated.
 
 | On the board | Pin                               | Notes                                             |
 | ------------ | --------------------------------- | ------------------------------------------------- |
@@ -38,6 +38,16 @@ flash and the USB port are not simulated.
 | `Serial`     | `PA9` TX, `PA10` RX               | USART1, also on the 4-pin TX/RX header            |
 | `Wire`       | `PB9` SDA, `PB8` SCL              | No pull-ups on the board                          |
 | `SPI`        | `PB3` SCK, `PB4` MISO, `PB5` MOSI | The NRF24L01 socket's; `PB4` is on no long header |
+| microSD slot | `PC12`, `PD2`, `PC8` to `PC11`    | The chip's SDIO; library STM32duino STM32SD       |
+
+## The microSD card
+
+The slot has a card in it, with the data files of the project. The **SD card
+files** button under the board adds your own and lists what the sketch wrote.
+Install the library **STM32duino STM32SD**, which brings FatFs, and call
+`SD.begin()` with no pin.
+[Log to the microSD card](https://velxio.dev/example/stm32-black-f407ve-microsd)
+writes a line a second and prints the file when K0 is pressed.
 
 ## What breaks a sketch on this board
 

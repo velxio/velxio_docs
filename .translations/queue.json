@@ -11,9 +11,9 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.156Z",
       "nextAttemptAt": "2026-12-22T20:24:47.978Z",
-      "completedAt": "2026-12-22T20:25:04.137Z",
-      "sourceHash": "ba2eeeb5c1eee48a",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-23T01:16:24.000Z",
+      "sourceHash": "2893c9477169907d",
+      "providerUsed": "manual"
     },
     {
       "relPath": "boards/stm32.md",
@@ -26,9 +26,9 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.979Z",
-      "completedAt": "2026-12-22T20:25:04.037Z",
-      "sourceHash": "ba2eeeb5c1eee48a",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-23T01:16:24.000Z",
+      "sourceHash": "2893c9477169907d",
+      "providerUsed": "manual"
     },
     {
       "relPath": "boards/stm32.md",
@@ -41,9 +41,9 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.979Z",
-      "completedAt": "2026-12-22T20:25:04.494Z",
-      "sourceHash": "ba2eeeb5c1eee48a",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-23T01:16:24.000Z",
+      "sourceHash": "2893c9477169907d",
+      "providerUsed": "manual"
     },
     {
       "relPath": "boards/stm32.md",
@@ -56,9 +56,9 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.979Z",
-      "completedAt": "2026-12-22T20:25:04.569Z",
-      "sourceHash": "ba2eeeb5c1eee48a",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-23T01:16:24.000Z",
+      "sourceHash": "2893c9477169907d",
+      "providerUsed": "manual"
     },
     {
       "relPath": "boards/stm32.md",
@@ -71,9 +71,9 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.979Z",
-      "completedAt": "2026-12-22T20:25:14.829Z",
-      "sourceHash": "ba2eeeb5c1eee48a",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-23T01:16:24.000Z",
+      "sourceHash": "2893c9477169907d",
+      "providerUsed": "manual"
     },
     {
       "relPath": "boards/stm32.md",
@@ -86,9 +86,9 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.980Z",
-      "completedAt": "2026-12-22T20:25:15.575Z",
-      "sourceHash": "ba2eeeb5c1eee48a",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-23T01:16:24.000Z",
+      "sourceHash": "2893c9477169907d",
+      "providerUsed": "manual"
     },
     {
       "relPath": "boards/stm32.md",
@@ -101,9 +101,9 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.162Z",
       "nextAttemptAt": "2026-12-22T20:24:47.980Z",
-      "completedAt": "2026-12-22T20:25:17.176Z",
-      "sourceHash": "ba2eeeb5c1eee48a",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-23T01:16:24.000Z",
+      "sourceHash": "2893c9477169907d",
+      "providerUsed": "manual"
     },
     {
       "relPath": "boards/stm32.md",
@@ -116,9 +116,9 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.164Z",
       "nextAttemptAt": "2026-12-22T20:24:47.980Z",
-      "completedAt": "2026-12-22T20:25:16.530Z",
-      "sourceHash": "ba2eeeb5c1eee48a",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-23T01:16:24.000Z",
+      "sourceHash": "2893c9477169907d",
+      "providerUsed": "manual"
     },
     {
       "relPath": "wifi-iot/esp32-wifi.md",

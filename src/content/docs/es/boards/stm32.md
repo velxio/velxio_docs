@@ -95,6 +95,14 @@ Mini (`PB1` es su LED); y en la Feather solo A0 a A5 (`PA4` a `PA7`, `PC4`,
   de la placa e Y al borde inferior; tumbada, Z lee 1 g. Una nueva
   muestra se señala en INT1. Su FIFO y sus máquinas de estado no están, así que
   INT2 nunca se mueve. Mantén `PE3` en HIGH mientras otra pieza use `SPI`.
+- **La ranura microSD** de la black F407 y la Feather tiene una tarjeta puesta, en
+  el SDIO del chip: reloj en `PC12`, comando en `PD2`, datos en `PC8` a `PC11`. No
+  hay nada que colocar ni que cablear. Instala la biblioteca **STM32duino STM32SD**,
+  que trae FatFs, y llama a `SD.begin()` sin ningún pin; la biblioteca `SD` es para
+  un módulo microSD en `SPI`. La tarjeta tiene los archivos de datos del proyecto.
+  El botón **Archivos de la tarjeta SD** bajo la placa añade los tuyos y lista lo
+  que escribió el sketch. Ejemplo:
+  [Un registro en la tarjeta microSD](https://velxio.dev/example/stm32-black-f407ve-microsd).
 
 ## Lo que rompe un sketch aquí, y también en la placa real
 
@@ -129,6 +137,13 @@ Mini (`PB1` es su LED); y en la Feather solo A0 a A5 (`PA4` a `PA7`, `PC4`,
   de encenderse contiene ruido, aquí también, y otro ruido en cada Run: una
   variable local o un `malloc()` que el sketch lee antes de escribir da
   algo distinto cada vez. Las variables globales empiezan en 0.
+- **Una escritura en la ranura microSD** de la black F407 o la Feather puede fallar
+  de vez en cuando, un bloque de 512 bytes entre miles. STM32SD entrega cada bloque
+  al chip palabra por palabra, y cuando la interrupción de 1 ms del core cae en las
+  primeras, el chip no tiene a tiempo nada que enviar y descarta el bloque.
+  `print()` y `write()` devuelven entonces menos de lo que se les dio, y 0 desde ahí,
+  hasta que el archivo se vuelve a abrir: mira lo que devuelven, como hace el ejemplo
+  de arriba.
 - **Un búfer de bytes leído como `uint64_t`, `double` o struct en una dirección
   impar** detiene la placa en `HardFault_Handler`, aquí como en el chip: copia
   los bytes primero con `memcpy`.
@@ -154,10 +169,10 @@ Mini (`PB1` es su LED); y en la Feather solo A0 a A5 (`PA4` a `PA7`, `PC4`,
 
 - **USB**: `Serial` por USB CDC, `Keyboard` y `Mouse`. `Serial` va por un
   UART, como en la tabla anterior.
-- **I2S, SDIO, Ethernet, FSMC y la interfaz de cámara**, y por tanto las ranuras
-  microSD de la black F407 y la Feather, y el DAC de audio y el micrófono de la Discovery.
-  Un módulo microSD en `SPI` funciona.
-- Los chips de flash SPI de la black F407 y la Feather.
+- **I2S, Ethernet, FSMC y la interfaz de cámara**, y por tanto el DAC de audio y el
+  micrófono de la Discovery.
+- Los chips de flash SPI de la black F407 y la Feather, y la ranura microSD de la
+  Netduino Plus 2. Un módulo microSD en `SPI` funciona en todas las placas.
 - Los modos smartcard e IrDA de los UART.
 - Una alimentación o un cristal que fallen: el detector de tensión (PVD) lee la alimentación de la placa,
   que nunca cambia, y el sistema de seguridad de reloj no tiene nada que informar.
