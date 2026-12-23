@@ -31,7 +31,7 @@ sidebar:
 
 ## 运行位置
 
-开发板在浏览器标签页中运行，使用 Velxio 自有的 STM32 引擎，并以芯片自身的速度运行：固件就是真实开发板所接受的固件，使用真正的 `stm32` Arduino 核心（STM32duino 3.1.0）构建，因此寄存器级代码（`HAL_` 调用、直接访问外设）的构建与行为都和你在桌面上一致。GPIO、中断、定时器与 PWM、`Servo`、`tone()`、ADC、每个 UART（支持 RTS 和 CTS、LIN 断开以及同步时钟）、带 SMBus 的 I2C、SPI、CAN、RTC、`EEPROM`、看门狗、睡眠模式、内存保护单元和 FreeRTOS 均可工作，[3D World](/docs/zh-cn/worlds/overview/) 也一样。STM32 开发板属于付费系列，免费账户可试用三次会话：参见[套餐](/docs/zh-cn/getting-started/plans/)。
+开发板在浏览器标签页中运行，使用 Velxio 自有的 STM32 引擎，并以芯片自身的速度运行：固件就是真实开发板所接受的固件，使用真正的 `stm32` Arduino 核心（STM32duino 3.1.0）构建，因此寄存器级代码（`HAL_` 调用、直接访问外设）的构建与行为都和你在桌面上一致。GPIO、中断、定时器与 PWM、`Servo`、`tone()`、ADC、每个 UART（支持 RTS 和 CTS、LIN 断开以及同步时钟）、带 SMBus 的 I2C、SPI、I2S、CAN、RTC、`EEPROM`、看门狗、睡眠模式、内存保护单元和 FreeRTOS 均可工作，[3D World](/docs/zh-cn/worlds/overview/) 也一样。STM32 开发板属于付费系列，免费账户可试用三次会话：参见[套餐](/docs/zh-cn/getting-started/plans/)。
 
 STM32 还可以通过 UART、I2C 和 SPI 与任何类型的其他开发板通信，并且可以作为从机：`Wire.begin(8)`，或 `SPI.setSSEL(PA4)` 和 `SPI.begin(SPI_PERIPHERAL)`。参见[相互通信的开发板](/docs/zh-cn/circuit-editor/boards-together/)。
 
@@ -61,6 +61,12 @@ SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407 例外�
 - **Discovery 的加速度计**，即 LIS3DSH，在 `SPI`（`PA5`、`PA6`、`PA7`）上应答，CS 在 `PE3`，INT1 在 `PE0`，INT2 在 `PE1`。在开发板下方按 **Sensors**（传感器）并拖动 Tilt 焊盘来倾斜它。X 指向开发板的左边缘，Y 指向底边缘；平放时，Z 读数为 1 g。新样本通过 INT1 发出信号。它没有 FIFO 和状态机，因此 INT2 永远不会变化。当其他器件使用 `SPI` 时，请保持 `PE3` 为 HIGH。
 - **黑色 F407 和 Feather 的 microSD 插槽**里已经插着一张卡，接在芯片的 SDIO 上：时钟在 `PC12`，命令在 `PD2`，数据在 `PC8` 到 `PC11`。不需要放置器件，也不需要接线。请安装 **STM32duino STM32SD** 库，它会带上 FatFs，并调用不带引脚的 `SD.begin()`；`SD` 库用于接在 `SPI` 上的 microSD 模块。卡上有项目的数据文件。开发板下方的 **SD 卡文件** 按钮可以添加你自己的文件，并列出草图写入的内容。示例：[记录到 microSD 卡](https://velxio.dev/example/stm32-black-f407ve-microsd)。
 
+## 通过 I2S 播放声音
+
+F2 和 F4 开发板通过 I2S2 或 I2S3 把声音送到 **MAX98357A** 或 **PCM5102A**（F411 有五个 I2S）。Arduino 核心没有相应的库，但 ST 的 HAL 已经编译在内：直接调用 `HAL_I2S_Init()` 和 `HAL_I2S_Transmit_DMA()`。示例：[用 Black Pill 和功放播放一段旋律](https://velxio.dev/example/stm32-blackpill-i2s-amplifier)。
+
+**Discovery** 的音频插孔后面有自己的 DAC，即 CS43L22。声音来自 I2S3（MCK `PC7`、CK `PC10`、WS `PA4`、SD `PC12`），草图通过 I2C 在地址 0x4A（SCL `PB6`、SDA `PB9`）对它进行设置。`PD4` 是它的复位引脚：在草图将其驱动为 HIGH 之前一直为 LOW。插孔播放的声音从你的电脑发出。如果 DAC 被保持在复位状态、没有主时钟、处于掉电状态或耳机输出被关闭，它就没有声音，串口监视器会指出是哪一种情况。MB997-E01 及更早的开发板装的是 CS43L22；较新的 MB997-G01 装的是地址为 0x1A 的 WM8904，本示例不对它进行设置。示例：[通过音频插孔播放一段旋律](https://velxio.dev/example/stm32-f4-discovery-audio)。
+
 ## 在这里（以及在真实开发板上）会破坏草图的情况
 
 - **Adafruit TFT 库**（ILI9341、ST7735、ST7789）：将 CS 和 RST 放在核心编号为数字引脚的引脚上，例如 `PB12` 和 `PB10`（在 Feather 上是 11 和 12，`PC3` 和 `PC2`），绝不要放在核心编号为模拟引脚的引脚上。该库将 CS 和 RST 保存在一个 8 位有符号数中，最大可容纳 127，而核心从 192 起对其模拟引脚编号，库会将其视为“无引脚”：CS 永不变化，屏幕保持黑色。D/C 可以放在任何位置。编号为模拟引脚的引脚是：pill 系列上的 `PA0` 到 `PA7`、`PB0` 和 `PB1`，Maple Mini 上的 `PA0` 到 `PA7` 和 `PB0`，Feather 上的 A0 到 A5（`PA4` 到 `PA7`、`PC4`、`PC5`），以及其他开发板上的 `PA0` 到 `PA7`、`PB0`、`PB1` 和 `PC0` 到 `PC5`（Nucleo-F103RB 将 `PA2` 和 `PA3` 编号为数字引脚 1 和 0）。
@@ -83,8 +89,8 @@ SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407 例外�
 ## 仿真器不具备的功能
 
 - **USB 口里的线缆**。使用该端口的程序会像在一块由引脚供电的板子上那样运行：它通过 USB CDC 在 `Serial` 上打印的内容不会送到任何地方，`Keyboard` 和 `Mouse` 也到不了任何电脑。`Serial` 位于 UART 上，如上表所示。
-- **I2S、以太网、FSMC 和摄像头接口**，因此 Discovery 的音频 DAC 和麦克风也不具备。
-- 黑色 F407 和 Feather 的 SPI 闪存芯片，以及 Netduino Plus 2 的 microSD 插槽。接在 `SPI` 上的 microSD 模块在所有开发板上都可以工作。
+- **以太网、FSMC 和摄像头接口**。
+- Discovery 的麦克风、黑色 F407 和 Feather 的 SPI 闪存芯片，以及 Netduino Plus 2 的 microSD 插槽。接在 `SPI` 上的 microSD 模块在所有开发板上都可以工作。
 - UART 的智能卡和 IrDA 模式。
 - 会失效的电源或晶振：电压检测器（PVD）读取开发板的电源，而它从不变化，时钟安全系统也没有可报告的内容。
 

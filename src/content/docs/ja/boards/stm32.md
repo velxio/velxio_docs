@@ -31,7 +31,7 @@ sidebar:
 
 ## 動作環境
 
-ボードはブラウザのタブ内で、Velxio 独自の STM32 エンジン上で、チップ本来の速度で動作します。ファームウェアは実機のボードが受け取るものと同じで、本物の `stm32` Arduino コア（STM32duino 3.1.0）でビルドされるため、レジスタレベルのコード（`HAL_` 呼び出し、ペリフェラルへの直接アクセス）も机上の実機と同じようにビルドされ、動作します。GPIO、割り込み、タイマーと PWM、`Servo`、`tone()`、ADC、すべての UART（RTS と CTS、LIN ブレーク、同期クロックを含む）、SMBus 付きの I2C、SPI、CAN、RTC、`EEPROM`、ウォッチドッグ、スリープモード、メモリ保護ユニット、FreeRTOS が動作し、[3D World](/docs/ja/worlds/overview/) も同様です。STM32 ボードは有料ファミリーで、無料アカウントでは 3 回の試用セッションがあります。詳しくは[プラン](/docs/ja/getting-started/plans/)をご覧ください。
+ボードはブラウザのタブ内で、Velxio 独自の STM32 エンジン上で、チップ本来の速度で動作します。ファームウェアは実機のボードが受け取るものと同じで、本物の `stm32` Arduino コア（STM32duino 3.1.0）でビルドされるため、レジスタレベルのコード（`HAL_` 呼び出し、ペリフェラルへの直接アクセス）も机上の実機と同じようにビルドされ、動作します。GPIO、割り込み、タイマーと PWM、`Servo`、`tone()`、ADC、すべての UART（RTS と CTS、LIN ブレーク、同期クロックを含む）、SMBus 付きの I2C、SPI、I2S、CAN、RTC、`EEPROM`、ウォッチドッグ、スリープモード、メモリ保護ユニット、FreeRTOS が動作し、[3D World](/docs/ja/worlds/overview/) も同様です。STM32 ボードは有料ファミリーで、無料アカウントでは 3 回の試用セッションがあります。詳しくは[プラン](/docs/ja/getting-started/plans/)をご覧ください。
 
 STM32 は UART、I2C、SPI を介してあらゆる種類の他のボードと通信でき、スレーブになることもできます：`Wire.begin(8)`、または `SPI.setSSEL(PA4)` と `SPI.begin(SPI_PERIPHERAL)`。詳しくは[相互に通信するボード](/docs/ja/circuit-editor/boards-together/)をご覧ください。
 
@@ -61,6 +61,12 @@ SPI は `PA5` (SCK)、`PA6` (MISO)、`PA7` (MOSI) にありますが、black F40
 - **Discovery の加速度センサー**、LIS3DSH は `SPI`（`PA5`、`PA6`、`PA7`）で応答し、CS は `PE3`、INT1 は `PE0`、INT2 は `PE1` です。ボードの下の **Sensors**（センサー）を押し、Tilt パッドをドラッグして傾けます。X はボードの左端を、Y は下端を指します。平らに置くと Z は 1 g を読みます。新しいサンプルは INT1 で通知されます。FIFO とステートマシンは実装されていないため、INT2 は決して動きません。別の部品が `SPI` を使っている間は `PE3` を HIGH に保ってください。
 - **black F407 と Feather の microSD スロット**にはカードが入っていて、チップの SDIO につながっています：クロックは `PC12`、コマンドは `PD2`、データは `PC8` から `PC11` です。部品の配置も配線も要りません。ライブラリ **STM32duino STM32SD**（FatFs も一緒に入ります）をインストールし、ピンを指定せずに `SD.begin()` を呼び出してください。`SD` ライブラリは `SPI` 上の microSD モジュール用です。カードにはプロジェクトのデータファイルが入っています。ボードの下の **SD カードのファイル** ボタンで自分のファイルを追加でき、スケッチが書いたものも一覧できます。例：[microSD カードに記録する](https://velxio.dev/example/stm32-black-f407ve-microsd)。
 
+## I2S でのサウンド
+
+F2 と F4 のボードは I2S2 または I2S3 で **MAX98357A** や **PCM5102A** に音を送れます（F411 には I2S が 5 つあります）。Arduino コアにはそのためのライブラリがありませんが、ST の HAL はすでに組み込まれています：`HAL_I2S_Init()` と `HAL_I2S_Transmit_DMA()` を呼び出してください。例：[Black Pill とアンプで曲を鳴らす](https://velxio.dev/example/stm32-blackpill-i2s-amplifier)。
+
+**Discovery** にはオーディオジャックにつながる専用の DAC、CS43L22 があります。音は I2S3（MCK `PC7`、CK `PC10`、WS `PA4`、SD `PC12`）から届き、スケッチが I2C のアドレス 0x4A（SCL `PB6`、SDA `PB9`）で設定します。`PD4` はそのリセットで、スケッチが HIGH にするまで LOW です。ジャックの音はお使いのコンピューターから聞こえます。DAC がリセットのまま、マスタークロックがない、電源が切れている、またはヘッドホン出力がオフのときは音が出ず、シリアルモニターがそのどれなのかを伝えます。MB997-E01 までのボードには CS43L22 が、新しい MB997-G01 にはアドレス 0x1A の WM8904 が載っていて、この例は後者を設定しません。例：[オーディオジャックで曲を鳴らす](https://velxio.dev/example/stm32-f4-discovery-audio)。
+
 ## ここでスケッチが壊れる原因（実機でも同じ）
 
 - **Adafruit TFT ライブラリ**（ILI9341、ST7735、ST7789）：CS と RST は、コアがデジタルピンとして番号付けするピン（`PB12` と `PB10`、Feather では 11 と 12、`PC3` と `PC2`）に置き、アナログピンとして番号付けするピンには決して置かないでください。ライブラリは CS と RST を 8 ビット符号付き数値に保持し、127 までしか表せません。コアはアナログピンを 192 から番号付けし、ライブラリはそれを「ピンなし」と解釈します：CS は決して動かず、画面は黒いままです。D/C はどこでも構いません。アナログとして番号付けされるピンは、ピルでは `PA0` から `PA7`、`PB0`、`PB1`、Maple Mini では `PA0` から `PA7` と `PB0`、Feather では A0 から A5（`PA4` から `PA7`、`PC4`、`PC5`）、その他のボードでは `PA0` から `PA7`、`PB0`、`PB1`、`PC0` から `PC5` です（Nucleo-F103RB は `PA2` と `PA3` をデジタルピン 1 と 0 として番号付けします）。
@@ -83,8 +89,8 @@ SPI は `PA5` (SCK)、`PA6` (MISO)、`PA7` (MOSI) にありますが、black F40
 ## シミュレータにないもの
 
 - **USB ポートに挿したケーブル**。このポートを使うプログラムは、ピンから給電したボードと同じように動きます。USB CDC 経由で `Serial` に出力した内容はどこにも届かず、`Keyboard` と `Mouse` もどのコンピューターにも届きません。`Serial` は上の表のように UART 上にあります。
-- **I2S、Ethernet、FSMC、カメラインターフェース**、したがって Discovery のオーディオ DAC とマイクもありません。
-- black F407 と Feather の SPI フラッシュチップと、Netduino Plus 2 の microSD スロット。`SPI` 上の microSD モジュールはどのボードでも動作します。
+- **Ethernet、FSMC、カメラインターフェース**。
+- Discovery のマイク、black F407 と Feather の SPI フラッシュチップ、Netduino Plus 2 の microSD スロット。`SPI` 上の microSD モジュールはどのボードでも動作します。
 - UART のスマートカードモードと IrDA モード。
 - 故障する電源やクリスタル：電圧検出器（PVD）はボードの電源を読み、それは決して変動せず、クロックセキュリティシステムも報告するものがありません。
 

@@ -37,7 +37,7 @@ annimmt, gebaut mit dem echten `stm32`-Arduino-Core (STM32duino 3.1.0), sodass
 Code auf Registerebene (`HAL_`-Aufrufe, direkter Peripheriezugriff) genauso
 baut und sich genauso verhält wie auf Ihrem Schreibtisch. GPIO, Interrupts,
 Timer und PWM, `Servo`, `tone()`, der ADC, jeder UART (mit RTS und CTS,
-LIN-Breaks und dem synchronen Takt), I2C mit SMBus, SPI, CAN, die RTC,
+LIN-Breaks und dem synchronen Takt), I2C mit SMBus, SPI, I2S, CAN, die RTC,
 `EEPROM`, die Watchdogs, die Schlafmodi, die Speicherschutzeinheit und FreeRTOS
 funktionieren, und eine [3D World](/docs/de/worlds/overview/) ebenfalls. STM32-Boards
 sind eine kostenpflichtige Familie mit drei Testsitzungen für ein kostenloses
@@ -110,6 +110,24 @@ die sein Core dem ADC zuordnet. A0 bis A5 sind `PA0`, `PA1`, `PA4`, `PB0`,
   **Dateien auf der SD-Karte** unter dem Board fügt eigene hinzu und listet auf,
   was der Sketch geschrieben hat. Beispiel:
   [Ein Protokoll auf der microSD-Karte](https://velxio.dev/example/stm32-black-f407ve-microsd).
+
+## Ton über I2S
+
+Die F2- und F4-Boards schicken Ton über I2S2 oder I2S3 an einen **MAX98357A** oder einen
+**PCM5102A** (der F411 hat fünf I2S). Der Arduino-Core hat dafür keine Bibliothek, die
+HAL von ST ist aber schon einkompiliert: Rufen Sie `HAL_I2S_Init()` und
+`HAL_I2S_Transmit_DMA()` auf. Beispiel:
+[Eine Melodie mit einem Black Pill und einem Verstärker](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
+
+Das **Discovery** hat hinter der Audiobuchse einen eigenen DAC, einen CS43L22. Der Ton
+kommt von I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`), eingestellt wird er vom Sketch
+über I2C unter der Adresse 0x4A (SCL `PB6`, SDA `PB9`). `PD4` ist sein Reset: LOW, bis
+der Sketch ihn auf HIGH setzt. Was an der Buchse spielt, hören Sie über Ihren Computer.
+Ein DAC, der im Reset gehalten wird, keinen Mastertakt hat, abgeschaltet ist oder dessen
+Kopfhörerausgänge aus sind, bleibt stumm, und der serielle Monitor sagt, was davon
+zutrifft. Boards bis MB997-E01 haben den CS43L22, das neuere MB997-G01 hat einen WM8904
+unter 0x1A, den dieses Beispiel nicht einrichtet. Beispiel:
+[Eine Melodie über die Audiobuchse](https://velxio.dev/example/stm32-f4-discovery-audio).
 
 ## Was hier einen Sketch bricht, und auf dem echten Board ebenso
 
@@ -189,11 +207,10 @@ die sein Core dem ADC zuordnet. A0 bis A5 sind `PA0`, `PA1`, `PA4`, `PB0`,
   `Serial` über USB-CDC ausgibt, kommt nirgends an, und `Keyboard` und `Mouse`
   erreichen keinen Computer. `Serial` liegt auf einem UART, wie in der Tabelle
   oben.
-- **I2S, Ethernet, FSMC und die Kamera-Schnittstelle**, und damit der Audio-DAC
-  und das Mikrofon des Discovery.
-- Die SPI-Flash-Chips des schwarzen F407 und des Feather und der
-  microSD-Steckplatz des Netduino Plus 2. Ein microSD-Modul auf `SPI` funktioniert
-  auf jedem Board.
+- **Ethernet, FSMC und die Kamera-Schnittstelle**.
+- Das Mikrofon des Discovery, die SPI-Flash-Chips des schwarzen F407 und des Feather
+  und der microSD-Steckplatz des Netduino Plus 2. Ein microSD-Modul auf `SPI`
+  funktioniert auf jedem Board.
 - Die Smartcard- und IrDA-Modi der UARTs.
 - Eine Versorgung oder einen Quarz, der ausfällt: Der Spannungsdetektor (PVD)
   liest die Versorgung des Boards, die sich nie bewegt, und das

@@ -36,7 +36,7 @@ velocidad del propio chip: el firmware es el mismo que acepta una placa real, co
 núcleo `stm32` real de Arduino (STM32duino 3.1.0), así que el código a nivel de registro (llamadas
 `HAL_`, acceso directo a periféricos) compila y se comporta como en tu escritorio. GPIO,
 interrupciones, temporizadores y PWM, `Servo`, `tone()`, el ADC, todos los UART (con RTS y
-CTS, LIN breaks y el reloj síncrono), I2C con SMBus, SPI, CAN, el RTC,
+CTS, LIN breaks y el reloj síncrono), I2C con SMBus, SPI, I2S, CAN, el RTC,
 `EEPROM`, los watchdogs, los modos de suspensión, la unidad de protección de memoria y FreeRTOS
 funcionan, y también un [3D World](/docs/es/worlds/overview/). Las placas STM32 son una familia de pago
 con tres sesiones de prueba en una cuenta gratuita: consulta
@@ -103,6 +103,24 @@ Mini (`PB1` es su LED); y en la Feather solo A0 a A5 (`PA4` a `PA7`, `PC4`,
   El botón **Archivos de la tarjeta SD** bajo la placa añade los tuyos y lista lo
   que escribió el sketch. Ejemplo:
   [Un registro en la tarjeta microSD](https://velxio.dev/example/stm32-black-f407ve-microsd).
+
+## Sonido por I2S
+
+Las placas F2 y F4 mandan sonido a un **MAX98357A** o a un **PCM5102A** por I2S2 o
+I2S3 (la F411 tiene cinco I2S). El core de Arduino no trae ninguna biblioteca para
+ello, pero la HAL de ST ya está compilada: llama a `HAL_I2S_Init()` y a
+`HAL_I2S_Transmit_DMA()`. Ejemplo:
+[Una melodía con una Black Pill y un amplificador](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
+
+La **Discovery** tiene un DAC propio tras el conector de audio, un CS43L22. El sonido
+le llega por I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`) y el sketch lo configura
+por I2C en la dirección 0x4A (SCL `PB6`, SDA `PB9`). `PD4` es su reset: está en LOW
+hasta que el sketch lo pone en HIGH. Lo que suena en el conector sale por el sonido
+de tu ordenador. Un DAC retenido en reset, sin reloj maestro, apagado o con las
+salidas de auriculares desactivadas no suena, y el monitor serie dice cuál de esas
+cosas es. Las placas hasta la MB997-E01 llevan el CS43L22; la más nueva, la MB997-G01,
+lleva un WM8904 en 0x1A, que este ejemplo no configura. Ejemplo:
+[Una melodía por el conector de audio](https://velxio.dev/example/stm32-f4-discovery-audio).
 
 ## Lo que rompe un sketch aquí, y también en la placa real
 
@@ -171,10 +189,10 @@ Mini (`PB1` es su LED); y en la Feather solo A0 a A5 (`PA4` a `PA7`, `PC4`,
   en una placa alimentada por sus pines: lo que imprime en `Serial` por USB CDC
   no llega a ninguna parte, y `Keyboard` y `Mouse` no llegan a ningún
   ordenador. `Serial` va por un UART, como en la tabla anterior.
-- **I2S, Ethernet, FSMC y la interfaz de cámara**, y por tanto el DAC de audio y el
-  micrófono de la Discovery.
-- Los chips de flash SPI de la black F407 y la Feather, y la ranura microSD de la
-  Netduino Plus 2. Un módulo microSD en `SPI` funciona en todas las placas.
+- **Ethernet, FSMC y la interfaz de cámara**.
+- El micrófono de la Discovery, los chips de flash SPI de la black F407 y la Feather,
+  y la ranura microSD de la Netduino Plus 2. Un módulo microSD en `SPI` funciona en
+  todas las placas.
 - Los modos smartcard e IrDA de los UART.
 - Una alimentación o un cristal que fallen: el detector de tensión (PVD) lee la alimentación de la placa,
   que nunca cambia, y el sistema de seguridad de reloj no tiene nada que informar.

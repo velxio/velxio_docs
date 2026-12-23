@@ -37,7 +37,7 @@ carte réelle, compilé avec le vrai cœur Arduino `stm32` (STM32duino 3.1.0), s
 bien que le code au niveau des registres (appels `HAL_`, accès direct aux
 périphériques) se compile et se comporte comme sur votre bureau. GPIO, interruptions,
 timers et PWM, `Servo`, `tone()`, l'ADC, chaque UART (avec RTS et CTS, les breaks
-LIN et l'horloge synchrone), I2C avec SMBus, SPI, CAN, la RTC, `EEPROM`, les
+LIN et l'horloge synchrone), I2C avec SMBus, SPI, I2S, CAN, la RTC, `EEPROM`, les
 chiens de garde, les modes de veille, l'unité de protection mémoire et FreeRTOS
 fonctionnent, et un [3D World](/docs/fr/worlds/overview/) aussi. Les cartes STM32
 forment une famille payante avec trois sessions d'essai sur un compte gratuit :
@@ -107,6 +107,23 @@ Mini (`PB1` est sa LED) ; et sur la Feather seulement A0 à A5 (`PA4` à `PA7`, 
   liste ce que le sketch a écrit. Exemple :
   [Un journal sur la carte microSD](https://velxio.dev/example/stm32-black-f407ve-microsd).
 
+## Le son par I2S
+
+Les cartes F2 et F4 envoient du son à un **MAX98357A** ou à un **PCM5102A** par I2S2 ou
+I2S3 (la F411 a cinq I2S). Le core Arduino n'a pas de bibliothèque pour cela, mais la
+HAL de ST est déjà compilée : appelez `HAL_I2S_Init()` et `HAL_I2S_Transmit_DMA()`.
+Exemple : [Une mélodie avec une Black Pill et un amplificateur](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
+
+La **Discovery** a son propre DAC derrière la prise audio, un CS43L22. Le son lui arrive
+par I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`) et le sketch le configure par I2C à
+l'adresse 0x4A (SCL `PB6`, SDA `PB9`). `PD4` est son reset : LOW tant que le sketch ne le
+met pas à HIGH. Ce que joue la prise sort par le son de votre ordinateur. Un DAC maintenu
+en reset, sans horloge maîtresse, éteint ou dont les sorties casque sont coupées reste
+muet, et le moniteur série dit lequel de ces cas s'applique. Les cartes jusqu'à la
+MB997-E01 ont le CS43L22 ; la plus récente, la MB997-G01, a un WM8904 à l'adresse 0x1A,
+que cet exemple ne configure pas. Exemple :
+[Une mélodie par la prise audio](https://velxio.dev/example/stm32-f4-discovery-audio).
+
 ## Ce qui casse un sketch ici, et sur la vraie carte aussi
 
 - **Les bibliothèques TFT Adafruit** (ILI9341, ST7735, ST7789) : mettez CS et RST sur une
@@ -174,10 +191,10 @@ Mini (`PB1` est sa LED) ; et sur la Feather seulement A0 à A5 (`PA4` à `PA7`, 
   sur une carte alimentée par ses broches : ce qu'il affiche sur `Serial` en
   USB CDC ne va nulle part, et `Keyboard` et `Mouse` n'atteignent aucun
   ordinateur. `Serial` est sur un UART, comme dans le tableau ci-dessus.
-- **I2S, Ethernet, FSMC et l'interface caméra**, et donc le DAC audio et le
-  microphone de la Discovery.
-- Les puces de flash SPI de la black F407 et de la Feather, et l'emplacement microSD
-  de la Netduino Plus 2. Un module microSD sur `SPI` fonctionne sur toutes les cartes.
+- **Ethernet, FSMC et l'interface caméra**.
+- Le microphone de la Discovery, les puces de flash SPI de la black F407 et de la
+  Feather, et l'emplacement microSD de la Netduino Plus 2. Un module microSD sur `SPI`
+  fonctionne sur toutes les cartes.
 - Les modes smartcard et IrDA des UART.
 - Une alimentation ou un quartz qui tombe en panne : le détecteur de tension (PVD) lit l'alimentation
   de la carte, qui ne bouge jamais, et le système de sécurité d'horloge n'a rien à signaler.

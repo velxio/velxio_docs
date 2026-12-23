@@ -37,7 +37,7 @@ compilado com o núcleo Arduino `stm32` de verdade (STM32duino 3.1.0), então
 código de nível de registrador (chamadas `HAL_`, acesso direto a periféricos)
 compila e se comporta como na sua bancada. GPIO, interrupções, timers e PWM,
 `Servo`, `tone()`, o ADC, todas as UARTs (com RTS e CTS, breaks LIN e o clock
-síncrono), I2C com SMBus, SPI, CAN, o RTC, `EEPROM`, os watchdogs, os modos de
+síncrono), I2C com SMBus, SPI, I2S, CAN, o RTC, `EEPROM`, os watchdogs, os modos de
 sono, a unidade de proteção de memória e o FreeRTOS funcionam, e um
 [3D World](/docs/pt-br/worlds/overview/) também. As placas STM32 são uma família paga
 com três sessões de teste em uma conta gratuita: veja os
@@ -105,6 +105,23 @@ para o ADC. A0 a A5 são `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` em uma Nucleo.
   **Arquivos do cartão SD** abaixo da placa adiciona os seus e lista o que o
   sketch escreveu. Exemplo:
   [Um registro no cartão microSD](https://velxio.dev/example/stm32-black-f407ve-microsd).
+
+## Som por I2S
+
+As placas F2 e F4 enviam som a um **MAX98357A** ou a um **PCM5102A** por I2S2 ou I2S3
+(a F411 tem cinco I2S). O core do Arduino não traz nenhuma biblioteca para isso, mas a
+HAL da ST já vem compilada: chame `HAL_I2S_Init()` e `HAL_I2S_Transmit_DMA()`. Exemplo:
+[Uma melodia com uma Black Pill e um amplificador](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
+
+A **Discovery** tem um DAC próprio atrás do conector de áudio, um CS43L22. O som chega
+a ele por I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`) e o sketch o configura por
+I2C no endereço 0x4A (SCL `PB6`, SDA `PB9`). `PD4` é o seu reset: fica em LOW até o
+sketch colocá-lo em HIGH. O que toca no conector sai pelo som do seu computador. Um DAC
+mantido em reset, sem clock mestre, desligado ou com as saídas de fone desativadas fica
+em silêncio, e o monitor serial diz qual é o caso. As placas até a MB997-E01 têm o
+CS43L22; a mais nova, a MB997-G01, tem um WM8904 em 0x1A, que este exemplo não
+configura. Exemplo:
+[Uma melodia pelo conector de áudio](https://velxio.dev/example/stm32-f4-discovery-audio).
 
 ## O que quebra um sketch aqui, e na placa real também
 
@@ -175,10 +192,10 @@ para o ADC. A0 a A5 são `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` em uma Nucleo.
   alimentada pelos pinos: o que ele imprime no `Serial` por USB CDC não chega a
   lugar nenhum, e `Keyboard` e `Mouse` não chegam a nenhum computador. O
   `Serial` fica em uma UART, como na tabela acima.
-- **I2S, Ethernet, FSMC e a interface de câmera**, e portanto o DAC de áudio e o
-  microfone da Discovery.
-- Os chips de flash SPI da black F407 e da Feather, e o slot microSD da Netduino
-  Plus 2. Um módulo de microSD no `SPI` funciona em todas as placas.
+- **Ethernet, FSMC e a interface de câmera**.
+- O microfone da Discovery, os chips de flash SPI da black F407 e da Feather, e o
+  slot microSD da Netduino Plus 2. Um módulo de microSD no `SPI` funciona em todas as
+  placas.
 - Os modos smartcard e IrDA das UARTs.
 - Uma alimentação ou um cristal que falha: o detector de tensão (PVD) lê a
   alimentação da placa, que nunca muda, e o sistema de segurança de clock não

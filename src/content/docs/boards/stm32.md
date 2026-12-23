@@ -36,10 +36,10 @@ chip's own speed: the firmware is the one a real board takes, built with the
 real `stm32` Arduino core (STM32duino 3.1.0), so register-level code (`HAL_`
 calls, direct peripheral access) builds and behaves as on your desk. GPIO,
 interrupts, timers and PWM, `Servo`, `tone()`, the ADC, every UART (with RTS and
-CTS, LIN breaks and the synchronous clock), I2C with SMBus, SPI, CAN, the RTC,
-`EEPROM`, the watchdogs, the sleep modes, the memory protection unit and FreeRTOS
-work, and so does a [3D World](/docs/worlds/overview/). STM32 boards are a paid family
-with three trial sessions on a free account: see
+CTS, LIN breaks and the synchronous clock), I2C with SMBus, SPI, I2S, CAN, the
+RTC, `EEPROM`, the watchdogs, the sleep modes, the memory protection unit and
+FreeRTOS work, and so does a [3D World](/docs/worlds/overview/). STM32 boards are
+a paid family with three trial sessions on a free account: see
 [plans](/docs/getting-started/plans/).
 
 An STM32 also talks to other boards, of any kind, over UART, I2C and SPI, and
@@ -104,6 +104,23 @@ Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`
   project on it. The **SD card files** button under the board adds your own and
   lists what the sketch wrote. Example:
   [Log to the microSD card](https://velxio.dev/example/stm32-black-f407ve-microsd).
+
+## Sound over I2S
+
+The F2 and F4 boards send sound to a **MAX98357A** or a **PCM5102A** over I2S2 or
+I2S3 (the F411 has five I2S). The Arduino core has no library for it, but ST's HAL
+is compiled in: call `HAL_I2S_Init()` and `HAL_I2S_Transmit_DMA()`. Example:
+[A tune on a Black Pill and an amplifier](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
+
+The **Discovery** has a DAC of its own behind the audio jack, a CS43L22. Its sound
+comes from I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`), and the sketch sets it
+up over I2C at address 0x4A (SCL `PB6`, SDA `PB9`). `PD4` is its reset: LOW, until
+the sketch drives it HIGH. What the jack plays comes out of your computer's sound.
+A DAC that is held in reset, has no master clock, is powered down or has its
+headphone outputs off is silent, and the serial monitor says which. Boards up to
+MB997-E01 have the CS43L22; the newer MB997-G01 has a WM8904 at 0x1A, which this
+example does not set up. Example:
+[A tune through the audio jack](https://velxio.dev/example/stm32-f4-discovery-audio).
 
 ## What breaks a sketch here, and on the real board too
 
@@ -171,10 +188,10 @@ Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`
   fed from its pins: what it prints on `Serial` over USB CDC goes nowhere, and
   `Keyboard` and `Mouse` reach no computer. `Serial` is on a UART, as in the
   table above.
-- **I2S, Ethernet, FSMC and the camera interface**, and so the Discovery's audio
-  DAC and microphone.
-- The SPI flash chips of the black F407 and the Feather, and the microSD slot of
-  the Netduino Plus 2. A microSD module on `SPI` works on every board.
+- **Ethernet, FSMC and the camera interface**.
+- The Discovery's microphone, the SPI flash chips of the black F407 and the
+  Feather, and the microSD slot of the Netduino Plus 2. A microSD module on `SPI`
+  works on every board.
 - The smartcard and IrDA modes of the UARTs.
 - A supply or a crystal that fails: the voltage detector (PVD) reads the board's
   supply, which never moves, and the clock security system has nothing to report.
