@@ -109,20 +109,21 @@ Wokwi part types map onto Velxio kinds. These run today:
 | `board-aitewinrobot-esp32c3-supermini` | `aitewinrobot-esp32c3-supermini` |
 | `board-xiao-esp32-c6` | `xiao-esp32c6` |
 | `board-esp32-p4-function-ev` | `esp32-p4` |
+| `board-stm32-bluepill` | `stm32-bluepill` |
+| `board-stm32-blackpill` | `stm32-blackpill` |
 | `board-velxio-<kind>` | any board CI runs, written the Velxio way |
 
 Most of the boards Velxio runs in CI are boards Wokwi has no type for: the
-RP2350 family, the XIAO ARM boards, the BBC micro:bit, the M5Stack and Seeed
-kits. Write those as `board-velxio-<kind>`; the full list is in the
-[board table](/docs/ci/boards/).
+RP2350 family, the XIAO ARM boards, the BBC micro:bit, the Nucleo-64 and
+STM32F407 boards, the M5Stack and Seeed kits. Write those as
+`board-velxio-<kind>`; the full list is in the [board table](/docs/ci/boards/).
 
 Every other Wokwi board fails before the run starts, with
 `board_not_supported_in_ci` or `unknown_board_type`, the type named, and
-what the board waits for. That includes `board-pi-pico-2` and `-2w`, the
-STM32 boards, the Nucleos, the ESP32-S2/H2/C61 boards, the ESP32-P4 preview
-devkit and the display kits. A nearby Velxio board is suggested only when it
-runs today, and it is never substituted for you. Nothing is billed for a
-refusal.
+what the board waits for. That includes `board-pi-pico-2` and `-2w`, Wokwi's
+own Nucleos, the ESP32-S2/H2/C61 boards, the ESP32-P4 preview devkit and the
+display kits. A nearby Velxio board is suggested only when it runs today, and
+it is never substituted for you. Nothing is billed for a refusal.
 
 `velxio-cli boards` prints the live list with each board's status.
 
@@ -159,6 +160,9 @@ loads:
   `esptool.py merge_bin` hint. An ESP32 `.elf` is refused too.
 - RP2040 and RP2350 `.uf2` and `.elf` are flattened to a flash image; an
   AVR or XIAO ARM `.elf` becomes Intel HEX.
+- An STM32 takes the `.bin` or the `.hex` as it is. Its `.elf` is refused for
+  now: `arm-none-eabi-objcopy -O binary firmware.elf firmware.bin` makes the
+  `.bin`.
 - The bootloader's chip id must match the board: an ESP32-C3 image on an
   `esp32-s3` board is `firmware_format_mismatch`, exit 2.
 

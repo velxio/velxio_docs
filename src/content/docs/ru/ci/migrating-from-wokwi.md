@@ -98,20 +98,22 @@ binary = "chips/inverter.chip.wasm"
 | `board-aitewinrobot-esp32c3-supermini` | `aitewinrobot-esp32c3-supermini` |
 | `board-xiao-esp32-c6` | `xiao-esp32c6` |
 | `board-esp32-p4-function-ev` | `esp32-p4` |
+| `board-stm32-bluepill` | `stm32-bluepill` |
+| `board-stm32-blackpill` | `stm32-blackpill` |
 | `board-velxio-<kind>` | любая плата, работающая в CI, записанная способом Velxio |
 
-Velxio запускает в CI тридцать шесть плат, и большинство из них - платы, для
-которых у Wokwi нет типа: семейство RP2350, платы XIAO на ARM, наборы M5Stack
-и Seeed. Записывайте их как `board-velxio-<kind>`; полный список в
-[таблице плат](/docs/ru/ci/velxio-toml/).
+Большинство плат, которые Velxio запускает в CI, - это платы, для которых у
+Wokwi нет типа: семейство RP2350, платы XIAO на ARM, BBC micro:bit, платы
+Nucleo-64 и STM32F407, наборы M5Stack и Seeed. Записывайте их как
+`board-velxio-<kind>`; полный список в [таблице плат](/docs/ru/ci/boards/).
 
 Любая другая плата Wokwi завершается ошибкой ещё до начала запуска, с
-`board_not_supported_in_ci` или `unknown_board_type`, с указанием типа и
-фазы, на которой это планируется. Это касается `board-pi-pico-2` и `-2w`,
-плат STM32, Nucleo, плат ESP32-S2/H2/C61, предварительного devkit ESP32-P4
-и наборов с дисплеем. Близкая плата Velxio предлагается только тогда, когда
-она работает сегодня, и она никогда не подставляется за вас. За отказ
-средства не списываются.
+`board_not_supported_in_ci` или `unknown_board_type`, с указанием типа и того,
+чего плата ждёт. Это касается `board-pi-pico-2` и `-2w`, собственных Nucleo из
+Wokwi, плат ESP32-S2/H2/C61, предварительного devkit ESP32-P4 и наборов с
+дисплеем. Близкая плата Velxio предлагается только тогда, когда она работает
+сегодня, и она никогда не подставляется за вас. За отказ средства не
+списываются.
 
 `velxio-cli boards` выводит актуальный список со статусом каждой платы.
 
@@ -144,6 +146,8 @@ CLI превращает то, что создала ваша цепочка и�
   про `esptool.py merge_bin`.
 - Pico `.uf2` и `.elf` разворачиваются в образ флеш-памяти; AVR `.elf`
   превращается в Intel HEX.
+- STM32 принимает `.bin` или `.hex` как есть. Его `.elf` пока отклоняется:
+  `arm-none-eabi-objcopy -O binary firmware.elf firmware.bin` создаёт `.bin`.
 - Идентификатор чипа в загрузчике должен совпадать с платой: образ ESP32-C3
   на плате `esp32-s3` даёт `firmware_format_mismatch`, код выхода 2.
 

@@ -99,20 +99,22 @@ oggi:
 | `board-aitewinrobot-esp32c3-supermini` | `aitewinrobot-esp32c3-supermini` |
 | `board-xiao-esp32-c6` | `xiao-esp32c6` |
 | `board-esp32-p4-function-ev` | `esp32-p4` |
+| `board-stm32-bluepill` | `stm32-bluepill` |
+| `board-stm32-blackpill` | `stm32-blackpill` |
 | `board-velxio-<kind>` | qualsiasi board eseguita in CI, scritta alla maniera di Velxio |
 
-Velxio esegue trentasei board in CI, e la maggior parte sono board per cui
-Wokwi non ha un tipo: la famiglia RP2350, le board XIAO ARM, i kit M5Stack e
-Seeed. Scrivi quelle come `board-velxio-<kind>`; l'elenco completo è nella
-[tabella delle board](/docs/it/ci/velxio-toml/).
+La maggior parte delle board che Velxio esegue in CI sono board per cui Wokwi
+non ha un tipo: la famiglia RP2350, le board XIAO ARM, la BBC micro:bit, le
+board Nucleo-64 e STM32F407, i kit M5Stack e Seeed. Scrivi quelle come
+`board-velxio-<kind>`; l'elenco completo è nella
+[tabella delle board](/docs/it/ci/boards/).
 
 Ogni altra board Wokwi fallisce prima che l'esecuzione inizi, con
-`board_not_supported_in_ci` o `unknown_board_type`, il tipo indicato per nome
-e la fase in cui è pianificata. Questo include `board-pi-pico-2` e `-2w`, le
-board STM32, le Nucleo, le board ESP32-S2/H2/C61, il devkit di anteprima
-ESP32-P4 e i kit con display. Una board Velxio vicina viene suggerita solo se
-funziona oggi, e non viene mai sostituita al posto tuo. Per un rifiuto non
-viene addebitato nulla.
+`board_not_supported_in_ci` o `unknown_board_type`, il tipo indicato per nome e
+che cosa la board aspetta. Questo include `board-pi-pico-2` e `-2w`, le Nucleo
+di Wokwi, le board ESP32-S2/H2/C61, il devkit di anteprima ESP32-P4 e i kit con
+display. Una board Velxio vicina viene suggerita solo se funziona oggi, e non
+viene mai sostituita al posto tuo. Per un rifiuto non viene addebitato nulla.
 
 `velxio-cli boards` stampa l'elenco aggiornato con lo stato di ogni board.
 
@@ -146,6 +148,9 @@ motore della board:
   suggerimento `esptool.py merge_bin`.
 - I `.uf2` e `.elf` del Pico vengono appiattiti in un'immagine flash; un
   `.elf` AVR diventa Intel HEX.
+- Un STM32 prende il `.bin` o il `.hex` così com'è. Il suo `.elf` per ora viene
+  rifiutato: `arm-none-eabi-objcopy -O binary firmware.elf firmware.bin` crea
+  il `.bin`.
 - Il chip id del bootloader deve corrispondere alla board: un'immagine
   ESP32-C3 su una board `esp32-s3` è `firmware_format_mismatch`, uscita 2.
 

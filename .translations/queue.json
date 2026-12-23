@@ -11,8 +11,8 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.156Z",
       "nextAttemptAt": "2026-12-22T20:24:47.978Z",
-      "completedAt": "2026-12-23T01:16:24.000Z",
-      "sourceHash": "2893c9477169907d",
+      "completedAt": "2026-12-23T05:06:04.000Z",
+      "sourceHash": "b20b98292366f4c5",
       "providerUsed": "manual"
     },
     {
@@ -26,8 +26,8 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.979Z",
-      "completedAt": "2026-12-23T01:16:24.000Z",
-      "sourceHash": "2893c9477169907d",
+      "completedAt": "2026-12-23T05:06:04.000Z",
+      "sourceHash": "b20b98292366f4c5",
       "providerUsed": "manual"
     },
     {
@@ -41,8 +41,8 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.979Z",
-      "completedAt": "2026-12-23T01:16:24.000Z",
-      "sourceHash": "2893c9477169907d",
+      "completedAt": "2026-12-23T05:06:04.000Z",
+      "sourceHash": "b20b98292366f4c5",
       "providerUsed": "manual"
     },
     {
@@ -56,8 +56,8 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.979Z",
-      "completedAt": "2026-12-23T01:16:24.000Z",
-      "sourceHash": "2893c9477169907d",
+      "completedAt": "2026-12-23T05:06:04.000Z",
+      "sourceHash": "b20b98292366f4c5",
       "providerUsed": "manual"
     },
     {
@@ -71,8 +71,8 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.979Z",
-      "completedAt": "2026-12-23T01:16:24.000Z",
-      "sourceHash": "2893c9477169907d",
+      "completedAt": "2026-12-23T05:06:04.000Z",
+      "sourceHash": "b20b98292366f4c5",
       "providerUsed": "manual"
     },
     {
@@ -86,8 +86,8 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.161Z",
       "nextAttemptAt": "2026-12-22T20:24:47.980Z",
-      "completedAt": "2026-12-23T01:16:24.000Z",
-      "sourceHash": "2893c9477169907d",
+      "completedAt": "2026-12-23T05:06:04.000Z",
+      "sourceHash": "b20b98292366f4c5",
       "providerUsed": "manual"
     },
     {
@@ -101,8 +101,8 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.162Z",
       "nextAttemptAt": "2026-12-22T20:24:47.980Z",
-      "completedAt": "2026-12-23T01:16:24.000Z",
-      "sourceHash": "2893c9477169907d",
+      "completedAt": "2026-12-23T05:06:04.000Z",
+      "sourceHash": "b20b98292366f4c5",
       "providerUsed": "manual"
     },
     {
@@ -116,8 +116,8 @@
       "lastError": null,
       "createdAt": "2026-12-18T20:09:27.164Z",
       "nextAttemptAt": "2026-12-22T20:24:47.980Z",
-      "completedAt": "2026-12-23T01:16:24.000Z",
-      "sourceHash": "2893c9477169907d",
+      "completedAt": "2026-12-23T05:06:04.000Z",
+      "sourceHash": "b20b98292366f4c5",
       "providerUsed": "manual"
     },
     {
@@ -2036,7 +2036,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "912d65efc7d7b7a7",
+      "sourceHash": "e2ce165c908f479f",
       "providerUsed": "deepseek"
     },
     {
@@ -2051,7 +2051,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "912d65efc7d7b7a7",
+      "sourceHash": "e2ce165c908f479f",
       "providerUsed": "deepseek"
     },
     {
@@ -2066,7 +2066,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "912d65efc7d7b7a7",
+      "sourceHash": "e2ce165c908f479f",
       "providerUsed": "deepseek"
     },
     {
@@ -2081,7 +2081,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "912d65efc7d7b7a7",
+      "sourceHash": "e2ce165c908f479f",
       "providerUsed": "deepseek"
     },
     {
@@ -2096,7 +2096,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "912d65efc7d7b7a7",
+      "sourceHash": "e2ce165c908f479f",
       "providerUsed": "deepseek"
     },
     {
@@ -2111,7 +2111,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "912d65efc7d7b7a7",
+      "sourceHash": "e2ce165c908f479f",
       "providerUsed": "deepseek"
     },
     {
@@ -2126,7 +2126,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "912d65efc7d7b7a7",
+      "sourceHash": "e2ce165c908f479f",
       "providerUsed": "deepseek"
     },
     {
@@ -2141,7 +2141,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "912d65efc7d7b7a7",
+      "sourceHash": "e2ce165c908f479f",
       "providerUsed": "deepseek"
     },
     {
@@ -3828,7 +3828,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "1ee4838ca1eec83c"
+      "sourceHash": "9b20c64c3951f6ee"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3842,7 +3842,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "1ee4838ca1eec83c"
+      "sourceHash": "9b20c64c3951f6ee"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3856,7 +3856,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "1ee4838ca1eec83c"
+      "sourceHash": "9b20c64c3951f6ee"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3870,7 +3870,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "1ee4838ca1eec83c"
+      "sourceHash": "9b20c64c3951f6ee"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3884,7 +3884,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "1ee4838ca1eec83c"
+      "sourceHash": "9b20c64c3951f6ee"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3898,7 +3898,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "1ee4838ca1eec83c"
+      "sourceHash": "9b20c64c3951f6ee"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3912,7 +3912,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "1ee4838ca1eec83c"
+      "sourceHash": "9b20c64c3951f6ee"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3926,7 +3926,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "1ee4838ca1eec83c"
+      "sourceHash": "9b20c64c3951f6ee"
     },
     {
       "relPath": "ci/install.md",
@@ -4164,7 +4164,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "5a361dc186c5d0fa"
+      "sourceHash": "cee2174394d24c28"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4178,7 +4178,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "5a361dc186c5d0fa"
+      "sourceHash": "cee2174394d24c28"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4192,7 +4192,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "5a361dc186c5d0fa"
+      "sourceHash": "cee2174394d24c28"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4206,7 +4206,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "5a361dc186c5d0fa"
+      "sourceHash": "cee2174394d24c28"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4220,7 +4220,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "5a361dc186c5d0fa"
+      "sourceHash": "cee2174394d24c28"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4234,7 +4234,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "5a361dc186c5d0fa"
+      "sourceHash": "cee2174394d24c28"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4248,7 +4248,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "5a361dc186c5d0fa"
+      "sourceHash": "cee2174394d24c28"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4262,7 +4262,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "5a361dc186c5d0fa"
+      "sourceHash": "cee2174394d24c28"
     },
     {
       "relPath": "account/subscription.md",

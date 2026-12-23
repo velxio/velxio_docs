@@ -171,8 +171,10 @@ sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo da A0 ad A5 (`PA4` 
 
 ## Cosa il simulatore non ha
 
-- **USB**: `Serial` su USB CDC, `Keyboard` e `Mouse`. `Serial` è su una UART,
-  come nella tabella sopra.
+- **Un cavo nella porta USB**. Un programma che usa la porta gira come su una
+  board alimentata dai suoi pin: quello che stampa su `Serial` via USB CDC non
+  arriva da nessuna parte, e `Keyboard` e `Mouse` non raggiungono nessun
+  computer. `Serial` è su una UART, come nella tabella sopra.
 - **I2S, Ethernet, FSMC e l'interfaccia fotocamera**, e quindi il DAC audio e il
   microfono della Discovery.
 - I chip di flash SPI della black F407 e della Feather, e lo slot microSD della

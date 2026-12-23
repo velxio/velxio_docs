@@ -108,9 +108,11 @@ those sketches on that day; they are not a promise about your firmware.
 | RP2350 boards                          | 1.8 to 7.7                        | 0.04 to 0.08               |
 | XIAO nRF52840                          | 1.0                               | 0.2                        |
 | XIAO SAMD21                            | not measured                      | 1.0                        |
+| STM32 boards                           | 1.0                               | 1.0                        |
 | BBC micro:bit V2 (MicroPython)         | 0.9                               | 0.5                        |
 
-The micro:bit row was measured on 2026-11-23. The other XIAO ARM boards
+The micro:bit row was measured on 2026-11-23, and the STM32 one on 2026-12-23
+on a Blue Pill (72 MHz) and a black F407VE (168 MHz). The other XIAO ARM boards
 (MG24, nRF54L15, RA4M1) have no measurement of this kind yet.
 
 What the numbers mean for a test:

@@ -171,8 +171,10 @@ para o ADC. A0 a A5 são `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` em uma Nucleo.
 
 ## O que o simulador não tem
 
-- **USB**: `Serial` por USB CDC, `Keyboard` e `Mouse`. O `Serial` fica em uma
-  UART, como na tabela acima.
+- **Um cabo na porta USB**. Um programa que usa a porta roda como em uma placa
+  alimentada pelos pinos: o que ele imprime no `Serial` por USB CDC não chega a
+  lugar nenhum, e `Keyboard` e `Mouse` não chegam a nenhum computador. O
+  `Serial` fica em uma UART, como na tabela acima.
 - **I2S, Ethernet, FSMC e a interface de câmera**, e portanto o DAC de áudio e o
   microfone da Discovery.
 - Os chips de flash SPI da black F407 e da Feather, e o slot microSD da Netduino
