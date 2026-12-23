@@ -41,7 +41,9 @@ alternar comentarios) funcionan dentro del editor de código.
 
 ## Chat de IA
 
-| Atajo           | Acción            |
-| --------------- | ----------------- |
-| **Enter**       | Enviar el mensaje |
-| **Shift+Enter** | Nueva línea       |
+| Atajo | Acción |
+| --- | --- |
+| **Enter** | Enviar el mensaje |
+| **Shift+Enter** | Nueva línea |
+| **Alt+P** (Option+P en un Mac) | Siguiente [modo del asistente](/docs/es/ai/overview/), de los que tiene tu plan |
+| `/auto`, `/plan`, `/ask` o `/tutor`, al empezar el mensaje | Enviar ese mensaje en ese modo, y seguir en él |

@@ -23,8 +23,10 @@ Silizium-Chip tun würde.
 ### Ist Velxio kostenlos?
 
 Der Kern-Simulator ist kostenlos, einschließlich des offenen Board-Katalogs
-und der Beispielgalerie. Pro-Boards, der KI-Assistent und private Projekte
-erfordern einen kostenpflichtigen Plan — siehe [Pläne](/docs/de/getting-started/plans/).
+und der Beispielgalerie, und ebenso kostenlos ist es, den KI-Assistenten zu
+fragen und ihn ein Projekt planen zu lassen. Pro-Boards, die Modi des
+Assistenten, die bauen und unterrichten, und private Projekte erfordern einen
+kostenpflichtigen Plan: siehe [Pläne](/docs/de/getting-started/plans/).
 
 ### Kann ich meine Wokwi-Projekte importieren?
 

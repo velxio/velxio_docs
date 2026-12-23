@@ -66,9 +66,10 @@ riporta lo stato del motore analogico per il circuito selezionato.
 
 ## Il pannello AI (a destra)
 
-![Il pannello AI con le schede Basic, Agent e Tutor e il contatore crediti](../../../../assets/docs/getting-started/interface-ai-panel.png)
+![Il pannello AI: la chat, e la casella del messaggio con il pulsante che sceglie la modalità](../../../../assets/docs/getting-started/interface-ai-panel.png)
 
-L'assistente nelle sue tre modalità — **Basic**, **Agent**, **Tutor** — con
-la tua quota giornaliera rimanente in basso. Vedi
+L'assistente. Il pulsante nella casella del messaggio sceglie cosa fa:
+**Auto** costruisce per te, **Piano** (Plan) propone i passi, **Chiedi**
+(Ask) risponde alle domande e **Tutor** ti guida mentre costruisci. Vedi
 [Assistente AI](/docs/it/ai/overview/). Riduci a icona con il pulsante freccia quando
 vuoi il canvas completo.

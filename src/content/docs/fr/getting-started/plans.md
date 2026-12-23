@@ -7,7 +7,7 @@ sidebar:
 
 Velxio est gratuit à utiliser, et le forfait gratuit n'est pas une démo. L'éditeur de circuits, l'éditeur de code, tous les composants du catalogue sauf un, la galerie d'exemples, le WiFi avec accès à Internet sur les cartes ESP32 et Pico W et les projets publics illimités ne coûtent rien, et chaque carte peut être placée, câblée et enregistrée sur tous les forfaits.
 
-Les forfaits payants existent pour ce qui coûte de l'argent à faire tourner et pour ce que demandent les personnes qui utilisent Velxio pour leur travail : les cartes STM32, Raspberry Pi et UNIHIKER M10 sans limite d'essai, l'agent IA sur Maker et Pro (chaque prompt est un appel à un modèle), les projets non répertoriés et privés, les exports, les intégrations et les minutes CI.
+Les forfaits payants existent pour ce qui coûte de l'argent à faire tourner et pour ce que demandent les personnes qui utilisent Velxio pour leur travail : les cartes STM32, Raspberry Pi et UNIHIKER M10 sans limite d'essai, un assistant IA qui construit et enseigne sur Maker et Pro (chaque étape qu'il fait est un appel à un modèle), les projets non répertoriés et privés, les exports, les intégrations et les minutes CI.
 
 Il existe quatre forfaits. **No AI** est l'atelier Maker avec toutes les fonctionnalités IA retirées, pour les personnes qui ne veulent pas d'IA dans leurs outils, et il coûte moins cher que Maker. À part cela, les niveaux sont cumulatifs : **Pro inclut tout ce que contient Maker, qui inclut tout ce que contient Free.**
 
@@ -17,9 +17,10 @@ Il existe quatre forfaits. **No AI** est l'atelier Maker avec toutes les fonctio
 | --- | --- | --- | --- | --- |
 | Prix, paiement mensuel | $0 | $4 / mois | $7 / mois | $19 / mois |
 | Prix, paiement annuel | $0 | $36 / an | $69 / an | $189 / an |
-| Chat IA | Basique | Aucun | Basique, Agent, Tuteur | Basique, Agent, Tuteur |
-| Crédits IA par jour | 20 | Aucun | 1 500 | 5 000 |
-| Plafond de crédits IA par mois | 600 | Aucun | 15 000 | 60 000 |
+| Assistant IA | Demander, Plan | Aucun | Auto, Plan, Demander, Tutor | Auto, Plan, Demander, Tutor |
+| Messages IA par jour | 300, en Demander et en Plan | Aucun | 300, en Demander | 300, en Demander |
+| Crédits IA par jour, pour Auto, Plan et Tutor | Aucun | Aucun | 1 500 | 5 000 |
+| Plafond de crédits IA par mois | Aucun | Aucun | 15 000 | 60 000 |
 | STM32, Raspberry Pi et UNIHIKER M10 | 3 sessions d'essai par famille | Oui | Oui | Oui |
 | Durée d'exécution ESP32 | 1 heure par exécution sur dix cartes | Sans limite | Sans limite | Sans limite |
 | Compilations | 150 par jour | Illimitées | Illimitées | Illimitées |
@@ -31,33 +32,47 @@ Le paiement annuel coûte moins cher que douze paiements mensuels : $36 au lieu 
 
 ## L'assistant IA
 
-L'assistant a trois modes, et ils ne sont pas tous soumis aux mêmes restrictions.
+L'assistant a quatre modes. Deux d'entre eux fonctionnent sur Free.
 
-| Mode | Ce qu'il fait | Forfaits |
-| --- | --- | --- |
-| **Basique** | Répond aux questions en prenant votre projet comme contexte : « pourquoi ma LED ne s'allume-t-elle pas ? », « que signifie cette erreur de compilation ? » Il lit le canevas et le code mais ne les modifie pas. | Free, Maker et Pro |
-| **Agent** | Agit sur le projet : ajoute et câble des composants, écrit et corrige du code, lance la simulation pour vérifier son propre travail. | Maker et Pro |
-| **Tuteur** | Enseigne pas à pas sur votre propre circuit : propose des exercices, vérifie ce que vous avez construit, explique la théorie. | Maker et Pro |
+| Mode | Ce qu'il fait | Forfaits | Ce qu'il utilise |
+| --- | --- | --- | --- |
+| [**Auto**](/docs/fr/ai/agent-mode/) | Câble le circuit, écrit le code, l'exécute et le corrige jusqu'à ce que ça marche. | Maker et Pro | Crédits |
+| [**Plan**](/docs/fr/ai/plan-mode/) | Étudie le projet et propose les étapes. Il ne modifie ni votre circuit ni votre code ; **Construire** passe le plan à Auto. | Free, Maker et Pro | Crédits sur Maker et Pro, un des messages du jour sur Free |
+| [**Demander**](/docs/fr/ai/chat/) (Ask) | Répond et explique avec votre projet sous les yeux : « pourquoi ma LED ne s'allume-t-elle pas ? », « que signifie cette erreur de compilation ? » Il ne modifie ni votre circuit ni votre code. | Free, Maker et Pro | Messages, aucun crédit |
+| [**Tutor**](/docs/fr/ai/tutor-mode/) | Vous guide pendant que vous construisez : propose des exercices, vérifie ce que vous avez construit, explique la théorie. | Maker et Pro | Crédits |
 
-Le forfait No AI n'a aucun chat, Basique compris, et aucune suggestion de code dans l'éditeur.
+Le forfait No AI n'a pas d'assistant, Demander compris, et aucune suggestion de code dans l'éditeur.
 
-Le mode Basique dispose de **son propre pool de 50 messages par jour** qui n'entame pas vos crédits IA. Le pool compte les appels au modèle, donc une réponse pour laquelle l'assistant ouvre d'abord un fichier ou lit le moniteur série compte une fois par appel. Sur Free, les 20 crédits par jour paient ce que Basique fait au-delà : regarder une image que vous joignez au chat, ou un afficheur sur le canevas.
+### Comment les messages sont comptés
+
+Demander dispose de ses propres **300 messages par jour**, sur chaque forfait avec IA, et ne dépense aucun crédit. Sur Free, une demande en Plan est un de ces 300. Ce qui compte, c'est votre message : quel que soit le nombre de fichiers que l'assistant ouvre et de fois où il lit le moniteur série avant de répondre, il n'en compte qu'un. Le compte repart à 00:00 UTC.
 
 ### Comment les crédits IA sont comptés
 
-Les crédits mesurent le travail que l'assistant effectue en dehors du pool de Basique ; en mode Agent et Tuteur, le compteur en bas du panneau de chat les affiche :
+Auto et Tutor utilisent des crédits, et Plan aussi sur Maker et Pro. Une requête utilise ce que coûte son travail : tout ce qu'elle a fait, additionné et arrondi au supérieur une seule fois.
 
-- Une requête comporte plusieurs **étapes**, chacune étant un appel au modèle. Une étape coûte **1 crédit** ; une étape qui transporte plus de 30 000 tokens coûte un crédit par tranche de 30 000, arrondie au supérieur, si bien qu'une longue conversation sur un gros croquis dépense davantage par étape.
+| Ce que vous demandez | Crédits utilisés d'habitude |
+| --- | --- |
+| Une question, ou une réponse immédiate | 1 à 3 |
+| Une petite modification, comme une valeur de plus à l'écran | 2 à 6 |
+| Un nouveau composant avec ses fils et son code, ou un petit projet à partir de rien | 3 à 12 |
+| Un gros morceau, comme une nouvelle partie d'un grand jeu | 15 à 40 |
+
+La moitié des requêtes utilisent 4 crédits ou moins, et neuf sur dix en utilisent 15 ou moins. Sous la dernière réponse, vous voyez combien elle en a pris, et sous la zone de message du chat, combien vous en avez utilisé aujourd'hui.
+
+- Ce qui coûte, c'est ce que l'assistant lit pour la première fois et, plus encore, ce qu'il écrit. Ce qu'il a déjà lu dans le chat, il le relit à chaque étape pour presque rien. Une longue recherche dans un gros projet n'utilise guère plus que les fichiers qu'il ouvre.
+- Si vous savez ce que sont les tokens : un crédit correspond à 30 000 tokens lus pour la première fois, 7 500 écrits ou 1 500 000 relus.
 - L'allocation quotidienne **se réinitialise à 00:00 UTC**. Les crédits non utilisés ne sont pas reportés.
 - Le plafond mensuel est une seconde limite en plus de la limite quotidienne, comptée sur le mois calendaire en UTC.
-- Une tâche Agent ou Tuteur déjà en cours lorsque vous atteignez le nombre quotidien est autorisée à se terminer, jusqu'à 300 crédits au-delà. Un nouveau message attend la réinitialisation, et le plafond mensuel ne s'étend jamais.
+- Une tâche déjà en cours lorsque vous atteignez le nombre quotidien est autorisée à se terminer, jusqu'à 110 crédits au-delà. La suivante attend la réinitialisation, et le plafond mensuel ne s'étend jamais. En attendant, Demander fonctionne toujours.
+- Regarder une image que vous joignez, ou un écran sur le canevas, n'utilise aucun crédit, quel que soit le mode. Il y a une limite à part : 200 fois par jour sur Maker et Pro, 20 sur Free.
 - Les suggestions de code en ligne dans l'éditeur (Maker et Pro) disposent de leur propre pool de 500 par jour et ne dépensent jamais de crédits.
 
-Consultez la [section assistant IA](/docs/fr/ai/overview/) pour savoir ce que chaque mode peut réellement faire.
+Consultez la [section assistant IA](/docs/fr/ai/overview/) pour savoir ce que vous pouvez faire dans chaque mode.
 
 ## Cartes et simulation
 
-**Chaque carte du catalogue peut être placée, câblée et enregistrée sur tous les forfaits**, et chaque carte à microcontrôleur, STM32 comprise, s'exécute par défaut dans votre navigateur : l'émulateur est un programme dans l'onglet. Les cartes Raspberry Pi et l'UNIHIKER M10 disposent aussi d'un moteur Linux qui tourne sur les serveurs de Velxio.
+**Chaque carte du catalogue peut être placée, câblée et enregistrée sur tous les forfaits**, et chaque carte à microcontrôleur, STM32 comprise, s'exécute par défaut dans votre navigateur : le simulateur est un programme dans l'onglet. Les cartes Raspberry Pi et l'UNIHIKER M10 disposent aussi d'un moteur Linux qui tourne sur les serveurs de Velxio.
 
 | Cartes | Où elles s'exécutent | Free | Forfaits payants |
 | --- | --- | --- | --- |
@@ -75,9 +90,9 @@ Les **cartes payantes**, celles qu'un compte gratuit ne peut exécuter qu'en ses
 
 Un compte gratuit dispose de **trois sessions de 15 minutes** pour chaque famille payante : STM32, Raspberry Pi et UNIHIKER sont trois budgets distincts. Une session s'ouvre lorsque vous appuyez sur **Run** (Exécuter) sur une carte de cette famille alors qu'aucune session de celle-ci n'est ouverte, et pendant ses 15 minutes vous pouvez arrêter et redémarrer autant que vous le souhaitez. Le décompte vaut pour la durée de vie du compte et ne se réinitialise pas, et une session est consommée quel que soit le moteur qui exécute la carte : un STM32 dans votre navigateur, ou un script Raspberry Pi exécuté par le moteur instantané, en consomme une tout comme un démarrage Linux. Lorsque la troisième session se termine, vous pouvez toujours modifier le circuit et le code, mais **Run** (Exécuter) demande un forfait. Sans compte, **Run** (Exécuter) vous demande d'abord de vous connecter.
 
-Il n'existe pas d'essai du mode Agent et Tuteur que vous puissiez lancer vous-même. Un code promotionnel, lorsque vous en avez un, s'utilise sous **Have a code?** sur la [page des tarifs](https://velxio.dev/pricing).
+Il n'existe pas d'essai d'Auto et de Tutor que vous puissiez lancer vous-même. Un code promotionnel, lorsque vous en avez un, s'utilise sous **Have a code?** sur la [page des tarifs](https://velxio.dev/pricing).
 
-Ce que l'émulation Raspberry Pi peut et ne peut pas faire aujourd'hui (deux moteurs, un invité Alpine plutôt que Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, l'UART du connecteur et des photos de caméra, et aucune entrée analogique sur un GPIO, ce qu'un vrai Pi n'a pas non plus) est détaillé sur la [page Raspberry Pi](/docs/fr/boards/raspberry-pi/) ; lisez-la avant de dépenser une session d'essai sur un projet de capteurs.
+Ce qu'un Raspberry Pi simulé peut et ne peut pas faire aujourd'hui (deux moteurs, un invité Alpine plutôt que Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, l'UART du connecteur et des photos de caméra, et aucune entrée analogique sur un GPIO, ce qu'un vrai Pi n'a pas non plus) est détaillé sur la [page Raspberry Pi](/docs/fr/boards/raspberry-pi/) ; lisez-la avant de dépenser une session d'essai sur un projet de capteurs.
 
 ### Limites sur tous les forfaits
 
@@ -176,6 +191,6 @@ Les instructions pas à pas se trouvent dans [Abonnement et facturation](/docs/f
 
 ## Auto-hébergement
 
-L'éditeur et le simulateur de base sont open source sous AGPLv3, et vous pouvez les exécuter vous-même gratuitement. L'image auto-hébergée couvre les cartes Arduino, Raspberry Pi Pico et ESP32 (classique, S3 et C3) ; les cartes Linux STM32 et Raspberry Pi, la micro:bit, les ESP32-C6, C5 et P4, la plupart des cartes partenaires et l'assistant IA ne fonctionnent que sur velxio.dev. Les forfaits payants financent le service hébergé, ses émulateurs et les fournisseurs d'IA qui le sous-tendent.
+L'éditeur et le simulateur de base sont open source sous AGPLv3, et vous pouvez les exécuter vous-même gratuitement. L'image auto-hébergée couvre les cartes Arduino, Raspberry Pi Pico et ESP32 (classique, S3 et C3) ; les cartes Linux STM32 et Raspberry Pi, la micro:bit, les ESP32-C6, C5 et P4, la plupart des cartes partenaires et l'assistant IA ne fonctionnent que sur velxio.dev. Les forfaits payants financent le service hébergé, ses moteurs de simulation et les fournisseurs d'IA qui le sous-tendent.
 
 Pour les prix actuels et le paiement, consultez la [page des tarifs](https://velxio.dev/pricing).

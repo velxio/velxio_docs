@@ -66,9 +66,10 @@ sidebar:
 
 ## AIパネル（右）
 
-![Basic、Agent、Tutorタブとクレジットカウンターが表示されたAIパネル](../../../../assets/docs/getting-started/interface-ai-panel.png)
+![AIパネル：チャットと、モードを選ぶボタンのあるメッセージ欄](../../../../assets/docs/getting-started/interface-ai-panel.png)
 
-3つのモード — **Basic**、**Agent**、**Tutor** — を備えたアシスタント。
-下部に残りの1日あたりのクォータが表示されます。
+アシスタントです。メッセージ欄のボタンで、何をするかを選びます。**Auto** は代わりに組み立て、
+**プラン**（Plan）は手順を提案し、**質問する**（Ask）は質問に答え、**Tutor** は自分で組み立てるのを
+案内します。
 [AIアシスタント](/docs/ja/ai/overview/)を参照。キャンバス全体を表示したいときは、
 矢印ボタンで最小化できます。

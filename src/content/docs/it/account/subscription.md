@@ -30,11 +30,13 @@ effettuare l'upgrade o disdire.
 
 ## Quote
 
-Il contatore **cycles** dell'assistente AI (in fondo al pannello della
-chat) mostra la tua quota giornaliera e mensile rimanente e quando la
-quota giornaliera si azzera. Le compilazioni e la simulazione sulle schede
-aperte restano disponibili su tutti i livelli; un account gratuito può
-compilare fino a 150 volte al giorno (UTC).
+La riga sotto la casella del messaggio della chat AI mostra quanti dei
+**crediti** del giorno hai usato. Ripartono alle 00:00 UTC, e fare domande in
+[Chiedi](/docs/it/ai/chat/) non ne usa nessuno. Una richiesta usa quanto costa
+il suo lavoro, e metà delle richieste usa 4 crediti o meno ([come si
+contano](/docs/it/getting-started/plans/)). Le compilazioni e la simulazione
+sulle schede aperte restano disponibili su tutti i livelli; un account
+gratuito può compilare fino a 150 volte al giorno (UTC).
 
 ## Scuole e team
 

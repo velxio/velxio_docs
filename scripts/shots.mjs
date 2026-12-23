@@ -23,6 +23,7 @@ import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { chooseMode } from "./agentMode.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "..", "src", "assets", "docs");
@@ -35,12 +36,15 @@ const VIEWPORT = { width: 1280, height: 720 };
 // ── infra ────────────────────────────────────────────────────────────────────
 
 // WebGL in headless Chromium needs SwiftShader allowed explicitly; without it
-// the 3D World falls back to its 2D view (or says WebGL is off).
+// the 3D World falls back to its 2D view (or says WebGL is off). Only for the
+// scenes that draw a World: on a busy machine the software GL took 35 s to open
+// the editor instead of 3 (2026-12-23), and page.goto gives up at 30.
 const GL_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
 
-async function launch() {
+async function launch({ gl }) {
+  const args = gl ? GL_ARGS : [];
   try {
-    return await chromium.launch({ headless: true, args: GL_ARGS });
+    return await chromium.launch({ headless: true, args });
   } catch {
     const home = process.env.HOME;
     const candidates = [
@@ -55,7 +59,7 @@ async function launch() {
       .reverse();
     if (!candidates.length)
       throw new Error("no chromium — run: npx playwright install chromium");
-    return chromium.launch({ headless: true, args: GL_ARGS, executablePath: candidates[0] });
+    return chromium.launch({ headless: true, args, executablePath: candidates[0] });
   }
 }
 
@@ -981,14 +985,55 @@ const SCENES = {
     await shot(page, "programming/micropython-running");
   },
 
-  /** The AI panel in each of its three modes (right-hand column clip). */
+  /** The AI panel, open in Auto, Ask and Tutor. */
   "ai/modes": async page => {
     await loadExample(page, "esp32-blink-led", { keepAi: true });
-    const clip = { x: 900, y: 0, width: 380, height: 720 };
-    for (const mode of ["Basic", "Agent", "Tutor"]) {
-      await page.locator(`button.mode-pill:has-text("${mode}")`).click();
+    const clip = await clipOf(page, [".velxio-agent-panel"], 0);
+    for (const mode of ["auto", "ask", "tutor"]) {
+      await chooseMode(page, mode);
+      await page.mouse.move(5, 5); // the menu's row was over a suggestion, which stayed lit
       await page.waitForTimeout(1200);
-      await shot(page, `ai/mode-${mode.toLowerCase()}`, { clip });
+      await shot(page, `ai/mode-${mode}`, { clip });
+    }
+  },
+
+  /** What Plan answers with: the steps, over the buttons that build them. One
+   *  real turn of the shots account, when it has ended: the credits it took are
+   *  under the answer. The example is saved first, as a project that is deleted
+   *  at the end, because over one nobody saved a notice covers the card's title. */
+  "ai/plan": async page => {
+    await page.setViewportSize({ width: 1280, height: 900 }); // the whole card
+    await loadExample(page, "esp32-blink-led", { keepAi: true });
+    await page.locator('button[title^="Save project"]').first().click();
+    await page.getByPlaceholder("My awesome project").fill("Blinking LED");
+    const saved = page.waitForResponse(
+      r => r.request().method() === "POST" && r.url().endsWith("/api/projects/")
+    );
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    const { id } = await (await saved).json();
+    try {
+      await page.waitForTimeout(3000);
+      await chooseMode(page, "plan");
+      await page
+        .locator(".velxio-agent-composer textarea")
+        .fill("Add a button that changes how fast the LED blinks");
+      await page.keyboard.press("Enter");
+      const card = page.locator(".vx-acard", { has: page.locator(".vx-acard-steps") }).last();
+      await card.waitFor({ state: "visible", timeout: 180_000 });
+      await page
+        .locator(".velxio-agent-composer button.cancel")
+        .waitFor({ state: "hidden", timeout: 60_000 });
+      const tool = (await card.innerText()).match(/\b[a-z]+(?:_[a-z]+)+\b/);
+      if (tool) throw new Error(`the plan says ${tool[0]}, a tool of the assistant: take it again`);
+      await card.scrollIntoViewIfNeeded();
+      await page.mouse.move(5, 5);
+      await page.waitForTimeout(2500); // the line of credits comes after the answer
+      await shotOf(page, ".velxio-agent-panel", "ai/mode-plan");
+    } finally {
+      await page.evaluate(
+        id => fetch(`/api/projects/${id}`, { method: "DELETE", credentials: "include" }),
+        id
+      );
     }
   },
 
@@ -1379,7 +1424,7 @@ for (const n of names)
     process.exit(1);
   }
 
-const browser = await launch();
+const browser = await launch({ gl: names.some(n => n.startsWith("worlds/")) });
 let failed = 0;
 try {
   for (const name of names) {

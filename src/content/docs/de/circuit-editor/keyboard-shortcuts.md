@@ -41,11 +41,9 @@ umschalten) funktionieren im Code-Editor.
 
 ## KI-Chat
 
-| Tastenkürzel    | Aktion           |
-| --------------- | ---------------- |
-| **Enter**       | Nachricht senden |
-| **Shift+Enter** | Neue Zeile       |
-
-```
-
-```
+| Tastenkürzel | Aktion |
+| --- | --- |
+| **Enter** | Nachricht senden |
+| **Shift+Enter** | Neue Zeile |
+| **Alt+P** (Option+P auf einem Mac) | Nächster [Modus des Assistenten](/docs/de/ai/overview/), unter denen Ihres Tarifs |
+| `/auto`, `/plan`, `/ask` oder `/tutor` am Anfang der Nachricht | Diese Nachricht in diesem Modus senden und darin bleiben |

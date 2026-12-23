@@ -66,9 +66,10 @@ indique l'état du moteur analogique pour le circuit sélectionné.
 
 ## Le panneau IA (à droite)
 
-![Le panneau IA avec les onglets Basic, Agent et Tutor et le compteur de crédits](../../../../assets/docs/getting-started/interface-ai-panel.png)
+![Le panneau IA : le chat, et la zone de message avec le bouton qui choisit le mode](../../../../assets/docs/getting-started/interface-ai-panel.png)
 
-L'assistant dans ses trois modes — **Basic**, **Agent**, **Tutor** — avec
-votre quota quotidien restant en bas. Voir
+L'assistant. Le bouton de sa zone de message choisit ce qu'il fait : **Auto**
+construit pour vous, **Plan** propose les étapes, **Demander** (Ask) répond
+aux questions et **Tutor** vous guide pendant que vous construisez. Voir
 [Assistant IA](/docs/fr/ai/overview/). Réduisez-le avec le bouton fléché lorsque
 vous voulez voir tout le canevas.

@@ -41,7 +41,9 @@ toggling) work inside the code editor.
 
 ## AI chat
 
-| Shortcut        | Action           |
-| --------------- | ---------------- |
-| **Enter**       | Send the message |
-| **Shift+Enter** | New line         |
+| Shortcut | Action |
+| --- | --- |
+| **Enter** | Send the message |
+| **Shift+Enter** | New line |
+| **Alt+P** (Option+P on a Mac) | Next [mode of the assistant](/docs/ai/overview/), of the ones your plan has |
+| `/auto`, `/plan`, `/ask` or `/tutor`, starting the message | Send that message in that mode, and stay in it |

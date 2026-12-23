@@ -13,8 +13,9 @@ wired and saved on every plan.
 
 Paid plans exist for what costs money to run and for what people who use
 Velxio for work ask for: the STM32, Raspberry Pi and UNIHIKER M10 boards
-with no trial limit, the AI agent on Maker and Pro (every prompt is a model
-call), unlisted and private projects, exports, integrations and CI minutes.
+with no trial limit, an AI assistant that builds and teaches on Maker and
+Pro (every step it takes is a call to a model), unlisted and private
+projects, exports, integrations and CI minutes.
 
 There are four plans. **No AI** is the Maker workbench with every AI
 feature taken out, for people who want no AI in their tools, and it costs
@@ -27,9 +28,10 @@ everything in Maker, which includes everything in Free.**
 | --- | --- | --- | --- | --- |
 | Price, paid monthly | $0 | $4 / month | $7 / month | $19 / month |
 | Price, paid yearly | $0 | $36 / year | $69 / year | $189 / year |
-| AI chat | Basic | None | Basic, Agent, Tutor | Basic, Agent, Tutor |
-| AI credits per day | 20 | None | 1,500 | 5,000 |
-| AI credit ceiling per month | 600 | None | 15,000 | 60,000 |
+| AI assistant | Ask, Plan | None | Auto, Plan, Ask, Tutor | Auto, Plan, Ask, Tutor |
+| AI messages per day | 300, in Ask and Plan | None | 300, in Ask | 300, in Ask |
+| AI credits per day, for Auto, Plan and Tutor | None | None | 1,500 | 5,000 |
+| AI credit ceiling per month | None | None | 15,000 | 60,000 |
 | STM32, Raspberry Pi and UNIHIKER M10 | 3 trial sessions per family | Yes | Yes | Yes |
 | ESP32 run time | 1 hour per run on ten boards | No limit | No limit | No limit |
 | Compiles | 150 per day | Unlimited | Unlimited | Unlimited |
@@ -43,51 +45,70 @@ Checkout takes a card (Stripe) or PayPal, monthly or yearly.
 
 ## The AI assistant
 
-The assistant has three modes, and they are not all gated the same way.
+The assistant has four modes. Two of them work on Free.
 
-| Mode | What it does | Plans |
-| --- | --- | --- |
-| **Basic** | Answers questions with your project as context: "why doesn't my LED light up?", "what does this compiler error mean?" It reads the canvas and the code but does not change them. | Free, Maker and Pro |
-| **Agent** | Acts on the project: adds and wires components, writes and fixes code, runs the simulation to check its own work. | Maker and Pro |
-| **Tutor** | Teaches step by step over your own circuit: proposes exercises, checks what you built, explains the theory. | Maker and Pro |
+| Mode | What it does | Plans | What it uses |
+| --- | --- | --- | --- |
+| [**Auto**](/docs/ai/agent-mode/) | Wires the circuit, writes the code, runs it and corrects it until it works. | Maker and Pro | Credits |
+| [**Plan**](/docs/ai/plan-mode/) | Studies the project and proposes the steps. It does not change your circuit or your code; **Build it** hands the plan to Auto. | Free, Maker and Pro | Credits on Maker and Pro, one of the day's messages on Free |
+| [**Ask**](/docs/ai/chat/) | Answers and explains with your project in view: "why doesn't my LED light up?", "what does this compiler error mean?" It does not change your circuit or your code. | Free, Maker and Pro | Messages, no credits |
+| [**Tutor**](/docs/ai/tutor-mode/) | Guides you while you build it yourself: proposes exercises, checks what you built, explains the theory. | Maker and Pro | Credits |
 
-The No AI plan has no chat at all, Basic included, and no code
-suggestions in the editor.
+The No AI plan has no assistant, Ask included, and no code suggestions in
+the editor.
 
-Basic mode has its **own pool of 50 messages per day** that does not
-touch your AI credits. The pool counts calls to the model, so an answer
-for which the assistant first opens a file or reads the serial monitor
-counts once for each call. On Free, the 20 credits a day pay for what
-Basic does beyond that: looking at a picture you attach to the chat, or at
-a display on the canvas.
+### How messages are counted
+
+Ask has **300 messages a day** of its own, on every plan with AI, and
+spends no credits. On Free, a request in Plan is one of those 300. What
+counts is your message: however many files the assistant opens, and however
+often it reads the serial monitor before it answers, it is one. The count
+starts again at 00:00 UTC.
 
 ### How AI credits are counted
 
-Credits meter the work the assistant does outside Basic's pool; in Agent
-and Tutor mode the counter at the bottom of the chat panel shows them:
+Auto and Tutor use credits, and so does Plan on Maker and Pro. A request
+uses what its work costs: everything it did, added up and rounded up once.
 
-- A request takes several **steps**, one call to the model each. A step
-  costs **1 credit**; a step that carries more than 30,000 tokens costs one
-  credit for every 30,000, rounded up, so a long conversation over a big
-  sketch spends more per step.
+| What you ask for | Credits it usually takes |
+| --- | --- |
+| A question, or something it answers at once | 1 to 3 |
+| A small change, such as one more value on the screen | 2 to 6 |
+| A new part with its wires and its code, or a small project from nothing | 3 to 12 |
+| A big piece, such as a new part of a large game | 15 to 40 |
+
+Half of all requests take 4 credits or fewer, and nine in ten take 15 or
+fewer. Under the last answer you see what it took, and under the chat's
+message box how many you have used today.
+
+- Credits pay for what the assistant reads for the first time and, even
+  more, for what it writes. What it has already read in the chat it reads
+  again at every step for almost nothing, so a long search through a big
+  project takes little more than the files it opens.
+- If you know what tokens are: a credit is 30,000 tokens read for the first
+  time, 7,500 written, or 1,500,000 read again.
 - The daily allowance **resets at 00:00 UTC**. Unused credits do not roll
   over.
 - The monthly ceiling is a second limit on top of the daily one, counted
   over the calendar month in UTC.
-- An Agent or Tutor task that is already running when you reach the
-  daily number is allowed to finish, up to 300 credits past it. A new
-  message waits for the reset, and the monthly ceiling never stretches.
+- A task that is already running when you reach the daily number is
+  allowed to finish, up to 110 credits past it. The next one waits for the
+  reset, and the monthly ceiling never stretches. Ask goes on working in
+  the meantime.
+- Looking at a picture you attach, or at a display on the canvas, uses no
+  credits, in any mode. It has a limit of its own: 200 looks a day on Maker
+  and Pro, 20 on Free.
 - Inline code suggestions in the editor (Maker and Pro) have their own
   pool of 500 a day and never spend credits.
 
-See the [AI assistant section](/docs/ai/overview/) for what each mode can
-actually do.
+See the [AI assistant section](/docs/ai/overview/) for what you can do in
+each mode.
 
 ## Boards and simulation
 
 **Every board in the catalog can be placed, wired and saved on every
 plan**, and every microcontroller board, STM32 included, runs in your
-browser by default: the emulator is a program in the tab. The Raspberry Pi
+browser by default: the simulator is a program in the tab. The Raspberry Pi
 boards and the UNIHIKER M10 also have a Linux engine that runs on Velxio's
 servers.
 
@@ -124,11 +145,11 @@ just like a Linux boot does. When
 the third session ends you can still edit the circuit and the code, but
 Run asks for a plan. Without an account, Run asks you to sign in first.
 
-There is no trial of Agent and Tutor mode that you can start yourself. A
+There is no trial of Auto and Tutor that you can start yourself. A
 promotional code, when you have one, is redeemed under **Have a code?** on
 the [pricing page](https://velxio.dev/pricing).
 
-What the Raspberry Pi emulation can and cannot do today (two engines, an
+What a simulated Raspberry Pi can and cannot do today (two engines, an
 Alpine guest rather than Raspberry Pi OS, GPIO, I2C, SPI, 1-Wire, the
 header UART and camera stills, and no analog input on a GPIO, which a real
 Pi does not have either) is spelled out on the
@@ -278,8 +299,8 @@ you can run them yourself for free. The self-hosted image covers the
 Arduino, Raspberry Pi Pico and ESP32 (classic, S3 and C3) boards; the
 STM32 and Raspberry Pi Linux boards, the micro:bit, the ESP32-C6, C5 and
 P4, most partner boards and the AI assistant run only on velxio.dev. The
-paid plans fund the hosted service, its emulators and the AI providers
-behind it.
+paid plans fund the hosted service, its simulation engines and the AI
+providers behind it.
 
 For current prices and checkout, see the
 [pricing page](https://velxio.dev/pricing).

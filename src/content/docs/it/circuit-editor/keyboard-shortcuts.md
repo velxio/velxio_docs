@@ -41,7 +41,9 @@ attivazione/disattivazione commenti) funzionano all'interno dell'editor di codic
 
 ## Chat AI
 
-| Scorciatoia     | Azione             |
-| --------------- | ------------------ |
-| **Enter**       | Invia il messaggio |
-| **Shift+Enter** | Nuova riga         |
+| Scorciatoia | Azione |
+| --- | --- |
+| **Enter** | Invia il messaggio |
+| **Shift+Enter** | Nuova riga |
+| **Alt+P** (Option+P su un Mac) | [Modalità dell'assistente](/docs/it/ai/overview/) successiva, tra quelle del tuo piano |
+| `/auto`, `/plan`, `/ask` o `/tutor`, all'inizio del messaggio | Invia quel messaggio in quella modalità, e resta lì |

@@ -30,11 +30,13 @@ el plan o cancelarlo.
 
 ## Cuotas
 
-El contador de **cycles** (ciclos) del asistente de IA (en la parte inferior
-del panel de chat) muestra tu asignación diaria y mensual restante y cuándo
-se restablece la cuota diaria. Las compilaciones y la simulación en placas
-abiertas siguen disponibles en todos los niveles; una cuenta gratuita compila
-hasta 150 veces al día (UTC).
+La línea debajo del cuadro de mensaje del chat de IA muestra cuántos de los
+**créditos** del día llevas usados. Vuelven a empezar a las 00:00 UTC, y hacer
+preguntas en [Preguntar](/docs/es/ai/chat/) no usa ninguno. Una petición gasta
+lo que cuesta su trabajo, y la mitad gasta 4 créditos o menos ([cómo se
+cuentan](/docs/es/getting-started/plans/)). Las compilaciones y la simulación
+en placas abiertas siguen disponibles en todos los niveles; una cuenta
+gratuita compila hasta 150 veces al día (UTC).
 
 ## Escuelas y equipos
 

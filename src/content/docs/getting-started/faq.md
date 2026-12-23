@@ -22,8 +22,9 @@ the silicon would do.
 ### Is Velxio free?
 
 The core simulator is free, including the open board catalog and the
-examples gallery. Pro boards, the AI assistant and private projects need a
-paid plan — see [plans](/docs/getting-started/plans/).
+examples gallery, and so are asking the AI assistant and having it plan a
+project. Pro boards, the assistant's building and teaching modes and
+private projects need a paid plan: see [plans](/docs/getting-started/plans/).
 
 ### Can I import my Wokwi projects?
 

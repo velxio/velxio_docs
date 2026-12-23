@@ -2,14 +2,14 @@
 title: Claude CodeまたはCodexを接続する
 description: 保存したプロジェクトを、MCPを介して自分のAIエージェント（Claude Code / Codex）で操作します。回路を組み立て、ファームウェアをキャンバス上にライブで書き込みます。
 sidebar:
-  order: 5
+  order: 6
   badge:
     text: Pro
     variant: tip
 ---
 
-Velxioに組み込まれている[エージェントモード](/docs/ja/ai/agent-mode/)は、アシスタントをアプリ
-_内_ で実行します。**Connect AI agent** はその逆で、ターミナル内の自分のエージェント
+Velxioのアシスタントは、[Auto](/docs/ja/ai/agent-mode/)ではアプリの _中_ であなたの代わりに
+組み立てます。**Connect AI agent** はその逆で、ターミナル内の自分のエージェント
 （**Claude Code** または **OpenAI Codex**）が、保存されたVelxioプロジェクトにアクセスして
 構築できるようにします。回路とコードは数秒以内にキャンバス上に表示され、アプリ内エージェントが
 実行した場合とまったく同じように動作します。
@@ -21,9 +21,10 @@ Velxioは回路とコードのツールをMCPサーバーとして公開し、�
 ![Connect AI agentモーダル。Claude Code / Codexタブ、セットアップコマンド、アクティブな接続を示す](../../../../assets/docs/ai/connect-agent.png)
 
 :::note
-外部エージェントの接続は**Pro**機能です。FreeプランとMakerプランでは、代わりにアプリ内の
-[エージェント](/docs/ja/ai/agent-mode/)モードと[チューター](/docs/ja/ai/tutor-mode/)モードを
-使用します。[プラン](/docs/ja/getting-started/plans/)を参照してください。
+外部エージェントの接続は**Pro**機能です。アプリの中では、Makerに組み立てるアシスタント
+（[Auto](/docs/ja/ai/agent-mode/)）と教えるアシスタント（[Tutor](/docs/ja/ai/tutor-mode/)）が
+あり、Freeに[質問する](/docs/ja/ai/chat/)と[プラン](/docs/ja/ai/plan-mode/)があります。
+[料金プラン](/docs/ja/getting-started/plans/)を参照してください。
 :::
 
 ## 最も簡単な方法：Claude Codeプラグイン
@@ -49,8 +50,9 @@ export VELXIO_MCP_TOKEN="vlxmcp_...your token..."
 
 1. **最初にプロジェクトを保存します。** エージェントは保存されたプロジェクトに接続するため、
    まだの場合はプロジェクトに名前を付けて保存してください。
-2. **コネクタを開きます。** エディタで、**File → Connect AI agent (Claude/Codex)** に移動し、
-   **Claude Code** または **Codex CLI** タブを選択して、**Generate connection token** をクリックします。
+2. **コネクタを開きます。** チャットのメッセージ欄にある **Claude / Codex** を押すか、エディタで
+   **File → Connect AI agent (Claude/Codex)** に移動します。**Claude Code** または **Codex CLI** タブを
+   選択して、**Generate connection token** をクリックします。
 3. **表示される1行のセットアップコマンド**をターミナルで実行します。
 
    **Claude Code**
@@ -85,8 +87,8 @@ export VELXIO_MCP_TOKEN="vlxmcp_...your token..."
 
 さらに、**コンパイル**もできます。`compile_sketch` はVelxioサーバー上でファームウェアをビルドし、
 コンパイラの出力をエージェントに渡すため、ビルドできないコードを伝える代わりに、エージェント自身が
-自分のミスを修正できます。シミュレーションの実行とシリアルモニターの読み取りは、ブラウザのライブ
-エミュレーターで行う必要があります。ビルドが成功したら、Velxioで**Run**を押してください。
+自分のミスを修正できます。シミュレーションの実行とシリアルモニターの読み取りは、引き続き
+ブラウザのVelxioタブで行います。ビルドが成功したら、そこで**Run**を押してください。
 
 ## トークンなしでサインインする
 
@@ -122,5 +124,3 @@ OAuthに対応したクライアント（Claude Codeを含む）は、貼り付�
   コミットを大量に生成することはありません）。
 - コンパイル、実行、シリアルモニターの読み取りはブラウザで行われるため、エージェントからプロジェクトを
   操作している間はVelxioタブを開いたままにしてください。
-
------ END PAGE -----

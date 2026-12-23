@@ -1,29 +1,31 @@
 ---
-title: Tutor mode — learn electronics
-description: "A teacher that works over your live circuit — exercises, checks and theory."
+title: "Tutor: изучайте электронику"
+description: "Учитель, который работает на вашей живой схеме: упражнения, проверки и теория."
 sidebar:
-  order: 4
+  order: 5
 ---
 
-**Tutor** mode turns the assistant into an electronics teacher that
-teaches _over your circuit_ — not from a textbook in the abstract:
+**Tutor** превращает ассистента в учителя электроники, который учит _на вашей
+схеме_, а не по отвлечённому учебнику. Собираете вы; он не меняет ни вашу
+схему, ни ваш код:
 
-![The AI panel in Tutor mode](../../../../assets/docs/ai/mode-tutor.png)
+![Панель ИИ в режиме Tutor](../../../../assets/docs/ai/mode-tutor.png)
 
-What tutoring looks like:
+Как проходит обучение:
 
-- Tell it where you are — _"I'm new, teach me how LEDs and resistors
-  work"_ or _"I know Arduino, get me started with I2C"_.
-- It proposes a **small exercise** on the canvas, you build it, and it
-  **checks your actual circuit and code** — pointing at the wire you
-  crossed or the pull-up you forgot.
-- The theory arrives when it explains _why_ — Ohm's law when your LED is
-  dim, debouncing when your counter jumps.
+- Скажите, с чего вы начинаете: _"Я новичок, объясни, как работают
+  светодиоды и резисторы"_ или _"Я знаю Arduino, помоги начать с I2C"_.
+- Он предлагает **небольшое упражнение**, вы собираете его на холсте, и он
+  **проверяет вашу настоящую схему и код**, показывая провод, который вы
+  перепутали, или подтягивающий резистор, о котором забыли.
+- Теория появляется, когда он объясняет, _почему_: закон Ома, если светодиод
+  горит тускло, подавление дребезга, если счётчик перескакивает.
 
-Because the simulator is real ([really running firmware](/docs/ru/getting-started/faq/)),
-everything the tutor teaches is verifiable on the spot: measure it with
-the [oscilloscope](/docs/ru/instruments/oscilloscope/), read it in the
-[serial monitor](/docs/ru/programming/serial-monitor/).
+Симулятор настоящий ([прошивка действительно выполняется](/docs/ru/getting-started/faq/)),
+поэтому всё, чему учит наставник, можно проверить сразу: измерьте
+[осциллографом](/docs/ru/instruments/oscilloscope/), прочитайте в
+[последовательном мониторе](/docs/ru/programming/serial-monitor/).
 
-Tutor mode shares the same **cycles** quota as the other modes — see
-[plans](/docs/ru/getting-started/plans/).
+Tutor входит в тарифы Maker и Pro и расходует **кредиты**, как и
+[Auto](/docs/ru/ai/agent-mode/): большинство ответов берёт от 1 до 4. См.
+[тарифы](/docs/ru/getting-started/plans/).

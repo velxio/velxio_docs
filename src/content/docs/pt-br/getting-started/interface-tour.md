@@ -66,10 +66,10 @@ relata o estado do mecanismo analógico para o circuito selecionado.
 
 ## O painel de IA (direita)
 
-![O painel de IA com as abas Basic, Agent e Tutor e o contador de créditos](../../../../assets/docs/getting-started/interface-ai-panel.png)
+![O painel de IA: o chat, e a caixa de mensagem com o botão que escolhe o modo](../../../../assets/docs/getting-started/interface-ai-panel.png)
 
-O assistente em seus três modos — **Basic**, **Agent**, **Tutor** — com
-sua cota diária restante na parte inferior. Veja
-[AI assistant](/docs/pt-br/ai/overview/). Minimize-o com o botão de seta quando
+O assistente. O botão da caixa de mensagem escolhe o que ele faz: o
+**Auto** constrói para você, o **Plano** (Plan) propõe os passos, o
+**Perguntar** (Ask) responde perguntas e o **Tutor** guia você enquanto
+constrói. Veja [assistente de IA](/docs/pt-br/ai/overview/). Minimize-o com o botão de seta quando
 quiser o canvas inteiro.
------ END PAGE -----

@@ -29,10 +29,13 @@ portal: change the payment method, download invoices, upgrade, or cancel.
 
 ## Quotas
 
-The AI assistant's **cycles** counter (bottom of the chat panel) shows
-your remaining daily and monthly allowance and when the daily quota
-resets. Compiles and simulation on open boards remain available on every
-tier; a free account compiles up to 150 times a day (UTC).
+The line under the message box of the AI chat shows how many of the day's
+**credits** you have used. They start again at 00:00 UTC, and asking
+questions in [Ask](/docs/ai/chat/) uses none. A request takes what its work
+costs, and half of them take 4 credits or fewer
+([how they are counted](/docs/getting-started/plans/)). Compiles and
+simulation on open boards remain available on every tier; a free account
+compiles up to 150 times a day (UTC).
 
 ## Schools and teams
 
