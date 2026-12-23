@@ -30,6 +30,11 @@ It carries an **LIS3DSH accelerometer** on `SPI`: SCK `PA5`, MISO `PA6`, MOSI
 **Sensors** under the board and drag the Tilt pad. X points to the left
 edge of the board and Y to the bottom one; lying flat, Z reads 1 g.
 
+Its **audio jack** plays: a CS43L22 DAC is soldered to I2S3 (MCK `PC7`, CK
+`PC10`, WS `PA4`, SD `PC12`) and set up over I2C at 0x4A (SCL `PB6`, SDA `PB9`),
+with its reset on `PD4`. Nothing to place or wire here either: see
+[Sound over I2S](/docs/boards/stm32/#sound-over-i2s).
+
 The chip runs at **3.0 V**, not 3.3 V: a diode follows the regulator. That is
 the level of a HIGH pin, of the `3V3` pads and of the full scale of
 `analogRead()`, here as on the real board.

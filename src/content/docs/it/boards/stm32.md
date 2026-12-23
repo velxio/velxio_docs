@@ -37,7 +37,7 @@ compilato con il vero core Arduino `stm32` (STM32duino 3.1.0), quindi il codice
 a livello di registro (chiamate `HAL_`, accesso diretto ai periferici) si compila
 e si comporta come sulla tua scrivania. GPIO, interrupt, timer e PWM, `Servo`,
 `tone()`, l'ADC, ogni UART (con RTS e CTS, LIN break e clock sincrono), I2C con
-SMBus, SPI, CAN, l'RTC, `EEPROM`, i watchdog, le modalità di sleep, la memory
+SMBus, SPI, I2S, CAN, l'RTC, `EEPROM`, i watchdog, le modalità di sleep, la memory
 protection unit e FreeRTOS funzionano, e funziona anche un
 [3D World](/docs/it/worlds/overview/). Le schede STM32 sono una famiglia a pagamento
 con tre sessioni di prova su un account gratuito: vedi
@@ -107,6 +107,21 @@ sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo da A0 ad A5 (`PA4` 
   ed elenca ciò che lo sketch ha scritto. Esempio:
   [Un registro sulla scheda microSD](https://velxio.dev/example/stm32-black-f407ve-microsd).
 
+## Audio via I2S
+
+Le schede F2 e F4 mandano l'audio a un **MAX98357A** o a un **PCM5102A** su I2S2 o
+I2S3 (la F411 ha cinque I2S). Il core Arduino non ha una libreria per farlo e lascia
+fuori quella parte della HAL di ST: aggiungi al progetto un file `hal_conf_extra.h`
+con la riga `#define HAL_I2S_MODULE_ENABLED` e chiama le funzioni della HAL. Esempio:
+[Una melodia con una Black Pill e un amplificatore](https://velxio.dev/example/stm32-blackpill-i2s-amplifier).
+
+La **Discovery** ha un DAC tutto suo dietro il jack audio, un CS43L22. L'audio gli
+arriva da I2S3 (MCK `PC7`, CK `PC10`, WS `PA4`, SD `PC12`) e lo sketch lo configura via
+I2C all'indirizzo 0x4A (SCL `PB6`, SDA `PB9`). `PD4` è il suo reset: resta LOW finché lo
+sketch non lo porta HIGH. Quello che esce dal jack lo senti dal tuo computer, e se il
+DAC resta muto il monitor seriale dice perché. Esempio:
+[Una melodia dal jack audio](https://velxio.dev/example/stm32-f4-discovery-audio).
+
 ## Cosa rompe uno sketch qui, e anche sulla scheda reale
 
 - **Le librerie Adafruit TFT** (ILI9341, ST7735, ST7789): metti CS e RST su un
@@ -175,10 +190,10 @@ sulla Maple Mini (`PB1` è il suo LED); e sulla Feather solo da A0 ad A5 (`PA4` 
   board alimentata dai suoi pin: quello che stampa su `Serial` via USB CDC non
   arriva da nessuna parte, e `Keyboard` e `Mouse` non raggiungono nessun
   computer. `Serial` è su una UART, come nella tabella sopra.
-- **I2S, Ethernet, FSMC e l'interfaccia fotocamera**, e quindi il DAC audio e il
-  microfono della Discovery.
-- I chip di flash SPI della black F407 e della Feather, e lo slot microSD della
-  Netduino Plus 2. Un modulo microSD su `SPI` funziona su tutte le schede.
+- **Ethernet, FSMC e l'interfaccia fotocamera**.
+- Il microfono della Discovery, i chip di flash SPI della black F407 e della Feather,
+  e lo slot microSD della Netduino Plus 2. Un modulo microSD su `SPI` funziona su
+  tutte le schede.
 - Le modalità smartcard e IrDA delle UART.
 - Un'alimentazione o un cristallo che falliscono: il voltage detector (PVD)
   legge l'alimentazione della scheda, che non si muove mai, e il clock security
