@@ -9,8 +9,9 @@ These are the projects people build most, each one finished: the circuit, the
 firmware and a [World](/docs/worlds/overview/) with the prototype on a table.
 The board, the breadboard, the sensors and the wires in it are the ones of the
 circuit, at their real size. The ultrasonic sensor measures the car that waits
-at the barrier, and the barrier rises because the servo turned. Cut a wire on
-the canvas and it stops working on the table too.
+at the barrier, and the barrier rises because the servo turned. Take a wire out
+on the canvas and the table does what a real one would: a servo without its 5 V
+stands still, and a sensor without its GND measures nothing.
 
 Open one, press **Run** and use the buttons of the scene. **Electronics** takes
 you close to the board. Save the project and it is your own, to change as you
@@ -75,11 +76,12 @@ Arduino Uno, three LEDs, a light sensor, a PIR sensor.
 By day the three lamps are off. When it gets dark the middle one shines, and
 all three do for some seconds when somebody walks by.
 
-- **In the scene:** move the sun from noon to night and send somebody for a
-  walk. Without a lamp they trip over the box on the pavement. A meter compares
-  the energy with lamps that never go off.
-- **To change:** `DARK` and `BRIGHT`, the two limits of the light, and
-  `STAY_ON`, how long the lamps shine after the last motion.
+- **In the scene:** it opens in the evening. Send somebody for a walk and all
+  three lamps shine for them. Move the sun to noon and the lamps stay off,
+  whoever passes. Take the wire of pin 9 out, and at night people trip over the
+  box on the pavement. A meter compares the energy with lamps that never go off.
+- **To change:** `DARK`, from where on it is night (it is day again 150 under
+  it), and `STAY_ON`, how long the lamps shine after the last motion.
 
 ## House
 
@@ -92,14 +94,15 @@ ESP32, a PIR sensor, a light sensor, a DHT22, two LEDs, a servo, a fan behind a
 transistor, an OLED.
 
 The lamps shine only when it is dark and somebody is there, and the fan turns
-only when it is hot and somebody is there. The blind shuts when the sun is
-strong, also in an empty room. A meter compares the energy with a room where
-everything stays on.
+only when it is hot and somebody is there: it takes the warm air out. The blind
+shuts when the sun is strong, also in an empty room. The panel compares the
+energy of the lamps and the fan with a room where they stay on.
 
-- **In the scene:** walk somebody in and out, move the sun, light the heater,
-  or let the person sleep: a PIR sees movement, not people.
+- **In the scene:** walk somebody in and out, move the sun, switch on the
+  heater, or let the person sleep: a PIR sees movement, not people.
 - **To change:** `EMPTY_AFTER`, the time with no movement until the lamps go
-  out, and `DARK` and `NOT_DARK`, the two limits of the light for the lamps.
+  out, and `DARK`, from where on the lamps are needed (`NOT_DARK`, where they are
+  not needed any more, follows it).
 
 ### Fan with a thermostat
 
@@ -149,8 +152,9 @@ wrong codes the lock refuses for a while.
 
 - **In the scene:** click the keys and push the door. The code is on the yellow
   note. A stranger tries the codes that people like most.
-- **To change:** `CODE`, `OPEN_TIME`, how long the bolt stays back, and
-  `MOST_WRONG`, how many wrong codes it takes until the lock refuses.
+- **To change:** `CODE`, in the sketch and in `world/main.js`, `OPEN_TIME`, how
+  long the bolt stays back, and `MOST_WRONG`, how many wrong codes it takes until
+  the lock refuses.
 
 ### Night alarm
 
@@ -216,10 +220,12 @@ The pump waters the bed when the soil is dry, and the servo opens the roof when
 the air is hot.
 
 - **In the scene:** move the sun to a hot noon, let it rain through the open
-  roof, or water by hand. Plants with no water droop and dry up, and a flooded
-  bed drowns them.
+  roof, or water by hand. Plants with no water droop and dry up, a flooded bed
+  drowns them, and no tomato gets ripe in a house that is too hot.
 - **To change:** `START_WATER` and `STOP_WATER`. Bring them close together
-  and watch how often the pump starts.
+  and watch how often the pump starts. Then take the yellow wire of the soil
+  sensor away: the program finds out that the earth gets no wetter, and stops
+  the pump by itself.
 
 ### Water tank
 
@@ -233,26 +239,26 @@ The HC-SR04 looks down on the water and the program fills the tank between two
 limits. When the pump turns and the water does not rise, it stops, sounds the
 buzzer and waits for the button.
 
-- **In the scene:** open the tap, or dry the well.
+- **In the scene:** open the tap, or dry the well and see the alarm wait for the
+  button.
 - **To change:** `START_FILL` and `STOP_FILL`, and how long the pump has to
   raise the water (`MUST_RISE_IN`).
 
 ## How a prototype is written
 
-The World of each project is a folder. `world.html` is short, and the rest is in
-`world/`, one small file for each thing:
+`world.html` is short: it loads the scene. The files of the scene are in the
+folder `world/`, one small file for each thing. The pieces that all these
+projects share are in `world/bench/`, and you can leave them as they are.
 
 | File | What is in it |
 | --- | --- |
 | `sketch.ino` | The firmware. It knows nothing of the scene |
-| `world.html` | The page: a few lines that load `world/main.js` |
-| `world/main.js` | The names of the parts, where each one stands, the buttons, and what happens in each step |
-| `world/circuit.js` | What the circuit says and hears, by the names of the parts on the canvas |
-| `world/bench.js` | Lays the board, the breadboard, the parts and the wires of the circuit on the table |
-| `world/parts.js` | The models of the real parts, by name |
-| `world/print.js` | The paper under it all, with the names printed on it |
-| `world/stage.js`, `world/panel.js` | The camera and the light; the buttons and the numbers over the scene |
-| The others | One thing each: `sonar.js` shows what an HC-SR04 sees, `tank.js` is the tank, `car.js` the car |
+| `world/main.js` | The one to read first: the names of the parts, where each one stands, the buttons, and what happens in each step |
+| The others in `world/` | The things of this scene, one in each file: `tank.js` is the tank, `car.js` the car |
+| `world/bench/bench.js` | Lays the board, the breadboard, the parts and the wires of the circuit on the table |
+| `world/bench/circuit.js` | What the circuit says and hears, by the names of the parts on the canvas |
+| `world/bench/parts.js` | The models of the real parts, by name |
+| `world/bench/stage.js`, `world/bench/panel.js` | The camera and the light; the buttons and the numbers over the scene |
 
 You do not place a wire by hand. `main.js` says where the board, the breadboard
 and the sensors stand, and `bench.js` reads the circuit from your canvas and
@@ -264,13 +270,13 @@ const bench = await createBench(stage, {
   places: {
     board: { x: -203, z: -10 },
     breadboard: { x: -106, z: -10 },
-    lcd: { x: -160, z: -92 },
-    sonarGate: { x: 34, z: 40, turn: -62 },
+    lcd: { x: -160, z: -92, turn: -30 },
+    sonar1: { x: 92, z: -96 },
   },
 });
 ```
 
-`lcd` and `sonarGate` are the names of the parts on the canvas. Everything is in
+`lcd` and `sonar1` are the names of the parts on the canvas. Everything is in
 millimetres from the middle of the table: `x` to the right, `z` towards you, `y`
 up. `turn` is in degrees. A part with no place of its own goes on the breadboard
 if it can be plugged in, and beside it if not.
