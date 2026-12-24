@@ -590,14 +590,14 @@
       "targetLocale": "es",
       "sourceFile": "src/content/docs/custom-chips/api.md",
       "targetFile": "src/content/docs/es/custom-chips/api.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.968Z",
-      "nextAttemptAt": "2026-09-19T15:11:09.238Z",
-      "completedAt": "2026-09-19T15:11:33.247Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.830Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "da59197def858b41"
+      "sourceHash": "d846fe5e00a1742e"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -605,14 +605,14 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/content/docs/custom-chips/api.md",
       "targetFile": "src/content/docs/pt-br/custom-chips/api.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.969Z",
-      "nextAttemptAt": "2026-09-19T15:11:09.238Z",
-      "completedAt": "2026-09-19T15:11:57.108Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.830Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "da59197def858b41"
+      "sourceHash": "d846fe5e00a1742e"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -620,14 +620,14 @@
       "targetLocale": "it",
       "sourceFile": "src/content/docs/custom-chips/api.md",
       "targetFile": "src/content/docs/it/custom-chips/api.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.969Z",
-      "nextAttemptAt": "2026-09-19T15:11:09.238Z",
-      "completedAt": "2026-09-19T15:12:03.848Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.830Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "da59197def858b41"
+      "sourceHash": "d846fe5e00a1742e"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -635,14 +635,14 @@
       "targetLocale": "fr",
       "sourceFile": "src/content/docs/custom-chips/api.md",
       "targetFile": "src/content/docs/fr/custom-chips/api.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.969Z",
-      "nextAttemptAt": "2026-09-19T15:11:09.238Z",
-      "completedAt": "2026-09-19T15:12:10.639Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.830Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "da59197def858b41"
+      "sourceHash": "d846fe5e00a1742e"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -650,14 +650,14 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/content/docs/custom-chips/api.md",
       "targetFile": "src/content/docs/zh-cn/custom-chips/api.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.969Z",
-      "nextAttemptAt": "2026-09-19T15:11:09.238Z",
-      "completedAt": "2026-09-19T15:12:16.615Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.830Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "da59197def858b41"
+      "sourceHash": "d846fe5e00a1742e"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -665,14 +665,14 @@
       "targetLocale": "de",
       "sourceFile": "src/content/docs/custom-chips/api.md",
       "targetFile": "src/content/docs/de/custom-chips/api.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.969Z",
-      "nextAttemptAt": "2026-09-19T15:11:09.238Z",
-      "completedAt": "2026-09-19T15:12:23.245Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.830Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "da59197def858b41"
+      "sourceHash": "d846fe5e00a1742e"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -680,14 +680,14 @@
       "targetLocale": "ja",
       "sourceFile": "src/content/docs/custom-chips/api.md",
       "targetFile": "src/content/docs/ja/custom-chips/api.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.969Z",
-      "nextAttemptAt": "2026-09-19T15:11:09.238Z",
-      "completedAt": "2026-09-19T15:12:30.935Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.830Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "da59197def858b41"
+      "sourceHash": "d846fe5e00a1742e"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -695,14 +695,14 @@
       "targetLocale": "ru",
       "sourceFile": "src/content/docs/custom-chips/api.md",
       "targetFile": "src/content/docs/ru/custom-chips/api.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.969Z",
-      "nextAttemptAt": "2026-09-19T15:11:09.238Z",
-      "completedAt": "2026-09-19T15:12:37.378Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.830Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "da59197def858b41"
+      "sourceHash": "d846fe5e00a1742e"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -710,14 +710,14 @@
       "targetLocale": "es",
       "sourceFile": "src/content/docs/custom-chips/getting-started.md",
       "targetFile": "src/content/docs/es/custom-chips/getting-started.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.972Z",
-      "nextAttemptAt": "2026-09-01T04:52:32.227Z",
-      "completedAt": "2026-09-01T04:54:56.443Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.831Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "92576b064a3b7de2"
+      "sourceHash": "38ba381327271eb9"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -725,14 +725,14 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/content/docs/custom-chips/getting-started.md",
       "targetFile": "src/content/docs/pt-br/custom-chips/getting-started.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.972Z",
-      "nextAttemptAt": "2026-09-01T04:52:32.227Z",
-      "completedAt": "2026-09-01T04:55:06.057Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.831Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "92576b064a3b7de2"
+      "sourceHash": "38ba381327271eb9"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -740,14 +740,14 @@
       "targetLocale": "it",
       "sourceFile": "src/content/docs/custom-chips/getting-started.md",
       "targetFile": "src/content/docs/it/custom-chips/getting-started.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.972Z",
-      "nextAttemptAt": "2026-09-01T04:52:32.227Z",
-      "completedAt": "2026-09-01T04:55:16.428Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.831Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "92576b064a3b7de2"
+      "sourceHash": "38ba381327271eb9"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -755,14 +755,14 @@
       "targetLocale": "fr",
       "sourceFile": "src/content/docs/custom-chips/getting-started.md",
       "targetFile": "src/content/docs/fr/custom-chips/getting-started.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.972Z",
-      "nextAttemptAt": "2026-09-01T04:52:32.227Z",
-      "completedAt": "2026-09-01T04:55:26.487Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.831Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "92576b064a3b7de2"
+      "sourceHash": "38ba381327271eb9"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -770,14 +770,14 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/content/docs/custom-chips/getting-started.md",
       "targetFile": "src/content/docs/zh-cn/custom-chips/getting-started.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.972Z",
-      "nextAttemptAt": "2026-09-01T04:52:32.227Z",
-      "completedAt": "2026-09-01T04:55:35.432Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.831Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "92576b064a3b7de2"
+      "sourceHash": "38ba381327271eb9"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -785,14 +785,14 @@
       "targetLocale": "de",
       "sourceFile": "src/content/docs/custom-chips/getting-started.md",
       "targetFile": "src/content/docs/de/custom-chips/getting-started.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.972Z",
-      "nextAttemptAt": "2026-09-01T04:52:32.227Z",
-      "completedAt": "2026-09-01T04:55:46.936Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.831Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "92576b064a3b7de2"
+      "sourceHash": "38ba381327271eb9"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -800,14 +800,14 @@
       "targetLocale": "ja",
       "sourceFile": "src/content/docs/custom-chips/getting-started.md",
       "targetFile": "src/content/docs/ja/custom-chips/getting-started.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.972Z",
-      "nextAttemptAt": "2026-09-01T04:52:32.227Z",
-      "completedAt": "2026-09-01T04:55:58.812Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.831Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "92576b064a3b7de2"
+      "sourceHash": "38ba381327271eb9"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -815,14 +815,14 @@
       "targetLocale": "ru",
       "sourceFile": "src/content/docs/custom-chips/getting-started.md",
       "targetFile": "src/content/docs/ru/custom-chips/getting-started.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-08-30T05:06:14.972Z",
-      "nextAttemptAt": "2026-09-01T04:52:32.227Z",
-      "completedAt": "2026-09-01T04:56:09.700Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.831Z",
+      "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "92576b064a3b7de2"
+      "sourceHash": "38ba381327271eb9"
     },
     {
       "relPath": "custom-chips/overview.md",
@@ -2874,9 +2874,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.093Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.328Z",
-      "completedAt": "2026-11-06T02:55:53.694Z",
-      "sourceHash": "3968c6a5c2a40d97",
+      "nextAttemptAt": "2026-12-24T03:26:25.852Z",
+      "completedAt": "2026-12-24T04:03:31.383Z",
+      "sourceHash": "3eb014494f49d3e2",
       "providerUsed": "deepseek"
     },
     {
@@ -2889,9 +2889,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.093Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:56:01.358Z",
-      "sourceHash": "3968c6a5c2a40d97",
+      "nextAttemptAt": "2026-12-24T03:26:25.852Z",
+      "completedAt": "2026-12-24T04:02:58.694Z",
+      "sourceHash": "3eb014494f49d3e2",
       "providerUsed": "deepseek"
     },
     {
@@ -2904,9 +2904,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.093Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:56:09.061Z",
-      "sourceHash": "3968c6a5c2a40d97",
+      "nextAttemptAt": "2026-12-24T03:26:25.852Z",
+      "completedAt": "2026-12-24T04:03:09.996Z",
+      "sourceHash": "3eb014494f49d3e2",
       "providerUsed": "deepseek"
     },
     {
@@ -2919,9 +2919,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.093Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:56:16.622Z",
-      "sourceHash": "3968c6a5c2a40d97",
+      "nextAttemptAt": "2026-12-24T03:26:25.852Z",
+      "completedAt": "2026-12-24T04:03:15.301Z",
+      "sourceHash": "3eb014494f49d3e2",
       "providerUsed": "deepseek"
     },
     {
@@ -2934,9 +2934,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.093Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:56:23.619Z",
-      "sourceHash": "3968c6a5c2a40d97",
+      "nextAttemptAt": "2026-12-24T03:26:25.852Z",
+      "completedAt": "2026-12-24T04:03:00.530Z",
+      "sourceHash": "3eb014494f49d3e2",
       "providerUsed": "deepseek"
     },
     {
@@ -2949,9 +2949,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.093Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:56:31.703Z",
-      "sourceHash": "3968c6a5c2a40d97",
+      "nextAttemptAt": "2026-12-24T03:26:25.852Z",
+      "completedAt": "2026-12-24T04:03:02.790Z",
+      "sourceHash": "3eb014494f49d3e2",
       "providerUsed": "deepseek"
     },
     {
@@ -2964,9 +2964,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.093Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:56:40.083Z",
-      "sourceHash": "3968c6a5c2a40d97",
+      "nextAttemptAt": "2026-12-24T03:26:25.852Z",
+      "completedAt": "2026-12-24T04:03:25.832Z",
+      "sourceHash": "3eb014494f49d3e2",
       "providerUsed": "deepseek"
     },
     {
@@ -2979,9 +2979,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:56:47.492Z",
-      "sourceHash": "3968c6a5c2a40d97",
+      "nextAttemptAt": "2026-12-24T03:26:25.852Z",
+      "completedAt": "2026-12-24T04:03:40.776Z",
+      "sourceHash": "3eb014494f49d3e2",
       "providerUsed": "deepseek"
     },
     {
@@ -2994,9 +2994,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:56:54.921Z",
-      "sourceHash": "efc0e54e1733d3cc",
+      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
+      "completedAt": "2026-12-24T04:00:54.387Z",
+      "sourceHash": "2cde4770f4af6eec",
       "providerUsed": "deepseek"
     },
     {
@@ -3009,9 +3009,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:57:02.331Z",
-      "sourceHash": "efc0e54e1733d3cc",
+      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
+      "completedAt": "2026-12-24T04:00:55.723Z",
+      "sourceHash": "2cde4770f4af6eec",
       "providerUsed": "deepseek"
     },
     {
@@ -3024,9 +3024,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:57:09.973Z",
-      "sourceHash": "efc0e54e1733d3cc",
+      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
+      "completedAt": "2026-12-24T04:00:50.355Z",
+      "sourceHash": "2cde4770f4af6eec",
       "providerUsed": "deepseek"
     },
     {
@@ -3039,9 +3039,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:57:17.857Z",
-      "sourceHash": "efc0e54e1733d3cc",
+      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
+      "completedAt": "2026-12-24T04:00:59.885Z",
+      "sourceHash": "2cde4770f4af6eec",
       "providerUsed": "deepseek"
     },
     {
@@ -3054,9 +3054,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:57:24.537Z",
-      "sourceHash": "efc0e54e1733d3cc",
+      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
+      "completedAt": "2026-12-24T04:00:52.141Z",
+      "sourceHash": "2cde4770f4af6eec",
       "providerUsed": "deepseek"
     },
     {
@@ -3069,9 +3069,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:57:32.318Z",
-      "sourceHash": "efc0e54e1733d3cc",
+      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
+      "completedAt": "2026-12-24T04:01:02.390Z",
+      "sourceHash": "2cde4770f4af6eec",
       "providerUsed": "deepseek"
     },
     {
@@ -3084,9 +3084,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:57:40.604Z",
-      "sourceHash": "efc0e54e1733d3cc",
+      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
+      "completedAt": "2026-12-24T04:01:13.413Z",
+      "sourceHash": "2cde4770f4af6eec",
       "providerUsed": "deepseek"
     },
     {
@@ -3099,9 +3099,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.329Z",
-      "completedAt": "2026-11-06T02:57:48.634Z",
-      "sourceHash": "efc0e54e1733d3cc",
+      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
+      "completedAt": "2026-12-24T04:01:37.961Z",
+      "sourceHash": "2cde4770f4af6eec",
       "providerUsed": "deepseek"
     },
     {
@@ -3234,9 +3234,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.330Z",
-      "completedAt": "2026-11-06T02:59:00.693Z",
-      "sourceHash": "8f6bb84b6d795548",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:04:17.988Z",
+      "sourceHash": "d01cbf0a851f3d03",
       "providerUsed": "deepseek"
     },
     {
@@ -3249,9 +3249,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.330Z",
-      "completedAt": "2026-11-06T02:59:07.721Z",
-      "sourceHash": "8f6bb84b6d795548",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:04:25.575Z",
+      "sourceHash": "d01cbf0a851f3d03",
       "providerUsed": "deepseek"
     },
     {
@@ -3264,9 +3264,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.330Z",
-      "completedAt": "2026-11-06T02:59:15.232Z",
-      "sourceHash": "8f6bb84b6d795548",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:04:15.485Z",
+      "sourceHash": "d01cbf0a851f3d03",
       "providerUsed": "deepseek"
     },
     {
@@ -3279,9 +3279,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.330Z",
-      "completedAt": "2026-11-06T02:59:22.438Z",
-      "sourceHash": "8f6bb84b6d795548",
+      "nextAttemptAt": "2026-12-24T03:26:25.856Z",
+      "completedAt": "2026-12-24T04:04:05.741Z",
+      "sourceHash": "d01cbf0a851f3d03",
       "providerUsed": "deepseek"
     },
     {
@@ -3294,9 +3294,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.330Z",
-      "completedAt": "2026-11-06T02:59:28.908Z",
-      "sourceHash": "8f6bb84b6d795548",
+      "nextAttemptAt": "2026-12-24T03:26:25.856Z",
+      "completedAt": "2026-12-24T04:04:07.137Z",
+      "sourceHash": "d01cbf0a851f3d03",
       "providerUsed": "deepseek"
     },
     {
@@ -3309,9 +3309,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.330Z",
-      "completedAt": "2026-11-06T02:59:36.374Z",
-      "sourceHash": "8f6bb84b6d795548",
+      "nextAttemptAt": "2026-12-24T03:26:25.856Z",
+      "completedAt": "2026-12-24T04:04:02.573Z",
+      "sourceHash": "d01cbf0a851f3d03",
       "providerUsed": "deepseek"
     },
     {
@@ -3324,9 +3324,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.330Z",
-      "completedAt": "2026-11-06T02:59:44.179Z",
-      "sourceHash": "8f6bb84b6d795548",
+      "nextAttemptAt": "2026-12-24T03:26:25.856Z",
+      "completedAt": "2026-12-24T04:04:29.088Z",
+      "sourceHash": "d01cbf0a851f3d03",
       "providerUsed": "deepseek"
     },
     {
@@ -3339,9 +3339,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-11-06T01:40:21.330Z",
-      "completedAt": "2026-11-06T02:59:51.543Z",
-      "sourceHash": "8f6bb84b6d795548",
+      "nextAttemptAt": "2026-12-24T03:26:25.856Z",
+      "completedAt": "2026-12-24T04:04:41.790Z",
+      "sourceHash": "d01cbf0a851f3d03",
       "providerUsed": "deepseek"
     },
     {
@@ -4052,7 +4052,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "86ba386d6ef7eff7"
+      "sourceHash": "27d02f886ee8bbb1"
     },
     {
       "relPath": "ci/speed.md",
@@ -4066,7 +4066,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "86ba386d6ef7eff7"
+      "sourceHash": "27d02f886ee8bbb1"
     },
     {
       "relPath": "ci/speed.md",
@@ -4080,7 +4080,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "86ba386d6ef7eff7"
+      "sourceHash": "27d02f886ee8bbb1"
     },
     {
       "relPath": "ci/speed.md",
@@ -4094,7 +4094,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "86ba386d6ef7eff7"
+      "sourceHash": "27d02f886ee8bbb1"
     },
     {
       "relPath": "ci/speed.md",
@@ -4108,7 +4108,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "86ba386d6ef7eff7"
+      "sourceHash": "27d02f886ee8bbb1"
     },
     {
       "relPath": "ci/speed.md",
@@ -4122,7 +4122,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "86ba386d6ef7eff7"
+      "sourceHash": "27d02f886ee8bbb1"
     },
     {
       "relPath": "ci/speed.md",
@@ -4136,7 +4136,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "86ba386d6ef7eff7"
+      "sourceHash": "27d02f886ee8bbb1"
     },
     {
       "relPath": "ci/speed.md",
@@ -4150,7 +4150,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "86ba386d6ef7eff7"
+      "sourceHash": "27d02f886ee8bbb1"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4750,13 +4750,13 @@
       "targetLocale": "es",
       "sourceFile": "src/content/docs/ai/plan-mode.md",
       "targetFile": "src/content/docs/es/ai/plan-mode.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T18:02:48.000Z",
-      "sourceHash": "2df7ff89fbe2ee33",
+      "nextAttemptAt": "2026-12-24T03:26:25.806Z",
+      "completedAt": null,
+      "sourceHash": "8974ad02177017d0",
       "providerUsed": "by hand"
     },
     {
@@ -4765,13 +4765,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/content/docs/ai/plan-mode.md",
       "targetFile": "src/content/docs/pt-br/ai/plan-mode.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T18:02:48.000Z",
-      "sourceHash": "2df7ff89fbe2ee33",
+      "nextAttemptAt": "2026-12-24T03:26:25.807Z",
+      "completedAt": null,
+      "sourceHash": "8974ad02177017d0",
       "providerUsed": "by hand"
     },
     {
@@ -4780,13 +4780,13 @@
       "targetLocale": "it",
       "sourceFile": "src/content/docs/ai/plan-mode.md",
       "targetFile": "src/content/docs/it/ai/plan-mode.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T18:02:48.000Z",
-      "sourceHash": "2df7ff89fbe2ee33",
+      "nextAttemptAt": "2026-12-24T03:26:25.807Z",
+      "completedAt": null,
+      "sourceHash": "8974ad02177017d0",
       "providerUsed": "by hand"
     },
     {
@@ -4795,13 +4795,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/content/docs/ai/plan-mode.md",
       "targetFile": "src/content/docs/fr/ai/plan-mode.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T18:02:48.000Z",
-      "sourceHash": "2df7ff89fbe2ee33",
+      "nextAttemptAt": "2026-12-24T03:26:25.807Z",
+      "completedAt": null,
+      "sourceHash": "8974ad02177017d0",
       "providerUsed": "by hand"
     },
     {
@@ -4810,13 +4810,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/content/docs/ai/plan-mode.md",
       "targetFile": "src/content/docs/zh-cn/ai/plan-mode.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T18:02:48.000Z",
-      "sourceHash": "2df7ff89fbe2ee33",
+      "nextAttemptAt": "2026-12-24T03:26:25.807Z",
+      "completedAt": null,
+      "sourceHash": "8974ad02177017d0",
       "providerUsed": "by hand"
     },
     {
@@ -4825,13 +4825,13 @@
       "targetLocale": "de",
       "sourceFile": "src/content/docs/ai/plan-mode.md",
       "targetFile": "src/content/docs/de/ai/plan-mode.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T18:02:48.000Z",
-      "sourceHash": "2df7ff89fbe2ee33",
+      "nextAttemptAt": "2026-12-24T03:26:25.807Z",
+      "completedAt": null,
+      "sourceHash": "8974ad02177017d0",
       "providerUsed": "by hand"
     },
     {
@@ -4840,13 +4840,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/content/docs/ai/plan-mode.md",
       "targetFile": "src/content/docs/ja/ai/plan-mode.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T18:02:48.000Z",
-      "sourceHash": "2df7ff89fbe2ee33",
+      "nextAttemptAt": "2026-12-24T03:26:25.807Z",
+      "completedAt": null,
+      "sourceHash": "8974ad02177017d0",
       "providerUsed": "by hand"
     },
     {
@@ -4855,13 +4855,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/content/docs/ai/plan-mode.md",
       "targetFile": "src/content/docs/ru/ai/plan-mode.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T18:02:48.000Z",
-      "sourceHash": "2df7ff89fbe2ee33",
+      "nextAttemptAt": "2026-12-24T03:26:25.807Z",
+      "completedAt": null,
+      "sourceHash": "8974ad02177017d0",
       "providerUsed": "by hand"
     },
     {
@@ -6062,6 +6062,126 @@
       "nextAttemptAt": "2026-12-22T16:07:54.188Z",
       "completedAt": "2026-12-22T16:08:44.690Z",
       "sourceHash": "e89a27c0e3a39c66",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/places.md",
+      "sourceLocale": "en",
+      "targetLocale": "es",
+      "sourceFile": "src/content/docs/worlds/places.md",
+      "targetFile": "src/content/docs/es/worlds/places.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-24T03:26:25.854Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.854Z",
+      "completedAt": "2026-12-24T04:01:41.824Z",
+      "sourceHash": "df611d148c6285c1",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/places.md",
+      "sourceLocale": "en",
+      "targetLocale": "pt-br",
+      "sourceFile": "src/content/docs/worlds/places.md",
+      "targetFile": "src/content/docs/pt-br/worlds/places.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-24T03:26:25.854Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.854Z",
+      "completedAt": "2026-12-24T04:01:38.961Z",
+      "sourceHash": "df611d148c6285c1",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/places.md",
+      "sourceLocale": "en",
+      "targetLocale": "it",
+      "sourceFile": "src/content/docs/worlds/places.md",
+      "targetFile": "src/content/docs/it/worlds/places.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-24T03:26:25.855Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:01:53.042Z",
+      "sourceHash": "df611d148c6285c1",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/places.md",
+      "sourceLocale": "en",
+      "targetLocale": "fr",
+      "sourceFile": "src/content/docs/worlds/places.md",
+      "targetFile": "src/content/docs/fr/worlds/places.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-24T03:26:25.855Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:01:47.471Z",
+      "sourceHash": "df611d148c6285c1",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/places.md",
+      "sourceLocale": "en",
+      "targetLocale": "zh-cn",
+      "sourceFile": "src/content/docs/worlds/places.md",
+      "targetFile": "src/content/docs/zh-cn/worlds/places.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-24T03:26:25.855Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:01:36.111Z",
+      "sourceHash": "df611d148c6285c1",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/places.md",
+      "sourceLocale": "en",
+      "targetLocale": "de",
+      "sourceFile": "src/content/docs/worlds/places.md",
+      "targetFile": "src/content/docs/de/worlds/places.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-24T03:26:25.855Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:02:15.367Z",
+      "sourceHash": "df611d148c6285c1",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/places.md",
+      "sourceLocale": "en",
+      "targetLocale": "ja",
+      "sourceFile": "src/content/docs/worlds/places.md",
+      "targetFile": "src/content/docs/ja/worlds/places.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-24T03:26:25.855Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:02:28.107Z",
+      "sourceHash": "df611d148c6285c1",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/places.md",
+      "sourceLocale": "en",
+      "targetLocale": "ru",
+      "sourceFile": "src/content/docs/worlds/places.md",
+      "targetFile": "src/content/docs/ru/worlds/places.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-24T03:26:25.855Z",
+      "nextAttemptAt": "2026-12-24T03:26:25.855Z",
+      "completedAt": "2026-12-24T04:02:15.695Z",
+      "sourceHash": "df611d148c6285c1",
       "providerUsed": "deepseek"
     }
   ]

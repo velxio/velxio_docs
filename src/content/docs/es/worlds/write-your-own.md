@@ -1,47 +1,47 @@
 ---
-title: Escribe tu propio World
-description: Deja que una IA escriba un World a partir de un prompt que lleva todo tu proyecto, o escribe world.html tú mismo con la API window.velxio.
+title: Crea tu propio World
+description: Deja que una IA escriba un World a partir de un prompt que contiene todo tu proyecto, o escribe world.html tú mismo con la API de window.velxio.
 sidebar:
   order: 4
 ---
 
-`world.html` es una página HTML normal. Todo lo que el [kit de escena](/docs/es/worlds/scene-editor/)
-no puede dibujar (una máquina, una sala, un juego, un robot personalizado) puede ser una página
-propia, escrita a mano o por una IA.
+`world.html` es una página HTML simple. Cualquier cosa que el [kit de escena](/docs/es/worlds/scene-editor/)
+no pueda dibujar (una máquina, una habitación, un juego, un robot personalizado) puede ser una página propia,
+escrita a mano o por una IA.
 
 ## Con una IA
 
-Pulsa **Copy AI prompt**, en la introducción 3D o en la barra del World. El
-prompt es un brief completo, construido a partir de tu proyecto en ese momento:
+Pulsa **Copy AI prompt** (Copiar prompt de IA), en la introducción 3D o en la barra de World. El
+prompt es una especificación completa, generada a partir de tu proyecto en ese momento:
 
-- **Tu proyecto, leído del lienzo**: cada placa, cada componente (con
+- **Tu proyecto, leído desde el lienzo**: cada placa, cada componente (con
   ajustes breves como el color de un LED), el cableado como redes (qué pines están
-  unidos, también a través de breadboards), y los archivos de firmware.
-- **Qué puede leer y escribir un World**, para los componentes que tienes y para cada
-  componente que un World admite, para que la IA pueda decirte qué componente añadir y cómo
+  unidos, también a través de placas de pruebas) y los archivos de firmware.
+- **Lo que un World puede leer y escribir**, para los componentes que tienes y para cada
+  componente que admite un World, de modo que la IA pueda decirte qué componente añadir y cómo
   cablearlo.
 - **Las reglas**: dónde se ejecuta la página, la API `window.velxio`, la física sobre
-  tiempo simulado, y las dos formas de escribir un World (una escena del kit o una página libre).
+  tiempo simulado y las dos formas de escribir un World (una escena del kit o una página libre).
 - **Cómo responder**: el `world.html` completo, el nuevo firmware si tiene que
-  cambiar, y los cambios de cableado pin a pin.
+  cambiar y los cambios de cableado pin a pin.
 
-Pégalo en ChatGPT, Claude, Gemini o cualquier otro chat, y escribe lo que
-quieres construir al final, en cualquier idioma. Por ejemplo, con un ESP32 y
-cuatro servos en el lienzo: "un brazo robot que coge el cubo rojo y lo deja
-en la caja". Luego abre el World, cambia a **HTML**, reemplaza todo con
-la respuesta y pulsa **Run**.
+Pégalo en ChatGPT, Claude, Gemini o cualquier otro chat y escribe al final lo que
+quieres construir, en cualquier idioma. Por ejemplo, con un ESP32 y
+cuatro servos en el lienzo: "un brazo robótico que coge el cubo rojo y lo deja
+en la caja". Luego abre el World, cambia a **HTML**, sustituye todo por
+la respuesta y pulsa **Run** (Ejecutar).
 
 ## Dónde se ejecuta la página
 
-- Un iframe en sandbox sin acceso a la API de Velxio, tu cuenta ni tus
-  cookies. Puede que falte `localStorage`.
+- Un iframe aislado (sandbox) sin acceso a la API de Velxio, a tu cuenta ni a tus
+  cookies. Es posible que `localStorage` no esté disponible.
 - Los scripts y estilos se cargan solo desde `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`,
   `unpkg.com` y `esm.sh`, además de código en línea. three.js viene de
   `https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js`.
 - `window.velxio` ya existe cuando se ejecutan tus scripts. Es el único enlace
-  al circuito.
+  con el circuito.
 
-## La API velxio
+## La API de velxio
 
 ```js
 const info = await velxio.ready();
@@ -54,12 +54,14 @@ velxio.onFrame((f) => {            // about 125 times per second
   // f.dt       simulated seconds since the previous frame
   // f.running  true while the firmware runs
   // f.parts    { [id]: { drive, rpm } } for motors, { [id]: { angle } } for servos,
-  //            { [id]: { on, brightness } } for LEDs
+  //            { [id]: { on, brightness } } for LEDs, { [id]: { on, frequency } } for buzzers
 });
 
 velxio.set(partId, values);        // write a sensor: only the keys it lists, values clamped
-velxio.press(partId);              // pushbuttons and switches
+velxio.press(partId);              // a pushbutton, down until you release it
 velxio.release(partId);
+velxio.set(keypadId, { key: '5' });  // a key of a membrane keypad, { key: null } to let it go
+velxio.display(partId);            // the picture of a screen, as a <canvas> that stays up to date
 velxio.on('reset', fn);            // the firmware restarted: put the world back at its start
 velxio.on('theme', fn);            // Velxio switched between dark and light
 velxio.on('visibility', fn);       // stop drawing while hidden, keep the physics on frames
@@ -67,22 +69,22 @@ velxio.telemetry({ ... });         // optional state to show in Velxio
 console.log(...);                  // goes to the World log
 ```
 
-## Reglas para un World que se comporta bien
+## Reglas para un World que se comporte correctamente
 
 1. **Física sobre tiempo simulado.** Suma `f.dt` y avanza con un paso fijo
-   (2 ms funciona bien), limitando el atraso acumulado a 0.25 s. Dibuja con
-   `requestAnimationFrame`, pero nunca muevas nada por tiempo real: el
+   (2 ms funciona bien), limitando el atraso a 0,25 s. Dibuja con
+   `requestAnimationFrame`, pero nunca muevas nada según el tiempo de reloj: el
    simulador puede ir más lento o más rápido que el tiempo real.
-2. **Muévete solo mientras `f.running` sea true**, y devuelve todo a su
+2. **Muévete solo mientras `f.running` sea verdadero** y devuelve todo a su
    estado inicial en `reset`.
-3. **Escribe un sensor solo cuando cambie su valor**, y un sensor de distancia como
-   mucho cada 30 ms de tiempo simulado. Mide desde la escena: muestrea el
-   suelo bajo un sensor de línea, lanza un rayo para un sensor de distancia.
-4. **Asigna el drive de un motor a la velocidad de la rueda** con un poco de inercia (un
-   retardo de primer orden de unos 80 ms) y una pequeña banda muerta. Un robot
-   diferencial gira por la diferencia entre sus dos lados.
-5. **Un solo archivo autocontenido** que se redimensione con la ventana y muestre las
-   lecturas que importan en una pequeña superposición.
+3. **Escribe en un sensor solo cuando cambie su valor** y, en el caso de un sensor de distancia,
+   como máximo cada 30 ms de tiempo simulado. Mide desde la escena: muestrea el
+   suelo bajo un sensor de línea y lanza un rayo para un sensor de distancia.
+4. **Vincula el drive de un motor con la velocidad de la rueda** con un poco de inercia (un
+   retardo de primer orden de unos 80 ms) y una pequeña banda muerta. Un robot diferencial
+   gira por la diferencia entre sus dos lados.
+5. **Adáptate a la ventana.** La página cambia de tamaño con el panel en el que está, que a menudo es
+   alto y estrecho, y muestra las lecturas importantes en una pequeña superposición.
 
 ## Un World libre mínimo
 
@@ -118,5 +120,42 @@ console.log(...);                  // goes to the World log
 
 El [seguidor de línea Romeo ESP32-S3](/docs/es/worlds/example-romeo-line-follower/)
 es un World libre completo: una escena de three.js con su propio modelo de robot, tres
-sensores de línea sobre un circuito de cinta, y un URM09 que ve una caja que puedes dejar caer en
-la pista.
+sensores de línea en un bucle marcado con cinta y un URM09 que ve una caja que puedes soltar en la
+pista.
+
+## Un World en varios archivos
+
+Una página de mil líneas es difícil de seguir, para ti y para una IA que tenga
+que cambiarla. El JavaScript de un World puede residir en una carpeta `world/` junto a
+`world.html`, como módulos ES:
+
+```
+sketch.ino
+world.html          the frame: styles, and one line that starts the scene
+world/main.js       what is in the scene and what each part of the circuit does
+world/cars.js       how the cars behave
+world/barrier.js    the barrier and its servo
+```
+
+`world.html` lo inicia con una etiqueta y los archivos se importan entre sí por sus
+nombres relativos:
+
+```html
+<script type="module" src="world/main.js"></script>
+```
+
+```js
+// world/main.js
+import * as THREE from 'three';          // from the import map of world.html
+import { barrier } from './barrier.js';
+```
+
+- Para añadir un archivo, usa **New file** (Archivo nuevo) en la lista de archivos de la placa y nómbralo con
+  su carpeta: `world/cars.js`.
+- Solo archivos `.js` y `.mjs`, hasta 24 de ellos, 128 KB cada uno y 512 KB en
+  total. Los estilos van en `world.html`.
+- Se ejecutan en el navegador. La placa nunca los ve y no se tienen en cuenta
+  para su memoria flash.
+
+Los [lugares](/docs/es/worlds/places/) de la galería están escritos todos así:
+abre uno, pulsa **Run** y cámbialo.

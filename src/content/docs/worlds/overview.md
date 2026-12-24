@@ -5,11 +5,11 @@ sidebar:
   order: 1
 ---
 
-A **World** puts your circuit in a physical scene. The firmware runs on the
-emulated board exactly as it would on the real one: the motors it drives move
-a robot, the servos it sets turn an arm or a sensor, and the line, distance
-and motion sensors read what is under and in front of the robot. The same
-code then runs on the real hardware.
+A **World** puts your circuit in a scene: a robot on a track, a greenhouse, a
+car park, a kitchen. The firmware runs on the emulated board exactly as it
+would on the real one. What it moves and lights is seen in the scene, and what
+happens in the scene is what the sensors of the circuit measure. The same code
+then runs on the real hardware.
 
 ![The Romeo ESP32-S3 line follower in its World, next to the running circuit](../../../assets/docs/worlds/romeo-running.png)
 
@@ -20,22 +20,28 @@ the board selector:
 
 ![The 3D button next to the board selector](../../../assets/docs/worlds/3d-button.png)
 
-The first time, it opens an introduction with three ways in:
+The first time, it opens an introduction with four ways in:
 
 ![The 3D World introduction](../../../assets/docs/worlds/intro.png)
 
-- **Start from a robot**: open a complete robot project (board, wired motors
-  and sensors, firmware and World) and press **Run**. There are five: the
-  [Romeo ESP32-S3 line follower](/docs/worlds/example-romeo-line-follower/),
-  the [Devastator tank](/docs/worlds/example-devastator-tank/), an
-  [Arduino Uno line follower](https://velxio.dev/example/uno-l293d-line-follower-3d)
-  with an L293D, an [ESP32 obstacle avoider](https://velxio.dev/example/esp32-obstacle-avoider-3d)
-  with an HC-SR04, and an [ESP32 robot arm](https://velxio.dev/example/esp32-servo-arm-3d)
-  whose four servos follow four knobs.
+- **Open a finished project**: a circuit, its firmware and its World, ready to
+  press **Run**. The projects whose parts are closest to yours come first.
+  [Places of everyday life](/docs/worlds/places/) are the projects people build
+  most: a car park with a barrier, a greenhouse that waters itself, a street
+  crossing, a kitchen with a gas alarm. *Robots and machines* are robots on
+  wheels and on legs, an arm, a hand and a drone, among them the
+  [Romeo ESP32-S3 line follower](/docs/worlds/example-romeo-line-follower/). All
+  of them are in [the gallery](https://velxio.dev/examples?facet=3d), with more
+  that the introduction does not show, such as the
+  [Devastator tank](/docs/worlds/example-devastator-tank/).
 - **Create a world for this circuit**: Velxio builds a starting scene from
   what is on your canvas. Motors become a robot (two or four wheels), line
   sensors get a taped track under them, a distance sensor gets obstacles in
-  front of it, and servos alone become a robot arm on a small table.
+  front of it, and servos alone become a robot arm on a small table. A screen
+  with no motor or servo becomes a handheld device. A circuit with no DC motor,
+  servo or screen starts with an empty scene, and the introduction says so.
+- **Build with Velxio AI**: opens the assistant next to your circuit, to have
+  it build the scene. See [Auto](/docs/ai/agent-mode/).
 - **Copy AI prompt**: copies a brief with your boards, parts, wiring and
   firmware for ChatGPT, Claude or Gemini, so an AI can write any World you
   describe. See [Write your own World](/docs/worlds/write-your-own/).
@@ -50,9 +56,10 @@ stays next to it, so you can watch the motors turn on the circuit while the
 robot drives. The loop closes about 125 times per second:
 
 1. The firmware sets pins: a direction and a PWM duty for each motor, a pulse
-   for each servo.
-2. Velxio reads each motor's drive (through whatever driver the circuit uses)
-   and each servo's angle, and sends them to the World.
+   for each servo, a level for an LED, a tone for a buzzer.
+2. Velxio reads each motor's drive (through whatever driver the circuit uses),
+   each servo's angle, and whether each LED is lit and each buzzer sounds, and
+   sends them to the World.
 3. The World moves the robot and measures the scene: the tape under each line
    sensor, the nearest obstacle in front of each distance sensor, the robot's
    acceleration and turn rate for an IMU.
@@ -89,16 +96,24 @@ and it is the fallback when 3D is not available.
 ## What a World works with
 
 - **Reads**: DC motors and gear motors (behind an L293D, a transistor or
-  MOSFET, a board's onboard driver, or straight on a pin), servos and LEDs.
-- **Feeds**: the DFRobot Gravity line tracker, the URM09 and URM37 ultrasonic
-  sensors, the HC-SR04 and the MPU6050 IMU.
+  MOSFET, a board's onboard driver, or straight on a pin), servos, steppers,
+  LEDs and RGB LEDs, buzzers, relays, joysticks and slide switches. It shows the
+  picture of a screen too: the 16x2 and 20x4 LCDs, OLEDs, TFTs and e-paper.
+- **Feeds**: distance sensors, line trackers, motion (PIR), light, temperature
+  and humidity, soil moisture, water, gas, flame, RFID cards and the MPU6050
+  IMU. It also presses pushbuttons and the keys of a keypad.
 
-Every other part (displays, buzzers, RGB LEDs) keeps working on the canvas. Details
-and firmware recipes: [Motors and sensors](/docs/worlds/motors-and-sensors/).
+Every other part (a 7-segment display, a potentiometer, an LED strip) keeps
+working on the canvas. The complete list, with firmware recipes:
+[Motors and sensors](/docs/worlds/motors-and-sensors/).
 
-## It is a file
+## It is a file, and a folder when it grows
 
-A World is one file, `world.html`, in the board's file group next to the
-sketch. It is saved, shared and exported with the project, and it never goes
-to the board: it is not compiled, not written to flash and not copied to the
-microSD card. Delete the file and the project has no World.
+A World is `world.html`, in the board's file group next to the sketch. A World
+of more than a few hundred lines is easier to read and to change in parts: its
+JavaScript can go in a folder `world/` beside the page, one thing in each file
+(see [Write your own World](/docs/worlds/write-your-own/#a-world-in-several-files)).
+
+Both are saved, shared and exported with the project, and never go to the
+board: they are not compiled, not written to flash and not copied to the
+microSD card. Delete `world.html` and the project has no World.

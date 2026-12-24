@@ -16,14 +16,22 @@ firmware is the same code that runs the real robot.
 | DC motor, gear motor with encoder       | `drive`, from -1 to 1: the duty on the motor, sign = direction |
 | Servo                                   | `angle`, 0 to 180 degrees                                     |
 | LED                                     | `on` (true when lit) and `brightness`, 0 to 1 (follows PWM)   |
+| RGB LED                                 | `red`, `green` and `blue`, 0 to 1 each (follows PWM)          |
+| Buzzer, Grove buzzers                   | `on` (true while it sounds) and `frequency`, the pitch in Hz  |
+| Relay                                   | `on` (true while its coil is pulled in)                       |
+| Stepper motor                           | `turns` of the shaft since the program started, clockwise up  |
+| Joystick, slide switch                  | where the person holds it: `x` and `y` from -1 to 1, `value` 0 or 1 |
+| LCD 16x2 and 20x4, OLED, TFT, e-paper   | the picture on the screen, to put on a model or a sign        |
 
 A motor's drive is read through whatever drives it: an L293D, a transistor or
 MOSFET, a board's onboard driver (the Romeo boards), or a pin straight to the
 motor. A robot side follows the average drive of its motors, with a little
 inertia (about 80 ms) and a small deadband, like a real gearbox.
 
-An LED does not move anything, but a World you write yourself can draw it: a
-traffic light at a crossing, a lighthouse, a lamp in a room.
+An LED, a buzzer or a screen does not move anything, but a World you write
+yourself can show it: a traffic light at a crossing, a siren over a door, the
+number of free spaces at the entrance of a car park. The
+[places](/docs/worlds/places/) of the gallery do all three.
 
 ## What the World writes
 
@@ -33,11 +41,28 @@ traffic light at a crossing, a lighthouse, a lamp in a room.
 | DFRobot URM09, Trig mode (SEN0388)     | distance, 2 to 500 cm                                      | one pin: a 10 us trigger, then `pulseIn(pin, HIGH) / 58.0`    |
 | DFRobot URM37 V5.0, PWM mode           | distance, 2 to 500 cm                                      | pull COMP/TRIG low, then `pulseIn(ECHO, LOW) / 50`            |
 | HC-SR04                                | distance, 2 to 400 cm                                      | TRIG high 10 us, then `pulseIn(ECHO, HIGH) / 58.0`            |
+| Grove infrared distance, 80 cm         | distance, 10 to 80 cm                                      | `analogRead`: farther is fewer volts                          |
+| PIR motion sensor (HC-SR501)           | somebody moves                                             | `digitalRead`: HIGH for 3 seconds after the last movement     |
+| Light sensor module (LDR)              | light in lux, 0 to 1000                                    | `analogRead` on AO: more light is fewer volts                 |
+| DHT22, Grove DHT11                     | temperature in Celsius, humidity in %                      | the DHT library, once every 2 seconds                         |
+| DS18B20                                | temperature in Celsius, -55 to 125                         | the DallasTemperature library                                 |
+| NTC temperature sensor                 | temperature in Celsius, -40 to 125                         | `analogRead`: warmer is fewer volts                           |
+| Soil moisture (Grove, DFRobot)         | moisture in %, 0 dry to 100 in water                       | `analogRead`: wetter is more volts on the Grove one, fewer on DFRobot's |
+| Gas sensor (MQ-2, plain and Grove)     | gas level 0 to 1023, or ppm on the Grove one               | `analogRead`: more gas is more volts                          |
+| Flame sensor                           | intensity, 0 no flame to 1023 a flame right in front       | `analogRead` on AOUT: a flame is fewer volts                  |
+| Grove water sensor                     | how much of it is wet, in %                                | `analogRead`: wetter is fewer volts                           |
+| RFID reader RC522                      | a card on it or not, and which of four                     | the MFRC522 library                                           |
+| Grove 125 kHz RFID reader              | the number of a card that passes                           | the serial port of the reader                                 |
 | MPU6050                                | acceleration in g, rotation in degrees per second          | I2C, as on the real chip                                       |
 
-Distance sensors look straight ahead from the robot's bumper, with a narrow
-cone of about 12 degrees each side. Line sensors sample the mat (or the ramp)
-right under them.
+On a robot, distance sensors look straight ahead from the bumper, with a narrow
+cone of about 12 degrees each side, and line sensors sample the mat (or the
+ramp) right under them. In a World of your own you decide what each one
+measures.
+
+A World can also press the **pushbuttons** of the circuit, and the keys of a
+**membrane keypad**: the program reads them as if you had clicked them on the
+canvas.
 
 ## Drive a robot: the firmware side
 
