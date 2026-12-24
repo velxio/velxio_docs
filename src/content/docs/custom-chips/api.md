@@ -125,7 +125,11 @@ static uint8_t on_exchange(void* ud, uint8_t mosi) {
 Keep a transfer armed with `vx_spi_start` as well: a bit-banged master
 reads MISO before its byte is complete, and that comes from the buffer.
 If `on_exchange` fails (a failed `assert`, a bad pointer), the master
-reads `0xFF` for that byte, the level an undriven MISO line idles at.
+reads `0xFF` for that byte.
+
+Where no chip answers, the master reads the level of its own MISO pin:
+`0x00` with the pin on `GND`, `0xFF` with a pull-up or with nothing on the
+pin, and `0x00` on a free pin of a Raspberry Pi Pico, whose pull-down is on.
 
 ## Time and timers
 
