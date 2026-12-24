@@ -181,6 +181,13 @@ slow firmware (slow firmware keeps its clock moving and is never ended this
 way). Run it again. If it stops at the same point, write to us with the run
 id.
 
+### engine_failed
+
+The engine that simulates the board failed: the firmware used something that
+the simulator does not have, and the message names it. That is a fault of the
+simulator, not of your test, and the run is not billed. Running it again
+usually gives the same result: write to us with the run id.
+
 ### renderer_crash
 
 The browser that runs the simulation crashed. Run it again; if it happens
