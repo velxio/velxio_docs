@@ -530,11 +530,11 @@ run ends and is billed like any other.
 
 The image was built for more flash than CI simulates on this board: its
 header declares a larger flash than the board's size on the
-[board list](/docs/ci/boards/). The engine models a fixed flash, so firmware
-that checks the flash size or keeps data past it (NVS, Preferences, saved
-WiFi settings, a filesystem) can fail at boot. The run goes on. Build with
-the flash size set to what the message names, or less. A file longer than
-the board's flash is refused instead, with
+[board list](/docs/ci/boards/). The ESP32-C3, C5 and C6 boards have a fixed
+flash there, so firmware that checks the flash size or keeps data past it
+(NVS, Preferences, saved WiFi settings, a filesystem) can fail at boot. The
+run goes on. Build with the flash size set to what the message names, or
+less. A file longer than the board's flash is refused instead, with
 [`firmware_too_large`](#firmware_too_large).
 
 ### no_camera

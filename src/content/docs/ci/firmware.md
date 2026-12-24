@@ -274,7 +274,7 @@ of these. None of them is a fault of the firmware on real hardware.
 | ---- | ------ | ---------- |
 | The console is on USB-Serial-JTAG ("USB CDC On Boot" in Arduino, `CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG` in ESP-IDF) | `esp32-c3`, `aitewinrobot-esp32c3-supermini`, `esp-sensairshuttle` | Build with the console on UART0 (USB CDC On Boot disabled). On `xiao-esp32-c3` and `esp32-c3-lcdkit`, and on the S3, C6 and P4 boards, the USB-Serial-JTAG console is shown. |
 | The console is the TinyUSB (USB-OTG) port | ESP32-S3 boards, the stock `arduino-nano-esp32` definition | Select the "Hardware CDC and JTAG" USB mode, or print on UART0. |
-| The image declares more flash than the simulated board has | ESP32-S3 (8 MB simulated), ESP32-C6 and C5 (4 MB) | Build with a flash size of 8 MB or less on the S3 and 4 MB on the C6 and C5. A 16 MB S3 image boots, logs a flash-size warning, and then NVS, Preferences and WiFi fail. |
+| The image declares more flash than the simulated board has | ESP32-C3, C5 and C6 (4 MB) | Build with a flash size of 4 MB. The run starts with a [`flash_size`](/docs/ci/troubleshooting/#flash_size) warning, and then NVS, Preferences and WiFi can fail. The other ESP32 boards have the flash that their image was built for. |
 | The image is built for a newer chip revision | ESP32-P4 | The simulated P4 is revision 0: build with `CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y`. |
 | The firmware waits for the network before its first print | every board with a radio | CI has no network: a connection may never complete, and a request never gets an answer. Print first, or skip the network in the CI build. |
 | The first line comes later than the budget | ESP32 | An ESP32 spends its first simulated second in the bootloader, and several with a large application. Give `--timeout` a few seconds of room. |
@@ -293,7 +293,6 @@ families that build differs from what your own toolchain produces:
 | ------ | ------------------ | ---------------------- |
 | RP2040, RP2350 | `Serial` is mapped to the UART; the RP2350 is built as RISC-V | `Serial` is USB; the RP2350 default is ARM |
 | ESP32 (Arduino) | the loop task sleeps one tick after every `loop()`; WiFi network names are rewritten for the simulated access point | `loop()` runs back to back; your own network names |
-| ESP32-S3 | flash declared as 8 MB | the board definition's size, 16 MB on several |
 | ESP32-P4 | built for chip revision 0 | the SDK default |
 
 On AVR and STM32 boards the two are the same program. So "it runs in the editor" tells

@@ -152,7 +152,7 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
   a build option moves the console. `silent`: it prints on a port CI does not read.
   `not verified`: no such build has run in CI yet.
 - **Flash**: the flash size the simulated board has. A dash: the table gives no size for
-  this board.
+  this board. An ESP32, ESP32-S3 or ESP32-P4 has the flash its image was built for.
 - **Limits**: the codes explained under [Limit codes](#limit-codes).
 - **Warnings**: the warnings every run on this board carries. Each has an entry in
   [Troubleshooting](/docs/ci/troubleshooting/#warnings).
@@ -223,35 +223,35 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 
 ### ESP32: console and limits
 
-| kind                             | CI reads               | a stock build    | flash | limits               | warnings                  |
-| -------------------------------- | ---------------------- | ---------------- | ----- | -------------------- | ------------------------- |
-| `esp32`                          | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
-| `esp32-s3`                       | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`              |
-| `esp32-c3`                       | UART0                  | shown by default | 4 MB  | `usb-c3`             | `no_network`              |
-| `esp32-c6`                       | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`              |
-| `esp32-devkit-c-v4`              | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
-| `esp32-cam`                      | UART0                  | shown            | 4 MB  | -                    | `no_network`, `no_camera` |
-| `wemos-lolin32-lite`             | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
-| `xiao-esp32-s3`                  | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`              |
-| `arduino-nano-esp32`             | UART0, USB-Serial-JTAG | silent           | 8 MB  | `tinyusb`, `flash16` | `no_network`              |
-| `xiao-esp32-c3`                  | UART0, USB-Serial-JTAG | shown            | 4 MB  | -                    | `no_network`              |
-| `aitewinrobot-esp32c3-supermini` | UART0                  | silent           | 4 MB  | `usb-c3`             | `no_network`              |
-| `xiao-esp32c6`                   | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`              |
-| `esp32-p4`                       | UART0, USB-Serial-JTAG | shown            | -     | `p4-rev`             | `no_network`              |
-| `m5stack-core`                   | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
-| `esp32-c3-lcdkit`                | UART0, USB-Serial-JTAG | shown            | 4 MB  | -                    | `no_network`              |
-| `cardputer-adv`                  | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`              |
-| `xiao-esp32s3-sense`             | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`, `no_camera` |
-| `esp-vocat`                      | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`              |
-| `esp32-s3-eye`                   | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`, `no_camera` |
-| `esp-sensairshuttle`             | UART0                  | shown by default | 4 MB  | `flash4`, `usb-c5`   | `no_network`              |
-| `lilygo-t-display-s3`            | UART0, USB-Serial-JTAG | shown            | 8 MB  | `flash16`            | `no_network`              |
-| `dfrobot-firebeetle2-esp32e`     | UART0                  | shown            | 4 MB  | -                    | `no_network`              |
-| `dfrobot-beetle-esp32c3`         | UART0                  | shown by default | 4 MB  | `usb-c3`             | `no_network`              |
-| `dfrobot-firebeetle2-esp32s3`    | UART0, USB-Serial-JTAG | shown            | 8 MB  | -                    | `no_network`, `no_camera` |
-| `dfrobot-unihiker-k10`           | UART0, USB-Serial-JTAG | not verified     | 8 MB  | -                    | `no_network`, `no_camera` |
-| `dfrobot-firebeetle2-esp32c6`    | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`              |
-| `dfrobot-beetle-esp32c6`         | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`             | `no_network`              |
+| kind                             | CI reads               | a stock build    | flash | limits             | warnings                  |
+| -------------------------------- | ---------------------- | ---------------- | ----- | ------------------ | ------------------------- |
+| `esp32`                          | UART0                  | shown            | -     | -                  | `no_network`              |
+| `esp32-s3`                       | UART0, USB-Serial-JTAG | shown            | -     | -                  | `no_network`              |
+| `esp32-c3`                       | UART0                  | shown by default | 4 MB  | `usb-c3`           | `no_network`              |
+| `esp32-c6`                       | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`           | `no_network`              |
+| `esp32-devkit-c-v4`              | UART0                  | shown            | -     | -                  | `no_network`              |
+| `esp32-cam`                      | UART0                  | shown            | -     | -                  | `no_network`, `no_camera` |
+| `wemos-lolin32-lite`             | UART0                  | shown            | -     | -                  | `no_network`              |
+| `xiao-esp32-s3`                  | UART0, USB-Serial-JTAG | shown            | -     | -                  | `no_network`              |
+| `arduino-nano-esp32`             | UART0, USB-Serial-JTAG | silent           | -     | `tinyusb`          | `no_network`              |
+| `xiao-esp32-c3`                  | UART0, USB-Serial-JTAG | shown            | 4 MB  | -                  | `no_network`              |
+| `aitewinrobot-esp32c3-supermini` | UART0                  | silent           | 4 MB  | `usb-c3`           | `no_network`              |
+| `xiao-esp32c6`                   | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`           | `no_network`              |
+| `esp32-p4`                       | UART0, USB-Serial-JTAG | shown            | -     | `p4-rev`           | `no_network`              |
+| `m5stack-core`                   | UART0                  | shown            | -     | -                  | `no_network`              |
+| `esp32-c3-lcdkit`                | UART0, USB-Serial-JTAG | shown            | 4 MB  | -                  | `no_network`              |
+| `cardputer-adv`                  | UART0, USB-Serial-JTAG | shown            | -     | -                  | `no_network`              |
+| `xiao-esp32s3-sense`             | UART0, USB-Serial-JTAG | shown            | -     | -                  | `no_network`, `no_camera` |
+| `esp-vocat`                      | UART0, USB-Serial-JTAG | shown            | -     | -                  | `no_network`              |
+| `esp32-s3-eye`                   | UART0, USB-Serial-JTAG | shown            | -     | -                  | `no_network`, `no_camera` |
+| `esp-sensairshuttle`             | UART0                  | shown by default | 4 MB  | `flash4`, `usb-c5` | `no_network`              |
+| `lilygo-t-display-s3`            | UART0, USB-Serial-JTAG | shown            | -     | -                  | `no_network`              |
+| `dfrobot-firebeetle2-esp32e`     | UART0                  | shown            | -     | -                  | `no_network`              |
+| `dfrobot-beetle-esp32c3`         | UART0                  | shown by default | 4 MB  | `usb-c3`           | `no_network`              |
+| `dfrobot-firebeetle2-esp32s3`    | UART0, USB-Serial-JTAG | shown            | -     | -                  | `no_network`, `no_camera` |
+| `dfrobot-unihiker-k10`           | UART0, USB-Serial-JTAG | not verified     | -     | -                  | `no_network`, `no_camera` |
+| `dfrobot-firebeetle2-esp32c6`    | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`           | `no_network`              |
+| `dfrobot-beetle-esp32c6`         | UART0, USB-Serial-JTAG | shown            | 4 MB  | `flash4`           | `no_network`              |
 
 - `esp32-c3`, `dfrobot-beetle-esp32c3`: CI reads UART0 on this board: a build with USB CDC On Boot enabled prints on USB and shows nothing. Build with it disabled.
 - `arduino-nano-esp32`: Its stock board definition prints on the TinyUSB (USB-OTG) port, which CI does not simulate: select the Hardware CDC and JTAG USB mode, or print on UART0.
@@ -290,7 +290,6 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 | `usb-c3`     | CI reads UART0 only on this ESP32-C3 board. A build with USB CDC On Boot enabled prints on USB-Serial-JTAG and shows nothing.                                                                        |
 | `usb-c5`     | CI reads UART0 only on this ESP32-C5 board. A build with its console on USB-Serial-JTAG shows nothing.                                                                                               |
 | `tinyusb`    | The TinyUSB (USB-OTG) console is not simulated. Select the Hardware CDC and JTAG USB mode, or print on UART0.                                                                                        |
-| `flash16`    | The vendor's board definition declares 16 MB of flash and the simulated board has 8 MB. A 16 MB image boots, then NVS, Preferences and WiFi fail: build with 8 MB or less.                           |
 | `flash4`     | The simulated board has 4 MB of flash. What an image holds beyond 4 MB is dropped.                                                                                                                   |
 | `p4-rev`     | The simulated ESP32-P4 is silicon revision 0: build with `CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y`.                                                                                                     |
 | `busy-slow`  | Firmware that never sleeps runs far below real time. The number is the simulated seconds per second of wall clock at the slow end of what was measured: see [How long a run takes](/docs/ci/speed/). |
@@ -304,21 +303,21 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 These run in the Velxio editor and not in CI yet. Each is refused before the run starts,
 and the message names what the board waits for.
 
-| kind                          | board                         | status  | waits for                |
-| ----------------------------- | ----------------------------- | ------- | ------------------------ |
-| `esp32-p4-preview`            | ESP32-P4 (preview)            | planned | verification in CI       |
-| `abrobot-esp32c3-oled`        | ESP32-C3 0.42" OLED           | planned | verification in CI       |
-| `dfrobot-romeo-esp32s3`       | DFRobot Romeo ESP32-S3        | planned | 16 MB flash images in CI |
-| `dfrobot-firebeetle2-esp32c5` | DFRobot FireBeetle 2 ESP32-C5 | planned | verification in CI       |
-| `dfrobot-firebeetle2-esp32p4` | DFRobot FireBeetle 2 ESP32-P4 | planned | verification in CI       |
-| `dfrobot-beetle-rp2040`       | DFRobot Beetle RP2040         | planned | verification in CI       |
-| `raspberry-pi-zero`           | Raspberry Pi Zero             | planned | Python projects in CI    |
-| `raspberry-pi-1`              | Raspberry Pi 1B+              | planned | Python projects in CI    |
-| `raspberry-pi-2`              | Raspberry Pi 2B               | planned | Python projects in CI    |
-| `raspberry-pi-3`              | Raspberry Pi 3B               | planned | Python projects in CI    |
-| `raspberry-pi-4`              | Raspberry Pi 4B               | planned | Python projects in CI    |
-| `raspberry-pi-5`              | Raspberry Pi 5                | planned | Python projects in CI    |
-| `unihiker-m10`                | UNIHIKER M10                  | planned | Python projects in CI    |
+| kind                          | board                         | status  | waits for             |
+| ----------------------------- | ----------------------------- | ------- | --------------------- |
+| `esp32-p4-preview`            | ESP32-P4 (preview)            | planned | verification in CI    |
+| `abrobot-esp32c3-oled`        | ESP32-C3 0.42" OLED           | planned | verification in CI    |
+| `dfrobot-romeo-esp32s3`       | DFRobot Romeo ESP32-S3        | planned | verification in CI    |
+| `dfrobot-firebeetle2-esp32c5` | DFRobot FireBeetle 2 ESP32-C5 | planned | verification in CI    |
+| `dfrobot-firebeetle2-esp32p4` | DFRobot FireBeetle 2 ESP32-P4 | planned | verification in CI    |
+| `dfrobot-beetle-rp2040`       | DFRobot Beetle RP2040         | planned | verification in CI    |
+| `raspberry-pi-zero`           | Raspberry Pi Zero             | planned | Python projects in CI |
+| `raspberry-pi-1`              | Raspberry Pi 1B+              | planned | Python projects in CI |
+| `raspberry-pi-2`              | Raspberry Pi 2B               | planned | Python projects in CI |
+| `raspberry-pi-3`              | Raspberry Pi 3B               | planned | Python projects in CI |
+| `raspberry-pi-4`              | Raspberry Pi 4B               | planned | Python projects in CI |
+| `raspberry-pi-5`              | Raspberry Pi 5                | planned | Python projects in CI |
+| `unihiker-m10`                | UNIHIKER M10                  | planned | Python projects in CI |
 
 ## A board that is not here
 
