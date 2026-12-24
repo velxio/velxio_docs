@@ -20,13 +20,15 @@ Después las señales:
 | Enlace           | Cables                                                                                           | Quién puede participar                                                                                  |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | TX de una a RX de la otra, en ambos sentidos                                                     | Todas las placas. En un Uno, los pines 0 y 1 son también los del monitor serie: usa `SoftwareSerial` en otros dos. |
-| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, las placas STM32 y las que llevan un RP2040, como la Raspberry Pi Pico.                       |
-| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, y un pin del maestro al pin SS (NSS) del esclavo            | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, las placas STM32 y las que llevan un RP2040, como la Raspberry Pi Pico.                       |
+| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, las placas STM32 y las que llevan un RP2040 o un RP2350, como la Raspberry Pi Pico.                       |
+| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, y un pin del maestro al pin SS (NSS) del esclavo            | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, las placas STM32 y las que llevan un RP2040 o un RP2350, como la Raspberry Pi Pico.                       |
 | **Una línea simple** | Un pin a otro                                                                                | Todas las placas. Un nivel llega a la otra placa unos 20 ms después, y un pulso conserva su duración.   |
 
-Un ESP32, un RP2350, las demás placas XIAO y una Raspberry Pi solo pueden ser el maestro
-de un bus I2C o SPI por ahora. Una placa de 5 V, como el Uno, pone 5 V en sus líneas: el verificador de
-circuitos nombra los pines de la otra placa que no los admiten.
+Un ESP32, una Raspberry Pi y las placas XIAO que no llevan un RP2040 ni un RP2350 solo
+pueden ser el maestro de un bus I2C o SPI por ahora. La Badger 2350 y las dos Unicorn no
+tienen SPI en sus pads, así que solo pueden ser el esclavo en I2C. Una placa de 5 V, como el
+Uno, pone 5 V en sus líneas: el verificador de circuitos nombra los pines de la otra placa
+que no los admiten.
 
 ## I2C: un Uno pregunta a una Blue Pill
 
@@ -76,6 +78,11 @@ void loop() {
 Pulsa Run en ambas. El monitor del Uno imprime lo que la Blue Pill lee en `PA0`,
 y -1 mientras la Blue Pill no está en ejecución. En el banco de trabajo las dos líneas también necesitan
 una resistencia de pull-up cada una, salvo que un módulo conectado a ellas traiga la suya.
+
+Una placa con un RP2040 o un RP2350 acepta el sketch del esclavo tal cual, con `A0` en lugar
+de `PA0`. SDA es `GP4` y SCL es `GP5`, los pads `SDA` y `SCL` de una Badger 2350 o una
+Galactic Unicorn. En una XIAO son `D4` y `D5`, que en la XIAO RP2350 pertenecen a `Wire1`:
+ahí escribe `Wire1` en lugar de `Wire`.
 
 ## SPI: la placa que es el esclavo
 
@@ -153,6 +160,12 @@ void loop() {
 En `SPI_MODE0` este chip quiere el pin de selección en HIGH entre dos bytes, así que el
 maestro lo pone en LOW y de nuevo en HIGH para cada uno. En `SPI_MODE3` pueden ir muchos
 bytes con una sola selección.
+
+Una placa con un RP2350 acepta el mismo sketch. En una **XIAO RP2350** el byte entra por
+`D9` y la respuesta sale por `D10`; el reloj es `D8` y el pin de selección, `D3`. En una
+**Pico Plus 2 W** indica los pines de la Pico antes de `SPISlave.begin()`, porque su core
+trae los del conector SP/CE: `SPISlave.setRX(16)`, `SPISlave.setTX(19)`,
+`SPISlave.setSCK(18)` y `SPISlave.setCS(17)`.
 
 El maestro no espera al esclavo: un byte que llega mientras el esclavo está
 imprimiendo se pierde, aquí como en el banco de trabajo. Guarda un mensaje largo en un búfer e

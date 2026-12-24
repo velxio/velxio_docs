@@ -19,11 +19,15 @@ Dann die Signale:
 | Verbindung       | Leitungen                                                                                        | Wer teilnehmen kann                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | TX des einen mit RX des anderen, in beide Richtungen                                             | Jedes Board. Bei einem Uno sind die Pins 0 und 1 auch die des Serial-Monitors: nutze `SoftwareSerial` auf zwei anderen. |
-| **I2C**          | SDA mit SDA, SCL mit SCL                                                                         | Master: jedes Board. Slave: Arduino Uno, Nano und Mega, die STM32-Boards und die mit einem RP2040, etwa der Raspberry Pi Pico.                          |
-| **SPI**          | SCK mit SCK, MOSI mit MOSI, MISO mit MISO und ein Pin des Masters mit dem SS- (NSS-)Pin des Slaves | Master: jedes Board. Slave: Arduino Uno, Nano und Mega, die STM32-Boards und die mit einem RP2040, etwa der Raspberry Pi Pico.                          |
+| **I2C**          | SDA mit SDA, SCL mit SCL                                                                         | Master: jedes Board. Slave: Arduino Uno, Nano und Mega, die STM32-Boards und die mit einem RP2040 oder RP2350, etwa der Raspberry Pi Pico.                          |
+| **SPI**          | SCK mit SCK, MOSI mit MOSI, MISO mit MISO und ein Pin des Masters mit dem SS- (NSS-)Pin des Slaves | Master: jedes Board. Slave: Arduino Uno, Nano und Mega, die STM32-Boards und die mit einem RP2040 oder RP2350, etwa der Raspberry Pi Pico.                          |
 | **Eine einfache Leitung** | Ein Pin mit einem anderen                                                                 | Jedes Board. Ein Pegel erreicht das andere Board etwa 20 ms später, und ein Impuls behält seine Länge.  |
 
-Ein ESP32, ein RP2350, die übrigen XIAO-Boards und ein Raspberry Pi können vorerst nur der Master eines I2C- oder SPI-Busses sein. Ein 5-V-Board wie der Uno legt 5 V auf seine Leitungen: Der Schaltungsprüfer nennt die Pins des anderen Boards, die diese nicht vertragen.
+Ein ESP32, ein Raspberry Pi und die XIAO-Boards ohne RP2040 oder RP2350 können vorerst nur
+der Master eines I2C- oder SPI-Busses sein. Das Badger 2350 und die beiden Unicorns haben
+kein SPI auf ihren Pads und können daher nur an I2C der Slave sein. Ein 5-V-Board wie der
+Uno legt 5 V auf seine Leitungen: Der Schaltungsprüfer nennt die Pins des anderen Boards,
+die diese nicht vertragen.
 
 ## I2C: Ein Uno fragt einen Blue Pill
 
@@ -73,6 +77,11 @@ void loop() {
 Drücke Run auf beiden. Der Monitor des Uno gibt aus, was der Blue Pill auf `PA0` liest,
 und -1, solange der Blue Pill nicht läuft. Am Labortisch brauchen die beiden Leitungen außerdem
 je einen Pull-up-Widerstand, sofern kein Modul an ihnen einen eigenen mitbringt.
+
+Ein Board mit einem RP2040 oder RP2350 nimmt den Sketch des Slaves, wie er ist, mit `A0`
+statt `PA0`. SDA ist `GP4` und SCL `GP5`, die Pads `SDA` und `SCL` eines Badger 2350 oder
+Galactic Unicorn. Auf einem XIAO sind es `D4` und `D5`, die beim XIAO RP2350 zu `Wire1`
+gehören: Schreibe dort `Wire1` statt `Wire`.
 
 ## SPI: Das Board, das der Slave ist
 
@@ -151,6 +160,12 @@ void loop() {
 Im `SPI_MODE0` will dieser Chip den Select-Pin zwischen zwei Bytes auf HIGH, der Master zieht
 ihn also für jedes auf LOW und wieder auf HIGH. Im `SPI_MODE3` können viele Bytes unter einem
 Select laufen.
+
+Ein Board mit einem RP2350 nimmt denselben Sketch. Auf einem **XIAO RP2350** kommt das Byte
+an `D9` herein und die Antwort geht an `D10` hinaus; der Takt ist `D8`, der Select-Pin `D3`.
+Auf einem **Pico Plus 2 W** gib die Pins des Pico vor `SPISlave.begin()` an, weil sein Core
+die des SP/CE-Steckers hat: `SPISlave.setRX(16)`, `SPISlave.setTX(19)`,
+`SPISlave.setSCK(18)` und `SPISlave.setCS(17)`.
 
 Der Master wartet nicht auf den Slave: Ein Byte, das eintrifft, während der Slave
 ausgibt, geht verloren, hier wie am Labortisch. Sammle eine lange Nachricht in einem Puffer und

@@ -20,13 +20,15 @@ Poi i segnali:
 | Collegamento     | Fili                                                                                             | Chi può partecipare                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | TX di una a RX dell'altra, in entrambe le direzioni                                              | Ogni scheda. Su un Uno, i pin 0 e 1 sono anche quelli del monitor seriale: usa `SoftwareSerial` su altri due. |
-| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Master: ogni scheda. Slave: Arduino Uno, Nano e Mega, le schede STM32 e quelle con un RP2040, come il Raspberry Pi Pico.                                |
-| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, e un pin del master al pin SS (NSS) dello slave             | Master: ogni scheda. Slave: Arduino Uno, Nano e Mega, le schede STM32 e quelle con un RP2040, come il Raspberry Pi Pico.                                |
+| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Master: ogni scheda. Slave: Arduino Uno, Nano e Mega, le schede STM32 e quelle con un RP2040 o un RP2350, come il Raspberry Pi Pico.                                |
+| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, e un pin del master al pin SS (NSS) dello slave             | Master: ogni scheda. Slave: Arduino Uno, Nano e Mega, le schede STM32 e quelle con un RP2040 o un RP2350, come il Raspberry Pi Pico.                                |
 | **Una linea semplice** | Un pin a un altro                                                                          | Ogni scheda. Un livello raggiunge l'altra scheda dopo circa 20 ms, e un impulso mantiene la sua durata. |
 
-Un ESP32, un RP2350, le altre schede XIAO e un Raspberry Pi per ora possono essere solo il
-master di un bus I2C o SPI. Una scheda a 5 V, come l'Uno, mette 5 V sulle sue linee: il verificatore di circuito
-indica i pin dell'altra scheda che non li tollerano.
+Un ESP32, un Raspberry Pi e le schede XIAO senza un RP2040 o un RP2350 per ora possono
+essere solo il master di un bus I2C o SPI. Il Badger 2350 e i due Unicorn non hanno l'SPI
+sui loro pad, quindi possono essere lo slave solo su I2C. Una scheda a 5 V, come l'Uno,
+mette 5 V sulle sue linee: il verificatore di circuito indica i pin dell'altra scheda che
+non li tollerano.
 
 ## I2C: un Uno interroga una Blue Pill
 
@@ -76,6 +78,11 @@ void loop() {
 Premi Run su entrambe. Il monitor dell'Uno stampa ciò che la Blue Pill legge su `PA0`,
 e -1 mentre la Blue Pill non è in esecuzione. Sul banco le due linee hanno bisogno anche di
 una resistenza di pull-up ciascuna, a meno che un modulo collegato non ne porti una propria.
+
+Una scheda con un RP2040 o un RP2350 accetta lo sketch dello slave così com'è, con `A0` al
+posto di `PA0`. SDA è `GP4` e SCL è `GP5`, i pad `SDA` e `SCL` di un Badger 2350 o di un
+Galactic Unicorn. Su una XIAO sono `D4` e `D5`, che sulla XIAO RP2350 appartengono a
+`Wire1`: lì scrivi `Wire1` al posto di `Wire`.
 
 ## SPI: la scheda che fa da slave
 
@@ -153,6 +160,12 @@ void loop() {
 In `SPI_MODE0` questo chip vuole il pin di selezione a HIGH tra due byte, quindi il master
 lo porta a LOW e di nuovo a HIGH per ognuno. In `SPI_MODE3` molti byte possono passare con
 una sola selezione.
+
+Una scheda con un RP2350 accetta lo stesso sketch. Su una **XIAO RP2350** il byte entra da
+`D9` e la risposta esce da `D10`; il clock è `D8` e il pin di selezione è `D3`. Su un
+**Pico Plus 2 W** indica i pin del Pico prima di `SPISlave.begin()`, perché il suo core ha
+quelli del connettore SP/CE: `SPISlave.setRX(16)`, `SPISlave.setTX(19)`,
+`SPISlave.setSCK(18)` e `SPISlave.setCS(17)`.
 
 Il master non aspetta lo slave: un byte che arriva mentre lo slave sta
 stampando va perso, qui come sul banco. Tieni un messaggio lungo in un buffer e

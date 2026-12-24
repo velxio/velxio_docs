@@ -20,13 +20,15 @@ Puis les signaux :
 | Liaison          | Fils                                                                                             | Qui peut participer                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | TX de l'une vers RX de l'autre, dans les deux sens                                              | Toutes les cartes. Sur un Uno, les broches 0 et 1 sont aussi celles du moniteur série : utilisez `SoftwareSerial` sur deux autres. |
-| **I2C**          | SDA vers SDA, SCL vers SCL                                                                       | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, les cartes STM32 et celles à RP2040, comme la Raspberry Pi Pico.                   |
-| **SPI**          | SCK vers SCK, MOSI vers MOSI, MISO vers MISO, et une broche du maître vers la broche SS (NSS) de l'esclave | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, les cartes STM32 et celles à RP2040, comme la Raspberry Pi Pico.                   |
+| **I2C**          | SDA vers SDA, SCL vers SCL                                                                       | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, les cartes STM32 et celles à RP2040 ou à RP2350, comme la Raspberry Pi Pico.                   |
+| **SPI**          | SCK vers SCK, MOSI vers MOSI, MISO vers MISO, et une broche du maître vers la broche SS (NSS) de l'esclave | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, les cartes STM32 et celles à RP2040 ou à RP2350, comme la Raspberry Pi Pico.                   |
 | **Une simple ligne** | Une broche vers une autre                                                                     | Toutes les cartes. Un niveau atteint l'autre carte environ 20 ms plus tard, et une impulsion conserve sa durée. |
 
-Un ESP32, un RP2350, les autres cartes XIAO et une Raspberry Pi ne peuvent être que le
-maître d'un bus I2C ou SPI pour l'instant. Une carte 5 V, comme l'Uno, met 5 V sur ses lignes : le vérificateur
-de circuit nomme les broches de l'autre carte qui ne les supportent pas.
+Un ESP32, une Raspberry Pi et les cartes XIAO sans RP2040 ni RP2350 ne peuvent être que le
+maître d'un bus I2C ou SPI pour l'instant. Le Badger 2350 et les deux Unicorn n'ont pas de
+SPI sur leurs pads : ils ne peuvent être l'esclave qu'en I2C. Une carte 5 V, comme l'Uno,
+met 5 V sur ses lignes : le vérificateur de circuit nomme les broches de l'autre carte qui
+ne les supportent pas.
 
 ## I2C : un Uno interroge une Blue Pill
 
@@ -76,6 +78,11 @@ void loop() {
 Appuyez sur Run sur les deux. Le moniteur de l'Uno affiche ce que la Blue Pill lit sur `PA0`,
 et -1 tant que la Blue Pill ne tourne pas. Sur le banc, les deux lignes ont aussi besoin
 d'une résistance de tirage chacune, sauf si un module présent sur ces lignes en apporte une.
+
+Une carte à RP2040 ou à RP2350 prend le sketch de l'esclave tel quel, avec `A0` à la place
+de `PA0`. SDA est `GP4` et SCL `GP5`, les pads `SDA` et `SCL` d'un Badger 2350 ou d'un
+Galactic Unicorn. Sur un XIAO, ce sont `D4` et `D5`, qui appartiennent à `Wire1` sur le XIAO
+RP2350 : écrivez-y `Wire1` à la place de `Wire`.
 
 ## SPI : la carte qui est l'esclave
 
@@ -153,6 +160,12 @@ void loop() {
 En `SPI_MODE0`, cette puce veut la broche de sélection à HIGH entre deux octets : le maître
 la met à LOW puis de nouveau à HIGH pour chacun. En `SPI_MODE3`, plusieurs octets peuvent
 passer sous une seule sélection.
+
+Une carte à RP2350 prend le même sketch. Sur un **XIAO RP2350**, l'octet entre par `D9` et
+la réponse sort par `D10` ; l'horloge est `D8` et la broche de sélection `D3`. Sur une
+**Pico Plus 2 W**, indiquez les broches de la Pico avant `SPISlave.begin()`, car son cœur a
+celles du connecteur SP/CE : `SPISlave.setRX(16)`, `SPISlave.setTX(19)`,
+`SPISlave.setSCK(18)` et `SPISlave.setCS(17)`.
 
 Le maître n'attend pas l'esclave : un octet qui arrive pendant que l'esclave
 imprime est perdu, ici comme sur le banc. Gardez un long message dans un tampon et

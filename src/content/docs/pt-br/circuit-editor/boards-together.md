@@ -20,13 +20,14 @@ Depois os sinais:
 | Ligação          | Fios                                                                                             | Quem pode participar                                                                                    |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | TX de uma ao RX da outra, nos dois sentidos                                                      | Toda placa. Em um Uno, os pinos 0 e 1 também são os do monitor serial: use `SoftwareSerial` em dois outros. |
-| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Mestre: toda placa. Escravo: Arduino Uno, Nano e Mega, as placas STM32 e as que têm um RP2040, como o Raspberry Pi Pico.                               |
-| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, e um pino do mestre ao pino SS (NSS) do escravo            | Mestre: toda placa. Escravo: Arduino Uno, Nano e Mega, as placas STM32 e as que têm um RP2040, como o Raspberry Pi Pico.                               |
+| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Mestre: toda placa. Escravo: Arduino Uno, Nano e Mega, as placas STM32 e as que têm um RP2040 ou um RP2350, como o Raspberry Pi Pico.                               |
+| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, e um pino do mestre ao pino SS (NSS) do escravo            | Mestre: toda placa. Escravo: Arduino Uno, Nano e Mega, as placas STM32 e as que têm um RP2040 ou um RP2350, como o Raspberry Pi Pico.                               |
 | **Uma linha simples** | Um pino a outro                                                                            | Toda placa. Um nível chega à outra placa cerca de 20 ms depois, e um pulso mantém sua duração.          |
 
-Um ESP32, um RP2350, as outras placas XIAO e um Raspberry Pi só podem ser o mestre de um
-barramento I2C ou SPI por enquanto. Uma placa de 5 V, como o Uno, coloca 5 V em suas linhas: o
-verificador de circuito nomeia os pinos da outra placa que não os suportam.
+Um ESP32, um Raspberry Pi e as placas XIAO sem um RP2040 ou um RP2350 só podem ser o mestre
+de um barramento I2C ou SPI por enquanto. O Badger 2350 e os dois Unicorns não têm SPI nos
+pads, então só podem ser o escravo no I2C. Uma placa de 5 V, como o Uno, coloca 5 V em suas
+linhas: o verificador de circuito nomeia os pinos da outra placa que não os suportam.
 
 ## I2C: um Uno pergunta a uma Blue Pill
 
@@ -76,6 +77,11 @@ void loop() {
 Pressione Run nas duas. O monitor do Uno imprime o que a Blue Pill lê em `PA0`,
 e -1 enquanto a Blue Pill não estiver rodando. Na bancada as duas linhas também precisam
 de um resistor de pull-up cada, a menos que um módulo nelas traga o seu.
+
+Uma placa com um RP2040 ou um RP2350 aceita o sketch do escravo como está, com `A0` no lugar
+de `PA0`. SDA é o `GP4` e SCL é o `GP5`, os pads `SDA` e `SCL` de um Badger 2350 ou de um
+Galactic Unicorn. Em um XIAO são o `D4` e o `D5`, que no XIAO RP2350 pertencem ao `Wire1`:
+ali escreva `Wire1` no lugar de `Wire`.
 
 ## SPI: a placa que é escrava
 
@@ -153,6 +159,12 @@ void loop() {
 Em `SPI_MODE0` este chip quer o pino de seleção em HIGH entre dois bytes, então o mestre o
 coloca em LOW e de novo em HIGH a cada um. Em `SPI_MODE3` muitos bytes podem ir com uma
 só seleção.
+
+Uma placa com um RP2350 aceita o mesmo sketch. Em um **XIAO RP2350** o byte entra pelo `D9`
+e a resposta sai pelo `D10`; o clock é o `D8` e o pino de seleção, o `D3`. Em um
+**Pico Plus 2 W** indique os pinos do Pico antes de `SPISlave.begin()`, porque o core dele
+traz os do conector SP/CE: `SPISlave.setRX(16)`, `SPISlave.setTX(19)`, `SPISlave.setSCK(18)`
+e `SPISlave.setCS(17)`.
 
 O mestre não espera pelo escravo: um byte que chega enquanto o escravo está
 imprimindo se perde, aqui como na bancada. Guarde uma mensagem longa em um buffer e

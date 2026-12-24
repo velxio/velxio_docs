@@ -17,16 +17,18 @@ and a Raspberry Pi Pico to an ESP32, over the same wires as the real ones.
 Join the grounds first: a `GND` pin of one board to a `GND` pin of the other.
 Then the signals:
 
-| Link             | Wires                                                                                            | Who can take part                                                                                                                  |
-| ---------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| **UART**         | TX of one to RX of the other, both ways                                                          | Every board. On an Uno, pins 0 and 1 are also the serial monitor's: use `SoftwareSerial` on two others.                            |
-| **I2C**          | SDA to SDA, SCL to SCL                                                                           | Master: every board. Slave: Arduino Uno, Nano and Mega, the STM32 boards, and those with an RP2040, such as the Raspberry Pi Pico. |
-| **SPI**          | SCK to SCK, MOSI to MOSI, MISO to MISO, and a pin of the master to the SS (NSS) pin of the slave | Master: every board. Slave: Arduino Uno, Nano and Mega, the STM32 boards, and those with an RP2040, such as the Raspberry Pi Pico. |
-| **A plain line** | One pin to another                                                                               | Every board. A level reaches the other board about 20 ms later, and a pulse keeps its length.                                      |
+| Link             | Wires                                                                                            | Who can take part                                                                                                                               |
+| ---------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **UART**         | TX of one to RX of the other, both ways                                                          | Every board. On an Uno, pins 0 and 1 are also the serial monitor's: use `SoftwareSerial` on two others.                                         |
+| **I2C**          | SDA to SDA, SCL to SCL                                                                           | Master: every board. Slave: Arduino Uno, Nano and Mega, the STM32 boards, and those with an RP2040 or an RP2350, such as the Raspberry Pi Pico. |
+| **SPI**          | SCK to SCK, MOSI to MOSI, MISO to MISO, and a pin of the master to the SS (NSS) pin of the slave | Master: every board. Slave: Arduino Uno, Nano and Mega, the STM32 boards, and those with an RP2040 or an RP2350, such as the Raspberry Pi Pico. |
+| **A plain line** | One pin to another                                                                               | Every board. A level reaches the other board about 20 ms later, and a pulse keeps its length.                                                   |
 
-An ESP32, an RP2350, the other XIAO boards and a Raspberry Pi can only be the master
-of an I2C or an SPI bus for now. A 5 V board, such as the Uno, puts 5 V on its lines: the circuit
-verifier names the pins of the other board that do not take them.
+An ESP32, a Raspberry Pi and the XIAO boards without an RP2040 or an RP2350 can only be
+the master of an I2C or an SPI bus for now. The Badger 2350 and the two Unicorns have no
+SPI on their pads, so they can be the slave on I2C only. A 5 V board, such as the Uno,
+puts 5 V on its lines: the circuit verifier names the pins of the other board that do
+not take them.
 
 ## I2C: an Uno asks a Blue Pill
 
@@ -76,6 +78,11 @@ void loop() {
 Press Run on both. The Uno's monitor prints what the Blue Pill reads on `PA0`,
 and -1 while the Blue Pill is not running. On the bench the two lines also need
 a pull-up resistor each, unless a module on them brings its own.
+
+A board with an RP2040 or an RP2350 takes the slave's sketch as it is, with `A0` for
+`PA0`. SDA is `GP4` and SCL `GP5`, the `SDA` and `SCL` pads of a Badger 2350 or a
+Galactic Unicorn. On a XIAO they are `D4` and `D5`, which on the XIAO RP2350 belong to
+`Wire1`: write `Wire1` for `Wire` there.
 
 ## SPI: the board that is the slave
 
@@ -152,6 +159,12 @@ void loop() {
 
 In `SPI_MODE0` this chip wants the select pin HIGH between two bytes, so the master takes
 it LOW and HIGH again for each one. In `SPI_MODE3` many bytes can go under one select.
+
+A board with an RP2350 takes the same sketch. On a **XIAO RP2350** the byte comes in on
+`D9` and the answer goes out on `D10`; the clock is `D8`, the select pin `D3`. On a
+**Pico Plus 2 W** name the Pico's pins ahead of `SPISlave.begin()`, because its core has
+those of the SP/CE connector: `SPISlave.setRX(16)`, `SPISlave.setTX(19)`,
+`SPISlave.setSCK(18)` and `SPISlave.setCS(17)`.
 
 The master does not wait for the slave: a byte that comes while the slave is
 printing is lost, here as on the bench. Keep a long message in a buffer and
