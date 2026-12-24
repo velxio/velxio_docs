@@ -20,12 +20,12 @@ Después las señales:
 | Enlace           | Cables                                                                                           | Quién puede participar                                                                                  |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | TX de una a RX de la otra, en ambos sentidos                                                     | Todas las placas. En un Uno, los pines 0 y 1 son también los del monitor serie: usa `SoftwareSerial` en otros dos. |
-| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, y las placas STM32.                       |
-| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, y un pin del maestro al pin SS (NSS) del esclavo            | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, y las placas STM32.                       |
+| **I2C**          | SDA a SDA, SCL a SCL                                                                             | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, las placas STM32 y las que llevan un RP2040, como la Raspberry Pi Pico.                       |
+| **SPI**          | SCK a SCK, MOSI a MOSI, MISO a MISO, y un pin del maestro al pin SS (NSS) del esclavo            | Maestro: todas las placas. Esclavo: Arduino Uno, Nano y Mega, las placas STM32 y las que llevan un RP2040, como la Raspberry Pi Pico.                       |
 | **Una línea simple** | Un pin a otro                                                                                | Todas las placas. Un nivel llega a la otra placa unos 20 ms después, y un pulso conserva su duración.   |
 
-Un ESP32, una Pico, una XIAO o una Raspberry Pi solo pueden ser el maestro de un bus I2C o
-SPI por ahora. Una placa de 5 V, como el Uno, pone 5 V en sus líneas: el verificador de
+Un ESP32, un RP2350, las demás placas XIAO y una Raspberry Pi solo pueden ser el maestro
+de un bus I2C o SPI por ahora. Una placa de 5 V, como el Uno, pone 5 V en sus líneas: el verificador de
 circuitos nombra los pines de la otra placa que no los admiten.
 
 ## I2C: un Uno pregunta a una Blue Pill
@@ -122,6 +122,37 @@ void loop() {
   Serial.println(got);
 }
 ```
+
+En una **Raspberry Pi Pico** el core trae la biblioteca `SPISlave`. El byte del maestro
+entra por GP16 y la respuesta sale por GP19. El reloj es GP18 y el pin de selección, GP17:
+
+```cpp
+#include <SPISlave.h>
+
+volatile byte last = 0;
+byte answer = 0;
+
+void received(uint8_t *data, size_t length) {  // runs as an interrupt
+  last = data[length - 1];       // the byte that came
+  answer = last + 1;
+  SPISlave.setData(&answer, 1);  // the one that goes out with the next
+}
+
+void setup() {
+  Serial.begin(115200);
+  SPISlave.onDataRecv(received);
+  SPISlave.begin(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+}
+
+void loop() {
+  Serial.println(last);
+  delay(500);
+}
+```
+
+En `SPI_MODE0` este chip quiere el pin de selección en HIGH entre dos bytes, así que el
+maestro lo pone en LOW y de nuevo en HIGH para cada uno. En `SPI_MODE3` pueden ir muchos
+bytes con una sola selección.
 
 El maestro no espera al esclavo: un byte que llega mientras el esclavo está
 imprimiendo se pierde, aquí como en el banco de trabajo. Guarda un mensaje largo en un búfer e

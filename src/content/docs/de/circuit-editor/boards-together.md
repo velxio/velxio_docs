@@ -19,11 +19,11 @@ Dann die Signale:
 | Verbindung       | Leitungen                                                                                        | Wer teilnehmen kann                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | TX des einen mit RX des anderen, in beide Richtungen                                             | Jedes Board. Bei einem Uno sind die Pins 0 und 1 auch die des Serial-Monitors: nutze `SoftwareSerial` auf zwei anderen. |
-| **I2C**          | SDA mit SDA, SCL mit SCL                                                                         | Master: jedes Board. Slave: Arduino Uno, Nano und Mega sowie die STM32-Boards.                          |
-| **SPI**          | SCK mit SCK, MOSI mit MOSI, MISO mit MISO und ein Pin des Masters mit dem SS- (NSS-)Pin des Slaves | Master: jedes Board. Slave: Arduino Uno, Nano und Mega sowie die STM32-Boards.                          |
+| **I2C**          | SDA mit SDA, SCL mit SCL                                                                         | Master: jedes Board. Slave: Arduino Uno, Nano und Mega, die STM32-Boards und die mit einem RP2040, etwa der Raspberry Pi Pico.                          |
+| **SPI**          | SCK mit SCK, MOSI mit MOSI, MISO mit MISO und ein Pin des Masters mit dem SS- (NSS-)Pin des Slaves | Master: jedes Board. Slave: Arduino Uno, Nano und Mega, die STM32-Boards und die mit einem RP2040, etwa der Raspberry Pi Pico.                          |
 | **Eine einfache Leitung** | Ein Pin mit einem anderen                                                                 | Jedes Board. Ein Pegel erreicht das andere Board etwa 20 ms später, und ein Impuls behält seine Länge.  |
 
-Ein ESP32, ein Pico, ein XIAO oder ein Raspberry Pi können vorerst nur der Master eines I2C- oder SPI-Busses sein. Ein 5-V-Board wie der Uno legt 5 V auf seine Leitungen: Der Schaltungsprüfer nennt die Pins des anderen Boards, die diese nicht vertragen.
+Ein ESP32, ein RP2350, die übrigen XIAO-Boards und ein Raspberry Pi können vorerst nur der Master eines I2C- oder SPI-Busses sein. Ein 5-V-Board wie der Uno legt 5 V auf seine Leitungen: Der Schaltungsprüfer nennt die Pins des anderen Boards, die diese nicht vertragen.
 
 ## I2C: Ein Uno fragt einen Blue Pill
 
@@ -119,6 +119,38 @@ void loop() {
   Serial.println(got);
 }
 ```
+
+Bei einem **Raspberry Pi Pico** bringt der Core die Bibliothek `SPISlave` mit. Das Byte des
+Masters kommt an GP16 herein, die Antwort geht an GP19 hinaus. Der Takt ist GP18, der
+Select-Pin GP17:
+
+```cpp
+#include <SPISlave.h>
+
+volatile byte last = 0;
+byte answer = 0;
+
+void received(uint8_t *data, size_t length) {  // runs as an interrupt
+  last = data[length - 1];       // the byte that came
+  answer = last + 1;
+  SPISlave.setData(&answer, 1);  // the one that goes out with the next
+}
+
+void setup() {
+  Serial.begin(115200);
+  SPISlave.onDataRecv(received);
+  SPISlave.begin(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+}
+
+void loop() {
+  Serial.println(last);
+  delay(500);
+}
+```
+
+Im `SPI_MODE0` will dieser Chip den Select-Pin zwischen zwei Bytes auf HIGH, der Master zieht
+ihn also für jedes auf LOW und wieder auf HIGH. Im `SPI_MODE3` können viele Bytes unter einem
+Select laufen.
 
 Der Master wartet nicht auf den Slave: Ein Byte, das eintrifft, während der Slave
 ausgibt, geht verloren, hier wie am Labortisch. Sammle eine lange Nachricht in einem Puffer und

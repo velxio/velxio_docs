@@ -17,15 +17,15 @@ and a Raspberry Pi Pico to an ESP32, over the same wires as the real ones.
 Join the grounds first: a `GND` pin of one board to a `GND` pin of the other.
 Then the signals:
 
-| Link             | Wires                                                                                            | Who can take part                                                                                       |
-| ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| **UART**         | TX of one to RX of the other, both ways                                                          | Every board. On an Uno, pins 0 and 1 are also the serial monitor's: use `SoftwareSerial` on two others. |
-| **I2C**          | SDA to SDA, SCL to SCL                                                                           | Master: every board. Slave: Arduino Uno, Nano and Mega, and the STM32 boards.                           |
-| **SPI**          | SCK to SCK, MOSI to MOSI, MISO to MISO, and a pin of the master to the SS (NSS) pin of the slave | Master: every board. Slave: Arduino Uno, Nano and Mega, and the STM32 boards.                           |
-| **A plain line** | One pin to another                                                                               | Every board. A level reaches the other board about 20 ms later, and a pulse keeps its length.           |
+| Link             | Wires                                                                                            | Who can take part                                                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **UART**         | TX of one to RX of the other, both ways                                                          | Every board. On an Uno, pins 0 and 1 are also the serial monitor's: use `SoftwareSerial` on two others.                            |
+| **I2C**          | SDA to SDA, SCL to SCL                                                                           | Master: every board. Slave: Arduino Uno, Nano and Mega, the STM32 boards, and those with an RP2040, such as the Raspberry Pi Pico. |
+| **SPI**          | SCK to SCK, MOSI to MOSI, MISO to MISO, and a pin of the master to the SS (NSS) pin of the slave | Master: every board. Slave: Arduino Uno, Nano and Mega, the STM32 boards, and those with an RP2040, such as the Raspberry Pi Pico. |
+| **A plain line** | One pin to another                                                                               | Every board. A level reaches the other board about 20 ms later, and a pulse keeps its length.                                      |
 
-An ESP32, a Pico, a XIAO or a Raspberry Pi can only be the master of an I2C or an
-SPI bus for now. A 5 V board, such as the Uno, puts 5 V on its lines: the circuit
+An ESP32, an RP2350, the other XIAO boards and a Raspberry Pi can only be the master
+of an I2C or an SPI bus for now. A 5 V board, such as the Uno, puts 5 V on its lines: the circuit
 verifier names the pins of the other board that do not take them.
 
 ## I2C: an Uno asks a Blue Pill
@@ -122,6 +122,36 @@ void loop() {
   Serial.println(got);
 }
 ```
+
+On a **Raspberry Pi Pico** the core has the `SPISlave` library. The byte of the master
+comes in on GP16 and the answer goes out on GP19. The clock is GP18, the select pin GP17:
+
+```cpp
+#include <SPISlave.h>
+
+volatile byte last = 0;
+byte answer = 0;
+
+void received(uint8_t *data, size_t length) {  // runs as an interrupt
+  last = data[length - 1];       // the byte that came
+  answer = last + 1;
+  SPISlave.setData(&answer, 1);  // the one that goes out with the next
+}
+
+void setup() {
+  Serial.begin(115200);
+  SPISlave.onDataRecv(received);
+  SPISlave.begin(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+}
+
+void loop() {
+  Serial.println(last);
+  delay(500);
+}
+```
+
+In `SPI_MODE0` this chip wants the select pin HIGH between two bytes, so the master takes
+it LOW and HIGH again for each one. In `SPI_MODE3` many bytes can go under one select.
 
 The master does not wait for the slave: a byte that comes while the slave is
 printing is lost, here as on the bench. Keep a long message in a buffer and
