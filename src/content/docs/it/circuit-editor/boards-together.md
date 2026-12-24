@@ -25,10 +25,10 @@ Poi i segnali:
 | **Una linea semplice** | Un pin a un altro                                                                          | Ogni scheda. Un livello raggiunge l'altra scheda dopo circa 20 ms, e un impulso mantiene la sua durata. |
 
 Un ESP32, un Raspberry Pi e le schede XIAO senza un RP2040 o un RP2350 per ora possono
-essere solo il master di un bus I2C o SPI. Il Badger 2350 e i due Unicorn non hanno l'SPI
-sui loro pad, quindi possono essere lo slave solo su I2C. Una scheda a 5 V, come l'Uno,
-mette 5 V sulle sue linee: il verificatore di circuito indica i pin dell'altra scheda che
-non li tollerano.
+essere solo il master di un bus I2C o SPI. Il Badger 2350 e gli Unicorn non hanno l'SPI sui
+loro pad, quindi possono essere lo slave solo su I2C. Una scheda a 5 V, come l'Uno, mette 5
+V sulle sue linee: il verificatore di circuito indica i pin dell'altra scheda che non li
+tollerano.
 
 ## I2C: un Uno interroga una Blue Pill
 
@@ -80,9 +80,9 @@ e -1 mentre la Blue Pill non è in esecuzione. Sul banco le due linee hanno biso
 una resistenza di pull-up ciascuna, a meno che un modulo collegato non ne porti una propria.
 
 Una scheda con un RP2040 o un RP2350 accetta lo sketch dello slave così com'è, con `A0` al
-posto di `PA0`. SDA è `GP4` e SCL è `GP5`, i pad `SDA` e `SCL` di un Badger 2350 o di un
-Galactic Unicorn. Su una XIAO sono `D4` e `D5`, che sulla XIAO RP2350 appartengono a
-`Wire1`: lì scrivi `Wire1` al posto di `Wire`.
+posto di `PA0`. SDA è `GP4` e SCL è `GP5`, i pad `SDA` e `SCL` di un Badger 2350. Su una
+XIAO sono `D4` e `D5`, che sulla XIAO RP2350 appartengono a `Wire1`: lì scrivi `Wire1` al
+posto di `Wire`.
 
 ## SPI: la scheda che fa da slave
 

@@ -25,10 +25,10 @@ Puis les signaux :
 | **Une simple ligne** | Une broche vers une autre                                                                     | Toutes les cartes. Un niveau atteint l'autre carte environ 20 ms plus tard, et une impulsion conserve sa durée. |
 
 Un ESP32, une Raspberry Pi et les cartes XIAO sans RP2040 ni RP2350 ne peuvent être que le
-maître d'un bus I2C ou SPI pour l'instant. Le Badger 2350 et les deux Unicorn n'ont pas de
-SPI sur leurs pads : ils ne peuvent être l'esclave qu'en I2C. Une carte 5 V, comme l'Uno,
-met 5 V sur ses lignes : le vérificateur de circuit nomme les broches de l'autre carte qui
-ne les supportent pas.
+maître d'un bus I2C ou SPI pour l'instant. Le Badger 2350 et les Unicorn n'ont pas de SPI
+sur leurs pads : ils ne peuvent être l'esclave qu'en I2C. Une carte 5 V, comme l'Uno, met 5
+V sur ses lignes : le vérificateur de circuit nomme les broches de l'autre carte qui ne les
+supportent pas.
 
 ## I2C : un Uno interroge une Blue Pill
 
@@ -80,9 +80,9 @@ et -1 tant que la Blue Pill ne tourne pas. Sur le banc, les deux lignes ont auss
 d'une résistance de tirage chacune, sauf si un module présent sur ces lignes en apporte une.
 
 Une carte à RP2040 ou à RP2350 prend le sketch de l'esclave tel quel, avec `A0` à la place
-de `PA0`. SDA est `GP4` et SCL `GP5`, les pads `SDA` et `SCL` d'un Badger 2350 ou d'un
-Galactic Unicorn. Sur un XIAO, ce sont `D4` et `D5`, qui appartiennent à `Wire1` sur le XIAO
-RP2350 : écrivez-y `Wire1` à la place de `Wire`.
+de `PA0`. SDA est `GP4` et SCL `GP5`, les pads `SDA` et `SCL` d'un Badger 2350. Sur un XIAO,
+ce sont `D4` et `D5`, qui appartiennent à `Wire1` sur le XIAO RP2350 : écrivez-y `Wire1` à
+la place de `Wire`.
 
 ## SPI : la carte qui est l'esclave
 

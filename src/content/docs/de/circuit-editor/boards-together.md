@@ -24,10 +24,10 @@ Dann die Signale:
 | **Eine einfache Leitung** | Ein Pin mit einem anderen                                                                 | Jedes Board. Ein Pegel erreicht das andere Board etwa 20 ms später, und ein Impuls behält seine Länge.  |
 
 Ein ESP32, ein Raspberry Pi und die XIAO-Boards ohne RP2040 oder RP2350 können vorerst nur
-der Master eines I2C- oder SPI-Busses sein. Das Badger 2350 und die beiden Unicorns haben
-kein SPI auf ihren Pads und können daher nur an I2C der Slave sein. Ein 5-V-Board wie der
-Uno legt 5 V auf seine Leitungen: Der Schaltungsprüfer nennt die Pins des anderen Boards,
-die diese nicht vertragen.
+der Master eines I2C- oder SPI-Busses sein. Das Badger 2350 und die Unicorns haben kein SPI
+auf ihren Pads und können daher nur an I2C der Slave sein. Ein 5-V-Board wie der Uno legt 5
+V auf seine Leitungen: Der Schaltungsprüfer nennt die Pins des anderen Boards, die diese
+nicht vertragen.
 
 ## I2C: Ein Uno fragt einen Blue Pill
 
@@ -79,9 +79,9 @@ und -1, solange der Blue Pill nicht läuft. Am Labortisch brauchen die beiden Le
 je einen Pull-up-Widerstand, sofern kein Modul an ihnen einen eigenen mitbringt.
 
 Ein Board mit einem RP2040 oder RP2350 nimmt den Sketch des Slaves, wie er ist, mit `A0`
-statt `PA0`. SDA ist `GP4` und SCL `GP5`, die Pads `SDA` und `SCL` eines Badger 2350 oder
-Galactic Unicorn. Auf einem XIAO sind es `D4` und `D5`, die beim XIAO RP2350 zu `Wire1`
-gehören: Schreibe dort `Wire1` statt `Wire`.
+statt `PA0`. SDA ist `GP4` und SCL `GP5`, die Pads `SDA` und `SCL` eines Badger 2350. Auf
+einem XIAO sind es `D4` und `D5`, die beim XIAO RP2350 zu `Wire1` gehören: Schreibe dort
+`Wire1` statt `Wire`.
 
 ## SPI: Das Board, das der Slave ist
 

@@ -24,7 +24,7 @@ Raspberry Pi Pico 也可以与 ESP32 通信，所用的连线与真实硬件相�
 | **SPI**          | SCK 接 SCK，MOSI 接 MOSI，MISO 接 MISO，并将主机的一个引脚接到从机的 SS（NSS）引脚 | 主机：所有开发板。从机：Arduino Uno、Nano 和 Mega，STM32 开发板，以及带 RP2040 或 RP2350 的开发板，例如 Raspberry Pi Pico。                           |
 | **一根普通线** | 一个引脚接另一个引脚                                                                               | 所有开发板。电平大约在 20 ms 后到达另一块板，脉冲会保持其长度。           |
 
-ESP32、Raspberry Pi，以及不带 RP2040 或 RP2350 的 XIAO 开发板，目前只能作为 I2C 或 SPI 总线的主机。Badger 2350 和两款 Unicorn 的焊盘上没有 SPI，因此只能在 I2C 上作为从机。
+ESP32、Raspberry Pi，以及不带 RP2040 或 RP2350 的 XIAO 开发板，目前只能作为 I2C 或 SPI 总线的主机。Badger 2350 和 Unicorn 的焊盘上没有 SPI，因此只能在 I2C 上作为从机。
 5 V 开发板（例如 Uno）会在其线路上输出 5 V：电路验证器会指出另一块板上不能承受该电压的引脚。
 
 ## I2C：Uno 询问 Blue Pill
@@ -76,7 +76,7 @@ void loop() {
 当 Blue Pill 未运行时则打印 -1。在实验台上，这两条线还各需要一个上拉电阻，
 除非线上的模块自带。
 
-带 RP2040 或 RP2350 的开发板可以直接使用这个从机程序，只需把 `PA0` 换成 `A0`。SDA 是 `GP4`，SCL 是 `GP5`，也就是 Badger 2350 和 Galactic Unicorn 上的 `SDA` 和 `SCL` 焊盘。在 XIAO 上，它们是 `D4` 和 `D5`；在 XIAO RP2350 上，这两个引脚属于 `Wire1`，因此要把 `Wire` 写成 `Wire1`。
+带 RP2040 或 RP2350 的开发板可以直接使用这个从机程序，只需把 `PA0` 换成 `A0`。SDA 是 `GP4`，SCL 是 `GP5`，也就是 Badger 2350 上的 `SDA` 和 `SCL` 焊盘。在 XIAO 上，它们是 `D4` 和 `D5`；在 XIAO RP2350 上，这两个引脚属于 `Wire1`，因此要把 `Wire` 写成 `Wire1`。
 
 ## SPI：作为从机的开发板
 

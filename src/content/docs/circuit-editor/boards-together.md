@@ -25,10 +25,10 @@ Then the signals:
 | **A plain line** | One pin to another                                                                               | Every board. A level reaches the other board about 20 ms later, and a pulse keeps its length.                                                   |
 
 An ESP32, a Raspberry Pi and the XIAO boards without an RP2040 or an RP2350 can only be
-the master of an I2C or an SPI bus for now. The Badger 2350 and the two Unicorns have no
-SPI on their pads, so they can be the slave on I2C only. A 5 V board, such as the Uno,
-puts 5 V on its lines: the circuit verifier names the pins of the other board that do
-not take them.
+the master of an I2C or an SPI bus for now. The Badger 2350 and the Unicorns have no SPI
+on their pads, so they can be the slave on I2C only. A 5 V board, such as the Uno, puts
+5 V on its lines: the circuit verifier names the pins of the other board that do not
+take them.
 
 ## I2C: an Uno asks a Blue Pill
 
@@ -80,9 +80,9 @@ and -1 while the Blue Pill is not running. On the bench the two lines also need
 a pull-up resistor each, unless a module on them brings its own.
 
 A board with an RP2040 or an RP2350 takes the slave's sketch as it is, with `A0` for
-`PA0`. SDA is `GP4` and SCL `GP5`, the `SDA` and `SCL` pads of a Badger 2350 or a
-Galactic Unicorn. On a XIAO they are `D4` and `D5`, which on the XIAO RP2350 belong to
-`Wire1`: write `Wire1` for `Wire` there.
+`PA0`. SDA is `GP4` and SCL `GP5`, the `SDA` and `SCL` pads of a Badger 2350. On a XIAO
+they are `D4` and `D5`, which on the XIAO RP2350 belong to `Wire1`: write `Wire1` for
+`Wire` there.
 
 ## SPI: the board that is the slave
 
