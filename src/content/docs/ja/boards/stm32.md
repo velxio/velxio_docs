@@ -31,7 +31,7 @@ sidebar:
 
 ## 動作環境
 
-ボードはブラウザのタブ内で、Velxio 独自の STM32 エンジン上で、チップ本来の速度で動作します。ファームウェアは実機のボードが受け取るものと同じで、本物の `stm32` Arduino コア（STM32duino 3.1.0）でビルドされるため、レジスタレベルのコード（`HAL_` 呼び出し、ペリフェラルへの直接アクセス）も机上の実機と同じようにビルドされ、動作します。GPIO、割り込み、タイマーと PWM、`Servo`、`tone()`、ADC、すべての UART（RTS と CTS、LIN ブレーク、同期クロックを含む）、SMBus 付きの I2C、SPI、I2S、CAN、USB ポート、RTC、`EEPROM`、ウォッチドッグ、スリープモード、メモリ保護ユニット、FreeRTOS が動作し、[3D World](/docs/ja/worlds/overview/) も同様です。STM32 ボードは有料ファミリーで、無料アカウントでは 3 回の試用セッションがあります。詳しくは[プラン](/docs/ja/getting-started/plans/)をご覧ください。
+ボードはブラウザのタブ内で、Velxio 独自の STM32 エンジン上で、チップ本来の速度で動作します。ファームウェアは実機のボードが受け取るものと同じで、本物の `stm32` Arduino コア（STM32duino 3.1.0）でビルドされるため、レジスタレベルのコード（`HAL_` 呼び出し、ペリフェラルへの直接アクセス）も机上の実機と同じようにビルドされ、動作します。GPIO、割り込み、タイマーと PWM、`Servo`、`tone()`、ADC、DAC、すべての UART（RTS と CTS、LIN ブレーク、同期クロックを含む）、SMBus 付きの I2C、SPI、I2S、CAN、USB ポート、RTC、`EEPROM`、ウォッチドッグ、スリープモード、メモリ保護ユニット、FreeRTOS が動作し、[3D World](/docs/ja/worlds/overview/) も同様です。STM32 ボードは有料ファミリーで、無料アカウントでは 3 回の試用セッションがあります。詳しくは[プラン](/docs/ja/getting-started/plans/)をご覧ください。
 
 STM32 は UART、I2C、SPI を介してあらゆる種類の他のボードと通信でき、スレーブになることもできます：`Wire.begin(8)`、または `SPI.setSSEL(PA4)` と `SPI.begin(SPI_PERIPHERAL)`。詳しくは[相互に通信するボード](/docs/ja/circuit-editor/boards-together/)をご覧ください。
 
@@ -53,6 +53,12 @@ STM32 は UART、I2C、SPI を介してあらゆる種類の他のボードと�
 | Feather STM32F405             | 赤 `PC1` (13)、HIGH で点灯；`PC0` (8) の NeoPixel | リセットのみ                                                                                                          | `PB10` TX、`PB11` RX（TX と RX パッド） | `PB7` / `PB6`             |
 
 SPI は `PA5` (SCK)、`PA6` (MISO)、`PA7` (MOSI) にありますが、black F407（`PB3`、`PB4`、`PB5`、NRF24L01 ソケットのもの）と Feather（`PB13`、`PB14`、`PB15` の SPI2、その SCK、MI、MO パッド）は例外です。Nucleo ではこの 3 つは D13 から D11 で、SCK が LD2 を点滅させます。ロジックは 3.3 V、Discovery では 3.0 V で、レギュレータの後にダイオードがあります：その HIGH ピン、`3V3` パッド、`analogRead()` のフルスケールがそれです。`analogRead()` は `analogReadResolution(12)` を呼ぶまで 0 から 1023 を返します。アナログパッドは、ピルでは `PA0` から `PA7`、`PB0`、`PB1`；Nucleo、Discovery、black F407、Olimex、Netduino では同じものに加えて `PC0` から `PC5`；Maple Mini では `PA0` から `PA7` と `PB0`（`PB1` は LED）；Feather では A0 から A5（`PA4` から `PA7`、`PC4`、`PC5`）のみで、コアが ADC にマップするのはこれらのパッドだけです。Nucleo では A0 から A5 は `PA0`、`PA1`、`PA4`、`PB0`、`PC1`、`PC0` です。
+
+## アナログ出力
+
+F405、F407、F205 を搭載したボードは、`PA4` と `PA5`（Feather の A0 と A1）に DAC を備えています。そこでの `analogWrite()` は PWM ではなく一定の電圧をピンに出力し、0 から 255 が 0 V から 3.3 V（Discovery では 3.0 V）に対応します。`analogWriteResolution(12)` の後は 0 から 4095 が同じ範囲になります。同じ配線につながったアナログ入力は、このボードのものでも別のボードのものでも、その電圧を読み取ります。カスタムチップと[オシロスコープ](/docs/ja/instruments/oscilloscope/)も同様です。
+
+この出力は 5 kohm 以上の負荷を想定しています。LED には別のピンを使うか、DAC の後にトランジスタまたはオペアンプを入れてください。DAC に直接つなぐと、赤色 LED は約 1.7 V 未満では消えたままで、それより上でも暗くしか光りません。これは実機でも同じです。
 
 ## ボード自体がピンに与えるもの
 

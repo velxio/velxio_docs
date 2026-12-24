@@ -36,7 +36,7 @@ Geschwindigkeit des Chips selbst: Die Firmware ist die, die ein echtes Board
 annimmt, gebaut mit dem echten `stm32`-Arduino-Core (STM32duino 3.1.0), sodass
 Code auf Registerebene (`HAL_`-Aufrufe, direkter Peripheriezugriff) genauso
 baut und sich genauso verhält wie auf Ihrem Schreibtisch. GPIO, Interrupts,
-Timer und PWM, `Servo`, `tone()`, der ADC, jeder UART (mit RTS und CTS,
+Timer und PWM, `Servo`, `tone()`, der ADC, der DAC, jeder UART (mit RTS und CTS,
 LIN-Breaks und dem synchronen Takt), I2C mit SMBus, SPI, I2S, CAN, der
 USB-Anschluss, die RTC, `EEPROM`, die Watchdogs, die Schlafmodi, die
 Speicherschutzeinheit und FreeRTOS funktionieren, und eine
@@ -83,6 +83,21 @@ Netduinos; `PA0` bis `PA7` und `PB0` beim Maple Mini (`PB1` ist seine LED); und
 beim Feather nur A0 bis A5 (`PA4` bis `PA7`, `PC4`, `PC5`), die einzigen Pads,
 die sein Core dem ADC zuordnet. A0 bis A5 sind `PA0`, `PA1`, `PA4`, `PB0`,
 `PC1`, `PC0` auf einem Nucleo.
+
+## Analoge Ausgänge
+
+Die Boards mit einem F405, F407 oder F205 haben einen DAC auf `PA4` und `PA5`
+(A0 und A1 des Feather). `analogWrite()` legt dort eine gleichbleibende Spannung
+auf den Pin, kein PWM: 0 bis 255 sind 0 V bis 3,3 V (3,0 V beim Discovery),
+ebenso 0 bis 4095 nach `analogWriteResolution(12)`. Ein analoger Eingang an der
+Leitung, von diesem oder einem anderen Board, liest diese Spannung, ebenso ein
+benutzerdefinierter Chip und das
+[Oszilloskop](/docs/de/instruments/oscilloscope/).
+
+Der Ausgang ist für eine Last von 5 kOhm oder mehr gemacht: Nehmen Sie für eine
+LED einen anderen Pin, oder setzen Sie einen Transistor oder einen
+Operationsverstärker hinter den DAC. Direkt am DAC bleibt eine rote LED unter
+etwa 1,7 V dunkel und leuchtet darüber nur schwach, hier wie am Labortisch.
 
 ## Was das Board selbst auf seine Pins legt
 

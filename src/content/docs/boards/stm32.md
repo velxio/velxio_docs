@@ -35,7 +35,7 @@ The board runs in your browser tab, on Velxio's own STM32 engine, at the
 chip's own speed: the firmware is the one a real board takes, built with the
 real `stm32` Arduino core (STM32duino 3.1.0), so register-level code (`HAL_`
 calls, direct peripheral access) builds and behaves as on your desk. GPIO,
-interrupts, timers and PWM, `Servo`, `tone()`, the ADC, every UART (with RTS and
+interrupts, timers and PWM, `Servo`, `tone()`, the ADC, the DAC, every UART (with RTS and
 CTS, LIN breaks and the synchronous clock), I2C with SMBus, SPI, I2S, CAN, the
 USB port, the RTC, `EEPROM`, the watchdogs, the sleep modes, the memory protection
 unit and FreeRTOS work, and so does a [3D World](/docs/worlds/overview/). STM32
@@ -80,6 +80,19 @@ black F407, the Olimex and the Netduinos; `PA0` to `PA7` and `PB0` on the Maple
 Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`,
 `PC5`), the only pads its core maps to the ADC. A0 to A5 are `PA0`, `PA1`, `PA4`,
 `PB0`, `PC1`, `PC0` on a Nucleo.
+
+## Analog outputs
+
+The boards with an F405, an F407 or an F205 have a DAC on `PA4` and `PA5` (A0
+and A1 of the Feather). `analogWrite()` there puts a steady voltage on the pin,
+not a PWM: 0 to 255 is 0 V to 3.3 V (3.0 V on the Discovery), and so is 0 to
+4095 after `analogWriteResolution(12)`. An analog input on the wire, of this
+board or another, reads that voltage, and so do a custom chip and the
+[oscilloscope](/docs/instruments/oscilloscope/).
+
+The output is made for a load of 5 kohm or more: give an LED another pin, or put
+a transistor or an op-amp behind the DAC. Straight on the DAC, a red LED stays
+dark below about 1.7 V and is dim above it, here as on the bench.
 
 ## What the board itself puts on its pins
 

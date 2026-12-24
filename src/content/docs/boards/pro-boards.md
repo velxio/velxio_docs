@@ -108,13 +108,21 @@ the canvas toolbar. Bluetooth is not emulated.
 
 ![Seeeduino XIAO (SAMD21) on the Velxio canvas](../../../assets/docs/boards/xiao-samd21.png)
 
-The original XIAO, with a real DAC on A0.
+The original XIAO, with a real 10-bit DAC on A0 (the pad `D0`).
+`analogWrite(A0, v)` puts a steady voltage there, not a PWM: 0 to 1023 is 0 V to
+3.3 V. An analog input of another board, a custom chip and the
+[oscilloscope](/docs/instruments/oscilloscope/) read it over the wire. The DAC
+is made for 5 kohm or more, so give an LED another pin; and leave out
+`pinMode(A0, OUTPUT)`, which makes the pin a digital output.
 
 ### XIAO RA4M1
 
 ![XIAO RA4M1 on the Velxio canvas](../../../assets/docs/boards/xiao-ra4m1.png)
 
-The UNO R4 Minima's MCU in the XIAO footprint, 12-bit DAC included.
+The UNO R4 Minima's MCU in the XIAO footprint, 12-bit DAC included. It is on A0
+too: `analogWrite(A0, v)` takes 0 to 255, or 0 to 4095 after
+`analogWriteResolution(12)`, and what is on the wire reads the voltage. It
+drives less than the SAMD21's: a load of 30 kohm or more.
 
 ### XIAO MG24 Sense
 

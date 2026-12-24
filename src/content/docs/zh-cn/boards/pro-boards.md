@@ -93,13 +93,13 @@ Nordic 的 nRF52840，带 6 轴 IMU：通过画布工具栏上的 **Sensors** �
 
 ![Velxio 画布上的 Seeeduino XIAO (SAMD21)](../../../../assets/docs/boards/xiao-samd21.png)
 
-初代 XIAO，A0 上带有真正的 DAC。
+初代 XIAO，A0（焊盘 `D0`）上带有真正的 10 位 DAC。`analogWrite(A0, v)` 在该引脚上输出稳定的电压，而不是 PWM：0 到 1023 对应 0 V 到 3.3 V。另一块板的模拟输入、自定义芯片和[示波器](/docs/zh-cn/instruments/oscilloscope/)都能通过连线读到它。它是为 5 kohm 或更大的负载设计的，因此 LED 请接到其他引脚；也不要写 `pinMode(A0, OUTPUT)`，那会把该引脚变成数字输出。
 
 ### XIAO RA4M1
 
 ![Velxio 画布上的 XIAO RA4M1](../../../../assets/docs/boards/xiao-ra4m1.png)
 
-UNO R4 Minima 的 MCU 采用 XIAO 封装，包含 12 位 DAC。
+UNO R4 Minima 的 MCU 采用 XIAO 封装，包含 12 位 DAC。它同样位于 A0：`analogWrite(A0, v)` 接受 0 到 255，调用 `analogWriteResolution(12)` 之后则接受 0 到 4095，接在线上的部件会读到该电压。它的驱动能力比 SAMD21 的弱：负载需为 30 kohm 或更大。
 
 ### XIAO MG24 Sense
 

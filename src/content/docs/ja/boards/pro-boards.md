@@ -93,13 +93,13 @@ RP2350 XIAO — 150 MHzデュアルコア、Arduino C++またはMicroPython。
 
 ![Velxioキャンバス上のSeeeduino XIAO (SAMD21)](../../../../assets/docs/boards/xiao-samd21.png)
 
-オリジナルのXIAO。A0に本物のDACを備えています。
+オリジナルのXIAO。A0（パッド `D0`）に本物の10ビットDACを備えています。`analogWrite(A0, v)` は PWM ではなく一定の電圧を出力し、0 から 1023 が 0 V から 3.3 V に対応します。別のボードのアナログ入力、カスタムチップ、[オシロスコープ](/docs/ja/instruments/oscilloscope/)が、配線を通してそれを読み取ります。5 kohm 以上の負荷を想定しているため、LED には別のピンを使ってください。また、`pinMode(A0, OUTPUT)` はピンをデジタル出力にしてしまうので、書かないでください。
 
 ### XIAO RA4M1
 
 ![Velxioキャンバス上のXIAO RA4M1](../../../../assets/docs/boards/xiao-ra4m1.png)
 
-UNO R4 MinimaのMCUをXIAOフットプリントに搭載。12ビットDAC付き。
+UNO R4 MinimaのMCUをXIAOフットプリントに搭載。12ビットDAC付き。こちらも A0 にあり、`analogWrite(A0, v)` は 0 から 255 を、`analogWriteResolution(12)` の後は 0 から 4095 を受け付け、配線につながったものがその電圧を読み取ります。駆動力は SAMD21 のものより小さく、負荷は 30 kohm 以上が必要です。
 
 ### XIAO MG24 Sense
 

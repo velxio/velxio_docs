@@ -107,13 +107,22 @@ barra degli strumenti della tela. Il Bluetooth non è emulato.
 
 ![Seeeduino XIAO (SAMD21) sulla tela di Velxio](../../../../assets/docs/boards/xiao-samd21.png)
 
-La XIAO originale, con un vero DAC su A0.
+La XIAO originale, con un vero DAC a 10 bit su A0 (il pad `D0`).
+`analogWrite(A0, v)` vi mette una tensione costante, non un PWM: da 0 a 1023
+sono da 0 V a 3.3 V. Un ingresso analogico di un'altra scheda, un chip
+personalizzato e l'[oscilloscopio](/docs/it/instruments/oscilloscope/) la
+leggono sul filo. Il DAC è fatto per 5 kohm o più, quindi per un LED usa un
+altro pin; e non mettere `pinMode(A0, OUTPUT)`, che rende il pin un'uscita
+digitale.
 
 ### XIAO RA4M1
 
 ![XIAO RA4M1 sulla tela di Velxio](../../../../assets/docs/boards/xiao-ra4m1.png)
 
-L'MCU della UNO R4 Minima nel formato XIAO, DAC a 12 bit incluso.
+L'MCU della UNO R4 Minima nel formato XIAO, DAC a 12 bit incluso. Anche questo è
+su A0: `analogWrite(A0, v)` accetta da 0 a 255, o da 0 a 4095 dopo
+`analogWriteResolution(12)`, e ciò che è sul filo legge la tensione. Regge meno
+carico di quello della SAMD21: 30 kohm o più.
 
 ### XIAO MG24 Sense
 

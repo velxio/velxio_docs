@@ -111,14 +111,21 @@ no está emulado.
 
 ![Seeeduino XIAO (SAMD21) en el lienzo de Velxio](../../../../assets/docs/boards/xiao-samd21.png)
 
-La XIAO original, con un DAC real en A0.
+La XIAO original, con un DAC real de 10 bits en A0 (el pad `D0`).
+`analogWrite(A0, v)` pone ahí un voltaje fijo, no un PWM: de 0 a 1023 son de 0 V
+a 3.3 V. Una entrada analógica de otra placa, un chip personalizado y el
+[osciloscopio](/docs/es/instruments/oscilloscope/) lo leen por el cable. El DAC
+está pensado para 5 kohm o más, así que usa otro pin para un LED; y no pongas
+`pinMode(A0, OUTPUT)`, que convierte el pin en una salida digital.
 
 ### XIAO RA4M1
 
 ![XIAO RA4M1 en el lienzo de Velxio](../../../../assets/docs/boards/xiao-ra4m1.png)
 
 El MCU de la UNO R4 Minima en el factor de forma XIAO, con DAC de 12 bits
-incluido.
+incluido. También está en A0: `analogWrite(A0, v)` admite de 0 a 255, o de 0 a
+4095 tras `analogWriteResolution(12)`, y lo que esté en el cable lee el voltaje.
+Admite menos carga que el de la SAMD21: 30 kohm o más.
 
 ### XIAO MG24 Sense
 

@@ -24,6 +24,16 @@ selettore della lingua nella barra degli strumenti ([selettore lingua](/docs/it/
   [ESP32 WiFi](/docs/it/wifi-iot/esp32-wifi/).
 - **Periferiche**: GPIO, PWM (LEDC), ADC, I2C, SPI, UART e il
   meccanismo di timer/interrupt — il tuo firmware si avvia con il log ROM reale.
+- **Uscite analogiche**: GPIO25 e GPIO26 sono il DAC del chip. `dacWrite(25, v)` vi
+  mette una tensione costante, da 0 V a 3.3 V per valori da 0 a 255, mentre
+  `analogWrite()` genera un PWM. Un ingresso analogico sul filo, di questa scheda o
+  di un'altra, la legge, e la leggono anche un chip personalizzato e
+  l'[oscilloscopio](/docs/it/instruments/oscilloscope/). Espressif non indica quale
+  carico regga, quindi qui l'uscita mantiene la tensione con qualunque carico; su
+  una scheda reale metti un transistor o un amplificatore tra il pin e un LED o un
+  altoparlante. Il generatore di coseno del chip e la sua uscita via DMA qui non
+  arrivano al pin: scrivi l'onda con `dacWrite()`. La ESP32-CAM non ha nessuno dei
+  due pin su un pad.
 - **ESP32-CAM** espone la sua fotocamera e il microSD nei pannelli dei
   componenti del simulatore.
 - **Flash web**: invia lo stesso binario a un ESP32 fisico tramite USB —

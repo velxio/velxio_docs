@@ -108,13 +108,22 @@ der Arbeitsflächen-Symbolleiste. Bluetooth wird nicht emuliert.
 
 ![Seeeduino XIAO (SAMD21) auf der Velxio-Arbeitsfläche](../../../../assets/docs/boards/xiao-samd21.png)
 
-Der ursprüngliche XIAO, mit einem echten DAC auf A0.
+Der ursprüngliche XIAO, mit einem echten 10-Bit-DAC auf A0 (dem Pad `D0`).
+`analogWrite(A0, v)` legt dort eine gleichbleibende Spannung an, kein PWM: 0 bis
+1023 sind 0 V bis 3,3 V. Ein analoger Eingang eines anderen Boards, ein
+benutzerdefinierter Chip und das [Oszilloskop](/docs/de/instruments/oscilloscope/)
+lesen sie über die Leitung. Der DAC ist für 5 kOhm oder mehr gemacht, nimm für eine
+LED also einen anderen Pin; und lass `pinMode(A0, OUTPUT)` weg, das den Pin zu einem
+digitalen Ausgang macht.
 
 ### XIAO RA4M1
 
 ![XIAO RA4M1 auf der Velxio-Arbeitsfläche](../../../../assets/docs/boards/xiao-ra4m1.png)
 
-Der MCU des UNO R4 Minima im XIAO-Format, inklusive 12-Bit-DAC.
+Der MCU des UNO R4 Minima im XIAO-Format, inklusive 12-Bit-DAC. Auch er liegt auf
+A0: `analogWrite(A0, v)` nimmt 0 bis 255, oder 0 bis 4095 nach
+`analogWriteResolution(12)`, und was an der Leitung hängt, liest die Spannung. Er
+verträgt weniger Last als der des SAMD21: 30 kOhm oder mehr.
 
 ### XIAO MG24 Sense
 

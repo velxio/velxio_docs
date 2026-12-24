@@ -31,7 +31,7 @@ sidebar:
 
 ## 运行位置
 
-开发板在浏览器标签页中运行，使用 Velxio 自有的 STM32 引擎，并以芯片自身的速度运行：固件就是真实开发板所接受的固件，使用真正的 `stm32` Arduino 核心（STM32duino 3.1.0）构建，因此寄存器级代码（`HAL_` 调用、直接访问外设）的构建与行为都和你在桌面上一致。GPIO、中断、定时器与 PWM、`Servo`、`tone()`、ADC、每个 UART（支持 RTS 和 CTS、LIN 断开以及同步时钟）、带 SMBus 的 I2C、SPI、I2S、CAN、USB 端口、RTC、`EEPROM`、看门狗、睡眠模式、内存保护单元和 FreeRTOS 均可工作，[3D World](/docs/zh-cn/worlds/overview/) 也一样。STM32 开发板属于付费系列，免费账户可试用三次会话：参见[套餐](/docs/zh-cn/getting-started/plans/)。
+开发板在浏览器标签页中运行，使用 Velxio 自有的 STM32 引擎，并以芯片自身的速度运行：固件就是真实开发板所接受的固件，使用真正的 `stm32` Arduino 核心（STM32duino 3.1.0）构建，因此寄存器级代码（`HAL_` 调用、直接访问外设）的构建与行为都和你在桌面上一致。GPIO、中断、定时器与 PWM、`Servo`、`tone()`、ADC、DAC、每个 UART（支持 RTS 和 CTS、LIN 断开以及同步时钟）、带 SMBus 的 I2C、SPI、I2S、CAN、USB 端口、RTC、`EEPROM`、看门狗、睡眠模式、内存保护单元和 FreeRTOS 均可工作，[3D World](/docs/zh-cn/worlds/overview/) 也一样。STM32 开发板属于付费系列，免费账户可试用三次会话：参见[套餐](/docs/zh-cn/getting-started/plans/)。
 
 STM32 还可以通过 UART、I2C 和 SPI 与任何类型的其他开发板通信，并且可以作为从机：`Wire.begin(8)`，或 `SPI.setSSEL(PA4)` 和 `SPI.begin(SPI_PERIPHERAL)`。参见[相互通信的开发板](/docs/zh-cn/circuit-editor/boards-together/)。
 
@@ -53,6 +53,12 @@ STM32 还可以通过 UART、I2C 和 SPI 与任何类型的其他开发板通信
 | Feather STM32F405             | 红色 `PC1` (13)，高电平时点亮；NeoPixel 在 `PC0` (8) | 仅复位                                                                                                              | `PB10` TX，`PB11` RX（TX 和 RX 焊盘）     | `PB7` / `PB6`             |
 
 SPI 位于 `PA5` (SCK)、`PA6` (MISO) 和 `PA7` (MOSI)，但黑色 F407 例外（`PB3`、`PB4`、`PB5`，即 NRF24L01 插座）以及 Feather 例外（SPI2 位于 `PB13`、`PB14`、`PB15`，即其 SCK、MI 和 MO 焊盘）。在 Nucleo 上，这三个引脚是 D13 到 D11，并且 SCK 会使 LD2 闪烁。逻辑电平为 3.3 V，Discovery 上为 3.0 V，因为稳压器后面有一个二极管：其 HIGH 引脚、`3V3` 焊盘以及 `analogRead()` 的满量程都是如此。`analogRead()` 在调用 `analogReadResolution(12)` 之前返回 0 到 1023。在 pill 系列上，模拟焊盘是 `PA0` 到 `PA7`、`PB0` 和 `PB1`；在 Nucleo、Discovery、黑色 F407、Olimex 和 Netduino 上，是同样的引脚再加上 `PC0` 到 `PC5`；在 Maple Mini 上是 `PA0` 到 `PA7` 和 `PB0`（`PB1` 是其 LED）；在 Feather 上只有 A0 到 A5（`PA4` 到 `PA7`、`PC4`、`PC5`），这是其核心映射到 ADC 的唯一焊盘。在 Nucleo 上，A0 到 A5 是 `PA0`、`PA1`、`PA4`、`PB0`、`PC1`、`PC0`。
+
+## 模拟输出
+
+搭载 F405、F407 或 F205 的开发板在 `PA4` 和 `PA5`（Feather 的 A0 和 A1）上带有 DAC。在这两个引脚上，`analogWrite()` 输出的是稳定的电压，而不是 PWM：0 到 255 对应 0 V 到 3.3 V（Discovery 上为 3.0 V），调用 `analogWriteResolution(12)` 之后，0 到 4095 对应同样的范围。接在同一条线上的模拟输入，无论属于这块板还是另一块板，都会读到该电压，自定义芯片和[示波器](/docs/zh-cn/instruments/oscilloscope/)也一样。
+
+该输出是为 5 kohm 或更大的负载设计的：LED 请接到其他引脚，或在 DAC 后面加一个晶体管或运算放大器。直接接在 DAC 上时，红色 LED 在约 1.7 V 以下不亮，高于此电压也只是微亮，这里与实验台上一样。
 
 ## 开发板自身在引脚上连接的内容
 

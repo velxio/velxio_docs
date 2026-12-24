@@ -33,6 +33,9 @@ RISC-V pour le C3. Les différences au niveau des instructions sont fidèlement
 émulées, c'est pourquoi un binaire S3 et un binaire C3 du même croquis
 se comportent exactement comme leurs homologues matériels.
 
+Une chose de cette page manque ici : aucune des deux puces n'a de DAC, donc
+`dacWrite()` ne compile pas pour elles.
+
 Vous cherchez l'**ESP32-C6**, le **XIAO ESP32S3 Sense** (caméra + micro +
 microSD) ou le **XIAO ESP32C6** ? Ce sont des
 [cartes Pro](/docs/fr/boards/pro-boards/).

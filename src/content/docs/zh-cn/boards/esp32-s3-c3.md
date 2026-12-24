@@ -33,6 +33,8 @@ C3 使用 RISC-V。指令级差异被忠实地
 模拟，这就是为什么同一程序的 S3 二进制文件和 C3 二进制文件
 的行为与真实硬件完全一致。
 
+该页面中有一项在这里不可用：这两款芯片都没有 DAC，因此 `dacWrite()` 无法为它们编译。
+
 正在寻找 **ESP32-C6**、**XIAO ESP32S3 Sense**（摄像头 + 麦克风 +
 microSD）或 **XIAO ESP32C6**？这些是
 [Pro 开发板](/docs/zh-cn/boards/pro-boards/)。

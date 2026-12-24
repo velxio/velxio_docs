@@ -24,6 +24,16 @@ L'ESP32 Xtensa d'origine à double cœur — le cheval de bataille du catalogue,
   [ESP32 WiFi](/docs/fr/wifi-iot/esp32-wifi/).
 - **Périphériques** : GPIO, PWM (LEDC), ADC, I2C, SPI, UART, et la
   machinerie de temporisation/interruptions — votre firmware démarre avec le journal ROM réel.
+- **Sorties analogiques** : GPIO25 et GPIO26 sont le DAC de la puce.
+  `dacWrite(25, v)` y met une tension continue, de 0 V à 3,3 V pour des valeurs de 0
+  à 255, alors que `analogWrite()` produit un PWM. Une entrée analogique reliée à la
+  broche, de cette carte ou d'une autre, la lit, tout comme une puce personnalisée
+  et l'[oscilloscope](/docs/fr/instruments/oscilloscope/). Espressif n'indique pas
+  quelle charge le DAC supporte : ici, il garde donc sa tension avec n'importe
+  laquelle ; sur une vraie carte, mettez un transistor ou un amplificateur entre la
+  broche et une LED ou un haut-parleur. Le générateur de cosinus de la puce et sa
+  sortie par DMA n'atteignent pas la broche ici : écrivez l'onde avec `dacWrite()`.
+  L'ESP32-CAM n'a aucune de ces deux broches sur un pad.
 - **ESP32-CAM** expose sa caméra et sa microSD dans les
   panneaux de composants du simulateur.
 - **Flash Web** : envoyez le même binaire vers un ESP32 physique via USB —

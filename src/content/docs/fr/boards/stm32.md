@@ -36,7 +36,7 @@ Velxio, à la vitesse de la puce elle-même : le firmware est celui qu'accepte u
 carte réelle, compilé avec le vrai cœur Arduino `stm32` (STM32duino 3.1.0), si
 bien que le code au niveau des registres (appels `HAL_`, accès direct aux
 périphériques) se compile et se comporte comme sur votre bureau. GPIO, interruptions,
-timers et PWM, `Servo`, `tone()`, l'ADC, chaque UART (avec RTS et CTS, les breaks
+timers et PWM, `Servo`, `tone()`, l'ADC, le DAC, chaque UART (avec RTS et CTS, les breaks
 LIN et l'horloge synchrone), I2C avec SMBus, SPI, I2S, CAN, le port USB, la RTC,
 `EEPROM`, les chiens de garde, les modes de veille, l'unité de protection mémoire
 et FreeRTOS fonctionnent, et un [3D World](/docs/fr/worlds/overview/) aussi. Les
@@ -81,6 +81,20 @@ black F407, l'Olimex et les Netduino ; `PA0` à `PA7` et `PB0` sur la Maple
 Mini (`PB1` est sa LED) ; et sur la Feather seulement A0 à A5 (`PA4` à `PA7`, `PC4`,
 `PC5`), les seuls pads que son cœur associe à l'ADC. A0 à A5 sont `PA0`, `PA1`, `PA4`,
 `PB0`, `PC1`, `PC0` sur une Nucleo.
+
+## Sorties analogiques
+
+Les cartes à F405, F407 ou F205 ont un DAC sur `PA4` et `PA5` (A0 et A1 de la
+Feather). `analogWrite()` y met sur la broche une tension continue, pas un PWM : 0 à
+255 donnent 0 V à 3,3 V (3,0 V sur la Discovery), et 0 à 4095 de même après
+`analogWriteResolution(12)`. Une entrée analogique reliée à la broche, de cette
+carte ou d'une autre, lit cette tension, tout comme une puce personnalisée et
+l'[oscilloscope](/docs/fr/instruments/oscilloscope/).
+
+La sortie est faite pour une charge de 5 kohm ou plus : pour une LED, prenez une
+autre broche, ou mettez un transistor ou un amplificateur opérationnel derrière le
+DAC. Branchée directement sur le DAC, une LED rouge reste éteinte en dessous
+d'environ 1,7 V et éclaire faiblement au-dessus, ici comme sur le banc.
 
 ## Ce que la carte elle-même met sur ses broches
 

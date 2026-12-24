@@ -33,6 +33,9 @@ RISC-V für das C3. Unterschiede auf Befehlsebene werden originalgetreu
 emuliert, weshalb sich ein S3-Binary und ein C3-Binary desselben Sketches
 genau wie ihre Hardware-Gegenstücke verhalten.
 
+Eines von jener Seite fehlt hier: Keiner der beiden Chips hat einen DAC,
+`dacWrite()` lässt sich für sie also nicht kompilieren.
+
 Sie suchen das **ESP32-C6**, das **XIAO ESP32S3 Sense** (Kamera + Mikrofon +
 microSD) oder das **XIAO ESP32C6**? Diese sind
 [Pro-Boards](/docs/de/boards/pro-boards/).

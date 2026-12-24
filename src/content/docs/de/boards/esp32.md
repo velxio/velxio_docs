@@ -24,6 +24,16 @@ Der ursprüngliche Dual-Core-Xtensa-ESP32 — das Arbeitstier des Katalogs, mit
   [ESP32 WiFi](/docs/de/wifi-iot/esp32-wifi/).
 - **Peripherie**: GPIO, PWM (LEDC), ADC, I2C, SPI, UART und die
   Timer/Interrupt-Mechanik — deine Firmware startet mit dem echten ROM-Log.
+- **Analoge Ausgänge**: GPIO25 und GPIO26 sind der DAC des Chips. `dacWrite(25, v)`
+  legt dort eine gleichbleibende Spannung an, 0 V bis 3,3 V für 0 bis 255, während
+  `analogWrite()` ein PWM erzeugt. Ein analoger Eingang an der Leitung, von diesem
+  oder einem anderen Board, liest sie, ebenso ein benutzerdefinierter Chip und das
+  [Oszilloskop](/docs/de/instruments/oscilloscope/). Espressif nennt keine zulässige
+  Last, deshalb hält der Ausgang hier seine Spannung bei jeder; setze auf einem
+  echten Board einen Transistor oder einen Verstärker zwischen den Pin und eine LED
+  oder einen Lautsprecher. Der Cosinus-Generator des Chips und seine DMA-Ausgabe
+  erreichen den Pin hier nicht: Schreibe die Welle mit `dacWrite()`. Das ESP32-CAM
+  hat keinen der beiden Pins auf einem Pad.
 - **ESP32-CAM** stellt seine Kamera und microSD in den Komponenten-Panels
   des Simulators bereit.
 - **Web-Flash**: Übertrage dasselbe Binärprogramm per USB auf einen physischen ESP32 —

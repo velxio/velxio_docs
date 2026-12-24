@@ -35,7 +35,7 @@ La placa se ejecuta en la pestaña de tu navegador, sobre el propio motor STM32 
 velocidad del propio chip: el firmware es el mismo que acepta una placa real, compilado con el
 núcleo `stm32` real de Arduino (STM32duino 3.1.0), así que el código a nivel de registro (llamadas
 `HAL_`, acceso directo a periféricos) compila y se comporta como en tu escritorio. GPIO,
-interrupciones, temporizadores y PWM, `Servo`, `tone()`, el ADC, todos los UART (con RTS y
+interrupciones, temporizadores y PWM, `Servo`, `tone()`, el ADC, el DAC, todos los UART (con RTS y
 CTS, LIN breaks y el reloj síncrono), I2C con SMBus, SPI, I2S, CAN, el puerto USB, el RTC,
 `EEPROM`, los watchdogs, los modos de suspensión, la unidad de protección de memoria y FreeRTOS
 funcionan, y también un [3D World](/docs/es/worlds/overview/). Las placas STM32 son una familia de pago
@@ -79,6 +79,20 @@ black F407, la Olimex y las Netduino; `PA0` a `PA7` y `PB0` en la Maple
 Mini (`PB1` es su LED); y en la Feather solo A0 a A5 (`PA4` a `PA7`, `PC4`,
 `PC5`), los únicos pads que su núcleo asigna al ADC. A0 a A5 son `PA0`, `PA1`, `PA4`,
 `PB0`, `PC1`, `PC0` en una Nucleo.
+
+## Salidas analógicas
+
+Las placas con un F405, un F407 o un F205 tienen un DAC en `PA4` y `PA5` (A0 y A1 de la
+Feather). Ahí `analogWrite()` pone en el pin un voltaje fijo, no un PWM: de 0 a 255 son
+de 0 V a 3.3 V (3.0 V en la Discovery), y lo mismo de 0 a 4095 tras
+`analogWriteResolution(12)`. Una entrada analógica conectada al cable, de esta placa o
+de otra, lee ese voltaje, y también lo leen un chip personalizado y el
+[osciloscopio](/docs/es/instruments/oscilloscope/).
+
+La salida está pensada para una carga de 5 kohm o más: para un LED usa otro pin, o pon
+un transistor o un amplificador operacional detrás del DAC. Conectado directamente al
+DAC, un LED rojo sigue apagado por debajo de unos 1.7 V y brilla poco por encima, aquí
+igual que en el banco de trabajo.
 
 ## Lo que la propia placa pone en sus pines
 
