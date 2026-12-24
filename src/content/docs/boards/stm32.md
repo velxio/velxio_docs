@@ -37,9 +37,9 @@ real `stm32` Arduino core (STM32duino 3.1.0), so register-level code (`HAL_`
 calls, direct peripheral access) builds and behaves as on your desk. GPIO,
 interrupts, timers and PWM, `Servo`, `tone()`, the ADC, every UART (with RTS and
 CTS, LIN breaks and the synchronous clock), I2C with SMBus, SPI, I2S, CAN, the
-RTC, `EEPROM`, the watchdogs, the sleep modes, the memory protection unit and
-FreeRTOS work, and so does a [3D World](/docs/worlds/overview/). STM32 boards are
-a paid family with three trial sessions on a free account: see
+USB port, the RTC, `EEPROM`, the watchdogs, the sleep modes, the memory protection
+unit and FreeRTOS work, and so does a [3D World](/docs/worlds/overview/). STM32
+boards are a paid family with three trial sessions on a free account: see
 [plans](/docs/getting-started/plans/).
 
 An STM32 also talks to other boards, of any kind, over UART, I2C and SPI, and
@@ -104,6 +104,39 @@ Mini (`PB1` is its LED); and on the Feather only A0 to A5 (`PA4` to `PA7`, `PC4`
   project on it. The **SD card files** button under the board adds your own and
   lists what the sketch wrote. Example:
   [Log to the microSD card](https://velxio.dev/example/stm32-black-f407ve-microsd).
+
+## The USB port
+
+On every board here but the Nucleos, the USB socket is the chip's own, and Velxio has
+a computer at the other end of the cable. It opens the serial port of the board, and
+it hears the board as a keyboard and a mouse. What a sketch has there is set in the
+menu **USB support** of the Arduino IDE. In Velxio, right-click the board and open
+**Board Options**:
+
+| Board Options             | USB support in the Arduino IDE           | What the sketch has                                                               |
+| ------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
+| What the sketch uses      |                                          | `Keyboard.h` and `Mouse.h`, or `SerialUSB`, if it uses them. `Serial` is the UART |
+| None                      | None                                     | Nothing on the USB. `Serial` is the UART                                          |
+| Serial port, as Serial    | CDC (generic 'Serial' supersede U(S)ART) | `Serial` over the USB                                                             |
+| Serial port, as SerialUSB | CDC (no generic 'Serial')                | `SerialUSB` over the USB. `Serial` is the UART                                    |
+| Keyboard and mouse        | HID (keyboard and mouse)                 | `Keyboard.h` and `Mouse.h`. `Serial` is the UART                                  |
+
+A board starts with the first one, and the build log says what it took.
+
+- **The Serial Monitor** is the terminal of the USB port from the first text that the
+  sketch prints there, in both directions.
+- **What the sketch prints first is lost**, as on the real board. The computer takes
+  about 0.15 s from the start of `setup()` to open the port, and a real one often
+  takes longer. `while (!Serial);` waits for it, or `while (!SerialUSB);`.
+- **A keyboard or a mouse** has no window to type into here. The Serial Monitor tells
+  what the board does: `USB keyboard: Hello`, `USB mouse: moved by 20, 10`.
+- **`Keyboard.println()`** types the text and no Enter with this core: write
+  `Keyboard.write(KEY_RETURN)` after `Keyboard.print()`.
+- **`Mouse`** needs 10 ms between two calls. The computer takes a movement every 8 ms,
+  and the core drops one that comes while another waits.
+
+On a **Nucleo** the socket is the one of the ST-LINK, which passes on `Serial`. The
+chip's own USB has no connector there.
 
 ## Sound over I2S
 
@@ -177,17 +210,15 @@ example does not set up. Example:
   `LED_D3`, and they light on LOW.
 - On the **Black Pill F103C8** the LED is `PB12`, not `PC13`: a Blue Pill
   sketch that blinks `PC13` leaves it dark, as on the real board.
-- On the **Feather STM32F405**, `Serial` prints on the TX and RX pads, not on
-  the USB-C port.
+- On the **Feather STM32F405**, `Serial` prints on the TX and RX pads. For the
+  USB-C port, choose it in **Board Options**.
 - The **Maple Mini** has no 32.768 kHz crystal: an RTC set to run from the
   LSE never starts.
 
 ## What the simulator does not have
 
-- **A cable in the USB port**. A program that uses the port runs as on a board
-  fed from its pins: what it prints on `Serial` over USB CDC goes nowhere, and
-  `Keyboard` and `Mouse` reach no computer. `Serial` is on a UART, as in the
-  table above.
+- **A USB device of another kind** than a serial port, a keyboard or a mouse. The
+  computer sets it up as it does any other, and then nothing talks to it.
 - **Ethernet, FSMC and the camera interface**.
 - The Discovery's microphone, the SPI flash chips of the black F407 and the
   Feather, and the microSD slot of the Netduino Plus 2. A microSD module on `SPI`

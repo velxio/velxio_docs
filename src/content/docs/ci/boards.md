@@ -261,29 +261,26 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 
 ### STM32: console and limits
 
-| kind                     | CI reads       | a stock build    | flash  | limits      | warnings |
-| ------------------------ | -------------- | ---------------- | ------ | ----------- | -------- |
-| `stm32-bluepill`         | USART1         | shown by default | 128 KB | `usb-stm32` | -        |
-| `stm32-blackpill`        | USART1         | shown by default | 512 KB | `usb-stm32` | -        |
-| `stm32-bluepill-f103cb`  | USART1         | shown by default | 128 KB | `usb-stm32` | -        |
-| `stm32-blackpill-f401`   | USART1         | shown by default | 512 KB | `usb-stm32` | -        |
-| `stm32-blackpill-f103c8` | USART1         | shown by default | 128 KB | `usb-stm32` | -        |
-| `stm32-f4-discovery`     | USART2, USART1 | shown by default | 1 MB   | `usb-stm32` | -        |
-| `stm32-nucleo-f103rb`    | USART2, USART1 | shown by default | 128 KB | `usb-stm32` | -        |
-| `stm32-nucleo-f401re`    | USART2, USART1 | shown by default | 512 KB | `usb-stm32` | -        |
-| `stm32-nucleo-f411re`    | USART2, USART1 | shown by default | 512 KB | `usb-stm32` | -        |
-| `stm32-black-f407ve`     | USART1         | shown by default | 1 MB   | `usb-stm32` | -        |
-| `stm32-black-f407vg`     | USART1         | shown by default | 1 MB   | `usb-stm32` | -        |
-| `stm32-maple-mini`       | USART1         | shown by default | 128 KB | `usb-stm32` | -        |
-| `stm32-feather-f405`     | USART3, USART1 | shown by default | 1 MB   | `usb-stm32` | -        |
-| `stm32-olimex-h405`      | UART4, USART1  | shown by default | 1 MB   | `usb-stm32` | -        |
-| `stm32-netduino-plus2`   | UART4, USART1  | shown by default | 1 MB   | `usb-stm32` | -        |
-| `stm32-netduino2`        | UART4, USART1  | shown by default | 1 MB   | `usb-stm32` | -        |
+| kind                     | CI reads                | a stock build    | flash  | limits       | warnings |
+| ------------------------ | ----------------------- | ---------------- | ------ | ------------ | -------- |
+| `stm32-bluepill`         | USART1, USB CDC         | shown            | 128 KB | `early-lost` | -        |
+| `stm32-blackpill`        | USART1, USB CDC         | shown            | 512 KB | `early-lost` | -        |
+| `stm32-bluepill-f103cb`  | USART1, USB CDC         | shown            | 128 KB | `early-lost` | -        |
+| `stm32-blackpill-f401`   | USART1, USB CDC         | shown            | 512 KB | `early-lost` | -        |
+| `stm32-blackpill-f103c8` | USART1, USB CDC         | shown            | 128 KB | `early-lost` | -        |
+| `stm32-f4-discovery`     | USART2, USART1, USB CDC | shown            | 1 MB   | `early-lost` | -        |
+| `stm32-nucleo-f103rb`    | USART2, USART1          | shown by default | 128 KB | `usb-stm32`  | -        |
+| `stm32-nucleo-f401re`    | USART2, USART1          | shown by default | 512 KB | `usb-stm32`  | -        |
+| `stm32-nucleo-f411re`    | USART2, USART1          | shown by default | 512 KB | `usb-stm32`  | -        |
+| `stm32-black-f407ve`     | USART1, USB CDC         | shown            | 1 MB   | `early-lost` | -        |
+| `stm32-black-f407vg`     | USART1, USB CDC         | shown            | 1 MB   | `early-lost` | -        |
+| `stm32-maple-mini`       | USART1, USB CDC         | shown            | 128 KB | `early-lost` | -        |
+| `stm32-feather-f405`     | USART3, USART1, USB CDC | shown            | 1 MB   | `early-lost` | -        |
+| `stm32-olimex-h405`      | UART4, USART1, USB CDC  | shown            | 1 MB   | `early-lost` | -        |
+| `stm32-netduino-plus2`   | UART4, USART1, USB CDC  | shown            | 1 MB   | `early-lost` | -        |
+| `stm32-netduino2`        | UART4, USART1, USB CDC  | shown            | 1 MB   | `early-lost` | -        |
 
-- `stm32-bluepill`, `stm32-blackpill`, `stm32-bluepill-f103cb`, `stm32-blackpill-f401`, `stm32-blackpill-f103c8`, `stm32-black-f407ve`, `stm32-black-f407vg`, `stm32-maple-mini`: CI reads USART1 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing. Build with USB support set to None.
-- `stm32-f4-discovery`, `stm32-nucleo-f103rb`, `stm32-nucleo-f401re`, `stm32-nucleo-f411re`: CI reads USART2 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing. Build with USB support set to None.
-- `stm32-feather-f405`: CI reads USART3 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing. Build with USB support set to None.
-- `stm32-olimex-h405`, `stm32-netduino-plus2`, `stm32-netduino2`: CI reads UART4 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing. Build with USB support set to None.
+- `stm32-nucleo-f103rb`, `stm32-nucleo-f401re`, `stm32-nucleo-f411re`: CI reads USART2 on this board: a build whose `Serial` is the USB port (USB support: CDC) shows nothing, as the board has no connector for it. Build with USB support set to None.
 
 ## Limit codes
 
@@ -300,7 +297,7 @@ leaves (a `.uf2`, an `.elf`): see [Which file do I give CI](/docs/ci/firmware/).
 | `usb-in`     | Text sent with `write-serial` reaches UART0. A sketch that reads its input from USB `Serial` does not see it.                                                                                        |
 | `early-lost` | On the USB console the first half second of output can be lost, as on the real board without `while (!Serial)`.                                                                                      |
 | `makecode`   | The firmware is a MicroPython `.hex`. A MakeCode or CODAL `.hex` is not supported.                                                                                                                   |
-| `usb-stm32`  | Nothing is plugged into the USB port of the STM32. A build whose `Serial` is that port (USB support: CDC) runs and shows nothing.                                                                    |
+| `usb-stm32`  | A Nucleo has no connector for the USB port of its STM32, only the one of its ST-LINK. A build whose `Serial` is that port (USB support: CDC) runs and shows nothing, as on the desk.                 |
 
 ## Planned boards
 

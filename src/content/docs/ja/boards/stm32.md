@@ -31,7 +31,7 @@ sidebar:
 
 ## 動作環境
 
-ボードはブラウザのタブ内で、Velxio 独自の STM32 エンジン上で、チップ本来の速度で動作します。ファームウェアは実機のボードが受け取るものと同じで、本物の `stm32` Arduino コア（STM32duino 3.1.0）でビルドされるため、レジスタレベルのコード（`HAL_` 呼び出し、ペリフェラルへの直接アクセス）も机上の実機と同じようにビルドされ、動作します。GPIO、割り込み、タイマーと PWM、`Servo`、`tone()`、ADC、すべての UART（RTS と CTS、LIN ブレーク、同期クロックを含む）、SMBus 付きの I2C、SPI、I2S、CAN、RTC、`EEPROM`、ウォッチドッグ、スリープモード、メモリ保護ユニット、FreeRTOS が動作し、[3D World](/docs/ja/worlds/overview/) も同様です。STM32 ボードは有料ファミリーで、無料アカウントでは 3 回の試用セッションがあります。詳しくは[プラン](/docs/ja/getting-started/plans/)をご覧ください。
+ボードはブラウザのタブ内で、Velxio 独自の STM32 エンジン上で、チップ本来の速度で動作します。ファームウェアは実機のボードが受け取るものと同じで、本物の `stm32` Arduino コア（STM32duino 3.1.0）でビルドされるため、レジスタレベルのコード（`HAL_` 呼び出し、ペリフェラルへの直接アクセス）も机上の実機と同じようにビルドされ、動作します。GPIO、割り込み、タイマーと PWM、`Servo`、`tone()`、ADC、すべての UART（RTS と CTS、LIN ブレーク、同期クロックを含む）、SMBus 付きの I2C、SPI、I2S、CAN、USB ポート、RTC、`EEPROM`、ウォッチドッグ、スリープモード、メモリ保護ユニット、FreeRTOS が動作し、[3D World](/docs/ja/worlds/overview/) も同様です。STM32 ボードは有料ファミリーで、無料アカウントでは 3 回の試用セッションがあります。詳しくは[プラン](/docs/ja/getting-started/plans/)をご覧ください。
 
 STM32 は UART、I2C、SPI を介してあらゆる種類の他のボードと通信でき、スレーブになることもできます：`Wire.begin(8)`、または `SPI.setSSEL(PA4)` と `SPI.begin(SPI_PERIPHERAL)`。詳しくは[相互に通信するボード](/docs/ja/circuit-editor/boards-together/)をご覧ください。
 
@@ -61,6 +61,28 @@ SPI は `PA5` (SCK)、`PA6` (MISO)、`PA7` (MOSI) にありますが、black F40
 - **Discovery の加速度センサー**、LIS3DSH は `SPI`（`PA5`、`PA6`、`PA7`）で応答し、CS は `PE3`、INT1 は `PE0`、INT2 は `PE1` です。ボードの下の **Sensors**（センサー）を押し、Tilt パッドをドラッグして傾けます。X はボードの左端を、Y は下端を指します。平らに置くと Z は 1 g を読みます。新しいサンプルは INT1 で通知されます。FIFO とステートマシンは実装されていないため、INT2 は決して動きません。別の部品が `SPI` を使っている間は `PE3` を HIGH に保ってください。
 - **black F407 と Feather の microSD スロット**にはカードが入っていて、チップの SDIO につながっています：クロックは `PC12`、コマンドは `PD2`、データは `PC8` から `PC11` です。部品の配置も配線も要りません。ライブラリ **STM32duino STM32SD**（FatFs も一緒に入ります）をインストールし、ピンを指定せずに `SD.begin()` を呼び出してください。`SD` ライブラリは `SPI` 上の microSD モジュール用です。カードにはプロジェクトのデータファイルが入っています。ボードの下の **SD カードのファイル** ボタンで自分のファイルを追加でき、スケッチが書いたものも一覧できます。例：[microSD カードに記録する](https://velxio.dev/example/stm32-black-f407ve-microsd)。
 
+## USB ポート
+
+Nucleo を除くすべてのボードでは、USB ソケットはチップ自身のもので、Velxio はケーブルの向こう側にコンピューターを持っています。ボードのシリアルポートを開き、ボードをキーボードやマウスとして認識します。スケッチがここで何を使えるかは、Arduino IDE のメニュー **USB support** で決まります。Velxio では、ボードを右クリックして**ボードの設定**を開きます。
+
+| ボードの設定                       | Arduino IDE の USB support               | スケッチで使えるもの                                                         |
+| ---------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
+| スケッチが使うもの                 |                                          | 使っていれば `Keyboard.h` と `Mouse.h`、または `SerialUSB`。`Serial` は UART |
+| なし                               | None                                     | USB 上には何もない。`Serial` は UART                                         |
+| シリアルポート（Serial として）    | CDC (generic 'Serial' supersede U(S)ART) | USB 経由の `Serial`                                                          |
+| シリアルポート（SerialUSB として） | CDC (no generic 'Serial')                | USB 経由の `SerialUSB`。`Serial` は UART                                     |
+| キーボードとマウス                 | HID (keyboard and mouse)                 | `Keyboard.h` と `Mouse.h`。`Serial` は UART                                  |
+
+ボードは最初のもので始まり、ビルドログに何を使ったかが表示されます。
+
+- **シリアルモニタ**は、スケッチが最初にそこへ出力したテキストからの USB ポートの端末で、双方向です。
+- **スケッチが最初に出力した内容は失われます**。実機のボードと同じです。コンピューターが `setup()` の開始からポートを開くまでに約 0.15 秒かかり、実際のコンピューターではもっと長くかかることがよくあります。`while (!Serial);` または `while (!SerialUSB);` で待ちます。
+- **キーボードやマウス**には、ここで入力するウィンドウがありません。シリアルモニタがボードの動作を伝えます: `USB keyboard: Hello`、`USB mouse: moved by 20, 10`。
+- **`Keyboard.println()`** はこのコアではテキストを入力し、Enter は入力しません。`Keyboard.print()` の後に `Keyboard.write(KEY_RETURN)` を書きます。
+- **`Mouse`** は 2 回の呼び出しの間に 10 ms が必要です。コンピューターは 8 ms ごとに移動を受け取り、コアは別の呼び出しが待っている間に来たものを捨てます。
+
+**Nucleo** では、ソケットは ST-LINK のもので、`Serial` を中継します。チップ自身の USB にはコネクタがありません。
+
 ## I2S でのサウンド
 
 F2 と F4 のボードは I2S2 または I2S3 で **MAX98357A** や **PCM5102A** に音を送れます（F411 には I2S が 5 つあります）。Arduino コアにはそのためのライブラリがありませんが、ST の HAL はすでに組み込まれています：`HAL_I2S_Init()` と `HAL_I2S_Transmit_DMA()` を呼び出してください。例：[Black Pill とアンプで曲を鳴らす](https://velxio.dev/example/stm32-blackpill-i2s-amplifier)。
@@ -83,12 +105,12 @@ F2 と F4 のボードは I2S2 または I2S3 で **MAX98357A** や **PCM5102A**
 - **Nucleo** では Arduino の D0 と D1 ピンは出荷時のままでは接続されていません（はんだブリッジ SB62 と SB63 が開いています）：`Serial` は ST-LINK へ行き、`D0` や `D1` に配線しても何にも届きません。その A4 と A5 は `PC1` と `PC0` で、I2C ではありません。**Nucleo-F103RB** では LD2 の `analogWrite()` は点灯を切り替えるだけです：そこでは `PA5` にタイマーがありません。F401RE と F411RE は調光できます。
 - **black F407** では、`D2` と `D3` はコアが Arduino ピン 2 と 3 に付けた名前なので、`const int D2 = PA6;` はコンパイルできません：LED は `LED_D2` と `LED_D3` で、LOW で点灯します。
 - **Black Pill F103C8** では LED は `PB12` で、`PC13` ではありません：`PC13` を点滅させる Blue Pill のスケッチでは、実機と同じく暗いままです。
-- **Feather STM32F405** では、`Serial` は USB-C ポートではなく TX と RX パッドに出力します。
+- **Feather STM32F405** では、`Serial` は TX と RX パッドに出力します。USB-C ポートを使うには、**ボードの設定**で選びます。
 - **Maple Mini** には 32.768 kHz のクリスタルがありません：LSE で動かすよう設定された RTC は決して起動しません。
 
 ## シミュレータにないもの
 
-- **USB ポートに挿したケーブル**。このポートを使うプログラムは、ピンから給電したボードと同じように動きます。USB CDC 経由で `Serial` に出力した内容はどこにも届かず、`Keyboard` と `Mouse` もどのコンピューターにも届きません。`Serial` は上の表のように UART 上にあります。
+- **シリアルポート、キーボード、マウス以外の種類の USB デバイス**。コンピューターは他のデバイスと同じようにこれを設定しますが、その後は何も通信しません。
 - **Ethernet、FSMC、カメラインターフェース**。
 - Discovery のマイク、black F407 と Feather の SPI フラッシュチップ、Netduino Plus 2 の microSD スロット。`SPI` 上の microSD モジュールはどのボードでも動作します。
 - UART のスマートカードモードと IrDA モード。

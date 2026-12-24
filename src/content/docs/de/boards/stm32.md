@@ -37,11 +37,12 @@ annimmt, gebaut mit dem echten `stm32`-Arduino-Core (STM32duino 3.1.0), sodass
 Code auf Registerebene (`HAL_`-Aufrufe, direkter Peripheriezugriff) genauso
 baut und sich genauso verhält wie auf Ihrem Schreibtisch. GPIO, Interrupts,
 Timer und PWM, `Servo`, `tone()`, der ADC, jeder UART (mit RTS und CTS,
-LIN-Breaks und dem synchronen Takt), I2C mit SMBus, SPI, I2S, CAN, die RTC,
-`EEPROM`, die Watchdogs, die Schlafmodi, die Speicherschutzeinheit und FreeRTOS
-funktionieren, und eine [3D World](/docs/de/worlds/overview/) ebenfalls. STM32-Boards
-sind eine kostenpflichtige Familie mit drei Testsitzungen für ein kostenloses
-Konto: siehe [Tarife](/docs/de/getting-started/plans/).
+LIN-Breaks und dem synchronen Takt), I2C mit SMBus, SPI, I2S, CAN, der
+USB-Anschluss, die RTC, `EEPROM`, die Watchdogs, die Schlafmodi, die
+Speicherschutzeinheit und FreeRTOS funktionieren, und eine
+[3D World](/docs/de/worlds/overview/) ebenfalls. STM32-Boards sind eine
+kostenpflichtige Familie mit drei Testsitzungen für ein kostenloses Konto:
+siehe [Tarife](/docs/de/getting-started/plans/).
 
 Ein STM32 spricht auch mit anderen Boards jeder Art über UART, I2C und SPI, und
 er kann der Slave sein: `Wire.begin(8)`, oder `SPI.setSSEL(PA4)` und
@@ -110,6 +111,40 @@ die sein Core dem ADC zuordnet. A0 bis A5 sind `PA0`, `PA1`, `PA4`, `PB0`,
   **Dateien auf der SD-Karte** unter dem Board fügt eigene hinzu und listet auf,
   was der Sketch geschrieben hat. Beispiel:
   [Ein Protokoll auf der microSD-Karte](https://velxio.dev/example/stm32-black-f407ve-microsd).
+
+## Der USB-Anschluss
+
+Bei jedem Board hier außer den Nucleos ist die USB-Buchse die des Chips selbst, und
+Velxio hat einen Computer am anderen Ende des Kabels. Er öffnet den seriellen Port
+des Boards, und er hört das Board als Tastatur und Maus. Was ein Sketch dort hat,
+bestimmt das Menü **USB support** der Arduino IDE. In Velxio klicken Sie mit der
+rechten Maustaste auf das Board und öffnen die **Board-Einstellungen**:
+
+| Board-Einstellungen           | USB support in der Arduino IDE           | Was der Sketch hat                                                                         |
+| ----------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Was der Sketch verwendet      |                                          | `Keyboard.h` und `Mouse.h`, oder `SerialUSB`, wenn er sie verwendet. `Serial` ist der UART |
+| Keiner                        | None                                     | Nichts auf dem USB. `Serial` ist der UART                                                  |
+| Serieller Port, als Serial    | CDC (generic 'Serial' supersede U(S)ART) | `Serial` über den USB                                                                      |
+| Serieller Port, als SerialUSB | CDC (no generic 'Serial')                | `SerialUSB` über den USB. `Serial` ist der UART                                            |
+| Tastatur und Maus             | HID (keyboard and mouse)                 | `Keyboard.h` und `Mouse.h`. `Serial` ist der UART                                          |
+
+Ein Board startet mit dem ersten, und das Build-Log sagt, was es genommen hat.
+
+- **Der Serielle Monitor** ist das Terminal des USB-Anschlusses ab dem ersten Text,
+  den der Sketch dort ausgibt, in beide Richtungen.
+- **Was der Sketch zuerst ausgibt, geht verloren**, wie auf dem echten Board. Der
+  Computer braucht etwa 0,15 s vom Start von `setup()` bis zum Öffnen des Ports,
+  und ein echter braucht oft länger. `while (!Serial);` wartet darauf, oder
+  `while (!SerialUSB);`.
+- **Eine Tastatur oder eine Maus** hat hier kein Fenster zum Tippen. Der Serielle
+  Monitor sagt, was das Board tut: `USB keyboard: Hello`, `USB mouse: moved by 20, 10`.
+- **`Keyboard.println()`** tippt mit diesem Core den Text, aber kein Enter: Verwenden Sie `Keyboard.write(KEY_RETURN)` nach `Keyboard.print()`.
+- **`Mouse`** braucht 10 ms zwischen zwei Aufrufen. Der Computer nimmt eine
+  Bewegung alle 8 ms, und der Core verwirft eine, die kommt, während eine andere
+  wartet.
+
+Bei einem **Nucleo** ist die Buchse die des ST-LINK, der `Serial` weiterreicht. Der
+eigene USB des Chips hat dort keinen Anschluss.
 
 ## Ton über I2S
 
@@ -195,18 +230,16 @@ unter 0x1A, den dieses Beispiel nicht einrichtet. Beispiel:
 - Bei der **Black Pill F103C8** ist die LED `PB12`, nicht `PC13`: Ein
   Blue-Pill-Sketch, der `PC13` blinken lässt, lässt sie dunkel, wie auf dem
   echten Board.
-- Beim **Feather STM32F405** gibt `Serial` auf den TX- und RX-Pads aus, nicht
-  am USB-C-Anschluss.
+- Beim **Feather STM32F405** gibt `Serial` auf den TX- und RX-Pads aus. Für den
+  USB-C-Anschluss wählen Sie ihn in den **Board-Einstellungen**.
 - Die **Maple Mini** hat keinen 32,768-kHz-Quarz: Eine RTC, die auf den LSE
   eingestellt ist, startet nie.
 
 ## Was der Simulator nicht hat
 
-- **Ein Kabel im USB-Anschluss**. Ein Programm, das den Anschluss benutzt,
-  läuft wie auf einem Board, das über seine Pins versorgt wird: Was es auf
-  `Serial` über USB-CDC ausgibt, kommt nirgends an, und `Keyboard` und `Mouse`
-  erreichen keinen Computer. `Serial` liegt auf einem UART, wie in der Tabelle
-  oben.
+- **Ein USB-Gerät anderer Art** als ein serieller Port, eine Tastatur oder eine
+  Maus. Der Computer richtet es ein wie jedes andere, und dann spricht nichts
+  mit ihm.
 - **Ethernet, FSMC und die Kamera-Schnittstelle**.
 - Das Mikrofon des Discovery, die SPI-Flash-Chips des schwarzen F407 und des Feather
   und der microSD-Steckplatz des Netduino Plus 2. Ein microSD-Modul auf `SPI`

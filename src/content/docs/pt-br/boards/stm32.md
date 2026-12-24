@@ -37,10 +37,10 @@ compilado com o núcleo Arduino `stm32` de verdade (STM32duino 3.1.0), então
 código de nível de registrador (chamadas `HAL_`, acesso direto a periféricos)
 compila e se comporta como na sua bancada. GPIO, interrupções, timers e PWM,
 `Servo`, `tone()`, o ADC, todas as UARTs (com RTS e CTS, breaks LIN e o clock
-síncrono), I2C com SMBus, SPI, I2S, CAN, o RTC, `EEPROM`, os watchdogs, os modos de
-sono, a unidade de proteção de memória e o FreeRTOS funcionam, e um
-[3D World](/docs/pt-br/worlds/overview/) também. As placas STM32 são uma família paga
-com três sessões de teste em uma conta gratuita: veja os
+síncrono), I2C com SMBus, SPI, I2S, CAN, a porta USB, o RTC, `EEPROM`, os
+watchdogs, os modos de sono, a unidade de proteção de memória e o FreeRTOS
+funcionam, e um [3D World](/docs/pt-br/worlds/overview/) também. As placas STM32
+são uma família paga com três sessões de teste em uma conta gratuita: veja os
 [planos](/docs/pt-br/getting-started/plans/).
 
 Um STM32 também conversa com outras placas, de qualquer tipo, por UART, I2C e
@@ -105,6 +105,39 @@ para o ADC. A0 a A5 são `PA0`, `PA1`, `PA4`, `PB0`, `PC1`, `PC0` em uma Nucleo.
   **Arquivos do cartão SD** abaixo da placa adiciona os seus e lista o que o
   sketch escreveu. Exemplo:
   [Um registro no cartão microSD](https://velxio.dev/example/stm32-black-f407ve-microsd).
+
+## A porta USB
+
+Em todas as placas daqui, exceto as Nucleo, o conector USB é o do próprio chip, e o
+Velxio tem um computador na outra ponta do cabo. Ele abre a porta serial da placa e
+ouve a placa como teclado e mouse. O que um sketch tem ali se escolhe no menu
+**USB support** do Arduino IDE. No Velxio, clique com o botão direito na placa e abra
+**Opções da placa**:
+
+| Opções da placa              | USB support no Arduino IDE               | O que o sketch tem                                                   |
+| ---------------------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| O que o sketch usa           |                                          | `Keyboard.h` e `Mouse.h`, ou `SerialUSB`, se usar. `Serial` é a UART |
+| Nenhum                       | None                                     | Nada no USB. `Serial` é a UART                                       |
+| Porta serial, como Serial    | CDC (generic 'Serial' supersede U(S)ART) | `Serial` pelo USB                                                    |
+| Porta serial, como SerialUSB | CDC (no generic 'Serial')                | `SerialUSB` pelo USB. `Serial` é a UART                              |
+| Teclado e mouse              | HID (keyboard and mouse)                 | `Keyboard.h` e `Mouse.h`. `Serial` é a UART                          |
+
+Uma placa começa com a primeira opção, e o log de compilação diz qual foi usada.
+
+- **O Monitor Serial** é o terminal da porta USB desde o primeiro texto que o sketch
+  imprime ali, nos dois sentidos.
+- **O que o sketch imprime primeiro se perde**, como na placa real. O computador leva
+  cerca de 0,15 s desde o início de `setup()` para abrir a porta, e um real costuma
+  levar mais. `while (!Serial);` espera por ela, ou `while (!SerialUSB);`.
+- **Um teclado ou um mouse** não tem janela para digitar aqui. O Monitor Serial diz o
+  que a placa faz: `USB keyboard: Hello`, `USB mouse: moved by 20, 10`.
+- **`Keyboard.println()`** digita o texto, mas não o Enter, com este núcleo: use
+  `Keyboard.write(KEY_RETURN)` depois de `Keyboard.print()`.
+- **`Mouse`** precisa de 10 ms entre duas chamadas. O computador recebe um movimento a
+  cada 8 ms, e o núcleo descarta um que chega enquanto outro espera.
+
+Em uma **Nucleo** o conector é o do ST-LINK, que repassa o `Serial`. O USB do próprio
+chip não tem conector ali.
 
 ## Som por I2S
 
@@ -181,17 +214,15 @@ configura. Exemplo:
   `LED_D3`, e acendem em nível baixo.
 - Na **Black Pill F103C8** o LED é `PB12`, não `PC13`: um sketch de Blue Pill
   que pisca `PC13` o deixa apagado, como na placa real.
-- Na **Feather STM32F405**, o `Serial` imprime nos pads TX e RX, não na porta
-  USB-C.
+- Na **Feather STM32F405**, o `Serial` imprime nos pads TX e RX. Para a porta
+  USB-C, escolha-a em **Opções da placa**.
 - A **Maple Mini** não tem cristal de 32,768 kHz: um RTC configurado para rodar
   pelo LSE nunca inicia.
 
 ## O que o simulador não tem
 
-- **Um cabo na porta USB**. Um programa que usa a porta roda como em uma placa
-  alimentada pelos pinos: o que ele imprime no `Serial` por USB CDC não chega a
-  lugar nenhum, e `Keyboard` e `Mouse` não chegam a nenhum computador. O
-  `Serial` fica em uma UART, como na tabela acima.
+- **Um dispositivo USB de outro tipo** que não uma porta serial, um teclado ou um
+  mouse. O computador o configura como qualquer outro, e então nada fala com ele.
 - **Ethernet, FSMC e a interface de câmera**.
 - O microfone da Discovery, os chips de flash SPI da black F407 e da Feather, e o
   slot microSD da Netduino Plus 2. Um módulo de microSD no `SPI` funciona em todas as
