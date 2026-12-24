@@ -152,7 +152,7 @@ import { barrier } from './barrier.js';
 
 - Para añadir un archivo, usa **New file** (Archivo nuevo) en la lista de archivos de la placa y nómbralo con
   su carpeta: `world/cars.js`.
-- Solo archivos `.js` y `.mjs`, hasta 24 de ellos, 128 KB cada uno y 512 KB en
+- Solo archivos `.js` y `.mjs`, hasta 40 de ellos, 128 KB cada uno y 512 KB en
   total. Los estilos van en `world.html`.
 - Se ejecutan en el navegador. La placa nunca los ve y no se tienen en cuenta
   para su memoria flash.

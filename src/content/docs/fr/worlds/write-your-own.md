@@ -151,7 +151,7 @@ import { barrier } from './barrier.js';
 
 - Pour ajouter un fichier, utilisez **New file** dans la liste de fichiers de la carte et nommez-le avec
   son dossier : `world/cars.js`.
-- Uniquement des fichiers `.js` et `.mjs`, jusqu'à 24, de 128 Ko chacun et 512 Ko au total. Les styles vont dans `world.html`.
+- Uniquement des fichiers `.js` et `.mjs`, jusqu'à 40, de 128 Ko chacun et 512 Ko au total. Les styles vont dans `world.html`.
 - Ils s'exécutent dans le navigateur. La carte ne les voit jamais et ils ne sont pas comptabilisés dans sa mémoire flash.
 
 Les [lieux](/docs/fr/worlds/places/) de la galerie sont tous écrits de cette façon :

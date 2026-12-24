@@ -152,7 +152,7 @@ import { barrier } from './barrier.js';
 
 - To add a file, use **New file** in the board's file list and name it with
   its folder: `world/cars.js`.
-- Only `.js` and `.mjs` files, up to 24 of them, 128 KB each and 512 KB in
+- Only `.js` and `.mjs` files, up to 40 of them, 128 KB each and 512 KB in
   all. Styles go in `world.html`.
 - They run in the browser. The board never sees them, and they do not count
   against its flash.

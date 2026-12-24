@@ -119,7 +119,7 @@ import { barrier } from './barrier.js';
 ```
 
 - Per aggiungere un file, usa **New file** nell'elenco dei file della scheda e assegnagli un nome che comprenda la cartella: `world/cars.js`.
-- Solo file `.js` e `.mjs`, fino a 24, 128 KB ciascuno e 512 KB in totale. Gli stili vanno in `world.html`.
+- Solo file `.js` e `.mjs`, fino a 40, 128 KB ciascuno e 512 KB in totale. Gli stili vanno in `world.html`.
 - Vengono eseguiti nel browser. La scheda non li vede e non vengono conteggiati ai fini della sua memoria flash.
 
 I [places](/docs/it/worlds/places/) della galleria sono tutti scritti in questo modo: aprine uno, premi **Run** e modificalo.

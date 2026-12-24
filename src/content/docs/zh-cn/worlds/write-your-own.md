@@ -119,7 +119,7 @@ import { barrier } from './barrier.js';
 ```
 
 - 要添加文件，请在开发板的文件列表中使用 **New file**（新建文件），并在命名时包含其文件夹：`world/cars.js`。
-- 仅支持 `.js` 和 `.mjs` 文件，最多 24 个，每个 128 KB，总计 512 KB。样式放在 `world.html` 中。
+- 仅支持 `.js` 和 `.mjs` 文件，最多 40 个，每个 128 KB，总计 512 KB。样式放在 `world.html` 中。
 - 它们在浏览器中运行。开发板永远不会看到它们，它们也不计入开发板的闪存。
 
 画廊中的[地点](/docs/zh-cn/worlds/places/)都是这样编写的：打开其中一个，按 **Run**，然后修改它。

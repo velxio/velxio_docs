@@ -119,7 +119,7 @@ import { barrier } from './barrier.js';
 ```
 
 - Para adicionar um arquivo, use **New file** (Novo arquivo) na lista de arquivos da placa e nomeie-o com a pasta dele: `world/cars.js`.
-- Apenas arquivos `.js` e `.mjs`, até 24 deles, 128 KB cada e 512 KB no total. Estilos ficam em `world.html`.
+- Apenas arquivos `.js` e `.mjs`, até 40 deles, 128 KB cada e 512 KB no total. Estilos ficam em `world.html`.
 - Eles são executados no navegador. A placa nunca os vê, e eles não são contabilizados na flash dela.
 
 Os [locais](/docs/pt-br/worlds/places/) da galeria são todos escritos dessa forma: abra um, pressione **Run** e altere-o.

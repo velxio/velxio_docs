@@ -1,24 +1,26 @@
 ---
-title: Places of everyday life
-description: Finished projects with a circuit, its firmware and a 3D scene that the circuit drives. Open one, press Run, and change it into yours.
+title: Everyday projects
+description: Finished projects with a circuit, its firmware and a 3D prototype that the circuit drives. Open one, press Run, and change it into yours.
 sidebar:
   order: 1.5
 ---
 
 These are the projects people build most, each one finished: the circuit, the
-firmware and a [World](/docs/worlds/overview/) where it works. The ultrasonic
-sensor of the circuit measures the car that waits at the barrier, and the
-barrier rises because the servo of the circuit turned. Cut a wire on the canvas
-and it stops working in the scene too.
+firmware and a [World](/docs/worlds/overview/) with the prototype on a table.
+The board, the breadboard, the sensors and the wires in it are the ones of the
+circuit, at their real size. The ultrasonic sensor measures the car that waits
+at the barrier, and the barrier rises because the servo turned. Cut a wire on
+the canvas and it stops working on the table too.
 
-Open one, press **Run** and use the buttons of the scene. Save it and it is a
-project of your own, to change as you like.
+Open one, press **Run** and use the buttons of the scene. **Electronics** takes
+you close to the board. Save the project and it is your own, to change as you
+like.
 
 ## Streets and cars
 
 ### Car park with a barrier
 
-![A car waits at the barrier of the car park, under the sign that counts the free spaces](../../../assets/docs/worlds/place-parking.webp)
+![A red car waits at the barrier of the car park, beside the Arduino, the breadboard and the LCD](../../../assets/docs/worlds/place-parking.webp)
 
 [Open the project](https://velxio.dev/example/uno-smart-parking-3d).
 Arduino Uno, four HC-SR04, a servo, an LCD 16x2 with I2C, two LEDs.
@@ -34,23 +36,23 @@ before it comes down. The LCD says how many spaces are left.
 
 ### Traffic light with a crossing button
 
-![People cross at the zebra crossing while a car waits at the red light](../../../assets/docs/worlds/place-crossing.webp)
+![Two traffic lights at a zebra crossing, a blue model car waits and two figures cross, beside the Arduino](../../../assets/docs/worlds/place-crossing.webp)
 
 [Open the project](https://velxio.dev/example/uno-traffic-light-crossing-3d).
 Arduino Uno, five LEDs, a pushbutton, an HC-SR04.
 
-Three LEDs are the light of the cars and two the light of the people. Somebody
-presses the button, the program looks for a moment with no cars, stops them and
-lets the people through, and the green blinks before it ends.
+Cars have green until somebody presses the button. Then the program waits for a
+moment with no car near, never longer than twelve seconds, stops the cars and
+lets the people cross.
 
-- **In the scene:** send people and cars, or somebody in a hurry who does not
-  look at the light.
-- **To change:** every time of the light is at the top of the sketch
-  (`WALK_TIME`, `YELLOW_TIME`, `LONGEST_WAIT`).
+- **In the scene:** send people and cars, press the button yourself, or send
+  somebody in a hurry who does not look at the light.
+- **To change:** `CAR_NEAR`, how near a car has to be to count, and
+  `LONGEST_WAIT`, the longest that people wait after they press the button.
 
 ### Garage parking sensor
 
-![A car backs into the garage towards the distance sensor and the three lamps on the wall](../../../assets/docs/worlds/place-garage.webp)
+![A blue model car backs into a plywood garage with the distance sensor and three LEDs on its back wall](../../../assets/docs/worlds/place-garage.webp)
 
 [Open the project](https://velxio.dev/example/uno-garage-parking-sensor-3d).
 Arduino Uno, an HC-SR04, three LEDs, a buzzer.
@@ -61,29 +63,29 @@ green to yellow to red, and the buzzer beeps faster as the car comes closer.
 - **In the scene:** drive the car in with the arrow keys, with the two pedals or
   by dragging it, and stop on the line. **Follow the light** drives for you.
 - **To change:** `SLOW_DOWN` and `STOP`, the distances of the yellow and the red
-  light, and how fast the buzzer beeps.
+  light, and `BEEP_FAST` and `BEEP_SLOW`, how often the buzzer beeps.
 
 ### Street lamps
 
-![Three street lamps lit in the evening as somebody walks past the houses](../../../assets/docs/worlds/place-lamps.webp)
+![Card houses at dusk with three street lamps, the middle one lit over a figure on the pavement, beside the Arduino](../../../assets/docs/worlds/place-lamps.webp)
 
 [Open the project](https://velxio.dev/example/uno-street-lamps-3d).
-Arduino Uno, a light sensor, a PIR sensor, three LEDs.
+Arduino Uno, three LEDs, a light sensor, a PIR sensor.
 
-By day the lamps are off, at night one shines, and all three when somebody
-walks by. It is a good first project: the sketch is short, and the World shows
-why it matters, because in the dark people trip over the box on the pavement.
+By day the three lamps are off. When it gets dark the middle one shines, and
+all three do for some seconds when somebody walks by.
 
 - **In the scene:** move the sun from noon to night and send somebody for a
-  walk.
-- **To change:** `DARK` and `BRIGHT`. The sensor gives a higher number when
-  there is less light.
+  walk. Without a lamp they trip over the box on the pavement. A meter compares
+  the energy with lamps that never go off.
+- **To change:** `DARK` and `BRIGHT`, the two limits of the light, and
+  `STAY_ON`, how long the lamps shine after the last motion.
 
-## House and yard
+## House
 
 ### Smart room
 
-![A living room with its lamps, the blind, the fan and the screen on the wall](../../../assets/docs/worlds/place-room.webp)
+![A model of a living room with a lit lamp, the blind on its servo and the fan in the wall, beside the ESP32 and its OLED](../../../assets/docs/worlds/place-room.webp)
 
 [Open the project](https://velxio.dev/example/esp32-smart-room-3d).
 ESP32, a PIR sensor, a light sensor, a DHT22, two LEDs, a servo, a fan behind a
@@ -99,25 +101,27 @@ everything stays on.
 - **To change:** `EMPTY_AFTER`, the time with no movement until the lamps go
   out, and `DARK` and `NOT_DARK`, the two limits of the light for the lamps.
 
-### Classroom fan
+### Fan with a thermostat
 
-![A classroom with its pupils, the fan on the wall and the thermometer](../../../assets/docs/worlds/place-fan.webp)
+![A clear box with two bulbs, a thermometer and a fan, beside the Arduino, a knob and an LCD](../../../assets/docs/worlds/place-fan.webp)
 
 [Open the project](https://velxio.dev/example/uno-temperature-fan-3d).
 Arduino Uno, a DHT22, a potentiometer, a fan behind a MOSFET, an LCD 16x2 with
 I2C, an LED.
 
-The knob sets the temperature you want. The warmer the classroom is, the faster
-the fan in the window turns, and near the goal it rests.
+Two bulbs heat the air of a clear box, and the knob sets the temperature you
+want in it. The warmer the box is, the faster the fan blows the air out, and
+near the goal it rests.
 
-- **In the scene:** start and end the lesson, let the sun in, or change how warm
-  it is outside. A fan does not make cold: on a hot day it brings the heat in.
-- **To change:** turn the knob on the canvas, or change `START` and `FULL`, how
-  many degrees too warm start the fan and take it to full speed.
+- **In the scene:** turn the knob with the mouse, switch each bulb, or change
+  how warm it is outside. A fan does not make cold: on a hot day it brings the
+  heat in.
+- **To change:** `START` and `FULL`, how many degrees too warm start the fan and
+  take it to full speed.
 
-### Kitchen with a gas and fire alarm
+### Gas and fire alarm
 
-![A kitchen with the gas bottle, the valve, the stove, the fan and the alarm](../../../assets/docs/worlds/place-kitchen.webp)
+![A gas bottle, a copper pipe with a valve turned by a servo, a burner and an extractor fan, beside the Arduino](../../../assets/docs/worlds/place-kitchen.webp)
 
 [Open the project](https://velxio.dev/example/uno-gas-fire-kitchen-3d).
 Arduino Uno, a gas sensor, a flame sensor, a servo, a fan behind a MOSFET, a
@@ -133,63 +137,68 @@ buzzer sounds. The gas comes back only when the air has been clean for a while.
 
 It is a lesson about sensors. Real gas needs a certified detector.
 
-### Night alarm
-
-![A house at night, a thief who climbs out of the window and the red lamp of the alarm](../../../assets/docs/worlds/place-alarm.webp)
-
-[Open the project](https://velxio.dev/example/esp32-night-alarm-3d).
-ESP32, a PIR sensor, an HC-SR04, a pushbutton, a buzzer, two LEDs.
-
-The button arms the alarm and gives five seconds to leave. Then the HC-SR04
-watches the front door and the PIR the living room.
-
-- **In the scene:** send a thief by the door or by the window, or bring the
-  owner home, who has five seconds to press the button.
-- **To change:** `EXIT_TIME` and `ENTRY_TIME`.
-
 ### Door lock with a keypad
 
-![A visitor types the code on the keypad beside the door](../../../assets/docs/worlds/place-door.webp)
+![A wooden box with a pocket watch behind its window, a servo holds the bolt of the door, beside the keypad and the LCD](../../../assets/docs/worlds/place-door.webp)
 
 [Open the project](https://velxio.dev/example/uno-keypad-door-lock-3d).
 Arduino Uno, a 4x4 keypad, an LCD 16x2 with I2C, a servo, two LEDs, a buzzer.
 
-The four right digits draw the bolt for five seconds. After three wrong codes
-the lock refuses for a while.
+The four right digits draw the bolt of the box for five seconds. After three
+wrong codes the lock refuses for a while.
 
-- **In the scene:** click the keys on the wall, or type on your keyboard, and
-  push the door. A stranger tries the codes that people like most.
-- **To change:** `CODE`, the time the bolt stays back, and what three wrong
-  codes do. The friend in the scene types the old code until you change
-  `FRIEND_CODE` in `world/main.js` too.
+- **In the scene:** click the keys and push the door. The code is on the yellow
+  note. A stranger tries the codes that people like most.
+- **To change:** `CODE`, `OPEN_TIME`, how long the bolt stays back, and
+  `MOST_WRONG`, how many wrong codes it takes until the lock refuses.
+
+### Night alarm
+
+![A model house cut open, a figure at its door in front of the HC-SR04 and a red LED lit over it, beside the ESP32](../../../assets/docs/worlds/place-alarm.webp)
+
+[Open the project](https://velxio.dev/example/esp32-night-alarm-3d).
+ESP32, a PIR sensor, an HC-SR04, a pushbutton, two LEDs, a buzzer.
+
+The button arms the alarm and leaves five seconds to go out. Then the HC-SR04
+watches the front door and the PIR sensor the living room. Who comes in by the
+door gets five seconds to press the button, because it may be the owner. Who
+moves in the living room came in by another way, and the siren sounds at once.
+
+- **In the scene:** send a thief by the door or by the window, and bring the
+  owner home. Press the button while the owner is out, send a thief and see the
+  diamond go.
+- **To change:** `EXIT_TIME` and `ENTRY_TIME`, the time to leave and to press
+  the button, and `IN_THE_DOOR`, how near somebody has to be to count.
 
 ### Smart bin
 
-![The lid of the bin opens as somebody comes with rubbish](../../../assets/docs/worlds/place-bin.webp)
+![A paper bin with an open lid lifted by a servo, a ball of paper falls into it](../../../assets/docs/worlds/place-bin.webp)
 
 [Open the project](https://velxio.dev/example/uno-smart-bin-3d).
 Arduino Uno, two HC-SR04, a servo, a pushbutton, a buzzer, two LEDs.
 
 One HC-SR04 on the front sees who comes and the servo lifts the lid. The other,
-under the lid, measures how high the rubbish is. When the bin is full the lid
+under the lid, measures how high the paper is. When the bin is full the lid
 stays shut.
 
-- **In the scene:** send people with rubbish. When the lid does not open they
-  drop it on the ground, until somebody empties the bin.
+- **In the scene:** throw paper with the buttons, or drag a ball over the bin
+  yourself. When the lid does not open it stays on the table, until you empty
+  the bin.
 - **To change:** `SOMEBODY`, the distance that opens the lid, and `BIN_FULL`.
 
 ### Radar
 
-![The sensor sweeps the field and the screen draws what it finds](../../../assets/docs/worlds/place-radar.webp)
+![A distance sensor turns on a servo over a scale printed on the table, with a cup, a can and a box around it](../../../assets/docs/worlds/place-radar.webp)
 
 [Open the project](https://velxio.dev/example/esp32-radar-3d).
 ESP32, an HC-SR04 on a servo, an OLED, an LED, a buzzer.
 
 The servo turns the HC-SR04 from side to side and the OLED draws what it finds.
-Nearer than a metre, the LED and the buzzer give the alarm.
+Nearer than 7 cm, the LED and the buzzer give the alarm.
 
-- **In the scene:** drag the box, the duck and the plane over the field, or let
-  a cat sneak up on the fish. The radar only knows what its beam passes over.
+- **In the scene:** drag the cup, the box and the can over the paper and
+  compare its scale with the screen, or let the toy cars sneak up on the radar.
+  It only knows what its beam passes over.
 - **To change:** `TOO_NEAR`, the size of the steps (`STEP`) and how long the
   servo gets for each one (`SETTLE`).
 
@@ -197,7 +206,7 @@ Nearer than a metre, the LED and the buzzer give the alarm.
 
 ### Greenhouse
 
-![The greenhouse with its plants, the pump, the water butt and the screen](../../../assets/docs/worlds/place-farm.webp)
+![A model greenhouse with tomato plants, its roof lifted by a servo, a pump in a jar of water and the ESP32](../../../assets/docs/worlds/place-farm.webp)
 
 [Open the project](https://velxio.dev/example/esp32-smart-farm-3d).
 ESP32, a soil moisture sensor, a DHT22, a pump behind a transistor, a servo, an
@@ -214,7 +223,7 @@ the air is hot.
 
 ### Water tank
 
-![The water tank on its tower, the pump at the well and the panel with three lamps](../../../assets/docs/worlds/place-tank.webp)
+![A clear tank over a wooden box, a hose from the pump in the well, and three LEDs that say full, good and low](../../../assets/docs/worlds/place-tank.webp)
 
 [Open the project](https://velxio.dev/example/esp32-water-tank-3d).
 ESP32, an HC-SR04, a pump behind a transistor, three LEDs, a pushbutton, a
@@ -224,11 +233,11 @@ The HC-SR04 looks down on the water and the program fills the tank between two
 limits. When the pump turns and the water does not rise, it stops, sounds the
 buzzer and waits for the button.
 
-- **In the scene:** open the tap in the garden, or dry the well.
+- **In the scene:** open the tap, or dry the well.
 - **To change:** `START_FILL` and `STOP_FILL`, and how long the pump has to
   raise the water (`MUST_RISE_IN`).
 
-## How a place is written
+## How a prototype is written
 
 The World of each project is a folder. `world.html` is short, and the rest is in
 `world/`, one small file for each thing:
@@ -237,23 +246,38 @@ The World of each project is a folder. `world.html` is short, and the rest is in
 | --- | --- |
 | `sketch.ino` | The firmware. It knows nothing of the scene |
 | `world.html` | The page: a few lines that load `world/main.js` |
-| `world/main.js` | The names of the parts, the scene, its buttons, and what happens in each step |
-| `world/circuit.js` | The parts of the circuit, by their names on the canvas |
-| `world/stage.js` | The camera, the light and the ground |
-| `world/panel.js` | The buttons and the numbers over the scene |
-| The others | One thing each: `barrier.js`, `car.js`, `lamp.js`, `water.js`, `person.js` |
+| `world/main.js` | The names of the parts, where each one stands, the buttons, and what happens in each step |
+| `world/circuit.js` | What the circuit says and hears, by the names of the parts on the canvas |
+| `world/bench.js` | Lays the board, the breadboard, the parts and the wires of the circuit on the table |
+| `world/parts.js` | The models of the real parts, by name |
+| `world/print.js` | The paper under it all, with the names printed on it |
+| `world/stage.js`, `world/panel.js` | The camera and the light; the buttons and the numbers over the scene |
+| The others | One thing each: `sonar.js` shows what an HC-SR04 sees, `tank.js` is the tank, `car.js` the car |
 
-At the top of `main.js` are the names of the parts, the same as on the canvas:
+You do not place a wire by hand. `main.js` says where the board, the breadboard
+and the sensors stand, and `bench.js` reads the circuit from your canvas and
+wires them. Change the circuit and the table follows. This is from the car park:
 
 ```js
-const SONAR_GATE = 'sonarGate';
-const SERVO = 'barrier';
-const LED_FREE = 'ledFree', LED_FULL = 'ledFull';
+const bench = await createBench(stage, {
+  y: 6,                                     // the top of the table
+  places: {
+    board: { x: -203, z: -10 },
+    breadboard: { x: -106, z: -10 },
+    lcd: { x: -160, z: -92 },
+    sonarGate: { x: 34, z: 40, turn: -62 },
+  },
+});
 ```
 
+`lcd` and `sonarGate` are the names of the parts on the canvas. Everything is in
+millimetres from the middle of the table: `x` to the right, `z` towards you, `y`
+up. `turn` is in degrees. A part with no place of its own goes on the breadboard
+if it can be plugged in, and beside it if not.
+
 If you bring the scene to a circuit of yours, where the parts have other names,
-change them there. When a part is missing, the panel of the scene says
-which one.
+change them at the top of `main.js`. When a part is missing, the panel of the
+scene says which one.
 
 How a World talks to the circuit is in
 [Write your own World](/docs/worlds/write-your-own/).
