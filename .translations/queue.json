@@ -5715,9 +5715,9 @@
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
       "nextAttemptAt": "2026-12-22T20:24:47.982Z",
-      "completedAt": "2026-12-22T20:25:19.204Z",
-      "sourceHash": "7937a6f508170d77",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-24T15:20:00.000Z",
+      "sourceHash": "665fdff771ad5275",
+      "providerUsed": "manual"
     },
     {
       "relPath": "circuit-editor/boards-together.md",
@@ -5730,9 +5730,9 @@
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
       "nextAttemptAt": "2026-12-22T20:24:47.982Z",
-      "completedAt": "2026-12-22T20:25:19.943Z",
-      "sourceHash": "7937a6f508170d77",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-24T15:20:00.000Z",
+      "sourceHash": "665fdff771ad5275",
+      "providerUsed": "manual"
     },
     {
       "relPath": "circuit-editor/boards-together.md",
@@ -5745,9 +5745,9 @@
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
       "nextAttemptAt": "2026-12-22T20:24:47.982Z",
-      "completedAt": "2026-12-22T20:25:21.617Z",
-      "sourceHash": "7937a6f508170d77",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-24T15:20:00.000Z",
+      "sourceHash": "665fdff771ad5275",
+      "providerUsed": "manual"
     },
     {
       "relPath": "circuit-editor/boards-together.md",
@@ -5760,9 +5760,9 @@
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
       "nextAttemptAt": "2026-12-22T20:24:47.982Z",
-      "completedAt": "2026-12-22T20:25:21.187Z",
-      "sourceHash": "7937a6f508170d77",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-24T15:20:00.000Z",
+      "sourceHash": "665fdff771ad5275",
+      "providerUsed": "manual"
     },
     {
       "relPath": "circuit-editor/boards-together.md",
@@ -5775,9 +5775,9 @@
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
       "nextAttemptAt": "2026-12-22T20:24:47.982Z",
-      "completedAt": "2026-12-22T20:25:23.831Z",
-      "sourceHash": "7937a6f508170d77",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-24T15:20:00.000Z",
+      "sourceHash": "665fdff771ad5275",
+      "providerUsed": "manual"
     },
     {
       "relPath": "circuit-editor/boards-together.md",
@@ -5790,9 +5790,9 @@
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
       "nextAttemptAt": "2026-12-22T20:24:47.982Z",
-      "completedAt": "2026-12-22T20:25:25.178Z",
-      "sourceHash": "7937a6f508170d77",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-24T15:20:00.000Z",
+      "sourceHash": "665fdff771ad5275",
+      "providerUsed": "manual"
     },
     {
       "relPath": "circuit-editor/boards-together.md",
@@ -5805,9 +5805,9 @@
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
       "nextAttemptAt": "2026-12-22T20:24:47.982Z",
-      "completedAt": "2026-12-22T20:25:26.163Z",
-      "sourceHash": "7937a6f508170d77",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-24T15:20:00.000Z",
+      "sourceHash": "665fdff771ad5275",
+      "providerUsed": "manual"
     },
     {
       "relPath": "circuit-editor/boards-together.md",
@@ -5820,9 +5820,9 @@
       "lastError": null,
       "createdAt": "2026-12-22T16:04:46.922Z",
       "nextAttemptAt": "2026-12-22T20:24:47.982Z",
-      "completedAt": "2026-12-22T20:25:25.696Z",
-      "sourceHash": "7937a6f508170d77",
-      "providerUsed": "deepseek"
+      "completedAt": "2026-12-24T15:20:00.000Z",
+      "sourceHash": "665fdff771ad5275",
+      "providerUsed": "manual"
     },
     {
       "relPath": "instruments/oscilloscope.md",

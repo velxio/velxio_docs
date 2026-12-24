@@ -20,11 +20,11 @@ Raspberry Pi Pico 也可以与 ESP32 通信，所用的连线与真实硬件相�
 | 链路             | 连线                                                                                            | 哪些板可以参与                                                                                       |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | 一块板的 TX 接另一块板的 RX，双向连接                                                          | 所有开发板。在 Uno 上，引脚 0 和 1 同时也是串口监视器使用的引脚：请改用另外两个引脚上的 `SoftwareSerial`。 |
-| **I2C**          | SDA 接 SDA，SCL 接 SCL                                                                           | 主机：所有开发板。从机：Arduino Uno、Nano 和 Mega，以及 STM32 开发板。                           |
-| **SPI**          | SCK 接 SCK，MOSI 接 MOSI，MISO 接 MISO，并将主机的一个引脚接到从机的 SS（NSS）引脚 | 主机：所有开发板。从机：Arduino Uno、Nano 和 Mega，以及 STM32 开发板。                           |
+| **I2C**          | SDA 接 SDA，SCL 接 SCL                                                                           | 主机：所有开发板。从机：Arduino Uno、Nano 和 Mega，STM32 开发板，以及带 RP2040 的开发板，例如 Raspberry Pi Pico。                           |
+| **SPI**          | SCK 接 SCK，MOSI 接 MOSI，MISO 接 MISO，并将主机的一个引脚接到从机的 SS（NSS）引脚 | 主机：所有开发板。从机：Arduino Uno、Nano 和 Mega，STM32 开发板，以及带 RP2040 的开发板，例如 Raspberry Pi Pico。                           |
 | **一根普通线** | 一个引脚接另一个引脚                                                                               | 所有开发板。电平大约在 20 ms 后到达另一块板，脉冲会保持其长度。           |
 
-ESP32、Pico、XIAO 或 Raspberry Pi 目前只能作为 I2C 或 SPI 总线的主机。
+ESP32、RP2350、其他 XIAO 开发板和 Raspberry Pi 目前只能作为 I2C 或 SPI 总线的主机。
 5 V 开发板（例如 Uno）会在其线路上输出 5 V：电路验证器会指出另一块板上不能承受该电压的引脚。
 
 ## I2C：Uno 询问 Blue Pill
@@ -121,6 +121,36 @@ void loop() {
   Serial.println(got);
 }
 ```
+
+在 **Raspberry Pi Pico** 上，核心库带有 `SPISlave` 库。主机的字节从 GP16 进入，
+应答从 GP19 发出。时钟是 GP18，片选引脚是 GP17：
+
+```cpp
+#include <SPISlave.h>
+
+volatile byte last = 0;
+byte answer = 0;
+
+void received(uint8_t *data, size_t length) {  // runs as an interrupt
+  last = data[length - 1];       // the byte that came
+  answer = last + 1;
+  SPISlave.setData(&answer, 1);  // the one that goes out with the next
+}
+
+void setup() {
+  Serial.begin(115200);
+  SPISlave.onDataRecv(received);
+  SPISlave.begin(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+}
+
+void loop() {
+  Serial.println(last);
+  delay(500);
+}
+```
+
+在 `SPI_MODE0` 下，该芯片要求片选引脚在两个字节之间为 HIGH，因此主机要为每个字节把它拉 LOW
+再拉 HIGH。在 `SPI_MODE3` 下，一次片选可以传送多个字节。
 
 主机不会等待从机：从机正在打印时到达的字节会丢失，这一点与实验台上相同。
 请将较长的消息保存在缓冲区中，等接收完毕后再打印。

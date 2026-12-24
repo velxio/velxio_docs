@@ -67,7 +67,7 @@ FAIL (expect_pin_mismatch) in 0.60 s simulated (2.9 s wall) · billed 1 s · exi
 | `failed`    | `fail_text`, `expect_pin_mismatch`, `pin_not_connected`, `pin_unknown`, `control_unknown`, `step_failed`, `screenshot_mismatch`, `guest_crash` |
 | `timeout`   | `budget_reached` |
 | `limit`     | `wall_limit` |
-| `error`     | `engine_stalled`, `renderer_crash`, `page_load_failed`, `load_failed`, `runner_lost`, `no_runner`, `server_restart`, `server_error` |
+| `error`     | `engine_stalled`, `engine_failed`, `renderer_crash`, `page_load_failed`, `load_failed`, `runner_lost`, `no_runner`, `server_restart`, `server_error` |
 | `cancelled` | `user`, `client_disconnected`, `superseded` |
 | `lost`      | `heartbeat`, `api_restart` |
 | `rejected`  | the refusal's code: `firmware_format_mismatch`, `board_not_launched`, `unknown_board_type`, `no_sim_clock`, or a refusal of the upload or of the line |

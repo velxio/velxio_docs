@@ -20,12 +20,12 @@ Puis les signaux :
 | Liaison          | Fils                                                                                             | Qui peut participer                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | **UART**         | TX de l'une vers RX de l'autre, dans les deux sens                                              | Toutes les cartes. Sur un Uno, les broches 0 et 1 sont aussi celles du moniteur série : utilisez `SoftwareSerial` sur deux autres. |
-| **I2C**          | SDA vers SDA, SCL vers SCL                                                                       | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, et les cartes STM32.                   |
-| **SPI**          | SCK vers SCK, MOSI vers MOSI, MISO vers MISO, et une broche du maître vers la broche SS (NSS) de l'esclave | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, et les cartes STM32.                   |
+| **I2C**          | SDA vers SDA, SCL vers SCL                                                                       | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, les cartes STM32 et celles à RP2040, comme la Raspberry Pi Pico.                   |
+| **SPI**          | SCK vers SCK, MOSI vers MOSI, MISO vers MISO, et une broche du maître vers la broche SS (NSS) de l'esclave | Maître : toutes les cartes. Esclave : Arduino Uno, Nano et Mega, les cartes STM32 et celles à RP2040, comme la Raspberry Pi Pico.                   |
 | **Une simple ligne** | Une broche vers une autre                                                                     | Toutes les cartes. Un niveau atteint l'autre carte environ 20 ms plus tard, et une impulsion conserve sa durée. |
 
-Un ESP32, une Pico, une XIAO ou une Raspberry Pi ne peuvent être que le maître d'un bus
-I2C ou SPI pour l'instant. Une carte 5 V, comme l'Uno, met 5 V sur ses lignes : le vérificateur
+Un ESP32, un RP2350, les autres cartes XIAO et une Raspberry Pi ne peuvent être que le
+maître d'un bus I2C ou SPI pour l'instant. Une carte 5 V, comme l'Uno, met 5 V sur ses lignes : le vérificateur
 de circuit nomme les broches de l'autre carte qui ne les supportent pas.
 
 ## I2C : un Uno interroge une Blue Pill
@@ -122,6 +122,37 @@ void loop() {
   Serial.println(got);
 }
 ```
+
+Sur une **Raspberry Pi Pico**, le cœur a la bibliothèque `SPISlave`. L'octet du maître
+entre par GP16 et la réponse sort par GP19. L'horloge est GP18 et la broche de sélection GP17 :
+
+```cpp
+#include <SPISlave.h>
+
+volatile byte last = 0;
+byte answer = 0;
+
+void received(uint8_t *data, size_t length) {  // runs as an interrupt
+  last = data[length - 1];       // the byte that came
+  answer = last + 1;
+  SPISlave.setData(&answer, 1);  // the one that goes out with the next
+}
+
+void setup() {
+  Serial.begin(115200);
+  SPISlave.onDataRecv(received);
+  SPISlave.begin(SPISettings(1000000, MSBFIRST, SPI_MODE0));
+}
+
+void loop() {
+  Serial.println(last);
+  delay(500);
+}
+```
+
+En `SPI_MODE0`, cette puce veut la broche de sélection à HIGH entre deux octets : le maître
+la met à LOW puis de nouveau à HIGH pour chacun. En `SPI_MODE3`, plusieurs octets peuvent
+passer sous une seule sélection.
 
 Le maître n'attend pas l'esclave : un octet qui arrive pendant que l'esclave
 imprime est perdu, ici comme sur le banc. Gardez un long message dans un tampon et
