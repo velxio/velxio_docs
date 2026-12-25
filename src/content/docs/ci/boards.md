@@ -14,7 +14,7 @@ server's own table, the one `velxio-cli boards` prints and
 [the capabilities document](https://velxio.dev/api/pro/ci/capabilities) publishes.
 
 Today 80 kinds are `ready`: a real firmware has run on each one through CI.
-13 more are `planned`: a run on one is refused before it starts, with
+14 more are `planned`: a run on one is refused before it starts, with
 `board_not_supported_in_ci` and what the board waits for. Nothing is billed for a refusal,
 and no nearby board is ever substituted.
 
@@ -307,6 +307,7 @@ and the message names what the board waits for.
 | ----------------------------- | ----------------------------- | ------- | --------------------- |
 | `esp32-p4-preview`            | ESP32-P4 (preview)            | planned | verification in CI    |
 | `abrobot-esp32c3-oled`        | ESP32-C3 0.42" OLED           | planned | verification in CI    |
+| `lolin-s3-mini`               | LOLIN S3 Mini                 | planned | verification in CI    |
 | `dfrobot-romeo-esp32s3`       | DFRobot Romeo ESP32-S3        | planned | verification in CI    |
 | `dfrobot-firebeetle2-esp32c5` | DFRobot FireBeetle 2 ESP32-C5 | planned | verification in CI    |
 | `dfrobot-firebeetle2-esp32p4` | DFRobot FireBeetle 2 ESP32-P4 | planned | verification in CI    |
