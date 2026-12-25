@@ -1,6 +1,6 @@
 ---
-title: Conecte o Claude Code ou Codex
-description: Conduza um projeto salvo a partir do seu próprio agente de IA (Claude Code / Codex) via MCP — ele constrói o circuito e escreve o firmware ao vivo no seu canvas.
+title: Conecte o Claude Code ou o Codex
+description: Deixe seu próprio agente de IA, Claude Code ou Codex, criar em um projeto Velxio salvo via MCP. Ele posiciona e conecta os componentes, escreve o firmware, compila e cria Mundos 3D.
 sidebar:
   order: 6
   badge:
@@ -8,124 +8,203 @@ sidebar:
     variant: tip
 ---
 
-O assistente do Velxio, no [Auto](/docs/pt-br/ai/agent-mode/), constrói para você
-_dentro_ do aplicativo. **Connect AI agent** faz o oposto: ele permite que seu
-próprio agente — **Claude Code** ou **OpenAI Codex** no seu terminal — acesse um
-projeto Velxio salvo e o construa para você. O circuito e o código aparecem no
-seu canvas em poucos segundos, exatamente como se o agente integrado tivesse feito.
+O próprio assistente do Velxio, em [Auto](/docs/pt-br/ai/agent-mode/), cria para você
+_dentro_ do aplicativo. Você também pode fazer isso com seu próprio agente:
+**Claude Code** ou **OpenAI Codex**, no seu terminal, conecta-se a um projeto
+salvo e trabalha nele. Os componentes, os fios e o código aparecem na sua tela em
+poucos segundos.
 
-Isso funciona via [MCP](https://modelcontextprotocol.io) (Model Context
-Protocol): o Velxio expõe suas ferramentas de circuito e código como um servidor MCP, e você
-aponta seu agente para ele com um token por projeto.
+Funciona via [MCP](https://modelcontextprotocol.io), o Model Context Protocol: o
+Velxio é um servidor com as ferramentas para montar um circuito, e seu agente as
+chama.
 
-![O modal Connect AI agent, mostrando as abas Claude Code / Codex, o comando de configuração e a conexão ativa](../../../../assets/docs/ai/connect-agent.png)
+![A janela Connect AI agent, com as abas Claude Code e Codex, o comando de configuração e a conexão ativa](../../../../assets/docs/ai/connect-agent.png)
 
 :::note
 Conectar um agente externo é um recurso **Pro**. Dentro do aplicativo, o Maker tem
-o assistente que constrói ([Auto](/docs/pt-br/ai/agent-mode/)) e o que ensina
-([Tutor](/docs/pt-br/ai/tutor-mode/)), e o Free tem o
-[Perguntar](/docs/pt-br/ai/chat/) e o [Plano](/docs/pt-br/ai/plan-mode/). Consulte
-[planos](/docs/pt-br/getting-started/plans/).
+o assistente que cria ([Auto](/docs/pt-br/ai/agent-mode/)) e o que ensina
+([Tutor](/docs/pt-br/ai/tutor-mode/)), e o Free tem [Ask](/docs/pt-br/ai/chat/) e
+[Plan](/docs/pt-br/ai/plan-mode/). Veja os [planos](/docs/pt-br/getting-started/plans/).
 :::
 
-## A maneira mais rápida: o plugin do Claude Code
+## Antes de começar
 
-Se você usa o Claude Code, instale o plugin — ele traz as ferramentas, um
-comando `/velxio:build` e o conhecimento de conexão em uma única etapa:
+**Salve o projeto**: dê um nome a ele e mantenha-o aberto em uma aba do Velxio.
+Seu agente trabalha no projeto salvo, e a aba é onde você o vê e pressiona
+**Run**.
+
+## Instale o plugin
+
+O plugin traz a conexão e o conhecimento necessário em uma única etapa. O mesmo
+plugin funciona no Claude Code e no Codex.
+
+### No Claude Code
 
 ```
 /plugin marketplace add velxio/velxio-plugin
 /plugin install velxio@velxio
+/reload-plugins
 ```
 
-Em seguida, gere um token (etapas abaixo), exporte-o e reinicie o Claude Code:
+Depois, digite `/mcp`, escolha o servidor velxio e faça login. Seu navegador abre,
+informa quem deseja se conectar e pede que você selecione **Allow access**
+(Permitir acesso).
+
+Isso oferece a você estes comandos:
+
+| Comando                                             | O que faz                                                      |
+| --------------------------------------------------- | -------------------------------------------------------------- |
+| `/velxio:build an HC-SR04 that prints the distance` | Monta o circuito e o firmware, verifica e compila             |
+| `/velxio:world a smart bin`                         | Cria um [Mundo 3D](#3d-worlds) do projeto                     |
+| `/velxio:check`                                     | Verifica e compila o que está lá                              |
+| `/velxio:connect`                                   | Ajuda quando a conexão não funciona                           |
+
+Você não precisa deles: diga o que quer com suas próprias palavras, e o Claude
+encontra as ferramentas.
+
+### No Codex
+
+No seu terminal:
 
 ```bash
-export VELXIO_MCP_TOKEN="vlxmcp_...your token..."
+codex plugin marketplace add velxio/velxio-plugin
+codex plugin add velxio@velxio
+codex mcp login velxio
 ```
 
-Agora, `/velxio:build an HC-SR04 that prints distance over serial` faz todo o
-trabalho. `/velxio:check` valida e compila o que já está lá.
+O último abre seu navegador para fazer login. Depois, inicie `codex` e diga o que
+você quer. Para ter certeza de que ele usa o que o plugin sabe, digite `$` e
+escolha uma das habilidades dele: `velxio:velxio-circuits` para um circuito,
+`velxio:velxio-worlds` para um Mundo 3D.
 
-## Conecte manualmente, em três etapas
+### Em qual projeto ele trabalha
 
-1. **Salve o projeto primeiro.** O agente se conecta a um projeto salvo, então dê
-   um nome a ele e salve-o se ainda não o fez.
-2. **Abra o conector.** Clique em **Claude / Codex** na caixa de mensagem do chat,
-   ou vá em **File → Connect AI agent (Claude/Codex)** no editor. Escolha a aba
-   **Claude Code** ou **Codex CLI** e clique em **Generate connection token**.
-3. **Execute a configuração de uma linha** que ele mostra, no seu terminal:
+Depois do login, seu agente trabalha no projeto que foi alterado por último.
+Quando você tiver vários abertos, nomeie o que você quer dizer: o id dele está no
+comando que a janela **Connect AI agent** mostra.
 
-   **Claude Code**
+```bash
+VELXIO_PROJECT=your-project-id claude     # or codex
+```
 
-   ```bash
-   claude mcp add --transport http velxio https://velxio.dev/api/pro/mcp \
-     --header "Authorization: Bearer vlxmcp_your_token_here"
-   ```
+## Conecte sem o plugin
 
-   **Codex** — adicione ao `~/.codex/config.toml`:
+Você obtém as mesmas ferramentas, sem os comandos e as habilidades do plugin.
 
-   ```toml
-   [mcp_servers.velxio]
-   url = "https://velxio.dev/api/pro/mcp"
-   http_headers = { "Authorization" = "Bearer vlxmcp_your_token_here" }
-   ```
+1. **Abra a janela.** Pressione **Claude / Codex** na caixa de mensagem do chat,
+   ou vá até **File → Connect AI agent (Claude/Codex)** no editor.
+2. **Copie o que ele mostra** para o seu agente e coloque no seu terminal.
 
-É isso. Inicie o `claude` (ou `codex`) e peça para ele construir algo:
+Para o Claude Code, esse é um comando. Ele nomeia seu projeto, e você faz login
+com `/mcp` na primeira vez:
 
-> _"Using the velxio tools, wire an HC-SR04 to the board and write the
-> firmware that prints the distance over serial."_
+```bash
+claude mcp add --transport http velxio https://velxio.dev/api/pro/mcp \
+  --header "X-Velxio-Project: your-project-id"
+```
 
-A linha de status no modal muda para **Connected** no momento em que seu agente
-faz a primeira chamada, e as peças, fios e código chegam ao seu canvas ao vivo.
+Para o Codex, e onde você não puder fazer login com um navegador, gere um
+**token** na janela. Ele vale para aquele projeto e dura 90 dias. Em
+`~/.codex/config.toml`:
+
+```toml
+[mcp_servers.velxio]
+url = "https://velxio.dev/api/pro/mcp"
+http_headers = { "Authorization" = "Bearer vlxmcp_your_token_here" }
+tool_timeout_sec = 480
+```
+
+No Claude Code:
+
+```bash
+claude mcp add --transport http velxio https://velxio.dev/api/pro/mcp \
+  --header "Authorization: Bearer vlxmcp_your_token_here"
+```
+
+**Dê tempo para compilar.** A primeira compilação com uma biblioteca grande pode
+levar alguns minutos, e ambos os agentes esperam apenas um minuto. O plugin define
+um limite maior. Sem ele, `tool_timeout_sec = 480` faz isso no Codex, e no Claude
+Code inicie com `MCP_TIMEOUT=480000 claude`.
+
+A janela mostra **Connected** quando seu agente faz a primeira chamada.
 
 ## O que o agente pode fazer
 
-Seu agente obtém o mesmo conjunto de ferramentas que o agente integrado usa: ele pode ler o projeto,
-adicionar e conectar componentes, adicionar placas, posicionar peças em uma matriz de contatos, escrever e editar
-o sketch e validar o circuito. Ele também tem as **skills** por componente do Velxio — nomes exatos de pinos, receitas de conexão e pegadinhas do simulador — para que ele conecte
-um SSD1306 ou um DHT22 corretamente em vez de adivinhar.
+Seu agente tem quase todas as ferramentas do assistente no aplicativo. Ele pode
 
-Ele também pode **compilar**: `compile_sketch` compila o firmware no servidor
-Velxio e entrega a saída do compilador ao agente, para que ele possa corrigir seus próprios erros
-em vez de lhe dizer um código que não compila. Executar a simulação e
-ler o monitor serial continuam acontecendo na sua aba do Velxio: quando o
-build estiver verde, pressione **Run** nela.
+- ler o projeto: as placas, os componentes, os fios e os arquivos,
+- posicionar componentes e placas, colocar componentes em uma protoboard e
+  conectá-los com fios,
+- escrever e alterar o código,
+- começar a partir de um dos exemplos finalizados da galeria,
+- verificar o circuito e **compilar**: `compile_sketch` compila o firmware no
+  servidor do Velxio e entrega ao agente o que o compilador diz, para que ele
+  corrija os próprios erros,
+- criar um [Mundo 3D](#3d-worlds), quando você pedir um.
 
-## Entrando sem um token
+Ele também pode ler as **habilidades** do Velxio: os nomes exatos dos pinos de
+cada componente, como ele é conectado e o que observar no simulador. Assim, ele
+não precisa adivinhar como um SSD1306 ou um DHT22 está conectado.
 
-Clientes que falam OAuth (entre eles o Claude Code) podem se conectar com sua conta
-Velxio em vez de um token colado: aponte-os para `https://velxio.dev/api/pro/mcp`
-sem credenciais, e eles descobrirão o fluxo de login, abrirão um navegador e
-pedirão sua aprovação. A tela de consentimento nomeia o cliente e a conta, e o
-token de acesso que ele recebe está vinculado apenas ao endpoint MCP do Velxio.
+**Ele não pode executar a simulação.** Isso acontece na sua aba: quando a
+compilação estiver verde, pressione **Run** ali e diga ao seu agente o que você
+vê. Se algo estiver errado, cole para ele o que o monitor serial mostra. Placas
+que rodam MicroPython ou Linux não têm o que compilar: **Run** inicia o programa.
 
-Os tokens continuam sendo o caminho mais simples, e nada muda sobre eles.
+## 3D Worlds
+
+Um [Mundo](/docs/pt-br/worlds/overview/) é seu circuito em uma cena 3D: o firmware move
+o que está nela, e os sensores medem isso. Seu agente cria um somente quando você
+pede:
+
+> _"Monte uma lixeira inteligente com um Arduino Uno, em 3D."_
+
+> _"Coloque este circuito em uma mesa em 3D e pendure uma barreira no servo."_
+
+- **Ele parte de algo que funciona.** Isso é um dos
+  [projetos finalizados](/docs/pt-br/worlds/places/), ou o seu próprio circuito em uma
+  mesa, com a placa real, os componentes e os fios. O que ele escreve é apenas o
+  que é novo, em arquivos pequenos.
+- **Peça uma coisa de cada vez.** Primeiro o circuito na mesa dele, depois o que
+  se move, depois o que o sensor vê.
+- **Você é os olhos dele.** Seu agente não pode ver a cena. Pressione **3D** e
+  **Run** na aba do Velxio, olhe e diga a ele o que está errado, ou envie a ele
+  uma captura de tela.
+
+O que ele escreve é uma página e alguns arquivos que você também pode alterar
+manualmente: veja [Crie uma cena com velxio/bench](/docs/pt-br/worlds/bench/).
 
 ## Segurança
 
-O token de conexão é uma **capacidade estreita, por projeto**, projetada para
-ser colada em uma CLI de terceiros:
+Quando você **faz login**, o navegador mostra qual programa quer se conectar e
+com qual conta. Ele pode ler e alterar seus projetos, mas não sua conta, seu plano
+ou sua senha. Depois de 30 dias, você faz login novamente. Para fazer um computador
+esquecer a conexão antes disso, faça logout no seu agente: **Clear authentication**
+em `/mcp` no Claude Code, `codex mcp logout velxio` no Codex. O próprio Velxio não
+pode encerrar um login antes que os 30 dias terminem. Em um computador que não é
+seu, conecte-se com um token: você pode revogá-lo a qualquer momento.
 
-- **Escopo limitado a um projeto.** Um token só toca o único projeto para o qual foi
-  criado — nunca seus outros projetos ou sua conta.
-- **Armazenado com hash, mostrado uma vez.** O Velxio mantém apenas um hash do token; o
-  texto simples é mostrado uma única vez quando você o gera.
-- **Revogável.** O modal lista cada conexão ativa com um botão **Revoke**,
-  e uma ação **Revoke all** as encerra todas de uma vez. A revogação tem efeito
-  imediato.
-- **Expira.** Todo token para de funcionar após 90 dias; gere um novo para
-  continuar.
+Um **token** pode fazer menos e foi feito para ser colado em outro programa:
 
-Se você colar um token em algum lugar onde não deveria, abra o modal e clique em
-**Revoke** — o token antigo morre no instante em que você fizer isso.
+- **Ele vale para um projeto.** Nunca abre outro, nem sua conta.
+- **Você o vê uma vez.** O Velxio guarda apenas um hash dele.
+- **Você pode revogá-lo.** A janela lista cada conexão com **Revoke**, e
+  **Revoke all** encerra todas elas. Isso entra em vigor imediatamente.
+- **Ele expira** após 90 dias. Gere um novo para continuar.
+
+Se você colar um token em algum lugar por engano, abra a janela e pressione
+**Revoke**.
 
 ## Notas e limites
 
-- As edições do agente são salvas no seu projeto como qualquer outra alteração, então seu
-  histórico normal de desfazer e salvamento automático continuam valendo.
-- Se o projeto estiver vinculado ao [GitHub Sync](/docs/pt-br/getting-started/github-sync/), as edições
-  do agente também são espelhadas no seu repositório (em lote, para que uma rajada de edições não inunde
-  os commits).
-- Compilar, executar e ler o monitor serial acontecem no navegador, então
-  mantenha a aba do Velxio aberta enquanto você conduz o projeto a partir do seu agente.
+- O que o agente faz é salvo no seu projeto, assim como as suas próprias
+  alterações.
+- Se o projeto estiver vinculado ao [GitHub Sync](/docs/pt-br/getting-started/github-sync/),
+  as alterações dele vão para o seu repositório também, várias delas em um único
+  commit.
+- Quando você e o agente alteram o projeto no mesmo momento, o agente é avisado de
+  que o projeto mudou e o lê novamente.
+- Um agente não pode adicionar uma biblioteca ao projeto. Raramente precisa: para
+  as bibliotecas que o Velxio tem, o `#include` é suficiente. Outra você adiciona
+  por conta própria, com [**Libraries**](/docs/pt-br/programming/libraries/) na barra de
+  ferramentas.

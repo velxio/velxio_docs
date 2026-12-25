@@ -1,31 +1,31 @@
 ---
 title: AI 助手概览
-description: Velxio 编辑器中的 AI 助手和它的四种模式：Auto、计划、询问和 Tutor。
+description: "Velxio 编辑器的 AI 助手及其四种模式：Auto、Plan、Ask 和 Tutor。"
 sidebar:
   order: 1
 ---
 
-Velxio 有一个直接在您的项目上工作的 AI 助手：它能看到画布上的电路，读取编辑器中的代码和仿真输出的内容。它做多少由您决定。聊天消息框里的按钮有四种模式：
+Velxio 有一个可处理你的项目的 AI 助手：它能看到画布上的电路，读取编辑器中的代码以及仿真打印的内容。它替你完成多少由你决定。聊天消息框中的按钮有四种模式：
 
-| 模式 | 您可以用它做什么 | 可用套餐 | 消耗什么 |
+| 模式 | 你可以用它做什么 | 可用套餐 | 所用资源 |
 | --- | --- | --- | --- |
-| [**Auto**](/docs/zh-cn/ai/agent-mode/) | 提出需求，让它搭好：它连接电路、编写代码、运行并修正，直到能正常工作。 | Maker 和 Pro | 积分 |
-| [**计划**](/docs/zh-cn/ai/plan-mode/)（Plan） | 在开始搭建之前先看步骤，修改它们，等您决定后再让它搭建。 | Free、Maker 和 Pro | 积分。在 Free 上算作当天的一条消息 |
-| [**询问**](/docs/zh-cn/ai/chat/)（Ask） | 询问一个错误、一个引脚或草图中的一行代码。它回答并讲解，不改动您的电路和代码。 | Free、Maker 和 Pro | 不消耗积分：每天 300 条消息 |
-| [**Tutor**](/docs/zh-cn/ai/tutor-mode/) | 自己动手搭建，由它给出下一步并检查您做的内容。 | Maker 和 Pro | 积分 |
+| [**Auto**](/docs/zh-cn/ai/agent-mode/) | 提出需求并让它构建：它会连接电路、编写代码、运行并修正，直到正常工作。 | Maker 和 Pro | 积分 |
+| [**Plan**](/docs/zh-cn/ai/plan-mode/) | 在开始构建前查看步骤、修改步骤，并在你确认后让其构建。 | Free、Maker 和 Pro | 积分。在 Free 套餐上，占用当天消息额度中的一条 |
+| [**Ask**](/docs/zh-cn/ai/chat/) | 询问错误、引脚或草图某一行的问题。它会回答并解释，不会更改你的电路或代码。 | Free、Maker 和 Pro | 不消耗积分：每天 300 条消息 |
+| [**Tutor**](/docs/zh-cn/ai/tutor-mode/) | 在指南引导下自行构建：指南会给出下一步，并检查你完成的操作。 | Maker 和 Pro | 积分 |
 
-No AI 套餐没有助手。每个套餐有多少积分、如何计算，请参见[套餐](/docs/zh-cn/getting-started/plans/)。
+No AI 套餐没有助手。各套餐有多少积分以及如何计算，请参阅[套餐](/docs/zh-cn/getting-started/plans/)。
 
 ## 选择模式
 
-- **用鼠标**：点击消息框里显示当前模式的按钮，选择另一种模式。
-- **用键盘**：**Alt+P**（Mac 上为 Option+P）切换到您的套餐可用的下一种模式。
+- **使用鼠标**：在消息框中按下显示当前模式的按钮，然后选择另一种模式。
+- **使用键盘**：**Alt+P**（Mac 上为 Option+P）可切换到你的套餐支持的下一模式。
 - **在消息中**：以 `/auto`、`/plan`、`/ask` 或 `/tutor` 开头。聊天会保持在该模式。
 
-模式在您发送消息时确定，并一直保持到该任务结束。如果您在助手工作时切换模式，新模式从您的下一条消息开始生效。
+模式在发送消息时确定，并保持到该任务结束。如果你在助手工作期间更改模式，该更改会用于你的下一条消息。
 
-在 Free 上，菜单同样显示全部四种模式：Auto 和 Tutor 旁边标有包含它们的套餐名称。
+在 Free 套餐下，菜单也会显示这四种模式：Auto 和 Tutor 会标注包含它们的套餐名称。
 
-## 使用您自己的智能体
+## 使用你自己的智能体
 
-如果您已经在使用 Claude Code 或 Codex，消息框里的 **Claude / Codex** 按钮可以把它连接到您的项目。这是 Pro 功能：参见[连接 Claude Code 或 Codex](/docs/zh-cn/ai/connect-external-agent/)。
+如果你已经在使用 Claude Code 或 Codex，消息框中的 **Claude / Codex** 按钮可将其连接到你的项目，插件会为它提供 Velxio 的命令和技能。这是一项 Pro 功能：请参阅[连接 Claude Code 或 Codex](/docs/zh-cn/ai/connect-external-agent/)。

@@ -597,7 +597,7 @@
       "nextAttemptAt": "2026-12-24T03:26:25.830Z",
       "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "ded255b3f95f1ab3"
+      "sourceHash": "6aea0ec97405e92f"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -612,7 +612,7 @@
       "nextAttemptAt": "2026-12-24T03:26:25.830Z",
       "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "ded255b3f95f1ab3"
+      "sourceHash": "6aea0ec97405e92f"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -627,7 +627,7 @@
       "nextAttemptAt": "2026-12-24T03:26:25.830Z",
       "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "ded255b3f95f1ab3"
+      "sourceHash": "6aea0ec97405e92f"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -642,7 +642,7 @@
       "nextAttemptAt": "2026-12-24T03:26:25.830Z",
       "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "ded255b3f95f1ab3"
+      "sourceHash": "6aea0ec97405e92f"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -657,7 +657,7 @@
       "nextAttemptAt": "2026-12-24T03:26:25.830Z",
       "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "ded255b3f95f1ab3"
+      "sourceHash": "6aea0ec97405e92f"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -672,7 +672,7 @@
       "nextAttemptAt": "2026-12-24T03:26:25.830Z",
       "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "ded255b3f95f1ab3"
+      "sourceHash": "6aea0ec97405e92f"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -687,7 +687,7 @@
       "nextAttemptAt": "2026-12-24T03:26:25.830Z",
       "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "ded255b3f95f1ab3"
+      "sourceHash": "6aea0ec97405e92f"
     },
     {
       "relPath": "custom-chips/api.md",
@@ -702,7 +702,7 @@
       "nextAttemptAt": "2026-12-24T03:26:25.830Z",
       "completedAt": null,
       "providerUsed": "deepseek",
-      "sourceHash": "ded255b3f95f1ab3"
+      "sourceHash": "6aea0ec97405e92f"
     },
     {
       "relPath": "custom-chips/getting-started.md",
@@ -1190,13 +1190,13 @@
       "targetLocale": "es",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/reference.md",
       "targetFile": "src/content/docs/es/custom-chips/programmable-sensors/reference.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:50:59.087Z",
-      "nextAttemptAt": "2026-09-01T04:50:59.087Z",
-      "completedAt": "2026-09-01T04:59:23.899Z",
-      "sourceHash": "b852b694763845e3",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "b44c10d56c33f958",
       "providerUsed": "deepseek"
     },
     {
@@ -1205,13 +1205,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/reference.md",
       "targetFile": "src/content/docs/pt-br/custom-chips/programmable-sensors/reference.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:50:59.087Z",
-      "nextAttemptAt": "2026-09-01T04:50:59.087Z",
-      "completedAt": "2026-09-01T04:59:34.277Z",
-      "sourceHash": "b852b694763845e3",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "b44c10d56c33f958",
       "providerUsed": "deepseek"
     },
     {
@@ -1220,13 +1220,13 @@
       "targetLocale": "it",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/reference.md",
       "targetFile": "src/content/docs/it/custom-chips/programmable-sensors/reference.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:50:59.087Z",
-      "nextAttemptAt": "2026-09-01T04:50:59.087Z",
-      "completedAt": "2026-09-01T04:59:45.181Z",
-      "sourceHash": "b852b694763845e3",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "b44c10d56c33f958",
       "providerUsed": "deepseek"
     },
     {
@@ -1235,13 +1235,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/reference.md",
       "targetFile": "src/content/docs/fr/custom-chips/programmable-sensors/reference.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:50:59.087Z",
-      "nextAttemptAt": "2026-09-01T04:50:59.087Z",
-      "completedAt": "2026-09-01T04:59:55.854Z",
-      "sourceHash": "b852b694763845e3",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "b44c10d56c33f958",
       "providerUsed": "deepseek"
     },
     {
@@ -1250,13 +1250,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/reference.md",
       "targetFile": "src/content/docs/zh-cn/custom-chips/programmable-sensors/reference.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:50:59.087Z",
-      "nextAttemptAt": "2026-09-01T04:50:59.087Z",
-      "completedAt": "2026-09-01T05:00:04.207Z",
-      "sourceHash": "b852b694763845e3",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "b44c10d56c33f958",
       "providerUsed": "deepseek"
     },
     {
@@ -1265,13 +1265,13 @@
       "targetLocale": "de",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/reference.md",
       "targetFile": "src/content/docs/de/custom-chips/programmable-sensors/reference.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:50:59.087Z",
-      "nextAttemptAt": "2026-09-01T04:50:59.087Z",
-      "completedAt": "2026-09-01T05:00:16.563Z",
-      "sourceHash": "b852b694763845e3",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "b44c10d56c33f958",
       "providerUsed": "deepseek"
     },
     {
@@ -1280,13 +1280,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/reference.md",
       "targetFile": "src/content/docs/ja/custom-chips/programmable-sensors/reference.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:50:59.087Z",
-      "nextAttemptAt": "2026-09-01T04:50:59.087Z",
-      "completedAt": "2026-09-01T05:00:29.146Z",
-      "sourceHash": "b852b694763845e3",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "b44c10d56c33f958",
       "providerUsed": "deepseek"
     },
     {
@@ -1295,13 +1295,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/reference.md",
       "targetFile": "src/content/docs/ru/custom-chips/programmable-sensors/reference.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:50:59.088Z",
-      "nextAttemptAt": "2026-09-01T04:50:59.088Z",
-      "completedAt": "2026-09-01T05:00:40.572Z",
-      "sourceHash": "b852b694763845e3",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "b44c10d56c33f958",
       "providerUsed": "deepseek"
     },
     {
@@ -1310,13 +1310,13 @@
       "targetLocale": "es",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/index.md",
       "targetFile": "src/content/docs/es/custom-chips/programmable-sensors/index.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:51:37.715Z",
-      "nextAttemptAt": "2026-09-01T04:51:37.716Z",
-      "completedAt": "2026-09-01T05:00:52.033Z",
-      "sourceHash": "893c90fd8da94c32",
+      "nextAttemptAt": "2026-12-25T12:36:18.961Z",
+      "completedAt": null,
+      "sourceHash": "9e1378e45ba8855c",
       "providerUsed": "deepseek"
     },
     {
@@ -1325,13 +1325,13 @@
       "targetLocale": "pt-br",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/index.md",
       "targetFile": "src/content/docs/pt-br/custom-chips/programmable-sensors/index.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:51:37.717Z",
-      "nextAttemptAt": "2026-09-01T04:51:37.717Z",
-      "completedAt": "2026-09-01T05:01:03.390Z",
-      "sourceHash": "893c90fd8da94c32",
+      "nextAttemptAt": "2026-12-25T12:36:18.961Z",
+      "completedAt": null,
+      "sourceHash": "9e1378e45ba8855c",
       "providerUsed": "deepseek"
     },
     {
@@ -1340,13 +1340,13 @@
       "targetLocale": "it",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/index.md",
       "targetFile": "src/content/docs/it/custom-chips/programmable-sensors/index.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:51:37.717Z",
-      "nextAttemptAt": "2026-09-01T04:51:37.717Z",
-      "completedAt": "2026-09-01T05:01:16.040Z",
-      "sourceHash": "893c90fd8da94c32",
+      "nextAttemptAt": "2026-12-25T12:36:18.961Z",
+      "completedAt": null,
+      "sourceHash": "9e1378e45ba8855c",
       "providerUsed": "deepseek"
     },
     {
@@ -1355,13 +1355,13 @@
       "targetLocale": "fr",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/index.md",
       "targetFile": "src/content/docs/fr/custom-chips/programmable-sensors/index.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:51:37.717Z",
-      "nextAttemptAt": "2026-09-01T04:51:37.717Z",
-      "completedAt": "2026-09-01T05:01:27.685Z",
-      "sourceHash": "893c90fd8da94c32",
+      "nextAttemptAt": "2026-12-25T12:36:18.961Z",
+      "completedAt": null,
+      "sourceHash": "9e1378e45ba8855c",
       "providerUsed": "deepseek"
     },
     {
@@ -1370,13 +1370,13 @@
       "targetLocale": "zh-cn",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/index.md",
       "targetFile": "src/content/docs/zh-cn/custom-chips/programmable-sensors/index.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:51:37.717Z",
-      "nextAttemptAt": "2026-09-01T04:51:37.717Z",
-      "completedAt": "2026-09-01T05:01:37.028Z",
-      "sourceHash": "893c90fd8da94c32",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "9e1378e45ba8855c",
       "providerUsed": "deepseek"
     },
     {
@@ -1385,13 +1385,13 @@
       "targetLocale": "de",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/index.md",
       "targetFile": "src/content/docs/de/custom-chips/programmable-sensors/index.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:51:37.717Z",
-      "nextAttemptAt": "2026-09-01T04:51:37.717Z",
-      "completedAt": "2026-09-01T05:01:49.827Z",
-      "sourceHash": "893c90fd8da94c32",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "9e1378e45ba8855c",
       "providerUsed": "deepseek"
     },
     {
@@ -1400,13 +1400,13 @@
       "targetLocale": "ja",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/index.md",
       "targetFile": "src/content/docs/ja/custom-chips/programmable-sensors/index.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:51:37.717Z",
-      "nextAttemptAt": "2026-09-01T04:51:37.717Z",
-      "completedAt": "2026-09-01T05:02:03.253Z",
-      "sourceHash": "893c90fd8da94c32",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "9e1378e45ba8855c",
       "providerUsed": "deepseek"
     },
     {
@@ -1415,13 +1415,13 @@
       "targetLocale": "ru",
       "sourceFile": "src/content/docs/custom-chips/programmable-sensors/index.md",
       "targetFile": "src/content/docs/ru/custom-chips/programmable-sensors/index.md",
-      "status": "done",
-      "attempts": 1,
+      "status": "pending",
+      "attempts": 0,
       "lastError": null,
       "createdAt": "2026-09-01T04:51:37.717Z",
-      "nextAttemptAt": "2026-09-01T04:51:37.717Z",
-      "completedAt": "2026-09-01T05:02:15.534Z",
-      "sourceHash": "893c90fd8da94c32",
+      "nextAttemptAt": "2026-12-25T12:36:18.962Z",
+      "completedAt": null,
+      "sourceHash": "9e1378e45ba8855c",
       "providerUsed": "deepseek"
     },
     {
@@ -1676,7 +1676,7 @@
       "createdAt": "2026-09-17T20:21:31.161Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "3701c0a1ae1f7e29",
+      "sourceHash": "f1d5c58cd79bc748",
       "providerUsed": "deepseek"
     },
     {
@@ -1691,7 +1691,7 @@
       "createdAt": "2026-09-17T20:21:31.162Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "3701c0a1ae1f7e29",
+      "sourceHash": "f1d5c58cd79bc748",
       "providerUsed": "deepseek"
     },
     {
@@ -1706,7 +1706,7 @@
       "createdAt": "2026-09-17T20:21:31.162Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "3701c0a1ae1f7e29",
+      "sourceHash": "f1d5c58cd79bc748",
       "providerUsed": "deepseek"
     },
     {
@@ -1721,7 +1721,7 @@
       "createdAt": "2026-09-17T20:21:31.162Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "3701c0a1ae1f7e29",
+      "sourceHash": "f1d5c58cd79bc748",
       "providerUsed": "deepseek"
     },
     {
@@ -1736,7 +1736,7 @@
       "createdAt": "2026-09-17T20:21:31.162Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "3701c0a1ae1f7e29",
+      "sourceHash": "f1d5c58cd79bc748",
       "providerUsed": "deepseek"
     },
     {
@@ -1751,7 +1751,7 @@
       "createdAt": "2026-09-17T20:21:31.162Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "3701c0a1ae1f7e29",
+      "sourceHash": "f1d5c58cd79bc748",
       "providerUsed": "deepseek"
     },
     {
@@ -1766,7 +1766,7 @@
       "createdAt": "2026-09-17T20:21:31.162Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "3701c0a1ae1f7e29",
+      "sourceHash": "f1d5c58cd79bc748",
       "providerUsed": "deepseek"
     },
     {
@@ -1781,7 +1781,7 @@
       "createdAt": "2026-09-17T20:21:31.162Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "3701c0a1ae1f7e29",
+      "sourceHash": "f1d5c58cd79bc748",
       "providerUsed": "deepseek"
     },
     {
@@ -2156,7 +2156,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "31f0febd684e7b8b",
+      "sourceHash": "4e5f018e71ba7fdc",
       "providerUsed": "deepseek"
     },
     {
@@ -2171,7 +2171,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "31f0febd684e7b8b",
+      "sourceHash": "4e5f018e71ba7fdc",
       "providerUsed": "deepseek"
     },
     {
@@ -2186,7 +2186,7 @@
       "createdAt": "2026-09-17T20:21:31.165Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "31f0febd684e7b8b",
+      "sourceHash": "4e5f018e71ba7fdc",
       "providerUsed": "deepseek"
     },
     {
@@ -2201,7 +2201,7 @@
       "createdAt": "2026-09-17T20:21:31.166Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "31f0febd684e7b8b",
+      "sourceHash": "4e5f018e71ba7fdc",
       "providerUsed": "deepseek"
     },
     {
@@ -2216,7 +2216,7 @@
       "createdAt": "2026-09-17T20:21:31.166Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "31f0febd684e7b8b",
+      "sourceHash": "4e5f018e71ba7fdc",
       "providerUsed": "deepseek"
     },
     {
@@ -2231,7 +2231,7 @@
       "createdAt": "2026-09-17T20:21:31.166Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "31f0febd684e7b8b",
+      "sourceHash": "4e5f018e71ba7fdc",
       "providerUsed": "deepseek"
     },
     {
@@ -2246,7 +2246,7 @@
       "createdAt": "2026-09-17T20:21:31.166Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "31f0febd684e7b8b",
+      "sourceHash": "4e5f018e71ba7fdc",
       "providerUsed": "deepseek"
     },
     {
@@ -2261,7 +2261,7 @@
       "createdAt": "2026-09-17T20:21:31.166Z",
       "nextAttemptAt": "2026-12-18T04:12:56.412Z",
       "completedAt": null,
-      "sourceHash": "31f0febd684e7b8b",
+      "sourceHash": "4e5f018e71ba7fdc",
       "providerUsed": "deepseek"
     },
     {
@@ -2994,9 +2994,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
-      "completedAt": "2026-12-24T04:00:54.387Z",
-      "sourceHash": "2cde4770f4af6eec",
+      "nextAttemptAt": "2026-12-25T12:36:18.981Z",
+      "completedAt": "2026-12-25T12:37:04.880Z",
+      "sourceHash": "8a35d2a5632b2cec",
       "providerUsed": "deepseek"
     },
     {
@@ -3009,9 +3009,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
-      "completedAt": "2026-12-24T04:00:55.723Z",
-      "sourceHash": "2cde4770f4af6eec",
+      "nextAttemptAt": "2026-12-25T12:36:18.981Z",
+      "completedAt": "2026-12-25T12:37:01.337Z",
+      "sourceHash": "8a35d2a5632b2cec",
       "providerUsed": "deepseek"
     },
     {
@@ -3024,9 +3024,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
-      "completedAt": "2026-12-24T04:00:50.355Z",
-      "sourceHash": "2cde4770f4af6eec",
+      "nextAttemptAt": "2026-12-25T12:36:18.981Z",
+      "completedAt": "2026-12-25T12:36:53.705Z",
+      "sourceHash": "8a35d2a5632b2cec",
       "providerUsed": "deepseek"
     },
     {
@@ -3039,9 +3039,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
-      "completedAt": "2026-12-24T04:00:59.885Z",
-      "sourceHash": "2cde4770f4af6eec",
+      "nextAttemptAt": "2026-12-25T12:36:18.981Z",
+      "completedAt": "2026-12-25T12:37:05.030Z",
+      "sourceHash": "8a35d2a5632b2cec",
       "providerUsed": "deepseek"
     },
     {
@@ -3054,9 +3054,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
-      "completedAt": "2026-12-24T04:00:52.141Z",
-      "sourceHash": "2cde4770f4af6eec",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:37:34.882Z",
+      "sourceHash": "8a35d2a5632b2cec",
       "providerUsed": "deepseek"
     },
     {
@@ -3069,9 +3069,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
-      "completedAt": "2026-12-24T04:01:02.390Z",
-      "sourceHash": "2cde4770f4af6eec",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:37:11.134Z",
+      "sourceHash": "8a35d2a5632b2cec",
       "providerUsed": "deepseek"
     },
     {
@@ -3084,9 +3084,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
-      "completedAt": "2026-12-24T04:01:13.413Z",
-      "sourceHash": "2cde4770f4af6eec",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:37:21.834Z",
+      "sourceHash": "8a35d2a5632b2cec",
       "providerUsed": "deepseek"
     },
     {
@@ -3099,9 +3099,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T03:26:25.853Z",
-      "completedAt": "2026-12-24T04:01:37.961Z",
-      "sourceHash": "2cde4770f4af6eec",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:37:43.207Z",
+      "sourceHash": "8a35d2a5632b2cec",
       "providerUsed": "deepseek"
     },
     {
@@ -3231,12 +3231,12 @@
       "sourceFile": "src/content/docs/worlds/write-your-own.md",
       "targetFile": "src/content/docs/es/worlds/write-your-own.md",
       "status": "done",
-      "attempts": 0,
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T10:02:13.878Z",
-      "completedAt": null,
-      "sourceHash": "2b484420a2037655",
+      "nextAttemptAt": "2026-12-25T12:36:18.983Z",
+      "completedAt": "2026-12-25T12:37:43.581Z",
+      "sourceHash": "d148a5c09d963c03",
       "providerUsed": "deepseek"
     },
     {
@@ -3246,12 +3246,12 @@
       "sourceFile": "src/content/docs/worlds/write-your-own.md",
       "targetFile": "src/content/docs/pt-br/worlds/write-your-own.md",
       "status": "done",
-      "attempts": 0,
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.094Z",
-      "nextAttemptAt": "2026-12-24T10:02:13.878Z",
-      "completedAt": null,
-      "sourceHash": "2b484420a2037655",
+      "nextAttemptAt": "2026-12-25T12:36:18.983Z",
+      "completedAt": "2026-12-25T12:37:31.685Z",
+      "sourceHash": "d148a5c09d963c03",
       "providerUsed": "deepseek"
     },
     {
@@ -3261,12 +3261,12 @@
       "sourceFile": "src/content/docs/worlds/write-your-own.md",
       "targetFile": "src/content/docs/it/worlds/write-your-own.md",
       "status": "done",
-      "attempts": 0,
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-12-24T10:02:13.878Z",
-      "completedAt": null,
-      "sourceHash": "2b484420a2037655",
+      "nextAttemptAt": "2026-12-25T12:36:18.983Z",
+      "completedAt": "2026-12-25T12:37:45.584Z",
+      "sourceHash": "d148a5c09d963c03",
       "providerUsed": "deepseek"
     },
     {
@@ -3276,12 +3276,12 @@
       "sourceFile": "src/content/docs/worlds/write-your-own.md",
       "targetFile": "src/content/docs/fr/worlds/write-your-own.md",
       "status": "done",
-      "attempts": 0,
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-12-24T10:02:13.878Z",
-      "completedAt": null,
-      "sourceHash": "2b484420a2037655",
+      "nextAttemptAt": "2026-12-25T12:36:18.983Z",
+      "completedAt": "2026-12-25T12:37:53.207Z",
+      "sourceHash": "d148a5c09d963c03",
       "providerUsed": "deepseek"
     },
     {
@@ -3291,12 +3291,12 @@
       "sourceFile": "src/content/docs/worlds/write-your-own.md",
       "targetFile": "src/content/docs/zh-cn/worlds/write-your-own.md",
       "status": "done",
-      "attempts": 0,
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-12-24T10:02:13.878Z",
-      "completedAt": null,
-      "sourceHash": "2b484420a2037655",
+      "nextAttemptAt": "2026-12-25T12:36:18.983Z",
+      "completedAt": "2026-12-25T12:37:54.021Z",
+      "sourceHash": "d148a5c09d963c03",
       "providerUsed": "deepseek"
     },
     {
@@ -3306,12 +3306,12 @@
       "sourceFile": "src/content/docs/worlds/write-your-own.md",
       "targetFile": "src/content/docs/de/worlds/write-your-own.md",
       "status": "done",
-      "attempts": 0,
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-12-24T10:02:13.878Z",
-      "completedAt": null,
-      "sourceHash": "2b484420a2037655",
+      "nextAttemptAt": "2026-12-25T12:36:18.983Z",
+      "completedAt": "2026-12-25T12:38:11.415Z",
+      "sourceHash": "d148a5c09d963c03",
       "providerUsed": "deepseek"
     },
     {
@@ -3321,12 +3321,12 @@
       "sourceFile": "src/content/docs/worlds/write-your-own.md",
       "targetFile": "src/content/docs/ja/worlds/write-your-own.md",
       "status": "done",
-      "attempts": 0,
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-12-24T10:02:13.879Z",
-      "completedAt": null,
-      "sourceHash": "2b484420a2037655",
+      "nextAttemptAt": "2026-12-25T12:36:18.983Z",
+      "completedAt": "2026-12-25T12:37:57.930Z",
+      "sourceHash": "d148a5c09d963c03",
       "providerUsed": "deepseek"
     },
     {
@@ -3336,12 +3336,12 @@
       "sourceFile": "src/content/docs/worlds/write-your-own.md",
       "targetFile": "src/content/docs/ru/worlds/write-your-own.md",
       "status": "done",
-      "attempts": 0,
+      "attempts": 1,
       "lastError": null,
       "createdAt": "2026-11-06T01:24:41.095Z",
-      "nextAttemptAt": "2026-12-24T10:02:13.879Z",
-      "completedAt": null,
-      "sourceHash": "2b484420a2037655",
+      "nextAttemptAt": "2026-12-25T12:36:18.983Z",
+      "completedAt": "2026-12-25T12:38:11.954Z",
+      "sourceHash": "d148a5c09d963c03",
       "providerUsed": "deepseek"
     },
     {
@@ -3828,7 +3828,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "9b20c64c3951f6ee"
+      "sourceHash": "6eaa18779ae231d1"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3842,7 +3842,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "9b20c64c3951f6ee"
+      "sourceHash": "6eaa18779ae231d1"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3856,7 +3856,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "9b20c64c3951f6ee"
+      "sourceHash": "6eaa18779ae231d1"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3870,7 +3870,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "9b20c64c3951f6ee"
+      "sourceHash": "6eaa18779ae231d1"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3884,7 +3884,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "9b20c64c3951f6ee"
+      "sourceHash": "6eaa18779ae231d1"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3898,7 +3898,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "9b20c64c3951f6ee"
+      "sourceHash": "6eaa18779ae231d1"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3912,7 +3912,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "9b20c64c3951f6ee"
+      "sourceHash": "6eaa18779ae231d1"
     },
     {
       "relPath": "ci/firmware.md",
@@ -3926,7 +3926,7 @@
       "createdAt": "2026-12-18T04:12:56.410Z",
       "nextAttemptAt": "2026-12-18T04:12:56.410Z",
       "completedAt": null,
-      "sourceHash": "9b20c64c3951f6ee"
+      "sourceHash": "6eaa18779ae231d1"
     },
     {
       "relPath": "ci/install.md",
@@ -4164,7 +4164,7 @@
       "createdAt": "2026-12-18T04:12:56.413Z",
       "nextAttemptAt": "2026-12-18T04:12:56.413Z",
       "completedAt": null,
-      "sourceHash": "cee2174394d24c28"
+      "sourceHash": "ca53f3c3d9d834c7"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4178,7 +4178,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "cee2174394d24c28"
+      "sourceHash": "ca53f3c3d9d834c7"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4192,7 +4192,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "cee2174394d24c28"
+      "sourceHash": "ca53f3c3d9d834c7"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4206,7 +4206,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "cee2174394d24c28"
+      "sourceHash": "ca53f3c3d9d834c7"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4220,7 +4220,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "cee2174394d24c28"
+      "sourceHash": "ca53f3c3d9d834c7"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4234,7 +4234,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "cee2174394d24c28"
+      "sourceHash": "ca53f3c3d9d834c7"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4248,7 +4248,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "cee2174394d24c28"
+      "sourceHash": "ca53f3c3d9d834c7"
     },
     {
       "relPath": "ci/troubleshooting.md",
@@ -4262,7 +4262,7 @@
       "createdAt": "2026-12-18T04:12:56.414Z",
       "nextAttemptAt": "2026-12-18T04:12:56.414Z",
       "completedAt": null,
-      "sourceHash": "cee2174394d24c28"
+      "sourceHash": "ca53f3c3d9d834c7"
     },
     {
       "relPath": "account/subscription.md",
@@ -4394,10 +4394,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T04:13:30.640Z",
-      "nextAttemptAt": "2026-12-18T04:13:30.640Z",
-      "completedAt": "2026-12-22T19:09:10.000Z",
-      "sourceHash": "2c0e5fdfacb7507b",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:37:51.836Z",
+      "sourceHash": "1e9bea639c3948ea",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/overview.md",
@@ -4409,10 +4409,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T04:13:30.640Z",
-      "nextAttemptAt": "2026-12-18T04:13:30.640Z",
-      "completedAt": "2026-12-22T19:09:10.000Z",
-      "sourceHash": "2c0e5fdfacb7507b",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:38:11.182Z",
+      "sourceHash": "1e9bea639c3948ea",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/overview.md",
@@ -4424,10 +4424,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T04:13:30.640Z",
-      "nextAttemptAt": "2026-12-18T04:13:30.640Z",
-      "completedAt": "2026-12-22T19:09:10.000Z",
-      "sourceHash": "2c0e5fdfacb7507b",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:38:03.878Z",
+      "sourceHash": "1e9bea639c3948ea",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/overview.md",
@@ -4439,10 +4439,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T04:13:30.640Z",
-      "nextAttemptAt": "2026-12-18T04:13:30.640Z",
-      "completedAt": "2026-12-22T19:09:10.000Z",
-      "sourceHash": "2c0e5fdfacb7507b",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:38:11.072Z",
+      "sourceHash": "1e9bea639c3948ea",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/overview.md",
@@ -4454,10 +4454,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T04:13:30.640Z",
-      "nextAttemptAt": "2026-12-18T04:13:30.640Z",
-      "completedAt": "2026-12-22T19:09:10.000Z",
-      "sourceHash": "2c0e5fdfacb7507b",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:38:16.098Z",
+      "sourceHash": "1e9bea639c3948ea",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/overview.md",
@@ -4469,10 +4469,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T04:13:30.641Z",
-      "nextAttemptAt": "2026-12-18T04:13:30.641Z",
-      "completedAt": "2026-12-22T19:09:10.000Z",
-      "sourceHash": "2c0e5fdfacb7507b",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:38:31.175Z",
+      "sourceHash": "1e9bea639c3948ea",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/overview.md",
@@ -4484,10 +4484,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T04:13:30.641Z",
-      "nextAttemptAt": "2026-12-18T04:13:30.641Z",
-      "completedAt": "2026-12-22T19:09:10.000Z",
-      "sourceHash": "2c0e5fdfacb7507b",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:38:32.439Z",
+      "sourceHash": "1e9bea639c3948ea",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/overview.md",
@@ -4499,10 +4499,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-18T04:13:30.641Z",
-      "nextAttemptAt": "2026-12-18T04:13:30.641Z",
-      "completedAt": "2026-12-22T19:09:10.000Z",
-      "sourceHash": "2c0e5fdfacb7507b",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:38:25.872Z",
+      "sourceHash": "1e9bea639c3948ea",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "getting-started/plans.md",
@@ -4634,10 +4634,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T17:47:16.000Z",
-      "sourceHash": "926ee508d5886a43",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.924Z",
+      "completedAt": "2026-12-25T12:38:31.800Z",
+      "sourceHash": "ad66883dac08fa3b",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/agent-mode.md",
@@ -4649,10 +4649,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T17:47:16.000Z",
-      "sourceHash": "926ee508d5886a43",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.925Z",
+      "completedAt": "2026-12-25T12:38:33.603Z",
+      "sourceHash": "ad66883dac08fa3b",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/agent-mode.md",
@@ -4664,10 +4664,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T17:47:16.000Z",
-      "sourceHash": "926ee508d5886a43",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.925Z",
+      "completedAt": "2026-12-25T12:38:47.384Z",
+      "sourceHash": "ad66883dac08fa3b",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/agent-mode.md",
@@ -4679,10 +4679,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T17:47:16.000Z",
-      "sourceHash": "926ee508d5886a43",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.925Z",
+      "completedAt": "2026-12-25T12:38:55.102Z",
+      "sourceHash": "ad66883dac08fa3b",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/agent-mode.md",
@@ -4694,10 +4694,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T17:47:16.000Z",
-      "sourceHash": "926ee508d5886a43",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.925Z",
+      "completedAt": "2026-12-25T12:38:53.335Z",
+      "sourceHash": "ad66883dac08fa3b",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/agent-mode.md",
@@ -4709,10 +4709,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T17:47:16.000Z",
-      "sourceHash": "926ee508d5886a43",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.925Z",
+      "completedAt": "2026-12-25T12:39:09.349Z",
+      "sourceHash": "ad66883dac08fa3b",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/agent-mode.md",
@@ -4724,10 +4724,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T17:47:16.000Z",
-      "sourceHash": "926ee508d5886a43",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.925Z",
+      "completedAt": "2026-12-25T12:38:50.830Z",
+      "sourceHash": "ad66883dac08fa3b",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/agent-mode.md",
@@ -4739,10 +4739,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T17:47:16.000Z",
-      "sourceHash": "926ee508d5886a43",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.925Z",
+      "completedAt": "2026-12-25T12:38:53.466Z",
+      "sourceHash": "ad66883dac08fa3b",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/plan-mode.md",
@@ -5114,10 +5114,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T07:08:32.832Z",
-      "sourceHash": "220bddc8c33f3607",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.926Z",
+      "completedAt": "2026-12-25T12:39:27.199Z",
+      "sourceHash": "311ce52d01bc3f9f",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/connect-external-agent.md",
@@ -5129,10 +5129,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T07:08:32.832Z",
-      "sourceHash": "220bddc8c33f3607",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.926Z",
+      "completedAt": "2026-12-25T12:39:28.271Z",
+      "sourceHash": "311ce52d01bc3f9f",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/connect-external-agent.md",
@@ -5144,10 +5144,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T07:08:32.832Z",
-      "sourceHash": "220bddc8c33f3607",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:39:50.146Z",
+      "sourceHash": "311ce52d01bc3f9f",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/connect-external-agent.md",
@@ -5159,10 +5159,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T07:08:32.832Z",
-      "sourceHash": "220bddc8c33f3607",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:39:47.667Z",
+      "sourceHash": "311ce52d01bc3f9f",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/connect-external-agent.md",
@@ -5174,10 +5174,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T07:08:32.832Z",
-      "sourceHash": "220bddc8c33f3607",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:40:12.509Z",
+      "sourceHash": "311ce52d01bc3f9f",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/connect-external-agent.md",
@@ -5189,10 +5189,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T07:08:32.832Z",
-      "sourceHash": "220bddc8c33f3607",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:39:54.793Z",
+      "sourceHash": "311ce52d01bc3f9f",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/connect-external-agent.md",
@@ -5204,10 +5204,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T07:08:32.832Z",
-      "sourceHash": "220bddc8c33f3607",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:40:22.957Z",
+      "sourceHash": "311ce52d01bc3f9f",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "ai/connect-external-agent.md",
@@ -5219,10 +5219,10 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-22T07:08:32.832Z",
-      "nextAttemptAt": "2026-12-22T07:08:32.832Z",
-      "completedAt": "2026-12-22T07:08:32.832Z",
-      "sourceHash": "220bddc8c33f3607",
-      "providerUsed": "by hand"
+      "nextAttemptAt": "2026-12-25T12:36:18.927Z",
+      "completedAt": "2026-12-25T12:40:04.636Z",
+      "sourceHash": "311ce52d01bc3f9f",
+      "providerUsed": "deepseek"
     },
     {
       "relPath": "getting-started/interface-tour.md",
@@ -6074,9 +6074,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-24T03:26:25.854Z",
-      "nextAttemptAt": "2026-12-24T15:16:30.265Z",
-      "completedAt": "2026-12-24T15:17:14.772Z",
-      "sourceHash": "be26d60e9611d2ce",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:40:40.523Z",
+      "sourceHash": "e9a66438e0867c95",
       "providerUsed": "deepseek"
     },
     {
@@ -6089,9 +6089,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-24T03:26:25.854Z",
-      "nextAttemptAt": "2026-12-24T15:16:30.266Z",
-      "completedAt": "2026-12-24T15:17:15.241Z",
-      "sourceHash": "be26d60e9611d2ce",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:40:31.296Z",
+      "sourceHash": "e9a66438e0867c95",
       "providerUsed": "deepseek"
     },
     {
@@ -6104,9 +6104,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-24T03:26:25.855Z",
-      "nextAttemptAt": "2026-12-24T15:16:30.266Z",
-      "completedAt": "2026-12-24T15:17:21.642Z",
-      "sourceHash": "be26d60e9611d2ce",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:41:20.058Z",
+      "sourceHash": "e9a66438e0867c95",
       "providerUsed": "deepseek"
     },
     {
@@ -6119,9 +6119,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-24T03:26:25.855Z",
-      "nextAttemptAt": "2026-12-24T15:16:30.266Z",
-      "completedAt": "2026-12-24T15:17:21.974Z",
-      "sourceHash": "be26d60e9611d2ce",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:41:12.709Z",
+      "sourceHash": "e9a66438e0867c95",
       "providerUsed": "deepseek"
     },
     {
@@ -6134,9 +6134,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-24T03:26:25.855Z",
-      "nextAttemptAt": "2026-12-24T15:16:30.266Z",
-      "completedAt": "2026-12-24T15:17:03.087Z",
-      "sourceHash": "be26d60e9611d2ce",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:40:59.203Z",
+      "sourceHash": "e9a66438e0867c95",
       "providerUsed": "deepseek"
     },
     {
@@ -6149,9 +6149,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-24T03:26:25.855Z",
-      "nextAttemptAt": "2026-12-24T15:16:30.266Z",
-      "completedAt": "2026-12-24T15:17:17.967Z",
-      "sourceHash": "be26d60e9611d2ce",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:41:37.257Z",
+      "sourceHash": "e9a66438e0867c95",
       "providerUsed": "deepseek"
     },
     {
@@ -6164,9 +6164,9 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-24T03:26:25.855Z",
-      "nextAttemptAt": "2026-12-24T15:16:30.266Z",
-      "completedAt": "2026-12-24T15:17:49.450Z",
-      "sourceHash": "be26d60e9611d2ce",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:41:18.802Z",
+      "sourceHash": "e9a66438e0867c95",
       "providerUsed": "deepseek"
     },
     {
@@ -6179,9 +6179,249 @@
       "attempts": 1,
       "lastError": null,
       "createdAt": "2026-12-24T03:26:25.855Z",
-      "nextAttemptAt": "2026-12-24T15:16:30.266Z",
-      "completedAt": "2026-12-24T15:18:01.526Z",
-      "sourceHash": "be26d60e9611d2ce",
+      "nextAttemptAt": "2026-12-25T12:36:18.982Z",
+      "completedAt": "2026-12-25T12:42:42.871Z",
+      "sourceHash": "e9a66438e0867c95",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/bench.md",
+      "sourceLocale": "en",
+      "targetLocale": "es",
+      "sourceFile": "src/content/docs/worlds/bench.md",
+      "targetFile": "src/content/docs/es/worlds/bench.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.975Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.975Z",
+      "completedAt": "2026-12-25T12:41:58.801Z",
+      "sourceHash": "05f4310a378a97b4",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/bench.md",
+      "sourceLocale": "en",
+      "targetLocale": "pt-br",
+      "sourceFile": "src/content/docs/worlds/bench.md",
+      "targetFile": "src/content/docs/pt-br/worlds/bench.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.975Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.975Z",
+      "completedAt": "2026-12-25T12:41:52.042Z",
+      "sourceHash": "05f4310a378a97b4",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/bench.md",
+      "sourceLocale": "en",
+      "targetLocale": "it",
+      "sourceFile": "src/content/docs/worlds/bench.md",
+      "targetFile": "src/content/docs/it/worlds/bench.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.975Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.975Z",
+      "completedAt": "2026-12-25T12:42:06.950Z",
+      "sourceHash": "05f4310a378a97b4",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/bench.md",
+      "sourceLocale": "en",
+      "targetLocale": "fr",
+      "sourceFile": "src/content/docs/worlds/bench.md",
+      "targetFile": "src/content/docs/fr/worlds/bench.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.975Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.975Z",
+      "completedAt": "2026-12-25T12:42:28.195Z",
+      "sourceHash": "05f4310a378a97b4",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/bench.md",
+      "sourceLocale": "en",
+      "targetLocale": "zh-cn",
+      "sourceFile": "src/content/docs/worlds/bench.md",
+      "targetFile": "src/content/docs/zh-cn/worlds/bench.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.975Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.975Z",
+      "completedAt": "2026-12-25T12:42:03.543Z",
+      "sourceHash": "05f4310a378a97b4",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/bench.md",
+      "sourceLocale": "en",
+      "targetLocale": "de",
+      "sourceFile": "src/content/docs/worlds/bench.md",
+      "targetFile": "src/content/docs/de/worlds/bench.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.975Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.975Z",
+      "completedAt": "2026-12-25T12:42:39.976Z",
+      "sourceHash": "05f4310a378a97b4",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/bench.md",
+      "sourceLocale": "en",
+      "targetLocale": "ja",
+      "sourceFile": "src/content/docs/worlds/bench.md",
+      "targetFile": "src/content/docs/ja/worlds/bench.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.975Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.975Z",
+      "completedAt": "2026-12-25T12:43:17.525Z",
+      "sourceHash": "05f4310a378a97b4",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/bench.md",
+      "sourceLocale": "en",
+      "targetLocale": "ru",
+      "sourceFile": "src/content/docs/worlds/bench.md",
+      "targetFile": "src/content/docs/ru/worlds/bench.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.976Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.976Z",
+      "completedAt": "2026-12-25T12:42:46.021Z",
+      "sourceHash": "05f4310a378a97b4",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/index.md",
+      "sourceLocale": "en",
+      "targetLocale": "es",
+      "sourceFile": "src/content/docs/worlds/index.md",
+      "targetFile": "src/content/docs/es/worlds/index.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.980Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.980Z",
+      "completedAt": "2026-12-25T12:42:16.451Z",
+      "sourceHash": "687864a05de37069",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/index.md",
+      "sourceLocale": "en",
+      "targetLocale": "pt-br",
+      "sourceFile": "src/content/docs/worlds/index.md",
+      "targetFile": "src/content/docs/pt-br/worlds/index.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.980Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.980Z",
+      "completedAt": "2026-12-25T12:42:26.219Z",
+      "sourceHash": "687864a05de37069",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/index.md",
+      "sourceLocale": "en",
+      "targetLocale": "it",
+      "sourceFile": "src/content/docs/worlds/index.md",
+      "targetFile": "src/content/docs/it/worlds/index.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.980Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.980Z",
+      "completedAt": "2026-12-25T12:42:43.988Z",
+      "sourceHash": "687864a05de37069",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/index.md",
+      "sourceLocale": "en",
+      "targetLocale": "fr",
+      "sourceFile": "src/content/docs/worlds/index.md",
+      "targetFile": "src/content/docs/fr/worlds/index.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.980Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.980Z",
+      "completedAt": "2026-12-25T12:42:39.268Z",
+      "sourceHash": "687864a05de37069",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/index.md",
+      "sourceLocale": "en",
+      "targetLocale": "zh-cn",
+      "sourceFile": "src/content/docs/worlds/index.md",
+      "targetFile": "src/content/docs/zh-cn/worlds/index.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.980Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.980Z",
+      "completedAt": "2026-12-25T12:42:50.449Z",
+      "sourceHash": "687864a05de37069",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/index.md",
+      "sourceLocale": "en",
+      "targetLocale": "de",
+      "sourceFile": "src/content/docs/worlds/index.md",
+      "targetFile": "src/content/docs/de/worlds/index.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.980Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.980Z",
+      "completedAt": "2026-12-25T12:42:47.138Z",
+      "sourceHash": "687864a05de37069",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/index.md",
+      "sourceLocale": "en",
+      "targetLocale": "ja",
+      "sourceFile": "src/content/docs/worlds/index.md",
+      "targetFile": "src/content/docs/ja/worlds/index.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.980Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.980Z",
+      "completedAt": "2026-12-25T12:42:53.922Z",
+      "sourceHash": "687864a05de37069",
+      "providerUsed": "deepseek"
+    },
+    {
+      "relPath": "worlds/index.md",
+      "sourceLocale": "en",
+      "targetLocale": "ru",
+      "sourceFile": "src/content/docs/worlds/index.md",
+      "targetFile": "src/content/docs/ru/worlds/index.md",
+      "status": "done",
+      "attempts": 1,
+      "lastError": null,
+      "createdAt": "2026-12-25T12:36:18.980Z",
+      "nextAttemptAt": "2026-12-25T12:36:18.980Z",
+      "completedAt": "2026-12-25T12:43:10.544Z",
+      "sourceHash": "687864a05de37069",
       "providerUsed": "deepseek"
     }
   ]

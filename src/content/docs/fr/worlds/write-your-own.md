@@ -5,41 +5,46 @@ sidebar:
   order: 4
 ---
 
-`world.html` est une page HTML simple. Tout ce que le [kit de scène](/docs/fr/worlds/scene-editor/)
-ne peut pas dessiner (une machine, une pièce, un jeu, un robot personnalisé) peut être une page
-écrite par vous-même ou par une IA.
+`world.html` est une simple page HTML. Tout ce que le [kit de scène](/docs/fr/worlds/scene-editor/)
+ne peut pas dessiner (une machine, une pièce, un jeu, un robot personnalisé) peut être une page à vous,
+écrite à la main ou par une IA.
+
+Pour un modèle sur une table, avec la vraie carte, ses composants et ses fils, vous ne partez pas
+d'une page vide : [velxio/bench](/docs/fr/worlds/bench/) les y place.
 
 ## Avec une IA
 
-Appuyez sur **Copy AI prompt**, dans l'introduction 3D ou dans la barre World. Le
-prompt est un brief complet, construit à partir de votre projet à ce moment-là :
+Appuyez sur **Copy AI prompt** (copier le prompt IA), dans l'introduction 3D ou dans la barre World. Le
+prompt est un brief complet, construit à partir de votre projet à cet instant :
 
 - **Votre projet, lu depuis le canevas** : chaque carte, chaque composant (avec
-  de brefs réglages comme la couleur d'une LED), le câblage sous forme de nets (quelles broches
-  sont reliées, y compris à travers les plaques de montage), et les fichiers du firmware.
-- **Ce qu'un World peut lire et écrire**, pour les composants que vous avez et pour chaque
-  composant pris en charge par un World, afin que l'IA puisse vous indiquer quel composant ajouter et comment le
-  câbler.
-- **Les règles** : où la page s'exécute, l'API `window.velxio`, la physique sur le temps simulé, et les deux façons
-  d'écrire un World (une scène du kit ou une page libre).
-- **Comment répondre** : le fichier `world.html` complet, le nouveau firmware s'il doit
+  de courts réglages comme la couleur d'une LED), le câblage sous forme de nets
+  (quelles broches sont reliées, y compris via les plaques d'essai), et les
+  fichiers de firmware.
+- **Ce qu'un World peut lire et écrire**, pour les composants que vous avez et
+  pour chaque composant qu'un World prend en charge, afin que l'IA puisse vous
+  dire quel composant ajouter et comment le câbler.
+- **Les règles** : où la page s'exécute, l'API `window.velxio`, la physique en
+  temps simulé, et les deux façons d'écrire un World (une scène du kit ou une
+  page libre).
+- **Comment répondre** : le `world.html` complet, le nouveau firmware s'il doit
   changer, et les modifications de câblage broche par broche.
 
-Collez-le dans ChatGPT, Claude, Gemini ou toute autre discussion, et écrivez à la fin ce que vous
+Collez-le dans ChatGPT, Claude, Gemini ou tout autre service de chat, et écrivez à la fin ce que vous
 voulez construire, dans n'importe quelle langue. Par exemple, avec un ESP32 et
-quatre servomoteurs sur le canevas : « un bras robotisé qui ramasse le cube rouge et le dépose
-dans la boîte ». Ensuite, ouvrez le World, passez en **HTML**, remplacez tout par
-la réponse et appuyez sur **Run**.
+quatre servomoteurs sur le canevas : « un bras robotisé qui prend le cube rouge et le dépose
+dans la boîte ». Ouvrez ensuite le World, passez à **HTML**, remplacez tout par
+la réponse et appuyez sur **Run** (exécuter).
 
 ## Où la page s'exécute
 
-- Une iframe en bac à sable, sans accès à l'API de Velxio, à votre compte ni à vos
-  cookies. `localStorage` peut être absent.
+- Une iframe isolée (sandbox) sans accès à l'API de Velxio, à votre compte ni à
+  vos cookies. `localStorage` peut être absent.
 - Les scripts et les styles se chargent uniquement depuis `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`,
-  `unpkg.com` et `esm.sh`, ainsi que depuis le code en ligne. three.js provient de
+  `unpkg.com` et `esm.sh`, ainsi que le code intégré. three.js provient de
   `https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js`.
 - `window.velxio` existe déjà lorsque vos scripts s'exécutent. C'est le seul lien
-  vers le circuit.
+  avec le circuit.
 
 ## L'API velxio
 
@@ -69,21 +74,22 @@ velxio.telemetry({ ... });         // optional state to show in Velxio
 console.log(...);                  // goes to the World log
 ```
 
-## Règles pour un World qui se comporte bien
+## Règles pour un World qui se comporte correctement
 
-1. **Physique sur le temps simulé.** Additionnez `f.dt` et avancez avec un pas fixe
+1. **Physique en temps simulé.** Additionnez `f.dt` et avancez avec un pas fixe
    (2 ms convient bien), en plafonnant le retard accumulé à 0,25 s. Dessinez avec
-   `requestAnimationFrame`, mais ne déplacez jamais quoi que ce soit en fonction du temps réel : le
-   simulateur peut s'exécuter plus lentement ou plus vite que le temps réel.
-2. **Ne déplacez des éléments que lorsque `f.running` est vrai**, et remettez tout dans son état initial
-   sur `reset`.
-3. **N'écrivez dans un capteur que lorsque sa valeur change**, et pour un capteur de distance, au plus toutes les 30 ms de temps simulé. Mesurez à partir de la scène : échantillonnez le
+   `requestAnimationFrame`, mais ne déplacez jamais rien en fonction du temps réel :
+   le simulateur peut tourner plus lentement ou plus vite que le temps réel.
+2. **Déplacez uniquement lorsque `f.running` est vrai**, et remettez tout à son
+   état initial sur `reset`.
+3. **N'écrivez un capteur que lorsque sa valeur change**, et un capteur de distance
+   au plus toutes les 30 ms de temps simulé. Mesurez depuis la scène : échantillonnez le
    sol sous un capteur de ligne, lancez un rayon pour un capteur de distance.
-4. **Faites correspondre la commande d'un moteur à la vitesse de la roue** avec un peu d'inertie (un
+4. **Faites correspondre la commande d'un moteur à la vitesse des roues** avec un peu d'inertie (un
    retard du premier ordre d'environ 80 ms) et une petite zone morte. Un robot différentiel
    tourne selon la différence entre ses deux côtés.
 5. **Adaptez-vous à la fenêtre.** La page se redimensionne avec le panneau dans lequel elle se trouve, qui est souvent
-   haut et étroit, et affichez les mesures importantes dans une petite incrustation.
+   haut et étroit, et affiche les mesures qui comptent dans une petite incrustation.
 
 ## Un World libre minimal
 
@@ -119,7 +125,7 @@ console.log(...);                  // goes to the World log
 
 Le [suiveur de ligne Romeo ESP32-S3](/docs/fr/worlds/example-romeo-line-follower/)
 est un World libre complet : une scène three.js avec son propre modèle de robot, trois
-capteurs de ligne sur une boucle tracée avec du ruban adhésif, et un URM09 qui voit une boîte que vous pouvez déposer sur la
+capteurs de ligne sur une boucle tracée au ruban adhésif, et un URM09 qui voit une boîte que vous pouvez déposer sur la
 piste.
 
 ## Un World en plusieurs fichiers
@@ -149,10 +155,14 @@ import * as THREE from 'three';          // from the import map of world.html
 import { barrier } from './barrier.js';
 ```
 
-- Pour ajouter un fichier, utilisez **New file** dans la liste de fichiers de la carte et nommez-le avec
+- Pour ajouter un fichier, utilisez **New file** (nouveau fichier) dans la liste de fichiers de la carte et nommez-le avec
   son dossier : `world/cars.js`.
-- Uniquement des fichiers `.js` et `.mjs`, jusqu'à 40, de 128 Ko chacun et 512 Ko au total. Les styles vont dans `world.html`.
-- Ils s'exécutent dans le navigateur. La carte ne les voit jamais et ils ne sont pas comptabilisés dans sa mémoire flash.
+- Uniquement des fichiers `.js` et `.mjs`, jusqu'à 40, 128 Ko chacun et 512 Ko au
+  total. Les styles vont dans `world.html`.
+- Ils s'exécutent dans le navigateur. La carte ne les voit jamais, et ils ne comptent pas
+  dans sa mémoire flash.
 
-Les [lieux](/docs/fr/worlds/places/) de la galerie sont tous écrits de cette façon :
-ouvrez-en un, appuyez sur **Run** et modifiez-le.
+Les [scènes](/docs/fr/worlds/places/) de la galerie sont toutes écrites de cette façon :
+ouvrez-en une, appuyez sur **Run** et modifiez-la. La bibliothèque qu'elles utilisent a sa propre page :
+[Construire une scène avec velxio/bench](/docs/fr/worlds/bench/). Un World qui l'importe
+n'a pas besoin d'import map : `three` et `three/addons/` sont là d'eux-mêmes.

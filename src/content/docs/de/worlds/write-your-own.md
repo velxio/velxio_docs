@@ -1,43 +1,30 @@
 ---
-title: Schreibe deine eigene Welt
-description: Lass eine KI eine Welt aus einem Prompt schreiben, der dein ganzes Projekt mitbringt, oder schreibe world.html selbst mit der window.velxio-API.
+title: Schreibe deine eigene World
+description: Lass eine KI eine World aus einem Prompt schreiben, der dein gesamtes Projekt enthält, oder schreibe world.html selbst mit der window.velxio-API.
 sidebar:
   order: 4
 ---
 
-`world.html` ist eine einfache HTML-Seite. Alles, was das [Szenen-Kit](/docs/de/worlds/scene-editor/)
-nicht zeichnen kann (eine Maschine, einen Raum, ein Spiel, einen eigenen Roboter), kann eine eigene Seite sein,
-von Hand oder von einer KI geschrieben.
+`world.html` ist eine einfache HTML-Seite. Alles, was das [Szenen-Kit](/docs/de/worlds/scene-editor/) nicht zeichnen kann (eine Maschine, ein Raum, ein Spiel, ein eigener Roboter), kann eine eigene Seite sein, von Hand oder von einer KI geschrieben.
+
+Für ein Modell auf einem Tisch, mit dem echten Board, seinen Bauteilen und seinen Kabeln, beginnst du nicht mit einer leeren Seite: [velxio/bench](/docs/de/worlds/bench/) platziert sie dort.
 
 ## Mit einer KI
 
-Drücke **Copy AI prompt** (KI-Prompt kopieren) in der 3D-Einführung oder in der Welt-Leiste. Der
-Prompt ist ein vollständiges Briefing, das aus deinem Projekt in diesem Moment erstellt wird:
+Drücke **Copy AI prompt** (KI-Prompt kopieren) in der 3D-Einführung oder in der World-Leiste. Der Prompt ist eine vollständige Aufgabenbeschreibung, die aus deinem aktuellen Projekt erstellt wird:
 
-- **Dein Projekt, aus dem Canvas gelesen**: jedes Board, jedes Bauteil (mit
-  kurzen Einstellungen wie der Farbe einer LED), die Verdrahtung als Netze (welche Pins
-  verbunden sind, auch über Breadboards) und die Firmware-Dateien.
-- **Was eine Welt lesen und schreiben kann**, für die Bauteile, die du hast, und für jedes
-  Bauteil, das eine Welt unterstützt, damit die KI dir sagen kann, welches Bauteil du hinzufügen musst und wie du
-  es verdrahtest.
-- **Die Regeln**: wo die Seite läuft, die `window.velxio`-API, Physik auf simulierter Zeit und beide Wege,
-  eine Welt zu schreiben (eine Kit-Szene oder eine freie Seite).
-- **Wie geantwortet werden soll**: die vollständige `world.html`, die neue Firmware, falls sie
-  geändert werden muss, und die Verdrahtungsänderungen Pin für Pin.
+- **Dein Projekt, von der Arbeitsfläche gelesen**: jedes Board, jedes Bauteil (mit kurzen Einstellungen wie der Farbe einer LED), die Verdrahtung als Netze (welche Pins verbunden sind, auch über Breadboards hinweg) und die Firmware-Dateien.
+- **Was eine World lesen und schreiben kann**, für die Bauteile, die du hast, und für jedes Bauteil, das eine World unterstützt, damit die KI dir sagen kann, welches Bauteil du hinzufügen und wie du es verdrahten musst.
+- **Die Regeln**: wo die Seite läuft, die `window.velxio`-API, Physik auf Basis simulierter Zeit und beide Wege, eine World zu schreiben (eine Kit-Szene oder eine freie Seite).
+- **Wie geantwortet werden soll**: die vollständige `world.html`, die neue Firmware, falls sie geändert werden muss, und die Verdrahtungsänderungen Pin für Pin.
 
-Füge das in ChatGPT, Claude, Gemini oder einen anderen Chat ein und schreibe am Ende, in beliebiger Sprache,
-was du bauen willst. Zum Beispiel mit einem ESP32 und vier Servos auf dem Canvas: "ein Roboterarm, der den roten Würfel aufnimmt und in die Kiste fallen lässt". Dann öffne die Welt, wechsle zu **HTML**, ersetze alles durch
-die Antwort und drücke **Run** (Ausführen).
+Füge ihn in ChatGPT, Claude, Gemini oder einen anderen Chat ein und schreibe am Ende, in beliebiger Sprache, was du bauen möchtest. Zum Beispiel mit einem ESP32 und vier Servos auf der Arbeitsfläche: „ein Roboterarm, der den roten Würfel aufnimmt und in die Kiste legt“. Öffne dann die World, wechsle zu **HTML**, ersetze alles durch die Antwort und drücke **Run** (Ausführen).
 
 ## Wo die Seite läuft
 
-- Ein iframe in einer Sandbox, ohne Zugriff auf Velxios API, dein Konto oder deine
-  Cookies. `localStorage` kann fehlen.
-- Skripte und Styles werden nur von `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`,
-  `unpkg.com` und `esm.sh` sowie aus Inline-Code geladen. three.js stammt von
-  `https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js`.
-- `window.velxio` existiert bereits, wenn deine Skripte laufen. Es ist die einzige Verbindung
-  zur Schaltung.
+- Ein abgeschotteter iframe ohne Zugriff auf die Velxio-API, dein Konto oder deine Cookies. `localStorage` kann fehlen.
+- Skripte und Stylesheets werden nur von `cdn.jsdelivr.net`, `cdnjs.cloudflare.com`, `unpkg.com` und `esm.sh` sowie aus Inline-Code geladen. three.js kommt von `https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js`.
+- `window.velxio` existiert bereits, wenn deine Skripte laufen. Es ist die einzige Verbindung zur Schaltung.
 
 ## Die velxio-API
 
@@ -67,23 +54,15 @@ velxio.telemetry({ ... });         // optional state to show in Velxio
 console.log(...);                  // goes to the World log
 ```
 
-## Regeln für eine Welt, die sich richtig verhält
+## Regeln für eine World, die sich richtig verhält
 
-1. **Physik auf simulierter Zeit.** Addiere `f.dt` und schreite mit einer festen Schrittweite
-   (2 ms funktionieren gut), und begrenze den Rückstand auf 0,25 s. Zeichne mit
-   `requestAnimationFrame`, aber bewege nichts anhand der realen Zeit: Der
-   Simulator kann langsamer oder schneller als Echtzeit laufen.
-2. **Bewege dich nur, solange `f.running` true ist**, und setze bei `reset` alles wieder an seinen Start zurück.
-3. **Schreibe einen Sensor nur, wenn sich sein Wert ändert**, und einen Distanzsensor
-   höchstens alle 30 ms simulierter Zeit. Messe in der Szene: Taste den
-   Boden unter einem Liniensensor ab, wirf einen Strahl für einen Distanzsensor.
-4. **Bilde den Antrieb eines Motors auf die Radgeschwindigkeit ab** mit etwas Trägheit (ein
-   Verzögerungsglied erster Ordnung von etwa 80 ms) und einer kleinen Totzone. Ein Differenzialroboter
-   dreht sich durch den Unterschied zwischen seinen beiden Seiten.
-5. **Passe dich dem Fenster an.** Die Seite ändert ihre Größe mit dem Panel, in dem sie liegt, das oft
-   hoch und schmal ist, und zeigt die wichtigen Messwerte in einer kleinen Überlagerung.
+1. **Physik auf Basis simulierter Zeit.** Summiere `f.dt` und rechne mit einem festen Schritt (2 ms funktionieren gut), wobei du den Rückstand auf 0,25 s begrenzt. Zeichne mit `requestAnimationFrame`, aber bewege nichts nach Wanduhrzeit: Der Simulator kann langsamer oder schneller als Echtzeit laufen.
+2. **Bewege nur, während `f.running` wahr ist**, und setze bei `reset` alles an seinen Anfang zurück.
+3. **Schreibe einen Sensor nur, wenn sich sein Wert ändert**, und einen Abstandssensor höchstens alle 30 ms simulierter Zeit. Miss aus der Szene: Taste den Boden unter einem Liniensensor ab, wirf einen Strahl für einen Abstandssensor.
+4. **Ordne den Antrieb eines Motors der Radgeschwindigkeit zu**, mit etwas Trägheit (ein Verzögerungsglied erster Ordnung von etwa 80 ms) und einem kleinen Totband. Ein Differenzialroboter dreht sich durch den Unterschied zwischen seinen beiden Seiten.
+5. **Passe dich an das Fenster an.** Die Seite ändert ihre Größe mit dem Panel, in dem sie sich befindet, das oft hoch und schmal ist, und zeigt die wichtigen Messwerte in einem kleinen Overlay.
 
-## Eine minimale freie Welt
+## Eine minimale freie World
 
 ```html
 <!doctype html>
@@ -115,16 +94,11 @@ console.log(...);                  // goes to the World log
 </html>
 ```
 
-Der [Romeo ESP32-S3 Linienverfolger](/docs/de/worlds/example-romeo-line-follower/)
-ist eine vollständige freie Welt: eine three.js-Szene mit eigenem Robotermodell, drei
-Liniensensoren auf einer mit Klebeband markierten Runde und einem URM09, der eine Kiste sieht, die du auf die
-Strecke stellen kannst.
+Der [Romeo ESP32-S3 Linienfolger](/docs/de/worlds/example-romeo-line-follower/) ist eine vollständige freie World: eine three.js-Szene mit eigenem Robotermodell, drei Liniensensoren auf einer mit Klebeband markierten Runde und einem URM09, der eine Kiste erkennt, die du auf die Strecke fallen lassen kannst.
 
-## Eine Welt in mehreren Dateien
+## Eine World in mehreren Dateien
 
-Eine Seite mit tausend Zeilen ist schwer zu überblicken, für dich und für eine KI, die sie
-ändern muss. Das JavaScript einer Welt kann in einem Ordner `world/` neben
-`world.html` liegen, als ES-Module:
+Eine Seite mit tausend Zeilen ist schwer zu überblicken, für dich und für eine KI, die sie ändern muss. Das JavaScript einer World kann in einem Ordner `world/` neben `world.html` liegen, als ES-Module:
 
 ```
 sketch.ino
@@ -134,8 +108,7 @@ world/cars.js       how the cars behave
 world/barrier.js    the barrier and its servo
 ```
 
-`world.html` startet es mit einem Tag, und die Dateien importieren sich gegenseitig über ihre
-relativen Namen:
+`world.html` startet es mit einem Tag, und die Dateien importieren sich gegenseitig über ihre relativen Namen:
 
 ```html
 <script type="module" src="world/main.js"></script>
@@ -147,12 +120,8 @@ import * as THREE from 'three';          // from the import map of world.html
 import { barrier } from './barrier.js';
 ```
 
-- Um eine Datei hinzuzufügen, verwende **New file** (Neue Datei) in der Dateiliste des Boards und benenne sie mit
-  ihrem Ordner: `world/cars.js`.
-- Nur `.js`- und `.mjs`-Dateien, höchstens 40 davon, 128 KB pro Datei und 512 KB
-  insgesamt. Styles gehören in `world.html`.
-- Sie laufen im Browser. Das Board sieht sie nie, und sie zählen nicht
-  gegen seinen Flash-Speicher.
+- Um eine Datei hinzuzufügen, verwende **New file** (Neue Datei) in der Dateiliste des Boards und gib ihr einen Namen mit ihrem Ordner: `world/cars.js`.
+- Nur `.js`- und `.mjs`-Dateien, bis zu 40 davon, 128 KB pro Datei und insgesamt 512 KB. Stylesheets gehören in `world.html`.
+- Sie laufen im Browser. Das Board sieht sie nie, und sie zählen nicht gegen sein Flash.
 
-Die [Orte](/docs/de/worlds/places/) der Galerie sind alle so geschrieben:
-Öffne einen, drücke **Run** und ändere ihn.
+Die [Orte](/docs/de/worlds/places/) der Galerie sind alle so geschrieben: Öffne einen, drücke **Run**, und ändere ihn. Die Bibliothek, die sie verwenden, hat eine eigene Seite: [Eine Szene mit velxio/bench bauen](/docs/de/worlds/bench/). Eine World, die sie importiert, braucht keine Import Map: `three` und `three/addons/` sind von selbst vorhanden.

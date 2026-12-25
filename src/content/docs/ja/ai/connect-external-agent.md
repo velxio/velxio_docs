@@ -1,6 +1,6 @@
 ---
-title: Claude CodeまたはCodexを接続する
-description: 保存したプロジェクトを、MCPを介して自分のAIエージェント（Claude Code / Codex）で操作します。回路を組み立て、ファームウェアをキャンバス上にライブで書き込みます。
+title: Claude Code または Codex に接続
+description: 独自の AI エージェント（Claude Code または Codex）が、保存済みの Velxio プロジェクト内で MCP 経由で構築できるようにします。部品を配置して配線し、ファームウェアを書き、コンパイルし、3D ワールドを作成します。
 sidebar:
   order: 6
   badge:
@@ -8,119 +8,144 @@ sidebar:
     variant: tip
 ---
 
-Velxioのアシスタントは、[Auto](/docs/ja/ai/agent-mode/)ではアプリの _中_ であなたの代わりに
-組み立てます。**Connect AI agent** はその逆で、ターミナル内の自分のエージェント
-（**Claude Code** または **OpenAI Codex**）が、保存されたVelxioプロジェクトにアクセスして
-構築できるようにします。回路とコードは数秒以内にキャンバス上に表示され、アプリ内エージェントが
-実行した場合とまったく同じように動作します。
+Velxio 独自のアシスタントは [Auto](/docs/ja/ai/agent-mode/) にあり、アプリの_内部_で構築を行います。独自のエージェントに任せることもできます。ターミナルで動く **Claude Code** または **OpenAI Codex** が、保存したプロジェクトに接続してその中で作業します。部品、配線、コードが数秒以内にキャンバスに表示されます。
 
-これは[MCP](https://modelcontextprotocol.io)（Model Context Protocol）を介して動作します。
-Velxioは回路とコードのツールをMCPサーバーとして公開し、プロジェクトごとのトークンを使って
-エージェントをそこに向けます。
+[MCP](https://modelcontextprotocol.io)（Model Context Protocol）経由で動作します。Velxio は回路を構築するためのツールを備えたサーバーであり、エージェントがそれらを呼び出します。
 
-![Connect AI agentモーダル。Claude Code / Codexタブ、セットアップコマンド、アクティブな接続を示す](../../../../assets/docs/ai/connect-agent.png)
+![Claude Code と Codex のタブ、セットアップコマンド、アクティブな接続を表示する Connect AI agent ウィンドウ](../../../../assets/docs/ai/connect-agent.png)
 
 :::note
-外部エージェントの接続は**Pro**機能です。アプリの中では、Makerに組み立てるアシスタント
-（[Auto](/docs/ja/ai/agent-mode/)）と教えるアシスタント（[Tutor](/docs/ja/ai/tutor-mode/)）が
-あり、Freeに[質問する](/docs/ja/ai/chat/)と[プラン](/docs/ja/ai/plan-mode/)があります。
-[料金プラン](/docs/ja/getting-started/plans/)を参照してください。
+外部エージェントの接続は **Pro** 機能です。アプリ内では、Maker に構築を行うアシスタント（[Auto](/docs/ja/ai/agent-mode/)）と教えるアシスタント（[Tutor](/docs/ja/ai/tutor-mode/)）があり、Free には [Ask](/docs/ja/ai/chat/) と [Plan](/docs/ja/ai/plan-mode/) があります。[プラン](/docs/ja/getting-started/plans/)をご覧ください。
 :::
 
-## 最も簡単な方法：Claude Codeプラグイン
+## 開始する前に
 
-Claude Codeを使用している場合は、プラグインをインストールしてください。ツール、`/velxio:build`
-コマンド、配線のノウハウが1つのステップで導入されます。
+**Save the project**（プロジェクトを保存）: 名前を付け、Velxio のタブで開いたままにします。エージェントは保存されたプロジェクトで作業し、タブは結果を確認して **Run**（実行）を押す場所です。
+
+## プラグインをインストール
+
+プラグインは接続とノウハウを一度に提供します。同じプラグインが Claude Code と Codex の両方で動作します。
+
+### Claude Code の場合
 
 ```
 /plugin marketplace add velxio/velxio-plugin
 /plugin install velxio@velxio
+/reload-plugins
 ```
 
-次に、トークンを生成し（以下の手順）、エクスポートして、Claude Codeを再起動します。
+次に `/mcp` と入力し、velxio サーバーを選択してサインインします。ブラウザーが開き、誰が接続しようとしているかを表示して、**Allow access**（アクセスを許可）を求めます。
+
+次のコマンドが使えるようになります:
+
+| コマンド | 実行内容 |
+| --- | --- |
+| `/velxio:build an HC-SR04 that prints the distance` | 回路とそのファームウェアを構築し、確認してコンパイルします |
+| `/velxio:world a smart bin` | プロジェクトの [3D ワールド](#3d-worlds) を作成します |
+| `/velxio:check` | プロジェクトにあるものを確認してコンパイルします |
+| `/velxio:connect` | 接続が機能しないときに支援します |
+
+これらを使う必要はありません。自分の言葉で希望を伝えれば、Claude がツールを見つけます。
+
+### Codex の場合
+
+ターミナルで:
 
 ```bash
-export VELXIO_MCP_TOKEN="vlxmcp_...your token..."
+codex plugin marketplace add velxio/velxio-plugin
+codex plugin add velxio@velxio
+codex mcp login velxio
 ```
 
-これで、`/velxio:build an HC-SR04 that prints distance over serial` を実行すると、すべてが完了します。
-`/velxio:check` は、既存の内容を検証してコンパイルします。
+最後のコマンドでブラウザーが開き、サインインします。次に `codex` を起動し、希望を伝えます。プラグインが知っている内容を確実に使わせるには、`$` と入力してスキルを1つ選びます。回路なら `velxio:velxio-circuits`、3D ワールドなら `velxio:velxio-worlds` です。
 
-## 手動で接続する（3つのステップ）
+### どのプロジェクトで動作するか
 
-1. **最初にプロジェクトを保存します。** エージェントは保存されたプロジェクトに接続するため、
-   まだの場合はプロジェクトに名前を付けて保存してください。
-2. **コネクタを開きます。** チャットのメッセージ欄にある **Claude / Codex** を押すか、エディタで
-   **File → Connect AI agent (Claude/Codex)** に移動します。**Claude Code** または **Codex CLI** タブを
-   選択して、**Generate connection token** をクリックします。
-3. **表示される1行のセットアップコマンド**をターミナルで実行します。
+サインインすると、エージェントは最後に変更されたプロジェクトで動作します。複数のプロジェクトを開いている場合は、対象を明示してください。その id は、ウィンドウ **Connect AI agent**（AI エージェントに接続）に表示されるコマンドに含まれています。
 
-   **Claude Code**
+```bash
+VELXIO_PROJECT=your-project-id claude     # or codex
+```
 
-   ```bash
-   claude mcp add --transport http velxio https://velxio.dev/api/pro/mcp \
-     --header "Authorization: Bearer vlxmcp_your_token_here"
-   ```
+## プラグインなしで接続する
 
-   **Codex** — `~/.codex/config.toml` に追加します。
+プラグインのコマンドとスキルは使えませんが、同じツールを利用できます。
 
-   ```toml
-   [mcp_servers.velxio]
-   url = "https://velxio.dev/api/pro/mcp"
-   http_headers = { "Authorization" = "Bearer vlxmcp_your_token_here" }
-   ```
+1. **ウィンドウを開く。** チャットのメッセージボックスで **Claude / Codex** を押すか、エディターで **File → Connect AI agent (Claude/Codex)** に移動します。
+2. **表示された内容をコピー**し、ターミナルに貼り付けます。
 
-これで完了です。`claude`（または `codex`）を起動して、何か構築するように依頼します。
+Claude Code の場合はコマンド1つです。プロジェクトを指定し、初回は `/mcp` でサインインします:
 
-> _"Using the velxio tools, wire an HC-SR04 to the board and write the
-> firmware that prints the distance over serial."_
+```bash
+claude mcp add --transport http velxio https://velxio.dev/api/pro/mcp \
+  --header "X-Velxio-Project: your-project-id"
+```
 
-エージェントが最初の呼び出しを行うと、モーダルのステータス行が**Connected**に変わり、
-部品、配線、コードがキャンバス上にライブで表示されます。
+Codex の場合や、ブラウザーでサインインできない環境では、ウィンドウで **トークン**を生成します。トークンはそのプロジェクト専用で、有効期間は90日です。`~/.codex/config.toml` に次のように記述します:
+
+```toml
+[mcp_servers.velxio]
+url = "https://velxio.dev/api/pro/mcp"
+http_headers = { "Authorization" = "Bearer vlxmcp_your_token_here" }
+tool_timeout_sec = 480
+```
+
+Claude Code の場合:
+
+```bash
+claude mcp add --transport http velxio https://velxio.dev/api/pro/mcp \
+  --header "Authorization: Bearer vlxmcp_your_token_here"
+```
+
+**コンパイルには時間をかけてください。** 大きなライブラリを使う初回ビルドは数分かかることがありますが、どちらのエージェントも待つのは1分だけです。プラグインはより長い制限を設定します。プラグインなしでは、Codex で `tool_timeout_sec = 480` がその役割を果たし、Claude Code では `MCP_TIMEOUT=480000 claude` で起動します。
+
+エージェントが最初の呼び出しを行うと、ウィンドウに **Connected**（接続済み）と表示されます。
 
 ## エージェントができること
 
-エージェントは、アプリ内エージェントと同じツールセットを取得します。プロジェクトの読み取り、
-コンポーネントの追加と配線、ボードの追加、ブレッドボードへの部品の配置、スケッチの作成と編集、
-回路の検証ができます。また、Velxioのコンポーネントごとの**スキル**（正確なピン名、配線レシピ、
-シミュレーターの注意点）も備えているため、推測ではなく、SSD1306やDHT22を正しく配線できます。
+エージェントは、アプリ内のアシスタントが持つほぼすべてのツールを利用できます。次のことができます。
 
-さらに、**コンパイル**もできます。`compile_sketch` はVelxioサーバー上でファームウェアをビルドし、
-コンパイラの出力をエージェントに渡すため、ビルドできないコードを伝える代わりに、エージェント自身が
-自分のミスを修正できます。シミュレーションの実行とシリアルモニターの読み取りは、引き続き
-ブラウザのVelxioタブで行います。ビルドが成功したら、そこで**Run**を押してください。
+- プロジェクトを読む: ボード、部品、配線、ファイル
+- 部品とボードを配置する、部品をブレッドボードに配置する、配線する
+- コードを書き、変更する
+- ギャラリーの完成済み例から始める
+- 回路を確認し、**コンパイル**する: `compile_sketch` は Velxio サーバー上でファームウェアをビルドし、コンパイラーが返した内容をエージェントに渡すため、エージェントは自分の間違いを修正できます
+- 依頼した場合は [3D ワールド](#3d-worlds) を作成する
 
-## トークンなしでサインインする
+Velxio の **スキル**も読めます。各パーツの正確なピン名、配線方法、シミュレーターで注意すべき点などです。そのため、SSD1306 や DHT22 がどのように接続されているかを推測する必要はありません。
 
-OAuthに対応したクライアント（Claude Codeを含む）は、貼り付けたトークンの代わりにVelxioアカウントで
-接続できます。認証情報なしで `https://velxio.dev/api/pro/mcp` を指定すると、ログインフローを検出し、
-ブラウザを開いて承認を求めます。同意画面にはクライアント名とアカウント名が表示され、受け取った
-アクセストークンはVelxioのMCPエンドポイントにのみバインドされます。
+**エージェントはシミュレーションを実行できません。** それはタブで行います。ビルドが成功したら、そこで **Run** を押し、見える内容をエージェントに伝えます。何か問題があれば、シリアルモニターの内容を貼り付けてください。MicroPython または Linux を実行するボードにはコンパイルするものがありません。**Run** を押すとプログラムが開始します。
 
-トークンは依然として最も簡単な方法であり、その仕組みに変更はありません。
+## 3D Worlds
+
+[World](/docs/ja/worlds/overview/) は、3D シーン内のあなたの回路です。ファームウェアがシーン内のものを動かし、センサーがそれを計測します。エージェントは依頼したときにだけ作成します:
+
+> _「Arduino Uno でスマートビンを作り、3D で表示して。」_
+
+> _「この回路を 3D のテーブルの上に置き、サーボにバリアを取り付けて。」_
+
+- **動作するものから始めます。** [完成済みプロジェクト](/docs/ja/worlds/places/) の1つ、または実際のボード、部品、配線を備えたテーブル上の自分の回路から始めます。書き込まれるのは新しい部分だけで、小さなファイルに分かれています。
+- **一度に1つずつ依頼します。** まずテーブル上の回路、次に動くもの、次にセンサーが見るものを依頼します。
+- **あなたがその目です。** エージェントはシーンを見られません。Velxio のタブで **3D** と **Run** を押して確認し、何がおかしいかを伝えるか、スクリーンショットを渡します。
+
+書き込まれるのは、手動でも変更できる1つのページと数個のファイルです: [velxio/bench でシーンを構築する](/docs/ja/worlds/bench/)をご覧ください。
 
 ## セキュリティ
 
-接続トークンは、サードパーティのCLIに貼り付けるように設計された、**範囲が限定されたプロジェクト固有の
-権限**です。
+**サインイン**すると、ブラウザーにどのプログラムが接続を求めているか、どのアカウントへの接続かが表示されます。そのプログラムはプロジェクトを読み書きできますが、アカウント、プラン、パスワードにはアクセスできません。30日後に再びサインインします。30日より前にコンピューターから接続を忘れさせるには、エージェントでサインアウトします。Claude Code では `/mcp` の **Clear authentication**（認証をクリア）、Codex では `codex mcp logout velxio` です。Velxio 自体は、30日が経過する前にサインインを終了させることはできません。自分のものではないコンピューターでは、代わりにトークンで接続します。トークンはいつでも取り消せます。
 
-- **1つのプロジェクトに限定。** トークンは、発行された単一のプロジェクトにのみアクセスできます。
-  他のプロジェクトやアカウントには決してアクセスできません。
-- **ハッシュ化して保存、一度だけ表示。** Velxioはトークンのハッシュのみを保持します。
-  平文は生成時に一度だけ表示されます。
-- **失効可能。** モーダルには、すべてのライブ接続と**Revoke**ボタンが一覧表示され、
-  **Revoke all**アクションで一度にすべてを無効化できます。失効は即座に有効になります。
-- **有効期限。** すべてのトークンは90日後に失効します。継続するには新しいトークンを生成してください。
+**トークン**はできることが少なく、別のプログラムに貼り付けるために作られています:
 
-トークンを誤って貼り付けてしまった場合は、モーダルを開いて**Revoke**を押してください。
-押した瞬間に古いトークンは無効になります。
+- **1つのプロジェクト専用です。** ほかのプロジェクトやアカウントを開くことはありません。
+- **表示されるのは1回だけです。** Velxio はハッシュのみを保存します。
+- **いつでも取り消せます。** ウィンドウには各接続が **Revoke**（取り消し）付きで一覧表示され、**Revoke all**（すべて取り消し）ですべてを終了できます。反映は即時です。
+- **90日後に期限切れになります。** 続けるには新しいトークンを生成してください。
+
+トークンを誤ってどこかに貼り付けた場合は、ウィンドウを開いて **Revoke** を押してください。
 
 ## 注意事項と制限
 
-- エージェントによる編集は、他の変更と同様にプロジェクトに保存されるため、通常の元に戻す履歴と
-  自動保存が適用されます。
-- プロジェクトが[GitHub Sync](/docs/ja/getting-started/github-sync/)にリンクされている場合、
-  エージェントの編集はリポジトリにもミラーリングされます（バッチ処理されるため、編集のバーストが
-  コミットを大量に生成することはありません）。
-- コンパイル、実行、シリアルモニターの読み取りはブラウザで行われるため、エージェントからプロジェクトを
-  操作している間はVelxioタブを開いたままにしてください。
+- エージェントによる変更は、自分で行った変更と同じようにプロジェクトに保存されます。
+- プロジェクトが [GitHub Sync](/docs/ja/getting-started/github-sync/) にリンクされている場合、その変更もリポジトリに送られます。複数の変更が1つのコミットにまとめられることもあります。
+- 自分とエージェントが同時にプロジェクトを変更すると、エージェントにはプロジェクトが変更されたことが通知され、再度読み込みます。
+- エージェントはプロジェクトにライブラリを追加できません。追加が必要になることはほとんどありません。Velxio に用意されているライブラリなら、`#include` で十分です。別のライブラリは、ツールバーの [**Libraries**（ライブラリ）](/docs/ja/programming/libraries/) から自分で追加します。
