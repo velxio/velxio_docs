@@ -9,6 +9,9 @@ sidebar:
 cannot draw (a machine, a room, a game, a custom robot) can be a page of your
 own, written by hand or by an AI.
 
+For a model on a table, with the real board, its parts and its wires, you do not
+begin with an empty page: [velxio/bench](/docs/worlds/bench/) puts them there.
+
 ## With an AI
 
 Press **Copy AI prompt**, in the 3D introduction or in the World bar. The
@@ -158,4 +161,6 @@ import { barrier } from './barrier.js';
   against its flash.
 
 The [places](/docs/worlds/places/) of the gallery are all written this way:
-open one, press **Run**, and change it.
+open one, press **Run**, and change it. The library they use has a page of its
+own: [Build a scene with velxio/bench](/docs/worlds/bench/). A World that imports
+it needs no import map: `three` and `three/addons/` are there by themselves.

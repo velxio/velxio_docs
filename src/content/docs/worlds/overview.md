@@ -41,7 +41,8 @@ The first time, it opens an introduction with four ways in:
   with no motor or servo becomes a handheld device. A circuit with no DC motor,
   servo or screen starts with an empty scene, and the introduction says so.
 - **Build with Velxio AI**: opens the assistant next to your circuit, to have
-  it build the scene. See [Auto](/docs/ai/agent-mode/).
+  it build the scene. How to ask for one is in
+  [Ask Velxio AI for one](/docs/worlds/places/#ask-velxio-ai-for-one).
 - **Copy AI prompt**: copies a brief with your boards, parts, wiring and
   firmware for ChatGPT, Claude or Gemini, so an AI can write any World you
   describe. See [Write your own World](/docs/worlds/write-your-own/).
@@ -113,6 +114,9 @@ A World is `world.html`, in the board's file group next to the sketch. A World
 of more than a few hundred lines is easier to read and to change in parts: its
 JavaScript can go in a folder `world/` beside the page, one thing in each file
 (see [Write your own World](/docs/worlds/write-your-own/#a-world-in-several-files)).
+What a scene on a table needs, from the real parts to the panel, is in a library
+that every World can import: see
+[Build a scene with velxio/bench](/docs/worlds/bench/).
 
 Both are saved, shared and exported with the project, and never go to the
 board: they are not compiled, not written to flash and not copied to the

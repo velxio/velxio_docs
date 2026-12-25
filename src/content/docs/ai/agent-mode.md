@@ -43,6 +43,20 @@ request planned step by step in [Plan](/docs/ai/plan-mode/).
 - **Attach a picture** of a circuit you want reproduced: it can work from
   a photo or a schematic.
 
+## Ask for a 3D World
+
+A [World](/docs/worlds/overview/) is your circuit in a 3D scene: the firmware moves
+what is in it, and the sensors measure it. Auto makes one only when you ask.
+
+- **Start from a finished one.** _"A car park with a barrier, in 3D"_ brings the
+  project and its scene. [Everyday projects](/docs/worlds/places/) has them all.
+- **Or from your circuit.** _"Put this circuit on a table in 3D"_ shows the real
+  board, its parts and its wires, and works at once.
+- **Then one thing at a time.** _"Hang a barrier on the servo."_ Look at it, say
+  what is not right, and go on: _"Now a car that the sensor sees."_
+
+There is more in [Ask Velxio AI for one](/docs/worlds/places/#ask-velxio-ai-for-one).
+
 ## What it uses
 
 Auto uses **credits**: a request takes what its work costs, added up and

@@ -39,5 +39,6 @@ of the plan they come with.
 ## Using your own agent
 
 If you already work with Claude Code or Codex, the **Claude / Codex**
-button in the message box connects it to your project. It is a Pro
-feature: see [Connect Claude Code or Codex](/docs/ai/connect-external-agent/).
+button in the message box connects it to your project, and a plugin brings it
+Velxio's commands and skills. It is a Pro feature: see
+[Connect Claude Code or Codex](/docs/ai/connect-external-agent/).

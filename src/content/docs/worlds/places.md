@@ -247,24 +247,24 @@ buzzer and waits for the button.
 ## How a prototype is written
 
 `world.html` is short: it loads the scene. The files of the scene are in the
-folder `world/`, one small file for each thing. The pieces that all these
-projects share are in `world/bench/`, and you can leave them as they are.
+folder `world/`, one small file for each thing. What all these projects share, the
+board, the parts, the wires, the camera and the panel, is in a library, and the
+scene takes it by its name: `velxio/bench`. It is no file of the project, so there
+is nothing in it that you have to keep.
 
 | File | What is in it |
 | --- | --- |
 | `sketch.ino` | The firmware. It knows nothing of the scene |
 | `world/main.js` | The one to read first: the names of the parts, where each one stands, the buttons, and what happens in each step |
 | The others in `world/` | The things of this scene, one in each file: `tank.js` is the tank, `car.js` the car |
-| `world/bench/bench.js` | Lays the board, the breadboard, the parts and the wires of the circuit on the table |
-| `world/bench/circuit.js` | What the circuit says and hears, by the names of the parts on the canvas |
-| `world/bench/parts.js` | The models of the real parts, by name |
-| `world/bench/stage.js`, `world/bench/panel.js` | The camera and the light; the buttons and the numbers over the scene |
 
 You do not place a wire by hand. `main.js` says where the board, the breadboard
-and the sensors stand, and `bench.js` reads the circuit from your canvas and
+and the sensors stand, and `createBench` reads the circuit from your canvas and
 wires them. Change the circuit and the table follows. This is from the car park:
 
 ```js
+import { createBench } from 'velxio/bench';
+
 const bench = await createBench(stage, {
   y: 6,                                     // the top of the table
   places: {
@@ -283,16 +283,19 @@ if it can be plugged in, and beside it if not.
 
 If you bring the scene to a circuit of yours, where the parts have other names,
 change them at the top of `main.js`. When a part is missing, the panel of the
-scene says which one.
+scene says which one. The words on the table are in `main.js` too, with the pins of
+the project, as in `small: 'servo, pin 9'`: write yours there.
 
-How a World talks to the circuit is in
-[Write your own World](/docs/worlds/write-your-own/).
+To write a scene of your own in the same way, see
+[Build a scene with velxio/bench](/docs/worlds/bench/). A project that you saved
+before may have a copy of the library in `world/bench/`: it works as it did, and
+you can leave it as it is.
 
 ## Ask Velxio AI for one
 
-In [**Auto**](/docs/ai/agent-mode/), say what you need, for example *a car park with a barrier and an
-Arduino Uno*. Velxio AI starts from the finished project: it brings the circuit
-and its program, and tells you that there is a World for it.
+In [**Auto**](/docs/ai/agent-mode/), say what you need, for example *a car park
+with a barrier and an Arduino Uno*. Velxio AI starts from the finished project: it
+brings the circuit and its program, and tells you that there is a World for it.
 
 The World comes when you want it. Say *in 3D* in your request, or *add the 3D
 World* later, and the scene is added to the circuit on your canvas, which stays
@@ -300,3 +303,18 @@ as it is.
 
 You can ask for changes in the scene too: say what you want to see, and it edits
 the one file that has it.
+
+For something that is not on this page:
+
+- **Name the project that is most like yours**, and say *in 3D*: *like the car park
+  in 3D, but the barrier opens with a button*. It starts from there, and writes only
+  what is different.
+- **When nothing is like it, begin with your circuit**: *put this circuit on a table
+  in 3D*. The board, the parts and the wires stand there at once, and each sensor
+  has a slider.
+- **Then ask for one thing at a time**: *hang a barrier on the servo*, *let a car
+  come that the sensor sees*. Press **Run** after each one, and say what is not
+  right before you ask for the next.
+
+Claude Code and Codex can do the same from your terminal: see
+[3D Worlds from your own agent](/docs/ai/connect-external-agent/#3d-worlds).
