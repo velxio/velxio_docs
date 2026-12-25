@@ -36,7 +36,7 @@ scenario = "test.yaml"           # default scenario; --scenario overrides it
 
 ## CI 目前运行的开发板
 
-由服务器决定，而非 CLI。目前有四十五种可运行：每块拥有浏览器内引擎的开发板，每一种都通过启动真实固件得到验证。
+由服务器决定，而非 CLI。下面的表格只是列表的一部分：STM32 开发板也能在 CI 中运行。[开发板表](/docs/zh-cn/ci/boards/)列出了每一种开发板、其 `diagram.json` 类型以及它接受的固件。
 
 ### AVR
 

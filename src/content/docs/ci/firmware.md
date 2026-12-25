@@ -226,10 +226,14 @@ board:
 | Feather STM32F405 | USART3 |
 | Olimex H405, Netduino 2, Netduino Plus 2 | UART4 |
 
-A program that opens USART1 and not the board's own is read on USART1. The
-USB port has nothing plugged into it: a build with **USB support: CDC**
-(`usb=CDCgen`) runs, and what it prints on `Serial` goes nowhere. Leave USB
-support at None, the default.
+A program that opens USART1 and not the board's own is read on USART1.
+
+On every board here but the Nucleos CI reads the USB port too: a build with
+**USB support: CDC** (`usb=CDCgen`) prints `Serial` there, and from its first
+text on CI reads the USB port in place of the UART. What it prints before the
+port is open, about 0.15 s after the start of `setup()`, is lost, as on the real
+board: wait with `while (!Serial && millis() < 3000) {}`. A Nucleo has no
+connector for the chip's own USB: leave USB support at None there, the default.
 
 **A fault ends the run.** When the program faults, the log names the cause and
 the address at once. The run ends as
@@ -278,7 +282,7 @@ of these. None of them is a fault of the firmware on real hardware.
 | The image is built for a newer chip revision | ESP32-P4 | The simulated P4 is revision 0: build with `CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y`. |
 | The firmware waits for the network before its first print | every board with a radio | CI has no network: a connection may never complete, and a request never gets an answer. Print first, or skip the network in the CI build. |
 | The first line comes later than the budget | ESP32 | An ESP32 spends its first simulated second in the bootloader, and several with a large application. Give `--timeout` a few seconds of room. |
-| `Serial` is the USB port ("USB support: CDC" in Arduino, `usb=CDCgen`) | STM32 boards | Build with USB support set to None: `Serial` is then the board's UART. |
+| `Serial` is the USB port ("USB support: CDC" in Arduino, `usb=CDCgen`) | the three STM32 Nucleos, which have no connector for it | Build with USB support set to None: `Serial` is then the board's UART. |
 | The board has no serial port | ATtiny85 | Check pins with `expect-pin`. |
 
 The baud rate is not on this list: CI reads the bytes the firmware writes,

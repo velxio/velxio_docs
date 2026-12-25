@@ -492,12 +492,13 @@ lists the causes and what to change.
 
 The run ended waiting for serial text on a board whose USB console loses its
 first lines: the Raspberry Pi Pico and the other RP2040 and RP2350 boards,
-the XIAO boards with a USB console. CI opens the USB port a few milliseconds
-after the firmware starts its USB, as a terminal on your computer would, and
-what the firmware prints before that is dropped by the board itself, as on a
-real board with no terminal attached. A sketch that prints `READY` at the
-very start of `setup()` never shows it. Wait for the port before the first
-line:
+the XIAO boards with a USB console, and the STM32 boards but the Nucleos when
+`Serial` is their USB port. CI opens the USB port a few milliseconds after the
+firmware starts its USB (about 150 ms on an STM32), as a terminal on your
+computer would, and what the firmware prints before that is dropped by the
+board itself, as on a real board with no terminal attached. A sketch that
+prints `READY` at the very start of `setup()` never shows it. Wait for the port
+before the first line:
 
 ```cpp
 while (!Serial && millis() < 3000) {}

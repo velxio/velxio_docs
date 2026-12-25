@@ -45,9 +45,10 @@ le fichier source nommé.
 
 ## Cartes prises en charge par la CI aujourd'hui
 
-C'est le serveur qui décide, pas la CLI. Quarante-cinq types fonctionnent
-aujourd'hui : chaque carte disposant d'un moteur dans le navigateur, chacune
-prouvée par le démarrage d'un vrai firmware.
+C'est le serveur qui décide, pas la CLI. Les tableaux ci-dessous ne sont
+qu'une partie de la liste : les cartes STM32 s'exécutent aussi dans la CI. Le
+[tableau des cartes](/docs/fr/ci/boards/) donne tous les types, avec leur type
+`diagram.json` et le firmware qu'ils acceptent.
 
 ### AVR
 

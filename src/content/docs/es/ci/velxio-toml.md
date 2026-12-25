@@ -44,9 +44,10 @@ una de esas: hoy se rechaza, nombrando el archivo de origen.
 
 ## Placas que CI ejecuta hoy
 
-Lo decide el servidor, no la CLI. Hoy se ejecutan cuarenta y cinco tipos:
-todas las placas con motor en el navegador, cada una comprobada arrancando
-firmware real.
+Lo decide el servidor, no la CLI. Las tablas de abajo son solo una parte de la
+lista: las placas STM32 también se ejecutan en CI. La
+[tabla de placas](/docs/es/ci/boards/) tiene todos los tipos, con su tipo en
+`diagram.json` y el firmware que aceptan.
 
 ### AVR
 

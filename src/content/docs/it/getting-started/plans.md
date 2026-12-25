@@ -304,10 +304,10 @@ studenti o più, con sconti di volume su richiesta da 100 postazioni.
 
 L'editor e il simulatore principale sono open source sotto AGPLv3, e puoi
 eseguirli tu stesso gratuitamente. L'immagine self-hosted copre le schede
-Arduino, Raspberry Pi Pico ed ESP32 (classica, S3 e C3); le schede Linux
-STM32 e Raspberry Pi, il micro:bit, le ESP32-C6, C5 e P4, la maggior parte
-delle schede partner e l'assistente AI girano solo su velxio.dev. I piani a
-pagamento finanziano il servizio ospitato, i suoi motori di simulazione e i
+Arduino, Raspberry Pi Pico ed ESP32 (classica, S3 e C3); le schede STM32 e le
+schede Raspberry Pi con Linux, il micro:bit, le ESP32-C6, C5 e P4, la maggior
+parte delle schede partner e l'assistente AI girano solo su velxio.dev. I piani
+a pagamento finanziano il servizio ospitato, i suoi motori di simulazione e i
 provider AI che stanno dietro.
 
 Per i prezzi attuali e il pagamento, vedi la

@@ -157,8 +157,8 @@ arduino-cli compile -b arduino:avr:uno --output-dir build blink
 # writes build/blink.ino.hex
 ```
 
-For an ESP32, a Pico, a XIAO or a micro:bit, the file to give and the build
-command are in [Which file do I give CI](/docs/ci/firmware/). Read it before
+For an ESP32, a Pico, an STM32, a XIAO or a micro:bit, the file to give and the
+build command are in [Which file do I give CI](/docs/ci/firmware/). Read it before
 your first ESP32 run: on some of those boards a firmware that works on your
 desk can run here and print nothing, for reasons that page lists.
 

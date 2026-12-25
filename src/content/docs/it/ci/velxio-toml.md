@@ -44,8 +44,10 @@ oggi viene rifiutato, con il file sorgente indicato.
 
 ## Board che CI esegue oggi
 
-È il server a decidere, non la CLI. Quarantacinque tipi sono attivi ora: ogni
-board con un motore in-browser, ciascuna provata avviando firmware reale.
+È il server a decidere, non la CLI. Le tabelle qui sotto sono solo una parte
+dell'elenco: anche le board STM32 vengono eseguite in CI. La
+[tabella delle board](/docs/it/ci/boards/) riporta ogni tipo, con il suo tipo
+`diagram.json` e il firmware che accetta.
 
 ### AVR
 

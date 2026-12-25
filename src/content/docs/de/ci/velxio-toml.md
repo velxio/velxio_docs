@@ -36,7 +36,7 @@ Nichts wird stillschweigend ignoriert. Ein Schlüssel, den die CLI nicht kennt, 
 
 ## Boards, die CI heute ausführt
 
-Der Server entscheidet, nicht die CLI. Fünfundvierzig Arten laufen jetzt: jedes Board mit einer In-Browser-Engine, jedes durch das Booten echter Firmware bewiesen.
+Der Server entscheidet, nicht die CLI. Die Tabellen unten sind nur ein Teil der Liste: Auch die STM32-Boards laufen in CI. Die [Board-Tabelle](/docs/de/ci/boards/) nennt jede Art mit ihrem `diagram.json`-Typ und der Firmware, die sie annimmt.
 
 ### AVR
 
