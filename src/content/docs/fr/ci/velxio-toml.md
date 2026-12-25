@@ -132,12 +132,10 @@ type Wokwi propre n'ont pas d'autre orthographe.
 ses types `diagram.json` et les formats de firmware qu'elle accepte.
 
 :::caution
-Ce qui reste s'exécute dans l'éditeur mais pas encore dans la CI : les
-cartes STM32 (elles nécessitent la voie QEMU), les cartes Raspberry Pi et
-UNIHIKER, le devkit de prévisualisation ESP32-P4, et la famille DFRobot,
-encore derrière son indicateur de lancement. Chacune est refusée avant le
-début de l'exécution, avec `board_not_supported_in_ci` et la phase prévue.
-Rien n'est facturé, et aucune carte proche n'est substituée en silence.
+Une carte qui s'exécute dans l'éditeur et n'est pas `ready` dans la CI est
+refusée avant le début de l'exécution, avec `board_not_supported_in_ci` et ce
+que la carte attend. Rien n'est facturé, et aucune carte proche n'est substituée
+en silence.
 :::
 
 La Pico W fonctionne, mais la CI n'a pas de réseau : le WiFi et les sockets

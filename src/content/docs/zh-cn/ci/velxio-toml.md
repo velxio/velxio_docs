@@ -115,7 +115,7 @@ scenario = "test.yaml"           # default scenario; --scenario overrides it
 `velxio-cli boards` 会打印实时列表，包含每块开发板的状态、其 `diagram.json` 类型以及它接受的固件格式。
 
 :::caution
-其余的开发板可在编辑器中运行，但尚不能在 CI 中运行：STM32 开发板（它们需要 QEMU 通道）、Raspberry Pi 和 UNIHIKER 开发板、ESP32-P4 预览开发套件，以及 DFRobot 系列（仍处于其发布标志之后）。每一种都会在运行开始前被拒绝，并给出 `board_not_supported_in_ci` 及其计划所属的阶段。不会产生费用，也不会静默替换为相近的开发板。
+在编辑器中可以运行、但在 CI 中尚未处于 `ready` 状态的开发板会在运行开始前被拒绝，并给出 `board_not_supported_in_ci` 以及该开发板在等待什么。不会产生费用，也不会静默替换为相近的开发板。
 :::
 
 Pico W 可以运行，但 CI 没有网络：WiFi 和套接字永远不会连接，运行会带有 `no_network` 警告。

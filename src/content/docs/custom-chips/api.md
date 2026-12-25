@@ -163,8 +163,8 @@ display chip ported from Wokwi keeps its size. **A `chip.json` without
 `display` gets a 128x64 buffer**: a 480x320 ILI9488 chip whose `chip.json`
 lacks the key draws into 128x64 and shows almost nothing.
 
-Where the chip runs decides nothing here. In the browser (AVR, Pico, the
-in-browser ESP32 engines) the part paints the buffer straight to its
+Where the chip runs decides nothing here. In the browser (AVR, Pico, STM32,
+the in-browser ESP32 engines) the part paints the buffer straight to its
 canvas; on the QEMU ESP32 path the chip runs next to the guest and the
 worker streams the rows it touched back to the part, at up to 20 frames a
 second. Both paint at most once per animation frame, however often the

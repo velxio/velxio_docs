@@ -191,6 +191,6 @@ Les instructions pas à pas se trouvent dans [Abonnement et facturation](/docs/f
 
 ## Auto-hébergement
 
-L'éditeur et le simulateur de base sont open source sous AGPLv3, et vous pouvez les exécuter vous-même gratuitement. L'image auto-hébergée couvre les cartes Arduino, Raspberry Pi Pico et ESP32 (classique, S3 et C3) ; les cartes Linux STM32 et Raspberry Pi, la micro:bit, les ESP32-C6, C5 et P4, la plupart des cartes partenaires et l'assistant IA ne fonctionnent que sur velxio.dev. Les forfaits payants financent le service hébergé, ses moteurs de simulation et les fournisseurs d'IA qui le sous-tendent.
+L'éditeur et le simulateur de base sont open source sous AGPLv3, et vous pouvez les exécuter vous-même gratuitement. L'image auto-hébergée couvre les cartes Arduino, Raspberry Pi Pico et ESP32 (classique, S3 et C3) ; les cartes STM32 et les cartes Raspberry Pi sous Linux, la micro:bit, les ESP32-C6, C5 et P4, la plupart des cartes partenaires et l'assistant IA ne fonctionnent que sur velxio.dev. Les forfaits payants financent le service hébergé, ses moteurs de simulation et les fournisseurs d'IA qui le sous-tendent.
 
 Pour les prix actuels et le paiement, consultez la [page des tarifs](https://velxio.dev/pricing).

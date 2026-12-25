@@ -129,12 +129,10 @@ proprio non hanno altre grafie.
 i suoi tipi `diagram.json` e i formati firmware che accetta.
 
 :::caution
-Ciò che resta viene eseguito nell'editor ma non ancora in CI: le board
-STM32 (richiedono la corsia QEMU), le board Raspberry Pi e UNIHIKER, il
-devkit di anteprima ESP32-P4 e la famiglia DFRobot, ancora dietro il suo
-flag di lancio. Ognuna viene rifiutata prima che l'esecuzione inizi, con
-`board_not_supported_in_ci` e la fase in cui è prevista. Nulla viene
-fatturato, e nessuna board vicina viene sostituita in silenzio.
+Una board che viene eseguita nell'editor e non è `ready` in CI viene rifiutata
+prima che l'esecuzione inizi, con `board_not_supported_in_ci` e ciò che la board
+attende. Nulla viene fatturato, e nessuna board vicina viene sostituita in
+silenzio.
 :::
 
 Pico W viene eseguita, ma CI non ha rete: WiFi e socket non si connettono

@@ -66,7 +66,7 @@ diferentes y los modos de fallo difieren.
 | Paso | Qué sucede |
 | --- | --- |
 | Arrastras el deslizador | El panel escribe en el registro de actualización de sensores, claveado por esta instancia de chip |
-| Motor de navegador (AVR, RP2040, ESP32 en navegador) | El valor se escribe directamente en el mapa de atributos que el WebAssembly en ejecución lee en cada `vx_attr_read`. Sin paso de mensajes, sin reinicio |
+| Motor de navegador (AVR, RP2040, STM32, ESP32 en navegador) | El valor se escribe directamente en el mapa de atributos que el WebAssembly en ejecución lee en cada `vx_attr_read`. Sin paso de mensajes, sin reinicio |
 | ESP32 bajo QEMU | El chip vive en un worker, por lo que el valor se reenvía a él como una actualización de atributo y se aplica allí |
 | Cada 250 ms de inactividad | Los últimos valores se reflejan en las propiedades guardadas del componente, por lo que la posición del deslizador sobrevive a un guardado y recarga |
 

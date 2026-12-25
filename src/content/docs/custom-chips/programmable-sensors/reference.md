@@ -75,7 +75,7 @@ applied the moment the control moves.
 
 | Engine | How the value arrives |
 | --- | --- |
-| AVR, RP2040, in-browser ESP32 | Written directly into the attribute store the WebAssembly reads on every `vx_attr_read` |
+| AVR, RP2040, STM32, in-browser ESP32 | Written directly into the attribute store the WebAssembly reads on every `vx_attr_read` |
 | ESP32 on the QEMU backend | Forwarded to the worker and applied to the chip runtime's attribute store there |
 
 Both are live: no recompile, no restart, no "apply" button. The only

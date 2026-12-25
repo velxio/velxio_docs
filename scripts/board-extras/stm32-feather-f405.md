@@ -4,10 +4,11 @@ Adafruit's Feather STM32F405 Express: an STM32F405RG (Cortex-M4 with FPU) at
 168 MHz from a 12 MHz crystal, with 1 MB of flash and 192 KB of RAM, a red
 LED, a NeoPixel and a STEMMA QT connector in the Feather shape. Velxio builds
 it with the core's `FEATHER_F405` variant, so the pin numbers are the ones on
-the silkscreen. The USB-C port, the 2 MB SPI flash and the LiPo charger are
-not simulated, and the board runs Arduino C++ here, not CircuitPython. The
-charger's CHG LED is drawn dark: on the real board it lights while a battery
-charges, and may flicker with no battery connected.
+the silkscreen. The USB-C port works as a serial port, a keyboard or a mouse
+([the USB port](/docs/boards/stm32/#the-usb-port)). The 2 MB SPI flash and the
+LiPo charger are not simulated, and the board runs Arduino C++ here, not
+CircuitPython. The charger's CHG LED is drawn dark: on the real board it lights
+while a battery charges, and may flicker with no battery connected.
 
 | On the board   | Pin                                      | Notes                                     |
 | -------------- | ---------------------------------------- | ----------------------------------------- |
@@ -32,9 +33,9 @@ made for the black F407, runs here once its LED and its key are taken out.
 
 ## What breaks a sketch on this board
 
-- `Serial` prints on the **TX and RX pads**, not on the USB-C port: the board
-  is built with USB support set to None, which is what the real board does
-  with that setting. `SerialUSB` is not simulated.
+- `Serial` prints on the **TX and RX pads**, not on the USB-C port, unless you
+  choose **Serial port, as Serial** in **Board Options**. `SerialUSB` prints on
+  the USB-C port.
 - The board has no user button: reset only.
 - For a TFT's CS and RST pick digital pins such as 11 and 12 (`PC3` and
   `PC2`), never A0 to A5 (`PA4` to `PA7`, `PC4`, `PC5`): the core numbers

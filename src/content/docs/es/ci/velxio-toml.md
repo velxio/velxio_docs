@@ -131,12 +131,10 @@ un tipo propio de Wokwi no tienen otra forma de escribirse.
 sus tipos en `diagram.json` y los formatos de firmware que acepta.
 
 :::caution
-Lo que queda se ejecuta en el editor pero todavía no en CI: las placas STM32
-(necesitan el carril QEMU), las placas Raspberry Pi y UNIHIKER, el devkit de
-vista previa ESP32-P4 y la familia DFRobot, que sigue detrás de su flag de
-lanzamiento. Cada una se rechaza antes de que empiece la ejecución, con
-`board_not_supported_in_ci` y la fase en la que está prevista. No se factura
-nada y no se sustituye ninguna placa cercana en silencio.
+Una placa que se ejecuta en el editor y no está `ready` en CI se rechaza antes
+de que empiece la ejecución, con `board_not_supported_in_ci` y lo que la placa
+está esperando. No se factura nada y no se sustituye ninguna placa cercana en
+silencio.
 :::
 
 La Pico W se ejecuta, pero CI no tiene red: WiFi y los sockets nunca se

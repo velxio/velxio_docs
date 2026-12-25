@@ -76,7 +76,7 @@ est la valeur en direct, appliquée au moment où le contrôle bouge.
 
 | Moteur | Comment la valeur arrive |
 | --- | --- |
-| AVR, RP2040, ESP32 dans le navigateur | Écrite directement dans le magasin d'attributs que WebAssembly lit à chaque `vx_attr_read` |
+| AVR, RP2040, STM32, ESP32 dans le navigateur | Écrite directement dans le magasin d'attributs que WebAssembly lit à chaque `vx_attr_read` |
 | ESP32 sur le backend QEMU | Transférée au worker et appliquée au magasin d'attributs du runtime de la puce là-bas |
 
 Les deux sont en direct : pas de recompilation, pas de redémarrage, pas de

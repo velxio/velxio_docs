@@ -115,7 +115,7 @@ Jedes von ihnen kann im Diagramm auch als `board-velxio-<kind>` geschrieben werd
 `velxio-cli boards` gibt die aktuelle Liste mit dem Status jedes Boards, seinen `diagram.json`-Typen und den akzeptierten Firmware-Formaten aus.
 
 :::caution
-Was übrig bleibt, läuft im Editor, aber noch nicht in CI: die STM32-Boards (sie brauchen die QEMU-Spur), die Raspberry Pi- und UNIHIKER-Boards, das ESP32-P4-Vorschau-Devkit und die DFRobot-Familie, die noch hinter ihrem Launch-Flag steht. Jedes wird vor dem Start des Laufs abgelehnt, mit `board_not_supported_in_ci` und der Phase, für die es geplant ist. Nichts wird berechnet, und kein benachbartes Board wird stillschweigend ersetzt.
+Ein Board, das im Editor läuft und in CI nicht `ready` ist, wird vor dem Start des Laufs abgelehnt, mit `board_not_supported_in_ci` und dem, worauf das Board wartet. Nichts wird berechnet, und kein benachbartes Board wird stillschweigend ersetzt.
 :::
 
 Pico W läuft, aber CI hat kein Netzwerk: WiFi und Sockets verbinden sich nie, und der Lauf trägt eine `no_network`-Warnung.

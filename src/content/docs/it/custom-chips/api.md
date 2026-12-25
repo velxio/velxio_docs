@@ -123,7 +123,7 @@ chip ILI9488 480x320 il cui `chip.json` non ha la chiave disegna in 128x64
 e non mostra quasi nulla.
 
 Dove viene eseguito il chip non decide nulla in questo caso. Nel browser
-(AVR, Pico, i motori ESP32 nel browser) la parte dipinge il buffer
+(AVR, Pico, STM32, i motori ESP32 nel browser) la parte dipinge il buffer
 direttamente sul suo canvas; sul percorso QEMU ESP32 il chip viene
 eseguito accanto al guest e il worker trasmette le righe toccate alla
 parte, fino a 20 frame al secondo. Entrambi dipingono al massimo una

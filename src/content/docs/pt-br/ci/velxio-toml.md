@@ -129,12 +129,9 @@ próprio não têm outra grafia.
 seus tipos em `diagram.json` e os formatos de firmware que ela aceita.
 
 :::caution
-O que resta roda no editor, mas ainda não no CI: as placas STM32 (elas
-precisam da via QEMU), as placas Raspberry Pi e UNIHIKER, o devkit de
-pré-visualização ESP32-P4 e a família DFRobot, que ainda está atrás de sua
-flag de lançamento. Cada uma é recusada antes do início da execução, com
-`board_not_supported_in_ci` e a fase em que está planejada. Nada é cobrado,
-e nenhuma placa próxima é substituída em silêncio.
+Uma placa que roda no editor e não está `ready` no CI é recusada antes do início
+da execução, com `board_not_supported_in_ci` e o que a placa aguarda. Nada é
+cobrado, e nenhuma placa próxima é substituída em silêncio.
 :::
 
 O Pico W roda, mas o CI não tem rede: WiFi e sockets nunca conectam, e a

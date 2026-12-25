@@ -75,7 +75,7 @@ quello live, applicato nel momento in cui il controllo si muove.
 
 | Motore | Come arriva il valore |
 | --- | --- |
-| AVR, RP2040, ESP32 nel browser | Scritto direttamente nell'archivio attributi che WebAssembly legge a ogni `vx_attr_read` |
+| AVR, RP2040, STM32, ESP32 nel browser | Scritto direttamente nell'archivio attributi che WebAssembly legge a ogni `vx_attr_read` |
 | ESP32 sul backend QEMU | Inoltrato al worker e applicato lì all'archivio attributi del runtime del chip |
 
 Entrambi sono live: nessuna ricompilazione, nessun riavvio, nessun pulsante

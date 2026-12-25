@@ -23,9 +23,9 @@ and 33 for the LED.
   an RTC set to run from the LSE never starts, here as on the board.
 - BUT shares its net with the chip's BOOT0, and the core's `USER_BTN` names
   no pin on this board: read `PB8` (or pin 32) yourself.
-- `PB9` drives the USB disconnect transistor and is on no pad; the USB port
-  itself is not simulated, and a sketch needs neither it nor the Maple
-  bootloader to run here.
+- `PB9` drives the USB disconnect transistor and is on no pad. The USB port
+  works ([Board Options](/docs/boards/stm32/#the-usb-port)), and a sketch needs
+  neither it nor the Maple bootloader to run here.
 
 ## Start here
 

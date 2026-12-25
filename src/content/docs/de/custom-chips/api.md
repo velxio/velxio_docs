@@ -121,7 +121,7 @@ Größe. **Eine `chip.json` ohne `display` bekommt einen 128x64-Puffer**: Ein
 480x320-ILI9488-Chip, dessen `chip.json` der Schlüssel fehlt, zeichnet in
 128x64 und zeigt fast nichts.
 
-Wo der Chip läuft, entscheidet hier nichts. Im Browser (AVR, Pico, die
+Wo der Chip läuft, entscheidet hier nichts. Im Browser (AVR, Pico, STM32, die
 In-Browser-ESP32-Engines) malt das Bauteil den Puffer direkt auf seinen Canvas;
 auf dem QEMU-ESP32-Pfad läuft der Chip neben dem Gast, und der Worker streamt die
 von ihm berührten Zeilen zurück zum Bauteil, mit bis zu 20 Bildern pro Sekunde.

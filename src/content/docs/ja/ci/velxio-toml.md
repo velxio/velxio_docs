@@ -115,7 +115,7 @@ scenario = "test.yaml"           # default scenario; --scenario overrides it
 `velxio-cli boards` は、各ボードのステータス、`diagram.json` タイプ、受け付けるファームウェア形式を含む最新のリストを出力します。
 
 :::caution
-残りのボードはエディタでは動作しますが、まだ CI では動作しません。STM32 ボード（QEMU レーンが必要）、Raspberry Pi および UNIHIKER ボード、ESP32-P4 プレビュー devkit、そしてまだ起動フラグの背後にある DFRobot ファミリーです。それぞれ実行開始前に拒否され、`board_not_supported_in_ci` と予定されているフェーズが示されます。課金は発生せず、近いボードが黙って代用されることもありません。
+エディタでは動作しても CI で `ready` になっていないボードは、実行開始前に拒否され、`board_not_supported_in_ci` とそのボードが何を待っているかが示されます。課金は発生せず、近いボードが黙って代用されることもありません。
 :::
 
 Pico W は動作しますが、CI にはネットワークがありません。WiFi とソケットは決して接続されず、実行には `no_network` 警告が付きます。

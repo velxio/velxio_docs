@@ -51,7 +51,7 @@ Wissenswert, weil die beiden Simulations-Engines unterschiedliche Wege gehen und
 | Schritt | Was passiert |
 | --- | --- |
 | Sie ziehen den Schieberegler | Das Bedienfeld schreibt in das Sensor-Update-Register, schlüsselbasiert auf diese Chip-Instanz |
-| Browser-Engine (AVR, RP2040, ESP32 im Browser) | Der Wert wird direkt in die Attributzuordnung geschrieben, die die laufende WebAssembly bei jedem `vx_attr_read` liest. Kein Nachrichtenaustausch, kein Neustart |
+| Browser-Engine (AVR, RP2040, STM32, ESP32 im Browser) | Der Wert wird direkt in die Attributzuordnung geschrieben, die die laufende WebAssembly bei jedem `vx_attr_read` liest. Kein Nachrichtenaustausch, kein Neustart |
 | ESP32 unter QEMU | Der Chip lebt in einem Worker, daher wird der Wert als Attribut-Update an ihn weitergeleitet und dort angewendet |
 | Alle 250 ms Ruhe | Die letzten Werte werden in die gespeicherten Eigenschaften der Komponente gespiegelt, sodass die Schiebereglerposition ein Speichern und Neuladen übersteht |
 

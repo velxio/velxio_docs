@@ -119,7 +119,7 @@ um chip de display portado do Wokwi mantém o seu tamanho. **Um `chip.json` sem
 `display` recebe um buffer de 128x64**: um chip ILI9488 480x320 cujo `chip.json`
 não tem a chave desenha em 128x64 e mostra quase nada.
 
-Onde o chip roda não decide nada aqui. No navegador (AVR, Pico, os
+Onde o chip roda não decide nada aqui. No navegador (AVR, Pico, STM32, os
 motores ESP32 no navegador) a peça pinta o buffer direto em seu
 canvas; no caminho QEMU ESP32 o chip roda ao lado do guest e o
 worker transmite as linhas que ele tocou de volta para a peça, a até 20 frames por

@@ -66,7 +66,7 @@ rotas diferentes e os modos de falha diferem.
 | Etapa | O que acontece |
 | --- | --- |
 | Você arrasta o controle deslizante | O painel grava no registro de atualização do sensor, identificado por esta instância do chip |
-| Mecanismo do navegador (AVR, RP2040, ESP32 no navegador) | O valor é escrito diretamente no mapa de atributos que o WebAssembly em execução lê a cada `vx_attr_read`. Sem passagem de mensagens, sem reinicialização |
+| Mecanismo do navegador (AVR, RP2040, STM32, ESP32 no navegador) | O valor é escrito diretamente no mapa de atributos que o WebAssembly em execução lê a cada `vx_attr_read`. Sem passagem de mensagens, sem reinicialização |
 | ESP32 sob QEMU | O chip vive em um worker, então o valor é encaminhado a ele como uma atualização de atributo e aplicado lá |
 | A cada 250 ms de inatividade | Os últimos valores são espelhados nas propriedades salvas do componente, para que a posição do controle deslizante sobreviva a um salvar e recarregar |
 

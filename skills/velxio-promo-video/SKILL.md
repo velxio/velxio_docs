@@ -296,10 +296,10 @@ node scripts/gallery-render.mjs [slug ...]        # one mp4 per take
   load of the editor leaves the canvas empty and measures nothing.
 - Board-less examples (Digital / Analog categories) never compile: Run
   stays disabled and the SPICE engine drives them from the start.
-- Backend-QEMU boards (STM32, Raspberry Pi) emit no "in-browser" console
-  line. STM32 additionally does not run on staging at all (libqemu-arm is
-  an optional asset that is not deployed there) — compiles in 3 s, never
-  starts.
+- Raspberry Pi boards in their Linux mode (QEMU on the backend) emit no
+  "in-browser" console line. The STM32 boards run in the tab and do, on
+  staging too; they are paid boards, so record them signed in with a paid
+  account.
 - Raw takes (`promo/public/gallery/*.webm`, ~3 MB each) are gitignored;
   the circuit stills and the per-take JSON are committed so a re-render
   only needs the takes back.

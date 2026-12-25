@@ -53,7 +53,7 @@ sidebar:
 
 | 引擎 | 值的到达方式 |
 | --- | --- |
-| AVR、RP2040、浏览器内 ESP32 | 直接写入 WebAssembly 在每次 `vx_attr_read` 时读取的属性存储 |
+| AVR、RP2040、STM32、浏览器内 ESP32 | 直接写入 WebAssembly 在每次 `vx_attr_read` 时读取的属性存储 |
 | QEMU 后端上的 ESP32 | 转发到工作线程，并在那里应用于芯片运行时的属性存储 |
 
 两者都是实时的：无需重新编译、无需重启、无需“应用”按钮。唯一的延迟是您自己的代码调用 `vx_attr_read` 的频率。

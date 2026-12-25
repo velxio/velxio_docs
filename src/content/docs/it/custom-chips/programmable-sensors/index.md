@@ -69,7 +69,7 @@ diversi e le modalità di errore differiscono.
 | Passaggio | Cosa succede |
 | --- | --- |
 | Trascini lo slider | Il pannello scrive nel registro di aggiornamento del sensore, con chiave basata su questa istanza del chip |
-| Motore browser (AVR, RP2040, ESP32 nel browser) | Il valore viene scritto direttamente nella mappa degli attributi che il WebAssembly in esecuzione legge a ogni `vx_attr_read`. Nessun passaggio di messaggi, nessun riavvio |
+| Motore browser (AVR, RP2040, STM32, ESP32 nel browser) | Il valore viene scritto direttamente nella mappa degli attributi che il WebAssembly in esecuzione legge a ogni `vx_attr_read`. Nessun passaggio di messaggi, nessun riavvio |
 | ESP32 sotto QEMU | Il chip vive in un worker, quindi il valore viene inoltrato ad esso come aggiornamento dell'attributo e applicato lì |
 | Ogni 250 ms di inattività | Gli ultimi valori vengono rispecchiati nelle proprietà salvate del componente, quindi la posizione dello slider sopravvive a un salvataggio e a un ricaricamento |
 

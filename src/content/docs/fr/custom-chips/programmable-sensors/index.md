@@ -51,7 +51,7 @@ Il est utile de le comprendre, car les deux moteurs de simulation empruntent des
 | Étape | Ce qui se passe |
 | --- | --- |
 | Vous faites glisser le curseur | Le panneau écrit dans le registre de mise à jour des capteurs, indexé par cette instance de puce |
-| Moteur navigateur (AVR, RP2040, ESP32 dans le navigateur) | La valeur est écrite directement dans la table d'attributs que le WebAssembly en cours d'exécution lit à chaque `vx_attr_read`. Pas de passage de messages, pas de redémarrage |
+| Moteur navigateur (AVR, RP2040, STM32, ESP32 dans le navigateur) | La valeur est écrite directement dans la table d'attributs que le WebAssembly en cours d'exécution lit à chaque `vx_attr_read`. Pas de passage de messages, pas de redémarrage |
 | ESP32 sous QEMU | La puce vit dans un worker, donc la valeur lui est transmise comme une mise à jour d'attribut et appliquée là-bas |
 | Toutes les 250 ms de silence | Les dernières valeurs sont reflétées dans les propriétés enregistrées du composant, de sorte que la position du curseur survit à une sauvegarde et à un rechargement |
 

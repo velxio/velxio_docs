@@ -23,8 +23,9 @@ here with an **STM32F407VET6**: a Cortex-M4 with FPU at 168 MHz, 512 KB of
 flash and 192 KB of RAM, an 8 MHz and a 32.768 kHz crystal, and most of the
 100-pin chip on two long headers. The same board with the 1 MB chip is the
 [Black F407VG](/docs/boards/reference/stm32-black-f407vg/). Velxio builds it
-with the core's `BLACK_F407VE` variant. The W25Q16 SPI flash and the USB port
-are not simulated.
+with the core's `BLACK_F407VE` variant. The USB port works as a serial port, a
+keyboard or a mouse ([the USB port](/docs/boards/stm32/#the-usb-port)); the
+W25Q16 SPI flash is not simulated.
 
 | On the board | Pin                               | Notes                                             |
 | ------------ | --------------------------------- | ------------------------------------------------- |

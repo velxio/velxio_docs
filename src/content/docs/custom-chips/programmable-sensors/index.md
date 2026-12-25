@@ -66,7 +66,7 @@ routes and the failure modes differ.
 | Step | What happens |
 | --- | --- |
 | You drag the slider | The panel writes to the sensor update registry, keyed by this chip instance |
-| Browser engine (AVR, RP2040, in-browser ESP32) | The value is written straight into the attribute map that the running WebAssembly reads on every `vx_attr_read`. No message passing, no restart |
+| Browser engine (AVR, RP2040, STM32, in-browser ESP32) | The value is written straight into the attribute map that the running WebAssembly reads on every `vx_attr_read`. No message passing, no restart |
 | ESP32 under QEMU | The chip lives in a worker, so the value is forwarded to it as an attribute update and applied there |
 | Every 250 ms of quiet | The last values are mirrored into the component's saved properties, so the slider position survives a save and reload |
 

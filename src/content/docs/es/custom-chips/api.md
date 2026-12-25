@@ -123,7 +123,7 @@ de 480x320 cuyo `chip.json` no tiene la clave dibuja en 128x64 y no muestra
 casi nada.
 
 Dónde se ejecuta el chip no decide nada aquí. En el navegador (AVR, Pico,
-los motores ESP32 en el navegador) la pieza pinta el búfer directamente en
+STM32, los motores ESP32 en el navegador) la pieza pinta el búfer directamente en
 su lienzo; en la ruta QEMU ESP32 el chip se ejecuta junto al guest y el
 worker envía de vuelta a la pieza las filas que tocó, a hasta 20
 fotogramas por segundo. Ambos pintan como máximo una vez por fotograma de

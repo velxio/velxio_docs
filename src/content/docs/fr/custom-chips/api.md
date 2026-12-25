@@ -122,7 +122,7 @@ puce d'affichage portée depuis Wokwi garde sa taille. **Un `chip.json` sans
 `chip.json` n'a pas la clé dessine dans 128x64 et n'affiche presque rien.
 
 L'endroit où la puce s'exécute ne change rien ici. Dans le navigateur (AVR,
-Pico, les moteurs ESP32 dans le navigateur), le composant peint le tampon
+Pico, STM32, les moteurs ESP32 dans le navigateur), le composant peint le tampon
 directement sur son canvas ; sur le chemin QEMU ESP32, la puce s'exécute à
 côté de l'invité et le worker renvoie les lignes touchées au composant, à
 raison d'au plus 20 images par seconde. Les deux peignent au plus une fois

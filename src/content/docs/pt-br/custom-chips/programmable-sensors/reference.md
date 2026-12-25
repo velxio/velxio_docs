@@ -77,7 +77,7 @@ vivo, aplicado no momento em que o controle se move.
 
 | Motor | Como o valor chega |
 | --- | --- |
-| AVR, RP2040, ESP32 no navegador | Gravado diretamente no armazenamento de atributos que o WebAssembly lê em cada `vx_attr_read` |
+| AVR, RP2040, STM32, ESP32 no navegador | Gravado diretamente no armazenamento de atributos que o WebAssembly lê em cada `vx_attr_read` |
 | ESP32 no backend QEMU | Encaminhado para o worker e aplicado ao armazenamento de atributos do runtime do chip lá |
 
 Ambos são ao vivo: sem recompilação, sem reinicialização, sem botão

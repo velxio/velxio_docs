@@ -191,6 +191,6 @@ Schritt-für-Schritt-Anleitungen stehen unter [Abonnement und Abrechnung](/docs/
 
 ## Selbst-Hosting
 
-Der Editor und der Kern-Simulator sind Open Source unter der AGPLv3, und du kannst sie kostenlos selbst betreiben. Das selbst gehostete Image deckt die Boards Arduino, Raspberry Pi Pico und ESP32 (klassisch, S3 und C3) ab; die Linux-Boards STM32 und Raspberry Pi, der micro:bit, die ESP32-C6, C5 und P4, die meisten Partner-Boards und der AI-Assistent laufen nur auf velxio.dev. Die kostenpflichtigen Pläne finanzieren den gehosteten Dienst, seine Simulations-Engines und die AI-Anbieter dahinter.
+Der Editor und der Kern-Simulator sind Open Source unter der AGPLv3, und du kannst sie kostenlos selbst betreiben. Das selbst gehostete Image deckt die Boards Arduino, Raspberry Pi Pico und ESP32 (klassisch, S3 und C3) ab; die STM32-Boards und die Raspberry-Pi-Linux-Boards, der micro:bit, die ESP32-C6, C5 und P4, die meisten Partner-Boards und der AI-Assistent laufen nur auf velxio.dev. Die kostenpflichtigen Pläne finanzieren den gehosteten Dienst, seine Simulations-Engines und die AI-Anbieter dahinter.
 
 Aktuelle Preise und die Bezahlung findest du auf der [Preisseite](https://velxio.dev/pricing).

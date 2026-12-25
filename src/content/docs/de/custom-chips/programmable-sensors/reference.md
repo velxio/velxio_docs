@@ -81,7 +81,7 @@ Bedienelement bewegt.
 
 | Engine | Wie der Wert ankommt |
 | --- | --- |
-| AVR, RP2040, ESP32 im Browser | Direkt in den Attributspeicher geschrieben, den WebAssembly bei jedem `vx_attr_read` liest |
+| AVR, RP2040, STM32, ESP32 im Browser | Direkt in den Attributspeicher geschrieben, den WebAssembly bei jedem `vx_attr_read` liest |
 | ESP32 auf dem QEMU-Backend | An den Worker weitergeleitet und dort im Attributspeicher der Chip-Laufzeit angewendet |
 
 Beide sind live: kein Neukompilieren, kein Neustart, kein

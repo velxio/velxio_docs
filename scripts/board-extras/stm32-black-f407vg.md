@@ -6,8 +6,9 @@ and 192 KB of RAM, an 8 MHz and a 32.768 kHz crystal, and most of the 100-pin
 chip on two long headers. The same board with the 512 KB chip is the
 [Black F407VE](/docs/boards/reference/stm32-black-f407ve/): read the marking
 on your chip and pick that one. Velxio builds it with the core's
-`BLACK_F407VG` variant. The W25Q16 SPI flash and the USB port are not
-simulated.
+`BLACK_F407VG` variant. The USB port works as a serial port, a keyboard or a
+mouse ([the USB port](/docs/boards/stm32/#the-usb-port)); the W25Q16 SPI flash
+is not simulated.
 
 | On the board | Pin                               | Notes                                             |
 | ------------ | --------------------------------- | ------------------------------------------------- |
