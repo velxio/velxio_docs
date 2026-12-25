@@ -103,6 +103,8 @@ names the line of your code.
 Timeout, exit 42 (or your `--timeout-exit-code`). The run used its whole
 budget of simulated time before the expectation was met. Billed: the budget.
 
+- The message names the step that was still waiting, for example
+  `Stopped at step 2 of 5, wait-serial "READY"`. Look at that step first.
 - If the expected text never appears, run without an expectation and read
   what the firmware prints. A firmware that prints nothing at all is usually
   printing to a port CI does not read: see
@@ -401,8 +403,11 @@ Exit 4. One of two things, and the message says which:
 Exit 4. Your plan runs one job at a time (No AI, Maker) or two (Pro). One
 more job is not refused: it waits for a slot, up to 10 minutes. You get this
 code only when four of your jobs are already waiting, or when your own
-earlier job was still running after the 10 minutes. Wait for a job to
-finish, or stop one with Ctrl-C in its terminal, and run again. An earlier
+earlier job was still running after the 10 minutes. From version 0.2.5 the
+CLI does not stop there: it says that it is waiting and tries again for up to
+30 minutes (`--queue-timeout <seconds>`; 0 fails at once). On an older CLI,
+wait for a job to finish, or stop one with Ctrl-C in its terminal, and run
+again. An earlier
 job whose terminal was killed does not hold you up: it goes on until it ends
 or until you start another run, which then takes its place
 ([`superseded`](#superseded)). In a GitHub Actions matrix, set
@@ -545,6 +550,14 @@ start, but no frame arrives, so a capture waits or fails. Do not make the
 scenario wait for a picture. The boards are the ESP32-CAM, the ESP32-S3-EYE,
 the XIAO ESP32S3 Sense, the DFRobot FireBeetle 2 ESP32-S3, the DFRobot Romeo
 ESP32-S3 and the UNIHIKER K10.
+
+### wire_no_pin
+
+A wire ends at a pin that its part does not have, usually a typo such as
+`uno:22` or `led1:X`. The run goes on without that wire, so the part it was
+meant for stays off or a read never changes. The message names each end.
+Correct it in `diagram.json`; the pin names of every part are in the
+[parts reference](/docs/parts/overview/).
 
 ### world_not_simulated
 

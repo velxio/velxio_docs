@@ -135,9 +135,10 @@ minutes with `server_restarting` (exit 5). Run the job again after that.
 One project per step, or a matrix. Your plan runs 1 job at a time on No AI
 and Maker and 2 on Pro. A leg beyond that is not rejected: it waits for a
 slot, up to 10 minutes, then runs. Up to four of your jobs can wait at once;
-one more than that is refused with `concurrency` (exit 4) and costs nothing.
-So a small matrix needs no care, and a large one should set `max-parallel`
-so its legs do not pile up behind each other:
+one more than that is told to come back later, and costs nothing. From version
+0.2.5 the CLI does so by itself for up to 30 minutes, so a matrix of any size
+runs; an older one ends with `concurrency` (exit 4). A leg that waits uses
+GitHub's minutes, so a large matrix should still set `max-parallel`:
 
 ```yaml
 jobs:

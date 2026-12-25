@@ -131,7 +131,9 @@ A second job on a plan that runs one at a time is **not** refused: it waits
 for the first to finish, up to 10 minutes, and the CLI shows its place in
 the line. `concurrency` is only what you get when that line is already full
 for your account, or when your own earlier job was still running after the
-10 minutes.
+10 minutes. From version 0.2.5 the CLI waits and tries again before it gives
+up, for `concurrency`, `rate_limited` and `server_restarting`: up to 30
+minutes, or what `--queue-timeout <seconds>` says (0 fails at once).
 
 Run `velxio-cli lint .` first: it catches most exit-2 causes locally, with
 no token and no network.
